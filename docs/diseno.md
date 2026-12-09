@@ -1,117 +1,189 @@
-# Documento de diseño — Serious game de supervivencia
+# MATNICHAN: Última Señal — Documento de diseño
 
-> Borrador para discutir en equipo. Lo marcado con ❓ está **sin decidir**: escriban su opinión en el grupo o editen este archivo.
-> Entrega: **viernes 11 de diciembre de 2026**.
+> Revisión creativa del 9 de diciembre de 2026. Entrega académica: viernes 11 de diciembre de 2026.
+> **Decidido por Mateo:** nombre, prioridad de identidad narrativa, mundo 3D con vista isométrica, y organización del equipo.
+> Las propuestas de lore, balance, reglas y reparto técnico de este documento deben validarse con el equipo. No constituyen funcionalidades ya implementadas.
 
-## 1. La idea en una frase
+## 1. Identidad y visión
 
-Un sobreviviente recorre un mundo post-apocalíptico, visto de lado como un corte transversal (una "maqueta" donde se ven las salas por dentro), y en cada búnker que entra debe superar un **minijuego de mesa** para conseguir recursos y seguir vivo.
+**MATNICHAN: Última Señal** es una aventura narrativa de misterio postapocalíptico, exploración isométrica y estrategia de supervivencia, en la que los juegos de mesa se integran como desafíos de la historia.
 
-Es un **multijuego de mesa** unido por una historia de supervivencia.
+**Promesa narrativa:** El mundo dejó de hablar. Algo sigue transmitiendo.
 
-> Inspiración: juegos de refugios post-apocalípticos con vista de corte lateral. Usamos **nombres, personajes y arte propios**: nada copiado de Fallout (ni Vault Boy, ni logos).
+| Elemento | Dirección |
+|---|---|
+| Género | Aventura narrativa, exploración y supervivencia estratégica |
+| Perspectiva | Mundo 3D con cámara isométrica; no plataformas ni corte lateral 2D |
+| Ambientación | Retrofuturismo industrial postapocalíptico |
+| Tono | Misterioso, melancólico, irónico; tensión y esperanza |
+| Temas | Aislamiento, memoria de la civilización y reconstrucción |
+| Símbolo narrativo | La radio y la última transmisión |
 
-## 2. ¿Qué aprende el jugador? ❓
+Fallout es una referencia de atmósfera, tecnología retrofuturista, humor negro y narrativa ambiental, no una licencia para copiar sus personajes, facciones, nombres, logos, música ni arte. MATNICHAN debe tener una identidad original. Se propone usar MATNICHAN como nombre del universo y Última Señal como título de esta primera historia.
 
-Al ser un *serious game*, necesitamos un objetivo de aprendizaje. Opciones:
+### Pilares (en orden de prioridad)
+1. **Narrativa y misterio:** descubrir qué pasó y quién transmite. El jugador avanza porque quiere conocer la verdad.
+2. **Exploración:** cada espacio tiene propósito, pistas y restos de la sociedad anterior.
+3. **Supervivencia:** los recursos condicionan decisiones y riesgos; son una mecánica al servicio de la narrativa, no la historia en sí.
+4. **Estrategia y aprendizaje:** los minijuegos de mesa son acciones diegéticas (buscar, reparar, enfrentarse a un obstáculo), no pruebas arbitrarias desconectadas del mundo.
 
-- **A. Gestión de recursos:** decidir en qué gastar agua, comida y medicinas.
-- **B. Primeros auxilios y supervivencia real:** cada búnker enseña algo, como potabilizar agua o tratar una herida.
-- **C. Habilidades mentales:** memoria (parejas), lógica (rompecabezas), estrategia y probabilidad (combate).
+## 2. Lore e historia — propuesta creativa para validación de Mateo
 
-❓ **Decidir cuál.** Se pueden combinar: C con un toque de B en los textos.
+### Antes de El Silencio
+Una civilización que prometía seguridad, abundancia y estabilidad construyó instalaciones subterráneas conectadas por una red de comunicaciones llamada provisionalmente **NEXO**. La red coordinaba el abastecimiento, las comunicaciones y los protocolos de emergencia.
 
-## 3. Cómo se juega (bucle principal)
+Un día la red dejó de responder. Este acontecimiento se conoce como **El Silencio**. No se fija todavía el año, la región exacta, la causa definitiva del colapso ni las facciones: son decisiones de lore reservadas a Mateo.
 
-```
- ┌──────────────┐     entra a      ┌──────────────┐   gana / pierde   ┌──────────────┐
- │  MAPA EXTERIOR│ ───────────────▶ │  BÚNKER =    │ ────────────────▶ │  RECOMPENSA  │
- │  (vista lateral)                 │  MINIJUEGO   │                   │  o CASTIGO   │
- └──────────────┘ ◀─────────────── └──────────────┘                   └──────┬───────┘
-        ▲                                                                     │
-        └──────────────────── las barras siguen bajando ◀─────────────────────┘
-```
+### El mundo actual
+Han pasado años. Los refugios están aislados y las ciudades abandonadas. Algunas máquinas, terminales, anuncios y sistemas automáticos siguen funcionando como si la civilización todavía existiera. La contradicción entre su optimismo institucional y la ruina permite introducir humor negro y crítica social. La historia se descubre mediante ambientes, documentos y fragmentos de radio, sin largos bloques de exposición.
 
-- **Barras** que bajan con el tiempo: **Agua, Comida, Salud, Energía**.
-- Ganar un minijuego sube una o más barras. Perderlo baja la Salud.
-- Si alguna barra llega a 0 → **Game Over**.
-- Superar todos los búnkeres → **Victoria** (llegar al refugio seguro / la radio de rescate ❓).
+### Premisa de Última Señal
+Un superviviente escucha una transmisión intermitente en una radio reparada:
 
-## 4. Los búnkeres (diseño de niveles)
+> Aquí estación central NEXO. Si alguien recibe este mensaje, todavía estamos a tiempo. Restablezcan la conexión. No dejen que esta sea nuestra última señal.
 
-| # | Búnker | Minijuego | Recompensa | Base que ya tenemos |
-|---|---|---|---|---|
-| 1 | Almacén abandonado | **Parejas de cartas** (encontrar suministros iguales) | Comida + Agua | ✅ `cazador-cartas` casi completo |
-| 2 | Laboratorio | **Rompecabezas** ❓ (deslizante de 3x3 o armar una imagen) | Botiquín → Salud | Clics con `Area2D`, igual que las cartas |
-| 3 | Guarida del mutante | **Combate con juego de mesa** ❓ (ver opciones abajo) | Energía + llave del refugio | Timers, `tween`, sonidos |
+La transmisión se corta. El protagonista identifica tres instalaciones vinculadas a la estación central. Necesita entrar en ellas, reconstruir la ruta y averiguar quién está al otro lado.
 
-Dificultad: cada búnker es más difícil que el anterior (más cartas, más piezas, mutante con más vida).
+**Pregunta dramática:** ¿queda alguien al otro lado de la señal?
 
-### Opciones para el combate contra el mutante ❓
-
-| Opción | Cómo funciona | Dificultad de programar |
-|---|---|---|
-| **Dados** | Jugador y mutante tiran dados; el mayor hace daño. Objetos que dan +1 | ⭐ Fácil |
-| **Piedra, papel o tijera** (Ataque / Defensa / Esquivar) | Eliges acción, el mutante elige al azar | ⭐ Fácil |
-| **Cartas "mayor gana"** | Robas cartas con valores; comparas con el mutante | ⭐⭐ Media |
-
-**Recomendación:** dados o piedra-papel-tijera, porque solo quedan 2 días.
-
-## 5. Pantallas (mockups que hay que dibujar)
-
-Bocetos rápidos para que todos imaginemos lo mismo. **Nicolain** los pasa a algo visual (papel, Figma o Canva).
-
-**Pantalla 1 — Menú**
-```
-┌─────────────────────────────────────┐
-│          NOMBRE DEL JUEGO ❓          │
-│                                     │
-│            [  JUGAR  ]              │
-│            [ CÓMO JUGAR ]           │
-│            [  SALIR  ]              │
-└─────────────────────────────────────┘
-```
-
-**Pantalla 2 — Mapa exterior (vista lateral en corte)**
-```
-┌─────────────────────────────────────────────────────┐
-│ 💧▓▓▓▓░░  🍖▓▓▓░░░  ❤▓▓▓▓▓░  ⚡▓▓░░░░      Día 1  │  ← HUD (barras)
-│   ☁        ☁            ☀                          │
-│ ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁ │  ← superficie
-│ ┌──────────┐   ┌──────────┐   ┌──────────┐          │
-│ │ BÚNKER 1 │   │ BÚNKER 2 │   │ BÚNKER 3 │          │  ← clic para entrar
-│ │ Almacén  │   │  Lab 🔒  │   │ Mutante🔒│          │    (se desbloquean en orden)
-│ └──────────┘   └──────────┘   └──────────┘          │
-└─────────────────────────────────────────────────────┘
-```
-
-**Pantalla 3 — Minijuego (plantilla común)**
-```
-┌─────────────────────────────────────────────────────┐
-│ 💧▓▓▓░  🍖▓▓░  ❤▓▓▓▓░  ⚡▓░        [ Salir ]       │
-│                                                     │
-│            ZONA DEL MINIJUEGO                       │
-│      (cartas / piezas / dados vs mutante)           │
-│                                                     │
-│ 📜 Dato de supervivencia: "El agua se hierve..." ❓ │  ← parte educativa
-└─────────────────────────────────────────────────────┘
-```
-
-**Pantalla 4 — Resultado:** "¡Ganaste! +30 Comida" / "Game Over" / "Victoria".
-
-## 6. Quién hace qué (hasta el viernes)
-
-| | Mateo — programación | Nicolain — arte, UI y sonido | Chanty — contenido y niveles |
+### Estructura de capítulos
+| Capítulo | Lugar | Propósito narrativo | Pista que recibe el jugador |
 |---|---|---|---|
-| **Miércoles** | Cerrar este documento con el equipo | Mockups de las 4 pantallas | Decidir objetivo de aprendizaje (punto 2) y escribir los datos de supervivencia |
-| **Jueves** | Barras + mapa + cambio de escenas; traer el minijuego de parejas | Sprites: personaje, búnkeres, cartas, mutante, fondo | Diseñar dificultad de cada búnker; reglas del combate y del rompecabezas |
-| **Viernes** | Rompecabezas + combate, integrar todo en `develop` → `main` | Sonidos, música y pulir la interfaz | Probar el juego completo, anotar errores, textos finales |
+| I — Protocolo de abastecimiento | Almacén abandonado | Obtener suministros y los primeros registros | Los refugios recibieron provisiones después de su evacuación oficial: alguien permaneció dentro. |
+| II — Frecuencia perdida | Laboratorio | Reparar un sistema y recuperar documentación | NEXO no falló por completo; las comunicaciones pudieron interrumpirse deliberadamente. |
+| III — Contención | Instalación de seguridad | Superar el obstáculo que bloquea la estación | Las instalaciones tenían funciones ocultas; los experimentos pudieron producir consecuencias inesperadas. |
+| Epílogo — Última Señal | Estación central NEXO | Restablecer la comunicación | La transmisión inicial era automática. El protagonista emite su propio mensaje y recibe una respuesta. |
 
-## 7. Decisiones pendientes ❓ (para cerrar hoy)
+**Final propuesto:** tras restaurar la estación, el protagonista transmite y escucha: «Aquí refugio 07. Te escuchamos». Cierra el viaje y abre la posibilidad de otras historias. No requiere un cuarto nivel jugable en la entrega: puede ser una escena final con audio o texto y una imagen.
 
-1. Objetivo de aprendizaje (punto 2).
-2. Nombre del juego.
-3. Tipo de rompecabezas del búnker 2.
-4. Juego de mesa del combate contra el mutante.
-5. ¿Cuál es la meta final? (radio de rescate, refugio seguro, cura...)
-6. ¿Las barras bajan en tiempo real o solo al salir de cada búnker? *(Más fácil: al salir de cada búnker.)*
+El personaje, la causa de El Silencio, el nombre definitivo de NEXO, los detalles del mutante, los mensajes y el epílogo quedan sujetos a aprobación de Mateo. Evitar incorporar nuevas explicaciones contradictorias sin su validación.
+
+## 3. Dirección artística
+
+**Retrofuturismo industrial postapocalíptico.** Un futuro imaginado mediante equipos analógicos, grandes computadoras, pantallas CRT, maquinaria, tuberías, infraestructura de emergencia y edificios deteriorados. Siluetas legibles, volúmenes sencillos y materiales reutilizables; no se exige realismo ni arte pixelado.
+
+### Perspectiva y composición
+- Mundo y escenarios **3D isométricos**, con cámara ortográfica fija (Camera3D; ángulo sugerido de 45° horizontal y aproximadamente 35° de elevación, ajustable tras probar legibilidad).
+- Mostrar habitaciones mediante techos ocultos y paredes recortadas o bajas cuando sea necesario, como una maqueta isométrica; no reproducir la antigua vista lateral en corte transversal.
+- Suelo, paredes, puertas, mobiliario y señales modulares. Diferenciar instalaciones mediante iluminación, objetos y colores, reutilizando geometría.
+- El jugador puede seleccionar una instalación en un mapa isométrico y entrar en una habitación 3D. Para la primera entrega no es obligatorio programar desplazamiento libre, cámara rotatoria ni mundo abierto.
+- HUD y juegos de mesa pueden usar controles 2D superpuestos sobre el entorno 3D; eso no convierte el mundo en un juego 2D.
+
+### Paleta de referencia (ajustable)
+| Color | HEX | Uso |
+|---|---|---|
+| Carbón | #252A25 | Fondos, estructuras y sombras |
+| Oliva | #646E48 | Equipamiento, señalización |
+| Arena | #BBA982 | Polvo, exterior y contrastes |
+| Óxido | #956449 | Deterioro industrial |
+| Verde terminal | #A1BF82 | Radio, registros y pantallas |
+| Rojo alerta | #B7493D | Peligro y emergencia |
+
+| Escenario | Elementos reconocibles | Luz dominante |
+|---|---|---|
+| Exterior | Ruinas, antenas, vehículos abandonados, vegetación | Amarillo grisáceo |
+| Almacén | Estanterías, cajas, maquinaria, etiquetas | Ámbar |
+| Laboratorio | Monitores, paneles, tubos y mesas | Verde |
+| Contención | Rejas, compuertas, tuberías y alarmas | Roja |
+| NEXO | Antenas, radio, consolas, cableado | Azul verdoso |
+
+### Interfaz y sonido
+- Título MATNICHAN: Última Señal; tipografía industrial/monoespaciada y símbolo de transmisión original (identidad gráfica final pendiente).
+- HUD como dispositivo portátil: recursos, progreso, inventario y registro de mensajes; contrastes y símbolos comprensibles incluso sin distinguir colores.
+- Minijuegos con presentación común, reglas visibles, retroalimentación y acceso a salida/reintento.
+- Audio: estática de radio, zumbidos, ventilación y ambiente de instalaciones; voces opcionales, texto siempre disponible. Materiales propios o con licencia compatible; documentar atribuciones.
+- Mateo aporta referencias, conceptos, identidad y apoyo artístico; los responsables de implementación convierten esos conceptos en escenas y activos utilizables en Godot.
+
+## 4. Objetivo educativo — propuesta
+
+Objetivo principal: que el jugador practique **gestión de recursos y toma de decisiones bajo restricciones**, con competencias complementarias de memoria visual, lógica y razonamiento probabilístico.
+
+| Actividad | Competencia | Evidencia de aprendizaje |
+|---|---|---|
+| Decidir si consumir o reservar suministros | Planificación y priorización | Recursos al final y consumos |
+| Parejas de cartas | Atención y memoria visual | Número de intentos y parejas |
+| Rompecabezas | Resolución de problemas | Movimientos y solución |
+| Combate por turnos | Evaluación de riesgo y probabilidad | Decisiones de gasto de energía y resultado |
+
+Al finalizar, ofrecer un resumen de las decisiones, errores e intentos y recursos restantes; no confundir una puntuación con una medición clínica de capacidades. Los datos de supervivencia real son opcionales y, si se añaden, deben verificarse antes de publicarse. Chanty puede concretar la retroalimentación educativa con Mateo.
+
+## 5. Bucle jugable y sistema de supervivencia
+
+Recibir señal/pista → elegir instalación en mapa isométrico → entrar y resolver desafío → obtener recursos y pista narrativa → volver al mapa con nueva información → desbloquear siguiente instalación → restablecer NEXO.
+
+**Propuesta para la entrega:** consumo discreto al viajar o reintentar, no desgaste continuo durante lectura o deliberación. Mostrar el coste antes de confirmar. Mantener el estado de recursos y progreso al cambiar de escena.
+
+| Recurso | Función |
+|---|---|
+| Agua | Permite explorar y desplazarse |
+| Comida | Sostiene la expedición |
+| Salud | Determina la supervivencia física |
+| Energía | Permite acciones especiales, p. ej. mejorar una tirada |
+| Inventario (opcional para MVP) | Reserva de agua, raciones, botiquines y baterías para consumo manual |
+
+Balance inicial sugerido (no definitivo): 60/100 por barra. Desplazamiento: -10 agua, -8 comida, -10 energía. Fallo: penalización de salud (15) y coste de reintento visible. Premios base: almacén +25 agua y +20 comida; laboratorio +25 salud; contención +25 energía y llave. Aplicar límites 0–100. Probar una partida sin errores y otra con fallos antes de fijar estos valores. La propuesta original de Game Over con cualquier barra en cero se conserva como opción pendiente; se recomienda que salud cero cause derrota y energía cero impida acciones especiales, y decidir cómo tratar agotamiento de agua/comida. Para el MVP, escoger una regla coherente y mostrarla en Cómo jugar. Recompensas únicas por búnker, sin duplicación por volver a entrar; un fallo permite reintentar mientras sea viable.
+
+A futuro, la radio puede consumir baterías para encontrar frecuencias, interceptar pistas o descubrir lugares; el MVP no depende de ese sistema.
+
+## 6. Desarrollo de los búnkeres
+
+| Búnker | Desafío de mesa | Recompensa | Implementación mínima propuesta |
+|---|---|---|---|
+| Almacén | Parejas de cartas de suministros | Agua, comida y registro | Reutilizar/adaptar cazador-cartas, mencionado como casi completo en el diseño anterior (aún no integrado en este repositorio al revisar). |
+| Laboratorio | Reparar un panel mediante rompecabezas | Salud y registro de NEXO | Seis piezas intercambiables, con mezcla resoluble, referencia visual y detección de solución. |
+| Contención | Encuentro con criatura, dados por turnos | Energía, llave y acceso a NEXO | Dados y puntos de vida, gasto opcional de energía para modificar la tirada. |
+
+### Reglas de referencia (pendientes de pruebas)
+- Almacén: tablero de 6 pares como punto de partida; revelar dos cartas, conservar coincidencias, volver a ocultar las demás. Completar todas para obtener recompensa y pista.
+- Laboratorio: intercambiar dos piezas seleccionadas hasta reconstruir el panel. Alternativa si el equipo prefiere: puzzle deslizante de 3×3 con estados alcanzables.
+- Contención: jugador y criatura tiran un dado de seis caras. El mayor gana el turno y causa un punto de daño; empate no causa daño. Probar 3 puntos de vida para cada uno, y una acción previa que gasta 5 de energía para sumar +1 al dado del jugador ese turno. Mostrar costes y resultados. Victoria cuando la criatura llega a cero; fallo cuando el jugador llega a cero en el encuentro, aplicando la penalización de supervivencia una sola vez. El equipo puede optar por ataque/defensa/esquiva o cartas de valor mayor si se ajusta mejor a la entrega.
+
+Los tres desafíos deberán informar al juego principal de victoria, fallo o abandono; este aplica las consecuencias y desbloqueos una sola vez. Los detalles de dificultad y reglas se cierran entre Nicolain, Chanty y Mateo antes de codificar.
+
+## 7. Pantallas y alcance de la primera entrega
+
+1. Menú: nombre del juego, Jugar, Cómo jugar y Salir.
+2. Introducción: transmisión de radio, texto y objetivo.
+3. Mapa 3D isométrico: tres instalaciones seleccionables y progreso de la ruta; desbloqueo secuencial para el MVP.
+4. Búnker 3D isométrico: escenario modular con punto interactivo, desafío de mesa y HUD.
+5. Resultado de desafío: consecuencias, recurso recibido, pista y volver/reintentar.
+6. Final: victoria al restablecer NEXO o derrota por agotamiento conforme a la regla elegida; resumen de aprendizaje.
+
+**Objetivo de alcance:** una partida completa de unos 5–10 minutos, con tres desafíos, una narrativa lineal y un final. Usar primitivas y material provisional si el arte definitivo no está disponible. Cámara fija y escenas acotadas antes que mundo abierto. No añadir multijugador, crafting, comercio, guardado avanzado, facciones jugables, múltiples finales ni simulación compleja para esta entrega.
+
+### Criterios de aceptación
+- Arranca desde el menú y permite iniciar/reiniciar una partida.
+- El mundo y las habitaciones se presentan en 3D isométrico, sin depender de la antigua vista lateral.
+- Se pueden completar los tres desafíos; los recursos y desbloqueos persisten durante la partida.
+- El jugador recibe una pista significativa por capítulo; entiende por qué busca NEXO y alcanza un desenlace.
+- Se verifican al menos una ruta de victoria y una de derrota, además de reintento y retorno al mapa; no se duplican premios.
+- Se incluye retroalimentación educativa, controles comprensibles y atribución de activos cuando corresponda.
+- La versión integrada abre y se ejecuta con la versión de Godot acordada por el equipo (el repositorio declara 4.7, GL Compatibility).
+
+## 8. Equipo y organización
+
+**Cambio decidido:** Mateo lidera el lore, la historia y la identidad; participa como apoyo artístico, no como responsable principal de programar o construir el juego. Nicolain y Chanty son los responsables de construir e integrar el videojuego. ChatGPT apoya a Mateo en diseño creativo y especificaciones; Claude puede apoyar a los responsables en la implementación, sin sustituir sus decisiones ni pruebas.
+
+| Persona | Responsabilidad | Entregables / ámbitos |
+|---|---|---|
+| Mateo | Lore, historia, dirección de identidad y apoyo artístico | Biblia narrativa, diálogos, pistas, revisión de coherencia, referencias visuales y propuestas de activos; docs/, contenido narrativo acordado y aportes artísticos coordinados |
+| Nicolain | Construcción del juego (responsable junto a Chanty) | **Reparto sugerido:** base 3D, cámara, mapa, escenas centrales, UI e integración |
+| Chanty | Construcción del juego (responsable junto a Nicolain) | **Reparto sugerido:** minijuegos, niveles, balance, retroalimentación educativa y pruebas |
+
+El reparto de programación específico es una propuesta, no un encargo ya aceptado. Los dos constructores deben acordar dueños de escenas/scripts y coordinar interfaces. No editar simultáneamente el mismo .tscn. Mateo revisa la fidelidad a la identidad y el lore; Nicolain y Chanty revisan la viabilidad e integran.
+
+| Fecha | Mateo | Nicolain y Chanty |
+|---|---|---|
+| Mié 9 dic | Validar identidad, guion mínimo y referencias artísticas | Acordar reparto, verificar versión de Godot, prototipo de cámara isométrica y contrato de minijuegos |
+| Jue 10 dic | Entregar pistas y textos; apoyar arte prioritario | Integrar mapa, estado y cartas; construir rompecabezas, combate y escenas modulares |
+| Vie 11 dic | Revisar coherencia, presentación y narrativa | Completar integración en develop, probar recorrido entero y exportar/entregar versión estable |
+
+## 9. Decisiones pendientes y futuro
+
+**Confirmado:** título MATNICHAN: Última Señal; perspectiva isométrica 3D; identidad narrativa prioritaria; Mateo responsable de lore/historia y apoyo artístico; Nicolain y Chanty construyen el juego.
+
+**Por validar:** nombres y canon de NEXO/El Silencio, causa del colapso, protagonista y final; objetivo educativo específico; reglas, balance y condición de derrota; método de interacción en el mapa; reparto técnico, estilo final y activos. No bloquear el prototipo 3D por decisiones de lore que puedan sustituirse después.
+
+**Evolución después de la entrega:** mundo explorable, comunidades y personajes, misiones por radio, inventario y economía ampliados, nuevos juegos de mesa, decisiones y finales alternativos. Mantener estas ideas fuera del alcance inmediato.
+
+El documento anterior se conserva en el historial de Git. Las decisiones de perspectiva y responsabilidades de esta revisión sustituyen las indicaciones anteriores incompatibles.
