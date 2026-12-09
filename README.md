@@ -19,7 +19,7 @@ La identidad, el lore y la historia son prioritarios. La supervivencia es una me
 | **Nicolain** | `nicolain` | Construcción e integración del juego en Godot, junto con Chanty. |
 | **Chanty** | `chanty` | Construcción e integración del juego en Godot, junto con Nicolain. |
 
-**Reparto técnico sugerido, pendiente de acuerdo:** Nicolain, mapa isométrico 2D, cámara, escenas centrales, HUD e integración (`scripts/`, `scenes/core/`, `scenes/ui/`); Chanty, niveles, minijuegos, balance, retroalimentación educativa y pruebas (`scenes/levels/`, `data/`, scripts propios de los niveles). Mateo trabaja principalmente en `docs/` y contenido narrativo, aportando referencias y activos artísticos coordinados en `assets/`. Los dos constructores acuerdan propietarios de escenas y scripts antes de editar; el reparto no constituye una asignación aceptada.
+**Reparto técnico sugerido, pendiente de acuerdo:** Chanty, mapa isométrico 2D, cámara, escenas centrales, HUD e integración (`scripts/`, `scenes/core/`, `scenes/ui/`); Nicolain, niveles, minijuegos, balance, retroalimentación educativa y pruebas (`scenes/levels/`, `data/`, scripts propios de los niveles). Mateo trabaja principalmente en `docs/` y contenido narrativo, aportando referencias y activos artísticos coordinados en `assets/`. Los dos constructores acuerdan propietarios de escenas y scripts antes de editar; el reparto no constituye una asignación aceptada.
 
 ChatGPT puede apoyar la elaboración de lore, diseño y arte conceptual; Claude puede apoyar la implementación. El equipo humano valida el canon, la jugabilidad y la entrega.
 

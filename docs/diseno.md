@@ -105,7 +105,7 @@ Objetivo principal: que el jugador practique **gestión de recursos y toma de de
 | Rompecabezas | Resolución de problemas | Movimientos y solución |
 | Combate por turnos | Evaluación de riesgo y probabilidad | Decisiones de gasto de energía y resultado |
 
-Al finalizar, ofrecer un resumen de las decisiones, errores e intentos y recursos restantes; no confundir una puntuación con una medición clínica de capacidades. Los datos de supervivencia real son opcionales y, si se añaden, deben verificarse antes de publicarse. Chanty puede concretar la retroalimentación educativa con Mateo.
+Al finalizar, ofrecer un resumen de las decisiones, errores e intentos y recursos restantes; no confundir una puntuación con una medición clínica de capacidades. Los datos de supervivencia real son opcionales y, si se añaden, deben verificarse antes de publicarse. Nicolain puede concretar la retroalimentación educativa con Mateo.
 
 ## 5. Bucle jugable y sistema de supervivencia
 
@@ -129,7 +129,7 @@ A futuro, la radio puede consumir baterías para encontrar frecuencias, intercep
 
 | Búnker | Desafío de mesa | Recompensa | Implementación mínima propuesta |
 |---|---|---|---|
-| Almacén | Parejas de cartas de suministros | Agua, comida y registro | Reutilizar/adaptar cazador-cartas, mencionado como casi completo en el diseño anterior (aún no integrado en este repositorio al revisar). |
+| Almacén | Parejas de cartas de suministros | Agua, comida y registro | Aplicar los conceptos de cazador-cartas (todos lo tienen; no hace falta copiarlo). |
 | Laboratorio | Reparar un panel mediante rompecabezas | Salud y registro de NEXO | Seis piezas intercambiables, con mezcla resoluble, referencia visual y detección de solución. |
 | Contención | Encuentro con criatura, dados por turnos | Energía, llave y acceso a NEXO | Dados y puntos de vida, gasto opcional de energía para modificar la tirada. |
 
@@ -167,8 +167,8 @@ Los tres desafíos deberán informar al juego principal de victoria, fallo o aba
 | Persona | Responsabilidad | Entregables / ámbitos |
 |---|---|---|
 | Mateo | Lore, historia, dirección de identidad y apoyo artístico | Biblia narrativa, diálogos, pistas, revisión de coherencia, referencias visuales y propuestas de activos; docs/, contenido narrativo acordado y aportes artísticos coordinados |
-| Nicolain | Construcción del juego (responsable junto a Chanty) | **Reparto sugerido:** mapa isométrico 2D, cámara, escenas centrales, UI e integración |
-| Chanty | Construcción del juego (responsable junto a Nicolain) | **Reparto sugerido:** minijuegos, niveles, balance, retroalimentación educativa y pruebas |
+| Chanty | Construcción del juego (responsable junto a Nicolain) | **Reparto sugerido:** mapa isométrico 2D, cámara, escenas centrales, UI e integración |
+| Nicolain | Construcción del juego (responsable junto a Chanty) | **Reparto sugerido:** minijuegos, niveles, balance, retroalimentación educativa y pruebas |
 
 El reparto de programación específico es una propuesta, no un encargo ya aceptado. Los dos constructores deben acordar dueños de escenas/scripts y coordinar interfaces. No editar simultáneamente el mismo .tscn. Mateo revisa la fidelidad a la identidad y el lore; Nicolain y Chanty revisan la viabilidad e integran.
 
