@@ -6,30 +6,29 @@
 El jugador puede terminar la partida sin leer documentos, contestar llamadas ni escuchar conversaciones. La información indispensable para jugar (objetivo, acceso, costes, reglas y consecuencias) debe aparecer como interfaz funcional independiente del lore. Los fragmentos narrativos enriquecen el significado de una acción, nunca desbloquean por sí solos el progreso. El canon de autor establece que SIA y UTOPIA causaron la guerra nuclear tras competir por la supremacía y tratar de frenar la codicia humana; Última Señal no debe revelar directamente esa verdad. El jugador puede encontrar vestigios de la guerra y pistas sobre la competencia y la negociación, sin que el misterio histórico desplace el objetivo local de restablecer una estación. Una partida que ignora todo el lore y otra que lee todo deben poder alcanzar el mismo final.
 
 ## 2. Canales de información
-| Canal | Aparición | Interacción |
+
+**Regla de oro: el jugador va a buscar la historia; la historia no lo persigue a él.** Nada aparece solo en medio del juego, salvo la intro y el final (los dos con «Omitir»).
+
+| Canal | Dónde aparece | Cómo se consulta |
 |---|---|---|
-| Radio entrante | Aviso discreto superpuesto, icono de señal o retrato del emisor | Aceptar, ignorar, cerrar; nunca cubrir toda la pantalla automáticamente |
-| Documentos | Escritorio, terminal, archivador o suelo | Interactuar para leer; cerrar cuando se quiera |
-| Narrativa ambiental | Carteles, raciones, equipos, marcas, señales, puertas | Se percibe sin interactuar |
-| Transmisiones automáticas | Mensajes breves de antiguas estaciones, texto y sonido opcional | Ignorar; sin penalización |
-| Registro de comunicaciones (opcional) | Archivo de mensajes recibidos | Consultar o releer; no obligatorio para el MVP |
+| Narrativa ambiental | Carteles, cajas, señales y equipos en el mapa y los búnkeres | Se ve sin interactuar |
+| Documentos (D01–D03) | Pantalla de resultado del búnker: «Documento encontrado — [Leer] [Guardar]» | Leer ahora o guardarlo en el registro |
+| Radio | Icono en el HUD que parpadea con un contador de mensajes nuevos | Clic en el icono para abrir y leer; nunca abre ventanas sola |
+| Intro y final | Pantallas propias | Se muestran solas, con botón «Omitir» |
 
 ### Radio: presentación
-Inspiración funcional en las llamadas de Metal Gear: identificar emisor y señal, sin copiar su interfaz ni ocupar toda la pantalla. Usar una tarjeta pequeña en el borde superior o inferior que no se superponga a las barras ni a los botones del minijuego. Cuando llegue una señal, sonido corto de estática (opcional), icono de antena, nombre o identificación desconocida, y opciones «Escuchar» y «Ignorar». Al aceptar, una tarjeta con retrato/símbolo, nombre, dos o tres líneas y botón cerrar. No detener juego ni bloquear controles. Si hay varias frases, permitir avanzar manualmente o cerrar; subtítulos siempre disponibles. Evitar texto diminuto, color como único indicador o sonido obligatorio.
+El icono de radio vive en el HUD. Cuando llega un mensaje, parpadea y muestra un contador (sonido corto de estática opcional). No aparece ninguna ventana ni hay que aceptar o ignorar nada. Al hacer clic se abre el **registro**: lista de mensajes con símbolo y nombre del emisor; al elegir uno, se ve una tarjeta con dos o tres líneas y un botón para cerrar. Los mensajes no caducan: quedan guardados hasta que el jugador quiera leerlos. Texto siempre visible, sin depender del sonido ni del color.
 
 Identidades visuales propuestas: SIA (símbolo geométrico institucional en verde), UTOPIA (símbolo radial propio, tonos rojo terroso y crema), retransmisor (antena), desconocido (silueta o signo de interrogación), Refugio 07 (identificador de estación). Identificar emisores con texto y símbolo además de color. No asignar identidad humana a una voz sin decidirlo en el canon.
 
-### Radio: cuándo llegan las señales
-Separar eventos de historia opcionales vinculados al progreso y señales ambientales aleatorias. La introducción y los avisos de objetivos son funcionales, no dependen de aceptar una llamada. En el MVP:
-- Una señal elegible al entrar o regresar al mapa tras cada desafío; selección aleatoria sin repetición de un pequeño conjunto de mensajes compatibles con el progreso.
-- Si se añade temporizador, usar intervalos aleatorios de 25–50 s en exploración como valores provisionales. No contar durante minijuegos, menú, resultado ni diálogo abierto. En mapa estático con duración breve, los eventos de entrada/retorno son suficientes.
-- Mostrar una sola llamada a la vez; expira después de unos 8 s si no se acepta; ignorar no reduce recursos ni impide avanzar. No repetir inmediatamente; aplicar pausa de al menos 20 s entre avisos si se implementa temporizador.
-- Filtrar mensajes por capítulo mínimo/máximo y claves ya vistas. Evitar anticipar revelaciones; no depender del orden de mensajes aleatorios para comprender el objetivo. Señales críticas de final pueden aparecer con un disparador determinista, pero la conversación es omitible.
-- Si el jugador cierra la tarjeta, marcarla como vista o descartada y continuar. Guardar texto en registro si se implementa; si no, no bloquear ninguna ruta.
-- El sistema de radio no modifica Estado ni el contrato de resultados de minijuegos acordado en sprints.md.
+### Radio: cuándo llegan los mensajes
+- Solo en las **pausas naturales** del juego: al volver al mapa después de un búnker. Como máximo **un mensaje por regreso**.
+- **Nunca** durante un minijuego, el menú o una pantalla de lectura. Sin temporizadores.
+- Orden fijo por capítulo (R01 tras el almacén, R02 tras el laboratorio, R03 tras contención). Los ambientales (R10–R15, H01–H06) quedan para después del MVP.
+- Ignorar la radio no cuesta recursos ni bloquea el avance. La radio no modifica `Estado` ni el contrato de resultados de los minijuegos.
 
 ### Contrato de contenido (orientativo, no código)
-Campos: id, emisor, nombre_visible, tipo (radio/documento/ambiente), capitulo_min, capitulo_max, disparador, texto, retrato opcional, audio opcional, repetible (por defecto falso), duración_aviso opcional. Los textos son datos editables por Mateo; el programador decide formato y ubicación con el equipo.
+Campos: id, emisor, nombre_visible, tipo (radio/documento/ambiente), capitulo, texto, retrato opcional, audio opcional, leido (por defecto falso). Los textos son datos editables por Mateo; el programador decide formato y ubicación con el equipo.
 
 ## 3. Guion mínimo
 La interfaz de misión explica brevemente el objetivo sin exigir la lectura. Los textos siguientes son propuestas editables.
@@ -110,6 +109,6 @@ Los siguientes mensajes son propuestas de contenido para revisión. Pueden apare
 Los documentos deben parecer producidos por personas e instituciones de aquel tiempo, no por un narrador que conoce el desenlace. La fecha de cada archivo puede quedar incompleta. H03 y H04 no prueban un pacto ni una intención concreta; no explicitar la verdad de autor en las señales aleatorias. H04 queda reservado si Mateo prefiere mantener mayor misterio. El epílogo no cambia: el ingeniero restablece una comunicación, no toda SIA.
 
 ## 6. Alcance y verificación
-MVP imprescindible: objetivos independientes de lore, intro omitible, un fragmento opcional por instalación, final omitible y pequeña tarjeta de radio con emisor y cerrar/ignorar. Si no hay tiempo para un temporizador o archivo de mensajes, usar eventos de progreso y una selección aleatoria por entrada/retorno, sin bloquear la entrega; el resto queda para un sprint posterior. Retratos y sonido pueden ser provisionales, el texto debe funcionar sin audio.
+MVP imprescindible: objetivos independientes del lore, intro y final omitibles, un documento opcional por búnker en la pantalla de resultado, icono de radio en el HUD con contador y registro. Sin temporizadores ni mensajes aleatorios. Retratos y sonido pueden ser provisionales; el texto debe funcionar sin audio.
 
-Pruebas: ignorar todo y ganar; leer todo y ganar; ignorar/aceptar/cerrar una llamada; no repetir ni superponer avisos; no emitir en mitad de un minijuego; evitar spoilers en selección aleatoria; reiniciar limpiando estado de mensajes; mostrar victoria incluso omitiendo el epílogo. Validar que todos los premios y desbloqueos sean idénticos con o sin lore.
+Pruebas: ignorar todo y ganar; leer todo y ganar; confirmar que ningún mensaje aparece durante un minijuego; que el contador baja al leer; que reiniciar limpia el registro; que la victoria se muestra aunque se omita el final. Premios y desbloqueos idénticos con o sin lore.

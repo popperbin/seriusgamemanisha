@@ -59,7 +59,7 @@ La transmisión se corta. El protagonista identifica tres instalaciones vinculad
 SIA, UTOPIA, el conflicto nuclear fundacional y la profesión del protagonista son parte de la dirección creativa aprobada por Mateo para revisión con Claude. El nombre del protagonista, los detalles de la Última Negociación, el mutante, los mensajes y el epílogo quedan sujetos a revisión. Evitar incorporar nuevas explicaciones contradictorias sin su validación.
 
 ### Entrega de la narrativa
-La exposición es completamente omitible: documentos opcionales, propaganda ambiental y señales de radio intermitentes con una tarjeta discreta de emisor, aceptar/ignorar/cerrar, sin bloquear la pantalla ni el avance. Los objetivos operativos se muestran por separado. Ver [biblia del universo](lore.md), [guion y sistema narrativo](narrativa.md) y [propaganda](marcas.md).
+La exposición es completamente omitible: propaganda ambiental, documentos opcionales en la pantalla de resultado y una radio en el HUD que solo avisa (parpadea con un contador) y se abre cuando el jugador quiere. Nada interrumpe el juego salvo la intro y el final, ambos omitibles. Los objetivos operativos se muestran por separado. Ver [biblia del universo](lore.md), [guion y sistema narrativo](narrativa.md) y [propaganda](marcas.md).
 
 ## 3. Dirección artística
 
