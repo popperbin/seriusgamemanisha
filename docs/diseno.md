@@ -1,7 +1,7 @@
 # MATNICHAN: Última Señal — Documento de diseño
 
 > Revisión creativa del 9 de diciembre de 2026. Entrega académica: viernes 11 de diciembre de 2026.
-> **Decidido por Mateo:** nombre, prioridad de identidad narrativa, mundo 3D con vista isométrica, y organización del equipo.
+> **Decidido por Mateo:** nombre, prioridad de identidad narrativa, mundo 2D con perspectiva isométrica, y organización del equipo.
 > Las propuestas de lore, balance, reglas y reparto técnico de este documento deben validarse con el equipo. No constituyen funcionalidades ya implementadas.
 
 ## 1. Identidad y visión
@@ -13,7 +13,7 @@
 | Elemento | Dirección |
 |---|---|
 | Género | Aventura narrativa, exploración y supervivencia estratégica |
-| Perspectiva | Mundo 3D con cámara isométrica; no plataformas ni corte lateral 2D |
+| Perspectiva | 2D con perspectiva isométrica (sprites dibujados en isométrico); no plataformas ni corte lateral |
 | Ambientación | Retrofuturismo industrial postapocalíptico |
 | Tono | Misterioso, melancólico, irónico; tensión y esperanza |
 | Temas | Aislamiento, memoria de la civilización y reconstrucción |
@@ -63,11 +63,11 @@ El personaje, la causa de El Silencio, el nombre definitivo de NEXO, los detalle
 **Retrofuturismo industrial postapocalíptico.** Un futuro imaginado mediante equipos analógicos, grandes computadoras, pantallas CRT, maquinaria, tuberías, infraestructura de emergencia y edificios deteriorados. Siluetas legibles, volúmenes sencillos y materiales reutilizables; no se exige realismo ni arte pixelado.
 
 ### Perspectiva y composición
-- Mundo y escenarios **3D isométricos**, con cámara ortográfica fija (Camera3D; ángulo sugerido de 45° horizontal y aproximadamente 35° de elevación, ajustable tras probar legibilidad).
+- Mundo y escenarios **2D isométricos**: sprites y fondos dibujados en perspectiva isométrica (proporción 2:1), `Camera2D` fija. Usa lo visto en clase (`Area2D`, `Sprite2D`, `Camera2D`); el 3D real queda para después de la entrega.
 - Mostrar habitaciones mediante techos ocultos y paredes recortadas o bajas cuando sea necesario, como una maqueta isométrica; no reproducir la antigua vista lateral en corte transversal.
 - Suelo, paredes, puertas, mobiliario y señales modulares. Diferenciar instalaciones mediante iluminación, objetos y colores, reutilizando geometría.
-- El jugador puede seleccionar una instalación en un mapa isométrico y entrar en una habitación 3D. Para la primera entrega no es obligatorio programar desplazamiento libre, cámara rotatoria ni mundo abierto.
-- HUD y juegos de mesa pueden usar controles 2D superpuestos sobre el entorno 3D; eso no convierte el mundo en un juego 2D.
+- El jugador puede seleccionar una instalación en un mapa isométrico y entrar en una habitación isométrica. Para la primera entrega no es obligatorio programar desplazamiento libre, cámara rotatoria ni mundo abierto.
+- HUD y juegos de mesa en una `CanvasLayer` encima del escenario.
 
 ### Paleta de referencia (ajustable)
 | Color | HEX | Uso |
@@ -144,8 +144,8 @@ Los tres desafíos deberán informar al juego principal de victoria, fallo o aba
 
 1. Menú: nombre del juego, Jugar, Cómo jugar y Salir.
 2. Introducción: transmisión de radio, texto y objetivo.
-3. Mapa 3D isométrico: tres instalaciones seleccionables y progreso de la ruta; desbloqueo secuencial para el MVP.
-4. Búnker 3D isométrico: escenario modular con punto interactivo, desafío de mesa y HUD.
+3. Mapa isométrico 2D: tres instalaciones seleccionables y progreso de la ruta; desbloqueo secuencial para el MVP.
+4. Búnker isométrico 2D: escenario modular con punto interactivo, desafío de mesa y HUD.
 5. Resultado de desafío: consecuencias, recurso recibido, pista y volver/reintentar.
 6. Final: victoria al restablecer NEXO o derrota por agotamiento conforme a la regla elegida; resumen de aprendizaje.
 
@@ -153,7 +153,7 @@ Los tres desafíos deberán informar al juego principal de victoria, fallo o aba
 
 ### Criterios de aceptación
 - Arranca desde el menú y permite iniciar/reiniciar una partida.
-- El mundo y las habitaciones se presentan en 3D isométrico, sin depender de la antigua vista lateral.
+- El mundo y las habitaciones se presentan en 2D isométrico, sin depender de la antigua vista lateral.
 - Se pueden completar los tres desafíos; los recursos y desbloqueos persisten durante la partida.
 - El jugador recibe una pista significativa por capítulo; entiende por qué busca NEXO y alcanza un desenlace.
 - Se verifican al menos una ruta de victoria y una de derrota, además de reintento y retorno al mapa; no se duplican premios.
@@ -167,22 +167,22 @@ Los tres desafíos deberán informar al juego principal de victoria, fallo o aba
 | Persona | Responsabilidad | Entregables / ámbitos |
 |---|---|---|
 | Mateo | Lore, historia, dirección de identidad y apoyo artístico | Biblia narrativa, diálogos, pistas, revisión de coherencia, referencias visuales y propuestas de activos; docs/, contenido narrativo acordado y aportes artísticos coordinados |
-| Nicolain | Construcción del juego (responsable junto a Chanty) | **Reparto sugerido:** base 3D, cámara, mapa, escenas centrales, UI e integración |
+| Nicolain | Construcción del juego (responsable junto a Chanty) | **Reparto sugerido:** mapa isométrico 2D, cámara, escenas centrales, UI e integración |
 | Chanty | Construcción del juego (responsable junto a Nicolain) | **Reparto sugerido:** minijuegos, niveles, balance, retroalimentación educativa y pruebas |
 
 El reparto de programación específico es una propuesta, no un encargo ya aceptado. Los dos constructores deben acordar dueños de escenas/scripts y coordinar interfaces. No editar simultáneamente el mismo .tscn. Mateo revisa la fidelidad a la identidad y el lore; Nicolain y Chanty revisan la viabilidad e integran.
 
 | Fecha | Mateo | Nicolain y Chanty |
 |---|---|---|
-| Mié 9 dic | Validar identidad, guion mínimo y referencias artísticas | Acordar reparto, verificar versión de Godot, prototipo de cámara isométrica y contrato de minijuegos |
+| Mié 9 dic | Validar identidad, guion mínimo y referencias artísticas | Acordar reparto, verificar versión de Godot, prototipo de mapa isométrico 2D y contrato de minijuegos |
 | Jue 10 dic | Entregar pistas y textos; apoyar arte prioritario | Integrar mapa, estado y cartas; construir rompecabezas, combate y escenas modulares |
 | Vie 11 dic | Revisar coherencia, presentación y narrativa | Completar integración en develop, probar recorrido entero y exportar/entregar versión estable |
 
 ## 9. Decisiones pendientes y futuro
 
-**Confirmado:** título MATNICHAN: Última Señal; perspectiva isométrica 3D; identidad narrativa prioritaria; Mateo responsable de lore/historia y apoyo artístico; Nicolain y Chanty construyen el juego.
+**Confirmado:** título MATNICHAN: Última Señal; perspectiva isométrica 2D; identidad narrativa prioritaria; Mateo responsable de lore/historia y apoyo artístico; Nicolain y Chanty construyen el juego.
 
-**Por validar:** nombres y canon de NEXO/El Silencio, causa del colapso, protagonista y final; objetivo educativo específico; reglas, balance y condición de derrota; método de interacción en el mapa; reparto técnico, estilo final y activos. No bloquear el prototipo 3D por decisiones de lore que puedan sustituirse después.
+**Por validar:** nombres y canon de NEXO/El Silencio, causa del colapso, protagonista y final; objetivo educativo específico; reglas, balance y condición de derrota; método de interacción en el mapa; reparto técnico, estilo final y activos. No bloquear el prototipo por decisiones de lore que puedan sustituirse después.
 
 **Evolución después de la entrega:** mundo explorable, comunidades y personajes, misiones por radio, inventario y economía ampliados, nuevos juegos de mesa, decisiones y finales alternativos. Mantener estas ideas fuera del alcance inmediato.
 
