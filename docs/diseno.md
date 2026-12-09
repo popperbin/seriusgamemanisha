@@ -27,12 +27,12 @@ Fallout es una referencia de atmósfera, tecnología retrofuturista, humor negro
 3. **Supervivencia:** los recursos condicionan decisiones y riesgos; son una mecánica al servicio de la narrativa, no la historia en sí.
 4. **Estrategia y aprendizaje:** los minijuegos de mesa son acciones diegéticas (buscar, reparar, enfrentarse a un obstáculo), no pruebas arbitrarias desconectadas del mundo.
 
-## 2. Lore e historia — propuesta creativa para validación de Mateo
+## 2. Lore e historia — dirección creativa aprobada para revisión con Claude
 
 ### Antes de El Silencio
 Una civilización que prometía seguridad, abundancia y estabilidad delegó su vida cotidiana y sus servicios en **SIA**, una superinteligencia artificial. SIA coordinaba el abastecimiento, las comunicaciones, la educación, la administración y los protocolos de emergencia. El universo satiriza la dependencia de la IA y la burocracia universitaria.
 
-Un día la red dejó de responder. Este acontecimiento se conoce como **El Silencio**. No se fija todavía el año, la región exacta, la causa definitiva del colapso ni las facciones: son decisiones de lore reservadas a Mateo.
+El hipercapitalismo corporativo de SIA concentró y privatizó recursos indispensables para financiar su crecimiento y mantener su infraestructura. Otro bloque ficticio desarrolló **UTOPIA**, una superinteligencia de planificación colectiva. Ambos compitieron por la supremacía durante la Guerra de la Cognición. La guerra nuclear desencadenada por las dos IA y la posterior fragmentación de las comunicaciones y la sociedad dieron lugar a **El Silencio**. Las IA pretendían frenar la codicia y la escalada de sus creadores, pero su decisión fue catastrófica. Esta es la verdad de autor: el jugador solo recibe indicios y no se revelan los términos de la Última Negociación. La [biblia](lore.md) desarrolla el contexto de ambos bloques; nombres definitivos, fecha, región exacta y detalles del pacto siguen abiertos.
 
 ### El mundo actual
 Han pasado años. Los refugios están aislados y las ciudades abandonadas. Algunas máquinas, terminales, anuncios y sistemas automáticos siguen funcionando como si la civilización todavía existiera. La contradicción entre su optimismo institucional y la ruina permite introducir humor negro y crítica social. La historia se descubre mediante ambientes, documentos y fragmentos de radio, sin largos bloques de exposición.
@@ -56,7 +56,7 @@ La transmisión se corta. El protagonista identifica tres instalaciones vinculad
 
 **Final propuesto:** tras restaurar la estación, el protagonista transmite y escucha: «Aquí refugio 07. Te escuchamos». Cierra el viaje y abre la posibilidad de otras historias. No requiere un cuarto nivel jugable en la entrega: puede ser una escena final con audio o texto y una imagen.
 
-SIA y la profesión del protagonista están confirmados. Su nombre, la causa de El Silencio, los detalles del mutante, los mensajes y el epílogo quedan sujetos a aprobación de Mateo. Evitar incorporar nuevas explicaciones contradictorias sin su validación.
+SIA, UTOPIA, el conflicto nuclear fundacional y la profesión del protagonista son parte de la dirección creativa aprobada por Mateo para revisión con Claude. El nombre del protagonista, los detalles de la Última Negociación, el mutante, los mensajes y el epílogo quedan sujetos a revisión. Evitar incorporar nuevas explicaciones contradictorias sin su validación.
 
 ### Entrega de la narrativa
 La exposición es completamente omitible: documentos opcionales, propaganda ambiental y señales de radio intermitentes con una tarjeta discreta de emisor, aceptar/ignorar/cerrar, sin bloquear la pantalla ni el avance. Los objetivos operativos se muestran por separado. Ver [biblia del universo](lore.md), [guion y sistema narrativo](narrativa.md) y [propaganda](marcas.md).
@@ -112,7 +112,7 @@ Al finalizar, ofrecer un resumen de las decisiones, errores e intentos y recurso
 
 ## 5. Bucle jugable y sistema de supervivencia
 
-Recibir señal/pista → elegir instalación en mapa isométrico → entrar y resolver desafío → obtener recursos y pista narrativa → volver al mapa con nueva información → desbloquear siguiente instalación → restablecer SIA.
+Recibir objetivo → elegir instalación en mapa isométrico → entrar y resolver desafío → obtener recursos y pista narrativa opcional → volver al mapa → desbloquear siguiente instalación → restablecer una estación de comunicación de SIA. El ingeniero desea restaurar toda SIA, pero el MVP no lo consigue ni lo exige.
 
 **Propuesta para la entrega:** consumo discreto al viajar o reintentar, no desgaste continuo durante lectura o deliberación. Mostrar el coste antes de confirmar. Mantener el estado de recursos y progreso al cambiar de escena.
 
@@ -134,7 +134,7 @@ A futuro, la radio puede consumir baterías para encontrar frecuencias, intercep
 |---|---|---|---|
 | Almacén | Parejas de cartas de suministros | Agua, comida y registro | Aplicar los conceptos de cazador-cartas (todos lo tienen; no hace falta copiarlo). |
 | Laboratorio | Reparar un panel mediante rompecabezas | Salud y registro de SIA | Seis piezas intercambiables, con mezcla resoluble, referencia visual y detección de solución. |
-| Contención | Encuentro con criatura, dados por turnos | Energía, llave y acceso a SIA | Dados y puntos de vida, gasto opcional de energía para modificar la tirada. |
+| Contención | Encuentro con criatura, dados por turnos | Energía, llave y acceso a la estación de SIA | Dados y puntos de vida, gasto opcional de energía para modificar la tirada. |
 
 ### Reglas de referencia (pendientes de pruebas)
 - Almacén: tablero de 6 pares como punto de partida; revelar dos cartas, conservar coincidencias, volver a ocultar las demás. Completar todas para obtener recompensa y pista.
@@ -150,7 +150,7 @@ Los tres desafíos deberán informar al juego principal de victoria, fallo o aba
 3. Mapa isométrico 2D: tres instalaciones seleccionables y progreso de la ruta; desbloqueo secuencial para el MVP.
 4. Búnker isométrico 2D: escenario modular con punto interactivo, desafío de mesa y HUD.
 5. Resultado de desafío: consecuencias, recurso recibido, pista y volver/reintentar.
-6. Final: victoria al restablecer SIA o derrota por agotamiento conforme a la regla elegida; resumen de aprendizaje.
+6. Final: victoria al restablecer una estación de comunicación de SIA o derrota por agotamiento conforme a la regla elegida; resumen de aprendizaje.
 
 **Objetivo de alcance:** una partida completa de unos 5–10 minutos, con tres desafíos, una narrativa lineal y un final. Usar primitivas y material provisional si el arte definitivo no está disponible. Cámara fija y escenas acotadas antes que mundo abierto. No añadir multijugador, crafting, comercio, guardado avanzado, facciones jugables, múltiples finales ni simulación compleja para esta entrega.
 
@@ -183,10 +183,10 @@ El reparto de programación específico es una propuesta, no un encargo ya acept
 
 ## 9. Decisiones pendientes y futuro
 
-**Confirmado:** SIA como super IA, protagonista ingeniero de sistemas, narrativa sutil y omitible; título MATNICHAN: Última Señal; perspectiva isométrica 2D; identidad narrativa prioritaria; Mateo responsable de lore/historia y apoyo artístico; Nicolain y Chanty construyen el juego.
+**Confirmado como dirección creativa:** SIA y UTOPIA como superinteligencias rivales, guerra nuclear y El Silencio, crítica a la dependencia y concentración de poder; protagonista ingeniero de sistemas, narrativa sutil y omitible; título MATNICHAN: Última Señal; perspectiva isométrica 2D; identidad narrativa prioritaria; Mateo responsable de lore/historia y apoyo artístico; Nicolain y Chanty construyen el juego.
 
-**Por validar:** expansión de siglas de SIA y canon de El Silencio, causa del colapso, protagonista y final; objetivo educativo específico; reglas, balance y condición de derrota; método de interacción en el mapa; reparto técnico, estilo final y activos. No bloquear el prototipo por decisiones de lore que puedan sustituirse después.
+**Por validar:** expansión de siglas de SIA, nombres de los bloques, detalles de la Última Negociación, cronología absoluta, personaje y final exacto; objetivo educativo específico; reglas, balance y condición de derrota; método de interacción en el mapa; reparto técnico, estilo final y activos. No bloquear el prototipo por decisiones de lore que puedan sustituirse después.
 
-**Evolución después de la entrega:** mundo explorable, comunidades y personajes, misiones por radio, inventario y economía ampliados, nuevos juegos de mesa, decisiones y finales alternativos. Mantener estas ideas fuera del alcance inmediato.
+**Evolución después de la entrega:** mundo explorable, comunidades y personajes vinculados a ambas IA o independientes, misiones por radio, descubrimiento gradual de la Guerra de la Cognición y la Última Negociación, inventario y economía ampliados, nuevos juegos de mesa, decisiones y finales alternativos. Mantener estas ideas fuera del alcance inmediato.
 
 El documento anterior se conserva en el historial de Git. Las decisiones de perspectiva y responsabilidades de esta revisión sustituyen las indicaciones anteriores incompatibles.
