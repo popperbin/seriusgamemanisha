@@ -30,7 +30,7 @@ Para que Nicolain y Chanty trabajen en paralelo sin pisarse:
 - [ ] Menú: Jugar / Cómo jugar / Salir.
 - [ ] Intro: pantalla con el texto de la transmisión de radio.
 - [ ] Mapa isométrico 2D: 3 búnkeres con `Area2D`, desbloqueo en orden y el resto con candado.
-- [ ] HUD con las 4 barras (`CanvasLayer` + `ProgressBar`).
+- [ ] HUD con las 4 barras (`CanvasLayer` + `ProgressBar`) y el icono de radio con contador (ver [narrativa.md §2](narrativa.md#2-canales-de-información)).
 - [ ] Al entrar a un búnker, cargar su minijuego; al volver, aplicar el resultado y mostrar la pantalla de resultado con la pista.
 - [ ] Pantallas de victoria y derrota, con botón Reiniciar.
 
