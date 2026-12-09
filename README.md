@@ -7,6 +7,9 @@ Serious game de aventura narrativa, misterio postapocalíptico y supervivencia e
 La identidad, el lore y la historia son prioritarios. La supervivencia es una mecánica que condiciona las decisiones del jugador, no el argumento del juego. Inspiración retrofuturista tipo Fallout, con universo y arte originales.
 
 - [Documento de diseño (GDD)](docs/diseno.md): identidad, propuesta de lore, dirección artística, búnkeres, mecánicas, alcance y decisiones pendientes.
+- [Biblia del universo](docs/lore.md): SIA, El Silencio, civilización y protagonista.
+- [Guion y sistema narrativo](docs/narrativa.md): radio opcional, fragmentos y diálogos.
+- [Marcas y propaganda](docs/marcas.md): identidad ambiental y mensajes publicitarios.
 - [Plan de sprints](docs/sprints.md): tareas de cada uno y calendario del crunch.
 - Entrega académica (MVP): viernes 11 de diciembre de 2026.
 - Configuración actual del repositorio: Godot 4.7, renderer GL Compatibility. Confirmar que todos disponen de la misma versión antes de construir.
