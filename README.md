@@ -1,46 +1,59 @@
-# Serious Game — seriusgamemanisha
+# MATNICHAN: Última Señal
 
-Serious game (juego con propósito educativo) hecho en **Godot 4.7** (renderer GL Compatibility).
+**El mundo dejó de hablar. Algo sigue transmitiendo.**
 
-> Supervivencia post-apocalíptica con minijuegos de mesa en cada búnker.
-> 👉 **Lean primero el [documento de diseño](docs/diseno.md)** y opinen sobre las decisiones pendientes.
+Serious game de aventura narrativa, misterio postapocalíptico y supervivencia estratégica, desarrollado en Godot. El mundo se presenta en **3D con cámara isométrica**; los juegos de mesa en los búnkeres forman parte de la historia.
+
+La identidad, el lore y la historia son prioritarios. La supervivencia es una mecánica que condiciona las decisiones del jugador, no el argumento del juego. Inspiración retrofuturista tipo Fallout, con universo y arte originales.
+
+- [Documento de diseño (GDD)](docs/diseno.md): identidad, propuesta de lore, dirección artística, búnkeres, mecánicas, alcance y decisiones pendientes.
+- Entrega académica: viernes 11 de diciembre de 2026.
+- Configuración actual del repositorio: Godot 4.7, renderer GL Compatibility. Confirmar que todos disponen de la misma versión antes de construir.
 
 ## Equipo y responsabilidades
 
-| Integrante | Rama | Responsable de | Carpetas |
-|---|---|---|---|
-| **Mateo** | `mateo` | Programación y mecánicas: movimiento del jugador, reglas del juego, puntaje, guardado, menú y cambio de escenas | `scripts/`, `scenes/core/` |
-| **Nicolain** | `nicolain` | Arte, interfaz y sonido: sprites, fondos, animaciones, HUD, pantallas de menú, música y efectos | `assets/`, `scenes/ui/` |
-| **Chanty** | `chanty` | Contenido educativo y niveles: preguntas/retos, diálogos, diseño de niveles, retroalimentación al jugador y pruebas de juego | `data/`, `scenes/levels/` |
+| Integrante | Rama | Responsabilidad |
+|---|---|---|
+| **Mateo** | `mateo` | Responsable del lore, historia e identidad; apoyo artístico y revisión creativa. No es el responsable principal de programación. |
+| **Nicolain** | `nicolain` | Construcción e integración del juego en Godot, junto con Chanty. |
+| **Chanty** | `chanty` | Construcción e integración del juego en Godot, junto con Nicolain. |
 
-Cada uno trabaja sobre todo en **sus carpetas**: así evitamos conflictos en los `.tscn`, que Godot no mezcla bien.
+**Reparto técnico sugerido, pendiente de acuerdo:** Nicolain, base 3D/cámara, mapa, escenas centrales, HUD e integración (`scripts/`, `scenes/core/`, `scenes/ui/`); Chanty, niveles, minijuegos, balance, retroalimentación educativa y pruebas (`scenes/levels/`, `data/`, scripts propios de los niveles). Mateo trabaja principalmente en `docs/` y contenido narrativo, aportando referencias y activos artísticos coordinados en `assets/`. Los dos constructores acuerdan propietarios de escenas y scripts antes de editar; el reparto no constituye una asignación aceptada.
+
+ChatGPT puede apoyar la elaboración de lore, diseño y arte conceptual; Claude puede apoyar la implementación. El equipo humano valida el canon, la jugabilidad y la entrega.
 
 ## Ramas
 
-- `main` — versión estable y entregable. Nadie trabaja directo aquí.
-- `develop` — integración: aquí se juntan los avances de todos.
-- `mateo`, `nicolain`, `chanty` — rama de trabajo de cada integrante.
+- `main` — versión estable y entregable. No trabajar directamente aquí.
+- `develop` — integración de avances.
+- `mateo`, `nicolain`, `chanty` — ramas de trabajo de cada integrante.
+- Las propuestas de documentación o cambios transversales pueden usar ramas específicas y PR hacia `develop`.
 
 ## Flujo de trabajo
 
 ```bash
-git clone <url-del-repo>
-git checkout <tu-rama>           # mateo | nicolain | chanty
+git clone https://github.com/popperbin/seriusgamemanisha.git
+cd seriusgamemanisha
+git checkout <tu-rama>          # mateo | nicolain | chanty
 
-# antes de empezar a trabajar
+# Antes de empezar a trabajar:
 git pull origin develop
 
-# al terminar un avance
-git add .
+# Al terminar un avance, revisar los archivos que se van a subir:
+git status
+git add <archivos-del-avance>
 git commit -m "Qué hiciste"
 git push origin <tu-rama>
 ```
 
-Luego abran un **Pull Request** de su rama hacia `develop`. Cuando `develop` funcione bien, se pasa a `main` para entregar.
+Abrir un Pull Request hacia `develop`. Cuando la versión integrada funcione y el equipo la revise, pasar a `main` para la entrega.
 
 ## Reglas rápidas
 
-1. Abrir el proyecto con **Godot 4.7** (la misma versión todos).
+1. Usar la misma versión de Godot en todos los equipos (el proyecto declara 4.7).
 2. No subir la carpeta `.godot/` (ya está en `.gitignore`).
-3. No editar la misma escena (`.tscn`) que otro al mismo tiempo; si hace falta, avisen por el grupo.
-4. Hacer `pull` de `develop` antes de empezar cada día.
+3. No editar la misma escena (`.tscn`) ni script compartido al mismo tiempo; coordinar cambios por el grupo.
+4. Actualizar desde `develop` antes de comenzar cada jornada.
+5. Mantener escenarios 3D con cámara isométrica; permitir UI y minijuegos de mesa en controles 2D dentro del mundo 3D.
+6. Utilizar activos originales o con licencia compatible y registrar atribuciones.
+7. Priorizar una partida completa y funcional antes de ampliar el alcance; las propuestas de lore y reglas no son canon ni requisitos cerrados hasta validarse.
