@@ -2,7 +2,8 @@
 
 Serious game (juego con propósito educativo) hecho en **Godot 4.7** (renderer GL Compatibility).
 
-> Tema y objetivo de aprendizaje: **por definir en equipo** — escríbanlo aquí cuando lo acordemos.
+> Supervivencia post-apocalíptica con minijuegos de mesa en cada búnker.
+> 👉 **Lean primero el [documento de diseño](docs/diseno.md)** y opinen sobre las decisiones pendientes.
 
 ## Equipo y responsabilidades
 
