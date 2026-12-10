@@ -14,6 +14,10 @@ La identidad, el lore y la historia son prioritarios. La supervivencia es una me
 - Entrega académica (MVP): viernes 11 de diciembre de 2026.
 - Configuración actual del repositorio: Godot 4.7, renderer GL Compatibility. Confirmar que todos disponen de la misma versión antes de construir.
 
+## Prototipo del mapa exterior
+
+[Mapa de Chanty y controles](docs/mapa-chanty.md)
+
 ## Equipo y responsabilidades
 
 | Integrante | Rama | Responsabilidad |
