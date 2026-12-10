@@ -27,10 +27,14 @@ La humanidad construyó una IA para resolver todos sus problemas y olvidó cómo
 | Interiores de ART-PROD-01 como recursos provisionales | issue #13 |
 | El Codec de Metal Gear Solid como referencia funcional y narrativa, sin copiar interfaz, personajes ni recursos | encargo NAR-01 |
 | El misterio sobre la responsabilidad de SIA y UTOPIA se mantiene | encargo NAR-01 |
+| El certificado D04 es del Ingeniero. Su educación estuvo mediada por SIA; lo que sabe lo aprendió después de El Silencio. No es incompetente: descubre la diferencia entre estar certificado y saber | Mateo, 10-dic |
+| La sátira universitaria es un sello de MATNICHAN | Mateo, 10-dic |
+| Dirección narrativa: el contraste entre SIA y UTOPIA y las contradicciones humanas de las cuatro facciones | Mateo, 10-dic |
+| Última Señal no cuenta toda la historia personal del Ingeniero | Mateo, 10-dic |
 
 ### Provisional (usable, esperando visto bueno)
 
-Expansión «Sistema Integral de Asistencia» y lemas · nombres de los bloques (Confederación de la Prosperidad, Unión de la Armonía) · «Guerra de la Cognición» y «Última Negociación» como nombres · cronología de 12 años y región montañosa ficticia · los cuatro grupos (Aislados, Custodios, Recuperadores, Restauradores) · todos los textos de radio, documentos y carteles · marcas (Ración 24, AGUA-01, Vitalis) · emblemas · el final con Refugio 07.
+Expansión «Sistema Integral de Asistencia» y lemas · nombres de los bloques (Confederación de la Prosperidad, Unión de la Armonía) · «Guerra de la Cognición» y «Última Negociación» como nombres · cronología de 12 años y región montañosa ficticia · los nombres de los cuatro grupos (Aislados, Custodios, Recuperadores, Restauradores) · todos los textos de radio, documentos y carteles · marcas (Ración 24, AGUA-01, Vitalis) · emblemas · el final con Refugio 07.
 
 ### Abierto a propósito (no resolver sin Mateo)
 
@@ -39,7 +43,7 @@ Expansión «Sistema Integral de Asistencia» y lemas · nombres de los bloques 
 - Si alguna de las dos IA sigue consciente.
 - Quién (o qué) responde desde Refugio 07.
 - Origen de la criatura.
-- Nombre, género, edad e historia personal del protagonista.
+- Nombre, género y edad del protagonista, y la parte [reservada de su pasado](12-arco-ingeniero.md#reservado-para-otras-historias).
 - Fecha absoluta y geografía.
 
 ## 3. Cuatro capas de verdad
@@ -73,6 +77,7 @@ Región montañosa latinoamericana ficticia: laderas húmedas, túneles, hidroel
 
 El **Cartógrafo de señales** es la identidad conceptual y el diseño aprobado del ingeniero de sistemas. En los diálogos aparece, provisionalmente, como **Ingeniero**; su nombre narrativo está por definir.
 - Quiere restaurar SIA y reconectar a la gente.
+- Tiene un título que no le exigió aprender y un oficio que aprendió solo: [su arco](12-arco-ingeniero.md).
 - Necesita aprender que reparar un sistema no es reparar una sociedad.
 - Habla poco, en frases cortas y concretas, como quien diagnostica una avería. Sus dudas se oyen en lo que pregunta, no en discursos.
 

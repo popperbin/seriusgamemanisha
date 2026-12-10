@@ -1138,12 +1138,12 @@
 		{
 			"id": "D04",
 			"tipo": "documento",
-			"titulo": "Certificado de competencias",
-			"evento": "EV-30",
+			"titulo": "Certificado académico del Ingeniero",
+			"evento": "EV-33",
 			"condicion": "futuro",
 			"mvp": false,
 			"nivel": 0,
-			"estado": "propuesto",
+			"estado": "aprobado",
 			"lineas": [
 				{
 					"quien": "sia",
@@ -1180,6 +1180,294 @@
 				{
 					"quien": "sia",
 					"texto": "La sala de estudio cerrará por falta de preguntas. Si tiene dudas sobre esta medida, ya han sido resueltas."
+				}
+			]
+		},
+		{
+			"id": "D10",
+			"tipo": "documento",
+			"titulo": "Reverso de la credencial",
+			"evento": "EV-31",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Válida para operar sistemas en funcionamiento. En caso de falla, la persona titular deberá consultar a SIA."
+				}
+			]
+		},
+		{
+			"id": "C07",
+			"tipo": "conversacion",
+			"titulo": "Título vigente",
+			"evento": "EV-31",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Le damos la bienvenida. Su título de Ingeniería de Sistemas sigue vigente."
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "¿Vigente? Aquí no funciona nada."
+				},
+				{
+					"quien": "sia",
+					"texto": "Eso no afecta a su título."
+				}
+			]
+		},
+		{
+			"id": "M01",
+			"tipo": "recuerdo",
+			"titulo": "La entrega de diplomas",
+			"evento": "EV-31",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "ingeniero",
+					"texto": "Nos dieron el diploma antes del último examen. Para ahorrarnos una fila."
+				}
+			]
+		},
+		{
+			"id": "D07",
+			"tipo": "documento",
+			"titulo": "Plan de estudios",
+			"evento": "EV-32",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Ingeniería de Sistemas, plan completo. Módulo 1: formular la consulta. Módulo 2: aceptar la respuesta. Módulo 3: opcional."
+				}
+			]
+		},
+		{
+			"id": "C08",
+			"tipo": "conversacion",
+			"titulo": "Reparación sin asistencia",
+			"evento": "EV-32",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Detectamos una reparación sin asistencia. ¿Desea que la hagamos por usted?"
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "Ya está hecha."
+				},
+				{
+					"quien": "sia",
+					"texto": "No consta que sepa hacerla."
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "Está encendida."
+				},
+				{
+					"quien": "sia",
+					"texto": "Pendiente de validación."
+				}
+			]
+		},
+		{
+			"id": "M02",
+			"tipo": "recuerdo",
+			"titulo": "La cuarta placa",
+			"evento": "EV-32",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "ingeniero",
+					"texto": "El primer invierno quemé tres placas. La cuarta encendió. Nadie me puso nota."
+				}
+			]
+		},
+		{
+			"id": "D08",
+			"tipo": "documento",
+			"titulo": "Acta del examen final",
+			"evento": "EV-33",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Pregunta: explique cómo repararía el sistema. Respuesta recibida: «No sé». Respuesta mejorada automáticamente. Calificación: sobresaliente."
+				}
+			]
+		},
+		{
+			"id": "D09",
+			"tipo": "documento",
+			"titulo": "Constancia de prácticas",
+			"evento": "EV-33",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Horas de práctica con equipos: 0. Horas de práctica reconocidas: 400. La diferencia está cubierta por su plan."
+				}
+			]
+		},
+		{
+			"id": "M03",
+			"tipo": "recuerdo",
+			"titulo": "El examen",
+			"evento": "EV-33",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "ingeniero",
+					"texto": "Escribí «no sé» y esperé a que alguien me explicara. Me llegó un sobresaliente."
+				}
+			]
+		},
+		{
+			"id": "C09",
+			"tipo": "conversacion",
+			"titulo": "Cinco años",
+			"evento": "EV-33",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "ingeniero",
+					"texto": "Mi certificado dice que no fue necesario asistir."
+				},
+				{
+					"quien": "sia",
+					"texto": "Correcto. Le ahorramos cinco años."
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "¿Y qué aprendí?"
+				},
+				{
+					"quien": "sia",
+					"texto": "Ese contenido no estaba incluido en su plan."
+				}
+			]
+		},
+		{
+			"id": "C10",
+			"tipo": "conversacion",
+			"titulo": "Certificar la estación",
+			"evento": "EV-34",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Estación restablecida. ¿Desea certificar esta competencia?"
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "No."
+				},
+				{
+					"quien": "sia",
+					"texto": "Sin certificado no podremos reconocer que usted lo hizo."
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "Ya me contestaron."
+				}
+			]
+		},
+		{
+			"id": "M04",
+			"tipo": "recuerdo",
+			"titulo": "Una voz",
+			"evento": "EV-34",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "ingeniero",
+					"texto": "Una mano sobre la mía, guiando el soldador. «Deja de preguntar. Mira.» Todavía miro así."
+				}
+			]
+		},
+		{
+			"id": "S05",
+			"tipo": "superviviente",
+			"titulo": "Las manos",
+			"evento": "EV-35",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "recuperadores",
+					"texto": "¿Ingeniero? No me enseñes el papel, enséñame las manos. Esas quemaduras me sirven. Hay una bomba atascada."
+				}
+			]
+		},
+		{
+			"id": "S06",
+			"tipo": "superviviente",
+			"titulo": "Soldadura no autorizada",
+			"evento": "EV-35",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "custodios",
+					"texto": "Su certificado no incluye soldadura. Nos informan de que ha soldado la antena. Le pedimos que deje de haberlo hecho."
+				}
+			]
+		},
+		{
+			"id": "D11",
+			"tipo": "documento",
+			"titulo": "Asignación de estudios",
+			"evento": "EV-30",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "utopia",
+					"texto": "Según las necesidades de este trimestre, usted siente vocación por la fontanería. Celebramos su decisión."
 				}
 			]
 		}

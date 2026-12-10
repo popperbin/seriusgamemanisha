@@ -74,6 +74,6 @@ Antes del Silencio. Parecen trámites normales.
 
 > **SIA:** La sala de estudio cerrará por falta de preguntas. Si tiene dudas sobre esta medida, ya han sido resueltas.
 
-## Pregunta abierta
+## Resuelto
 
-D04 no dice de quién es el certificado. Si fuera del Ingeniero, descubriría que su título nunca exigió que entendiera nada, justo cuando acaba de reparar una estación entendiéndolo.
+El certificado D04 es del Ingeniero. De ahí sale [su arco personal](12-arco-ingeniero.md).

@@ -44,6 +44,7 @@ El campo `tipo` del mensaje decide el marco.
 | `archivo` | ▤ ARCHIVO · fecha ilegible | Emblema sobre papel o cinta | Chasquido de cinta | H03 |
 | `superviviente` | ● GRABACIÓN | Objeto personal, sin emblema | Voz sucia | H06 |
 | `documento` | ▤ DOCUMENTO | Hoja con sello | Papel | D01 |
+| `recuerdo` | ◌ RECUERDO | Sin emisor: la imagen se apaga | Silencio | M02 |
 | `cartel` | — | No pasa por Sintonía: está en el escenario | — | P08 |
 
 ## Retratos y expresiones

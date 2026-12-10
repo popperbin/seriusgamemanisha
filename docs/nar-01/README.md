@@ -21,5 +21,6 @@ Propuesta para revisión de Mateo. No cambia el canon, ni el juego, ni los docum
 | 7 | Encargos: [Sol](07-encargo-sol.md) · [Astra](08-encargo-astra.md) |
 | 8 | [Decisiones pendientes](09-decisiones.md) |
 | + | [Muestra del universo después del MVP](10-muestra-universo.md) (tono aprobado) · [segunda tanda](11-segunda-tanda.md) |
+| + | [Arco del Ingeniero y sátira universitaria](12-arco-ingeniero.md) |
 
 Revisado: `lore.md`, `narrativa.md`, `marcas.md`, `diseno.md`, dirección artística (PR #14), issue #13, PR #10, #12, #14 y #15, y el código narrativo de `integracion/astra-mvp-01` en `6f07599`.

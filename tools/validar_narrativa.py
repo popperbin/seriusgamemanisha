@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-TIPOS = {"conversacion", "automatico", "desconocida", "archivo", "superviviente", "documento", "cartel"}
+TIPOS = {"conversacion", "automatico", "desconocida", "archivo", "superviviente", "documento", "cartel", "recuerdo"}
 ESTADOS = {"aprobado", "concepto", "propuesto", "pendiente"}
 PRIORIDADES = {"P0", "P1", "P2"}
 CAMPOS_RECURSO = {"id", "categoria", "nombre", "descripcion", "proposito", "referencias",

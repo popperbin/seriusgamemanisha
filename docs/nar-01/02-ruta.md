@@ -68,4 +68,9 @@ Cada evento se entiende solo, porque cualquiera puede haberse omitido.
 | EV-27 | [Huellas de las cuatro facciones](10-muestra-universo.md) T01–T04 | N0–N1 | Objetos en el escenario |
 | EV-28 | [Llamadas a Asignación UTOPIA](11-segunda-tanda.md) C04–C06 | N0–N1 | El jugador encuentra la frecuencia 24.0 |
 | EV-29 | [Voces de supervivientes](11-segunda-tanda.md) S01–S04 | N0–N1 | Grabaciones halladas junto a cada huella |
-| EV-30 | [Expedientes universitarios](11-segunda-tanda.md) D04–D06 | N0 | Documentos opcionales de antes del Silencio |
+| EV-30 | [Expedientes universitarios](11-segunda-tanda.md) D05, D06, D11 | N0 | Documentos opcionales de antes del Silencio |
+| EV-31 | [Arco, etapa 1: el título](12-arco-ingeniero.md) | N0 | Almacén: aparece la credencial |
+| EV-32 | Arco, etapa 2: la reparación | N0 | Laboratorio: tras resolver el panel |
+| EV-33 | Arco, etapa 3: el certificado D04 | N0–N1 | Contención: se abre el expediente |
+| EV-34 | Arco, etapa 4: la renuncia | N0–N1 | Después del epílogo |
+| EV-35 | Las facciones ante su título | N0 | Segunda historia |
