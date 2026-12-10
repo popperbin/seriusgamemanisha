@@ -79,7 +79,7 @@ Manda sobre el estado de cualquier decisión. [Códigos de estado](README.md#est
 | ART-D10 | Interiores de ART-PROD-01 para el MVP | `PRV` | [#13](https://github.com/popperbin/seriusgamemanisha/issues/13) | ✅ |
 | ART-D11 | Retratos del Ingeniero: 64×64 en Sintonía, 96×96 ampliados, rasgos del Cartógrafo A | `APR` | [Acta #19][acta] | 📄 |
 | ART-D12 | Dirección conceptual de envases, credenciales, documentos, propaganda y herramientas | `APR` | [Acta #19][acta] | 📄 |
-| ART-D13 | Diseño conceptual del Confinado B, caja base 56×66, manómetro, cabestrillo y abrazadera abierta; refinamiento anatómico obligatorio sin confirmar origen humano | `APR` |[#22](https://github.com/popperbin/seriusgamemanisha/pull/22) · [Acta 10-dic](#acta-de-dirección-10-dic-2026) | ⬜ |
+| ART-D13 | El Confinado B, 56×66, manómetro, cabestrillo y abrazadera abierta; origen ambiguo; sprite y nueve animaciones de producción aprobados | `APR` | [#22](https://github.com/popperbin/seriusgamemanisha/pull/22) · [#28](https://github.com/popperbin/seriusgamemanisha/pull/28) · [Acta audiovisual](#acta-de-revisión-audiovisual-10-dic-2026) | ✅ |
 | ART-D14 | Doce figuras de ART-ENM-01 como biblioteca visual de reserva, sin incorporación automática al canon | `RSV` |[#22](https://github.com/popperbin/seriusgamemanisha/pull/22) · [Acta 10-dic](#acta-de-dirección-10-dic-2026) | 📄 |
 | ART-D15 | Paletas ampliadas, tipografías y wordmark del manual | `PRP` | [Manual][manual] §2–3 | ⬜ |
 | ART-D16 | Pantalla de Sintonía sin el dibujo grande del aparato | `PRP` | [#19](https://github.com/popperbin/seriusgamemanisha/pull/19#issuecomment-7599621818) | ⬜ |
@@ -135,6 +135,22 @@ Mateo confirmó expresamente las cinco decisiones en ChatGPT el 10 de diciembre 
 - DEC-02 / DEC-04 / DEC-15: Sintonía, Refugio 07 sin rostro y frecuencias de radio.
 
 La aprobación es creativa, no certifica recursos definitivos ni pruebas técnicas. Mantener los misterios reservados, las demás decisiones pendientes y las reglas de combate vigentes. Los encargos se ejecutan en ramas propias; no fusionar ni modificar la candidata académica.
+
+## Acta de revisión audiovisual 10-dic-2026
+
+Mateo aprobó expresamente las cinco entregas siguientes el 10 de diciembre de 2026:
+
+| Entrega | Estado creativo | Evidencia |
+|---|---|---|
+| Contraste sonoro SIA / UTOPIA | APR | [PR #27, commit 2b5650c](https://github.com/popperbin/seriusgamemanisha/pull/27) |
+| Sonidos de Sintonía y Contención | APR | PR #27 |
+| Sprite definitivo y nueve animaciones del Confinado | APR | [PR #28, commit 0ec694d](https://github.com/popperbin/seriusgamemanisha/pull/28) |
+| Diseño visual de interfaces y cuatro retratos | APR | [PR #29, commit da8e2d9](https://github.com/popperbin/seriusgamemanisha/pull/29) |
+| Especificación artística v1.0 | APR | [PR #30, commit 3b543d5](https://github.com/popperbin/seriusgamemanisha/pull/30) |
+
+**Tema principal:** pendiente de selección definitiva. Dirección indica conservar todos los recursos de audio de AUD-01 (14 WAV y 14 OGG, incluidos A/B/C y P1/P2/P3) y variar su uso para ampliar la riqueza artística. No descartar variantes ni declarar una única versión oficial. AUD-02 desarrollará su uso contextual y la sincronización audiovisual.
+
+**Alcance:** la aprobación visual cubre la implementación entregada, incluidas las fuentes y paletas usadas en la muestra; no implica aprobar un wordmark futuro ni retirar el aparato de Sintonía (ART-D16), que no forma parte de la muestra. Las pruebas combinadas, derechos de terceros y publicación permanecen pendientes. INT-02 integrará selectivamente PRINCIPAL de Chanty, arte y audio sin fusionar ramas ni cambiar la candidata académica 8522b19.
 
 [acta]: https://github.com/popperbin/seriusgamemanisha/pull/19#issuecomment-7599923678
 [dec]: https://github.com/popperbin/seriusgamemanisha/blob/2c661b4/docs/nar-01/09-decisiones.md
