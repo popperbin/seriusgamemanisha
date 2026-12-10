@@ -1,6 +1,6 @@
 # Después de Última Señal: tres caminos
 
-Alternativas para un segundo capítulo. **Ninguna es la continuación oficial** hasta que Mateo elija (DEC-24).
+**El segundo capítulo es «El agua primero»** (decidido por Mateo, DEC-24), con los personajes de «Quien contesta» llegando de visita. Las otras dos opciones quedan guardadas.
 
 ## El mapa de partida
 
@@ -45,6 +45,6 @@ Señales e instituciones de UTOPIA.
 | Programación nueva | Diálogos | Estados y una decisión final | Turnos |
 | Riesgo | Alargar la producción | Que parezca más de lo mismo | Gastar pronto el misterio central |
 
-## Recomendación
+## Por qué el agua primero
 
-**2 como estructura, con los personajes de 1 llegando de visita.** Es la que más reutiliza lo hecho y la que prueba el tema del juego: reparar la máquina era la parte fácil. La 3 conviene guardarla para cuando el jugador ya quiera saber.
+Es la que más reutiliza lo hecho y la que prueba el tema del juego: reparar la máquina era la parte fácil. La 3 conviene guardarla para cuando el jugador ya quiera saber.

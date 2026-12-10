@@ -13,7 +13,7 @@ Amplía [NAR-01](../nar-01/README.md). No cambia el juego, sus mecánicas ni la 
 | 5 | [Catálogo de narrativa ambiental](05-ambiental.md) |
 | 6 | [Tres caminos para un segundo capítulo](06-continuidad.md) |
 | 7 | [Encargos para Astra, Chanty y Nicolain](07-encargos.md) |
-| 8 | [Decisiones pendientes](../nar-01/09-decisiones.md): DEC-19 ya está resuelta; quedan DEC-20 a DEC-24 |
+| 8 | [Decisiones pendientes](../nar-01/09-decisiones.md): resueltas DEC-19 y DEC-24; quedan DEC-20 a DEC-23 |
 
 La biblioteca sigue siendo una sola: [`data/narrativa/`](../../data/narrativa/), revisada con `python tools/validar_narrativa.py`.
 
@@ -21,7 +21,7 @@ La biblioteca sigue siendo una sola: [`data/narrativa/`](../../data/narrativa/),
 
 | Estado | Qué incluye |
 |---|---|
-| **Canon aprobado** | Lo de la [biblia](../nar-01/01-biblia.md#aprobado-por-mateo): SIA y UTOPIA, la guerra y El Silencio, el Ingeniero y su certificado, el Instituto SIA de Competencias, el Medidor de campo. Del lore: el programa de continuidad biológica y la criatura en Contención, que es **el confinado** |
+| **Canon aprobado** | Lo de la [biblia](../nar-01/01-biblia.md#aprobado-por-mateo): SIA y UTOPIA, la guerra y El Silencio, el Ingeniero y su certificado, el Instituto SIA de Competencias, el Medidor de campo. Del lore: el programa de continuidad biológica y la criatura en Contención, que es **el confinado**. Segundo capítulo: **el agua primero** |
 | **Provisional** | Textos de radio y documentos, nombres de las facciones, cronología, emblemas, el final con Refugio 07 |
-| **Propuesto en NAR-02** | Todo lo de esta carpeta: cómo se vive, las ocho criaturas, los cuatro personajes, los asentamientos, las pistas y los tres caminos |
+| **Propuesto en NAR-02** | Todo lo de esta carpeta: cómo se vive, las ocho criaturas, los cuatro personajes, los asentamientos, las pistas y los detalles del segundo capítulo |
 | **Misterio reservado** | Quién inició la guerra (nunca en esta historia) · qué pasó en la Última Negociación · quién dio la orden de aislamiento · si alguna IA sigue consciente · quién responde desde Refugio 07 · origen de la criatura y qué era antes · nombre del Ingeniero, quién le enseñó a soldar y sus primeros inviernos |
