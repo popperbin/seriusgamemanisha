@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://vfx/niebla.gd" id="1"]
+[ext_resource type="Shader" path="res://vfx/niebla.gdshader" id="2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_niebla"]
+resource_local_to_scene = true
+shader = ExtResource("2")
+
+[node name="Niebla" type="ColorRect"]
+material = SubResource("ShaderMaterial_niebla")
+offset_right = 1280.0
+offset_bottom = 180.0
+script = ExtResource("1")
