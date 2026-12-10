@@ -13,13 +13,13 @@
 | Elemento | Dirección |
 |---|---|
 | Género | Aventura narrativa, exploración y supervivencia estratégica |
-| Perspectiva | 2D con perspectiva isométrica (sprites dibujados en isométrico); no plataformas ni corte lateral |
-| Ambientación | Retrofuturismo industrial postapocalíptico |
+| Perspectiva | 2D isométrico prerenderizado (fondos y sprites 2:1); no plataformas ni corte lateral |
+| Ambientación | Steampunk industrial, brutalismo, diseño industrial y decadencia postapocalíptica |
 | Tono | Misterioso, melancólico, irónico; tensión y esperanza |
 | Temas | Aislamiento, memoria de la civilización y reconstrucción |
 | Símbolo narrativo | La radio y la última transmisión |
 
-Fallout es una referencia de atmósfera, tecnología retrofuturista, humor negro y narrativa ambiental, no una licencia para copiar sus personajes, facciones, nombres, logos, música ni arte. MATNICHAN debe tener una identidad original. Se propone usar MATNICHAN como nombre del universo y Última Señal como título de esta primera historia.
+Fallout es una referencia de atmósfera, humor negro y narrativa ambiental, no una licencia para copiar sus personajes, facciones, nombres, logos, música ni arte. MATNICHAN debe tener una identidad original. Se propone usar MATNICHAN como nombre del universo y Última Señal como título de esta primera historia.
 
 ### Pilares (en orden de prioridad)
 1. **Narrativa y misterio:** descubrir qué pasó y quién transmite. El jugador avanza porque quiere conocer la verdad.
@@ -63,16 +63,18 @@ La exposición es completamente omitible: propaganda ambiental, documentos opcio
 
 ## 3. Dirección artística
 
-**Retrofuturismo industrial postapocalíptico.** Un futuro imaginado mediante equipos analógicos, grandes computadoras, pantallas CRT, maquinaria, tuberías, infraestructura de emergencia y edificios deteriorados. Siluetas legibles, volúmenes sencillos y materiales reutilizables; no se exige realismo ni arte pixelado.
+**Steampunk industrial, brutalismo, diseño industrial y decadencia postapocalíptica.** Máquinas tangibles, tuberías, instrumentos de presión, metales envejecidos, hormigón monumental, electrónica avanzada y edificios recuperados por la vegetación. La estética steampunk define la cultura material, no sustituye las bases computacionales de SIA y UTOPIA. Siluetas legibles, volúmenes y materiales reutilizables. Las tres identidades gráficas (MATNICHAN, SIA y UTOPIA), las paletas ampliadas y el flujo de producción se desarrollan en el [manual de dirección artística](direccion-artistica.md). El [catálogo](catalogo-assets.md) contiene las prioridades y rutas propuestas.
 
 ### Perspectiva y composición
-- Mundo y escenarios **2D isométricos**: sprites y fondos dibujados en perspectiva isométrica (proporción 2:1), `Camera2D` fija. Usa lo visto en clase (`Area2D`, `Sprite2D`, `Camera2D`); el 3D real queda para después de la entrega.
+- Mundo y escenarios **2D isométricos prerenderizados**: fondos y sprites exportados desde una representación de volúmenes 3D (o ilustraciones equivalentes) con proyección visual 2:1 y `Camera2D` fija. Usa lo visto en clase (`Area2D`, `Sprite2D`, `Camera2D`); no se cambia el motor ni se exige un mundo 3D real. Ver [ART-001](referencias-visuales/art-001-abastecimiento.md) para el ensayo de cámara y escala.
 - Mostrar habitaciones mediante techos ocultos y paredes recortadas o bajas cuando sea necesario, como una maqueta isométrica; no reproducir la antigua vista lateral en corte transversal.
-- Suelo, paredes, puertas, mobiliario y señales modulares. Diferenciar instalaciones mediante iluminación, objetos y colores, reutilizando geometría.
+- Suelo, paredes, puertas, mobiliario y señales modulares. Diferenciar instalaciones mediante iluminación, objetos y colores, reutilizando geometría y biblioteca de materiales. Separar HUD y objetos interactivos del fondo.
 - El jugador puede seleccionar una instalación en un mapa isométrico y entrar en una habitación isométrica. Para la primera entrega no es obligatorio programar desplazamiento libre, cámara rotatoria ni mundo abierto.
 - HUD y juegos de mesa en una `CanvasLayer` encima del escenario.
 
-### Paleta de referencia (ajustable)
+### Paleta base de referencia (ajustable)
+
+Las paletas completas de las tres identidades y de materiales/estados se encuentran en [dirección artística §3](direccion-artistica.md#3-sistema-de-color).
 | Color | HEX | Uso |
 |---|---|---|
 | Carbón | #252A25 | Fondos, estructuras y sombras |
@@ -183,9 +185,9 @@ El reparto de programación específico es una propuesta, no un encargo ya acept
 
 ## 9. Decisiones pendientes y futuro
 
-**Confirmado como dirección creativa:** SIA y UTOPIA como superinteligencias rivales, guerra nuclear y El Silencio, crítica a la dependencia y concentración de poder; protagonista ingeniero de sistemas, narrativa sutil y omitible; título MATNICHAN: Última Señal; perspectiva isométrica 2D; identidad narrativa prioritaria; Mateo responsable de lore/historia y apoyo artístico; Nicolain y Chanty construyen el juego.
+**Confirmado como dirección creativa:** SIA y UTOPIA como superinteligencias rivales, guerra nuclear y El Silencio, crítica a la dependencia y concentración de poder; protagonista ingeniero de sistemas, narrativa sutil y omitible; título MATNICHAN: Última Señal; perspectiva isométrica 2D prerenderizada; identidad narrativa prioritaria; steampunk, brutalismo, diseño industrial y decadencia postapocalíptica; tres identidades gráficas; Mateo responsable de lore/historia y apoyo artístico; Nicolain y Chanty construyen el juego.
 
-**Por validar:** expansión de siglas de SIA, nombres de los bloques, detalles de la Última Negociación, cronología absoluta, personaje y final exacto; objetivo educativo específico; reglas, balance y condición de derrota; método de interacción en el mapa; reparto técnico, estilo final y activos. No bloquear el prototipo por decisiones de lore que puedan sustituirse después.
+**Por validar:** expansión de siglas de SIA, nombres de los bloques, detalles de la Última Negociación, cronología absoluta, personaje y final exacto; objetivo educativo específico; reglas, balance y condición de derrota; método de interacción en el mapa; reparto técnico, emblemas y fuentes definitivos, acabado visual y activos aprobados. No bloquear el prototipo por decisiones de lore que puedan sustituirse después.
 
 **Evolución después de la entrega:** mundo explorable, comunidades y personajes vinculados a ambas IA o independientes, misiones por radio, descubrimiento gradual de la Guerra de la Cognición y la Última Negociación, inventario y economía ampliados, nuevos juegos de mesa, decisiones y finales alternativos. Mantener estas ideas fuera del alcance inmediato.
 

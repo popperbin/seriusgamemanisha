@@ -2,14 +2,17 @@
 
 **El mundo dejó de hablar. Algo sigue transmitiendo.**
 
-Serious game de aventura narrativa, misterio postapocalíptico y supervivencia estratégica, desarrollado en Godot. El mundo se presenta en **2D con perspectiva isométrica**; los juegos de mesa en los búnkeres forman parte de la historia.
+Serious game de aventura narrativa, misterio postapocalíptico y supervivencia estratégica, desarrollado en Godot. El mundo se presenta en **2D con perspectiva isométrica prerenderizada**; los juegos de mesa en los búnkeres forman parte de la historia.
 
-La identidad, el lore y la historia son prioritarios. La supervivencia es una mecánica que condiciona las decisiones del jugador, no el argumento del juego. Inspiración retrofuturista tipo Fallout, con universo y arte originales.
+La identidad, el lore y la historia son prioritarios. La supervivencia es una mecánica que condiciona las decisiones del jugador, no el argumento del juego. Dirección artística steampunk industrial, brutalismo, diseño industrial y decadencia postapocalíptica, con universo y arte originales. Fallout es una referencia narrativa y de atmósfera, no una identidad visual que copiar.
 
 - [Documento de diseño (GDD)](docs/diseno.md): identidad, propuesta de lore, dirección artística, búnkeres, mecánicas, alcance y decisiones pendientes.
 - [Biblia del universo](docs/lore.md): SIA, UTOPIA, Guerra de la Cognición, El Silencio, civilizaciones y protagonista.
 - [Guion y sistema narrativo](docs/narrativa.md): radio opcional, fragmentos y diálogos.
 - [Marcas y propaganda](docs/marcas.md): identidad ambiental y mensajes publicitarios.
+- [Dirección artística](docs/direccion-artistica.md): estilo, tres identidades gráficas, paletas y flujo de producción.
+- [Catálogo de activos](docs/catalogo-assets.md): prioridades, responsables, rutas y estados.
+- [Referencias visuales](docs/referencias-visuales/README.md): pruebas de concepto y primer brief ART-001.
 - [Plan de sprints](docs/sprints.md): tareas de cada uno y calendario del crunch.
 - Entrega académica (MVP): viernes 11 de diciembre de 2026.
 - Configuración actual del repositorio: Godot 4.7, renderer GL Compatibility. Confirmar que todos disponen de la misma versión antes de construir.
@@ -58,6 +61,6 @@ Abrir un Pull Request hacia `develop`. Cuando la versión integrada funcione y e
 2. No subir la carpeta `.godot/` (ya está en `.gitignore`).
 3. No editar la misma escena (`.tscn`) ni script compartido al mismo tiempo; coordinar cambios por el grupo.
 4. Actualizar desde `develop` antes de comenzar cada jornada.
-5. Escenarios en 2D con perspectiva isométrica (sprites dibujados en isométrico, `Camera2D`); HUD y minijuegos en controles 2D.
+5. Escenarios en 2D isométrico prerenderizado (fondos y sprites 2D, proyección visual 2:1, `Camera2D`); HUD y minijuegos en controles 2D. Seguir el [manual artístico](docs/direccion-artistica.md); mantener marcadores provisionales si faltan recursos.
 6. Utilizar activos originales o con licencia compatible y registrar atribuciones.
 7. Priorizar una partida completa y funcional antes de ampliar el alcance; las propuestas de lore y reglas no son canon ni requisitos cerrados hasta validarse.
