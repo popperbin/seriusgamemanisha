@@ -1,5 +1,22 @@
 # ART-COR-02: elevación del estándar artístico (pendiente de aprobación de Mateo)
 
+## Correcciones de la auditoría
+
+![Antes y después de la auditoría](auditoria_antes_despues.png)
+
+Decisiones de Mateo: se adopta **24×32**, se conservan paleta, arquitectura modular e iluminación en Godot, y el mutante queda como referencia provisional. Sin aprobar: diseños definitivos de personajes, maquinaria e identidad SIA.
+
+| Corrección | Qué se hizo | Medida |
+|---|---|---|
+| Separar suelo y muro | Muro claro sobre suelo oscuro | Relación de brillo muro/suelo: de 0,99 a 1,91 |
+| Menos ruido | Superficies planas, sin tramado aleatorio en suelo, muro ni objetos | Variación del suelo: de 18,5 a 13,6 |
+| Límites de la sala | Coronación de muro en los cuatro lados, con entrada y salida | — |
+| Maquinaria integrada | Depósitos en nicho, ventilador en ducto, terminal en hornacina | — |
+| Penumbra y focos | Penumbra suave y luces con menos energía | Píxeles quemados: de 1,84 % a 0,41 %; casi negros: de 26,5 % a 17,8 % |
+| Emblema SIA | Un diseño maestro en tres tamaños ([hoja](emblema_sia.png)) | Propuesta, sin aprobar |
+
+Los sprites del ingeniero y del mutante no cambiaron.
+
 ![Comparación](comparacion.png)
 
 1. Muestra anterior del PR #8.
@@ -18,7 +35,7 @@ Las 7 referencias prioritarias y las de montañas, enemigos, efectos e interfaz 
 | Los muros miden 3 mosaicos de alto, con una franja oscura de techo y un canto iluminado; la cara se oscurece hacia el suelo. | Muro de fondo de 3 + 1 mosaicos con degradado vertical tramado y sombra bajo el dintel. |
 | Las esquinas de las salas son muros en diagonal: la cara baja 1 px por cada px y se ve de frente. | El muro izquierdo es diagonal y se genera cizallando la misma textura, de modo que el encofrado, la tubería y el zócalo continúan sin cortes. |
 | Las salas (Arris Dome) son plataformas a distintas alturas sobre un foso con tuberías, con contornos irregulares y asimétricos. | Foso a la derecha, con su cara de caída, una pasarela de rejilla, bajantes de cobre y un canal de agua. La planta no es rectangular. |
-| Los suelos son moteados de baja frecuencia que ocultan la cuadrícula; las juntas se marcan con 1 px oscuro y 1 px claro. | El suelo es una losa de 32 px con moteado aleatorio periódico (sin damero) y juntas biseladas. |
+| Los suelos son moteados de baja frecuencia que ocultan la cuadrícula; las juntas se marcan con 1 px oscuro y 1 px claro. | El suelo es una losa de 32 px con juntas biseladas; el moteado se retiró tras la auditoría por ruidoso. |
 | Rampas de 4 o 5 tonos con desplazamiento de tono: sombras frías y violáceas, luces cálidas; contorno casi negro, nunca negro puro. | 20 rampas de 6 tonos que parten de la paleta del manual, con contorno selectivo: oscuro del propio material y un tono más claro en el borde superior. |
 | La densidad viene de muchas piezas pequeñas superpuestas: luces de 2 px, remaches, rótulos y cables. | Remaches, manómetro, placas SIA, chorreones, pasantes del encofrado y mercancía variada en cada balda. |
 | Lucca mide unos 16×32 y 2,5 cabezas; un accesorio (antena, casco) define su silueta y cada material tiene 3 o 4 tonos con contorno cálido. | El ingeniero mide 24×32, con casco con linterna, gafas, pañuelo rojo, mochila y antena de radio que sobresale. |
@@ -34,9 +51,9 @@ Las 7 referencias prioritarias y las de montañas, enemigos, efectos e interfaz 
 
 ## 3. Qué hay y cómo se reutiliza
 
-- `assets/cor02/tiles_almacen.png`: 167 mosaicos únicos de 16 px, de un total de 240 celdas, ordenados por etiqueta (suelo, muro, muro_diagonal, techo, foso, pasarela, borde_foso). Ver [atlas](atlas.png).
+- `assets/cor02/tiles_almacen.png`: 156 mosaicos únicos de 16 px, de un total de 240 celdas, ordenados por etiqueta. Ver [atlas](atlas.png).
 - `assets/cor02/tileset_almacen.tres`: el TileSet guardado por Godot, listo para pintar otras salas.
-- 21 sprites con transparencia: compuerta, depósito, terminal, cartel SIA, estanterías (3), palé, bidones, carretilla, ventilador, lámpara, baranda, escombros (2), helecho, enredadera, matorral, ingeniero (16×24 y 24×32) y mutante.
+- 22 sprites con transparencia (más 3 tamaños del emblema SIA): marco del nicho, compuerta, depósito, terminal, cartel SIA, estanterías (3), palé, bidones, carretilla, ventilador, lámpara, baranda, escombros (2), helecho, enredadera, matorral, ingeniero (16×24 y 24×32) y mutante.
 - `assets/cor02/almacen.json`: celdas, objetos con su punto de apoyo, luces, partículas y haz. Python y Godot leen la misma fuente.
 - Escena: `escaparate/calibracion_cor02.tscn`. La tecla **E** alterna los efectos.
 
@@ -54,31 +71,12 @@ python tools/arte/cor02.py --comparar
 
 ![Escala](personajes_escala.png)
 
-Se compararon el ingeniero de 16×24 y el de 24×32 junto al mutante. **Recomiendo 24×32:** a 16×24 se pierden el pañuelo, las gafas y la herramienta, la silueta se vuelve genérica y el mutante lo dobla en tamaño. 24×32 equivale a la escala de Chrono Trigger con cabeza grande. El mutante (52×48) es asimétrico: brazo izquierdo hipertrofiado y calcificado, brazo derecho atrofiado con grillete SIA, tumor dorsal con púas y una sonda clavada.
+Mateo adoptó **24×32** en la auditoría: a 16×24 se perdían el pañuelo, las gafas y la herramienta. El mutante (52×48) es asimétrico y queda como referencia provisional.
 
-## 5. Autoevaluación (1 a 5)
+## 5. Pendiente
 
-| Criterio | PR #8 | ART-COR-02 sin luz | ART-COR-02 en Godot con luz |
-|---|---|---|---|
-| Calidad de pixel art | 2 | 3,5 | 3,5 |
-| Profundidad | 2 | 4 | 4,5 |
-| Variedad de materiales | 2 | 4 | 4 |
-| Composición | 2 | 4 | 4 |
-| Legibilidad | 3 | 4 | 3,5 |
-| Personalidad | 1,5 | 3,5 | 4 |
-| Coherencia personajes/escenario | 2 | 4 | 4 |
-| Identidad SIA | 2,5 | 4 | 4 |
-| Reutilización | 3 | 4 | 4 |
-
-La versión sin efectos ya se sostiene sola: la mejora no depende de la luz. En la versión con luz, la penumbra resta algo de legibilidad a las estanterías del fondo; el personaje la conserva gracias a su luz de lectura.
-
-**Lo que todavía no alcanza el nivel de Chrono Trigger (siguiente iteración si lo apruebas):**
-
-- El suelo tiene casi el mismo valor que el muro; en Geno Dome y Factory se separan con claridad.
-- El moteado del suelo sigue algo ruidoso.
+- Estados de la compuerta (cerrada, activándose, abierta).
+- Direcciones y animación de caminar.
 - Las estanterías repiten un patrón procedimental.
-- El emblema SIA es demasiado pequeño para leerse como tres nodos.
-- Solo hay pose frontal: faltan las direcciones y la animación de caminar.
-- El borde inferior del muro diagonal es una recta perfecta.
 
-**Pendiente de tu decisión:** dirección general, 24×32 frente a 16×24, cantidad de verde SIA e intensidad de la penumbra. No he producido otras salas. Los recursos del PR #7 y del PR #8 siguen intactos como respaldo.
+La continuación de este trabajo es ART-COR-03, en un PR aparte. Los recursos del PR #7 y del PR #8 siguen intactos como respaldo.
