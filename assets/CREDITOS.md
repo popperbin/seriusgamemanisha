@@ -57,3 +57,9 @@ Todos los archivos se convirtieron a OGG Vorbis a 44,1 kHz; los efectos cortos p
   - Todos son CC0, pero no encajan en escala o estilo con el búnker brutalista: mosaicos de 8 a 16 px, ciencia
     ficción limpia, fantasía o vista lateral.
   - El Boardgame Pack de Kenney queda como alternativa si hacen falta más dados o fichas.
+
+## ART-COR-02 (`assets/cor02/`)
+
+Todo es original, generado por `tools/arte/cor02.py` con la paleta del manual. No incluye material de terceros.
+Chrono Trigger (Square Enix) se usó solo como referencia visual para estudiar perspectiva, rampas y composición, sin copiar píxeles.
+Se evaluó [Futuristic Industrial Technical Tileset](https://opengameart.org/content/futuristic-industrial-technical-tileset) (bitbotzgames, CC0) y se descartó por estilo; no está incluido.
