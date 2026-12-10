@@ -10,6 +10,8 @@
 
 Publicar = fusionar un PR en `main`. Lo hace una persona del equipo.
 
+El bloqueo de las otras ramas está en `vercel.json` y, además, en Vercel (las vistas previas del proyecto están desactivadas).
+
 ## Qué hace cada compilación
 
 `vercel.json` ejecuta [`tools/web/build.sh`](../tools/web/build.sh):
@@ -45,7 +47,7 @@ git push origin revertir
 
 ## Por qué compila Vercel y no GitHub Actions
 
-Compilar en Vercel no necesita ningún token ni secreto: el proyecto está conectado al repositorio y listo. Con GitHub Actions habría que crear un token de Vercel y guardarlo en GitHub, y mantener dos sistemas. El precio es que cada compilación vuelve a descargar las plantillas de Godot (unos minutos). Si eso estorba, o si se quieren pruebas en cada PR, el mismo `build.sh` sirve en Actions.
+Compilar en Vercel no necesita ningún token ni secreto: el proyecto está conectado al repositorio y listo. Con GitHub Actions habría que crear un token de Vercel y guardarlo en GitHub, y mantener dos sistemas. El precio es que cada compilación vuelve a descargar las plantillas de Godot (aun así tarda menos de un minuto). Si eso estorba, o si se quieren pruebas en cada PR, el mismo `build.sh` sirve en Actions.
 
 ## Costos
 
