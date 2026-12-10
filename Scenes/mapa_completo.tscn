@@ -1,0 +1,309 @@
+[gd_scene format=3 uid="uid://la5prhr5pq0s"]
+
+[ext_resource type="Texture2D" uid="uid://d4yo453lbq5b" path="res://imagenes/pieza_1_arriba_izquierda.png" id="1_3c7bk"]
+[ext_resource type="Texture2D" uid="uid://3gwark5k2f82" path="res://imagenes/pieza_2_arriba_derecha.png" id="2_vfhy8"]
+[ext_resource type="Texture2D" uid="uid://45mdn6kqlfnn" path="res://imagenes/pieza_3_abajo_izquierda.png" id="3_ga031"]
+[ext_resource type="Texture2D" uid="uid://bewt6a4opdp44" path="res://imagenes/pieza_4_abajo_derecha.png" id="4_c84dv"]
+[ext_resource type="Script" uid="uid://c5p1bnpiq1h7m" path="res://Scripts/character_body_2d.gd" id="4_xhisd"]
+[ext_resource type="Script" uid="uid://slvjdqy8oni" path="res://Scripts/zona_bunker_1.gd" id="5_vfhy8"]
+[ext_resource type="Texture2D" uid="uid://bybvyt0fslhh8" path="res://Sprites/ecbd8c4b-4e98-4c83-95ac-e5c0f6dbbfc2.webp" id="6_3c7bk"]
+[ext_resource type="Script" uid="uid://bw0es5sljdiep" path="res://Scripts/hud.gd" id="8_ga031"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wly3p"]
+size = Vector2(138.61298, 290.1562)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ga031"]
+size = Vector2(162.02863, 158.85178)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c84dv"]
+size = Vector2(583.68365, 240.53117)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uxsw8"]
+size = Vector2(85.16672, 27.499985)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q7072"]
+size = Vector2(126.666626, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ey11"]
+size = Vector2(88.79491, 8.397591)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vfhy8"]
+atlas = ExtResource("6_3c7bk")
+region = Rect2(0, 0, 268, 252)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ga031"]
+atlas = ExtResource("6_3c7bk")
+region = Rect2(268, 0, 268, 252)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c84dv"]
+atlas = ExtResource("6_3c7bk")
+region = Rect2(536, 0, 268, 252)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wly3p"]
+atlas = ExtResource("6_3c7bk")
+region = Rect2(804, 0, 268, 252)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vkpxq"]
+atlas = ExtResource("6_3c7bk")
+region = Rect2(0, 252, 268, 252)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vamac"]
+atlas = ExtResource("6_3c7bk")
+region = Rect2(268, 252, 268, 252)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lm0u6"]
+atlas = ExtResource("6_3c7bk")
+region = Rect2(536, 252, 268, 252)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_haunj"]
+atlas = ExtResource("6_3c7bk")
+region = Rect2(804, 252, 268, 252)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_igdaw"]
+atlas = ExtResource("6_3c7bk")
+region = Rect2(0, 504, 268, 252)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_175li"]
+atlas = ExtResource("6_3c7bk")
+region = Rect2(268, 504, 268, 252)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1qfeh"]
+atlas = ExtResource("6_3c7bk")
+region = Rect2(536, 504, 268, 252)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0qky6"]
+atlas = ExtResource("6_3c7bk")
+region = Rect2(804, 504, 268, 252)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x0q77"]
+atlas = ExtResource("6_3c7bk")
+region = Rect2(0, 0, 268, 252)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0mu4a"]
+atlas = ExtResource("6_3c7bk")
+region = Rect2(0, 252, 268, 252)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3cbd4"]
+atlas = ExtResource("6_3c7bk")
+region = Rect2(0, 504, 268, 252)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uj04i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vfhy8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ga031")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c84dv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wly3p")
+}],
+"loop": 1,
+"name": &"caminar_abajo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vkpxq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vamac")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lm0u6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_haunj")
+}],
+"loop": 1,
+"name": &"caminar_arriba",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_igdaw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_175li")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1qfeh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0qky6")
+}],
+"loop": 1,
+"name": &"caminar_lado",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x0q77")
+}],
+"loop": 1,
+"name": &"idle_abajo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0mu4a")
+}],
+"loop": 1,
+"name": &"idle_arriba",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3cbd4")
+}],
+"loop": 1,
+"name": &"idle_lado",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uj04i"]
+size = Vector2(120.00006, 24.999954)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c84dv"]
+bg_color = Color(0.2901961, 0.87058824, 0.5019608, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+
+[node name="MapaCompleto" type="Node2D" unique_id=995396890]
+metadata/_edit_group_ = true
+metadata/_edit_horizontal_guides_ = [-647.0]
+
+[node name="Terreno" type="Node2D" parent="." unique_id=1784611560]
+z_index = -1
+scale = Vector2(1.5, 1.5)
+
+[node name="Pieza1ArribaIzquierda" type="Sprite2D" parent="Terreno" unique_id=1918843343]
+position = Vector2(-672, -378)
+texture = ExtResource("1_3c7bk")
+
+[node name="Pieza2ArribaDerecha" type="Sprite2D" parent="Terreno" unique_id=574798859]
+position = Vector2(672, -378)
+texture = ExtResource("2_vfhy8")
+
+[node name="Pieza3AbajoIzquierda" type="Sprite2D" parent="Terreno" unique_id=1440672354]
+position = Vector2(-672, 378)
+texture = ExtResource("3_ga031")
+
+[node name="Pieza4AbajoDerecha" type="Sprite2D" parent="Terreno" unique_id=1751182857]
+position = Vector2(672, 378)
+texture = ExtResource("4_c84dv")
+
+[node name="Entrada bunkers" type="Node2D" parent="Terreno" unique_id=673990761]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Terreno/Entrada bunkers" unique_id=230072282]
+
+[node name="bunker1" type="CollisionShape2D" parent="Terreno/Entrada bunkers/StaticBody2D" unique_id=886951310]
+position = Vector2(1005.3334, 94.66666)
+rotation = -1.1588986
+shape = SubResource("RectangleShape2D_wly3p")
+
+[node name="bunker2" type="CollisionShape2D" parent="Terreno/Entrada bunkers/StaticBody2D" unique_id=1524701727]
+position = Vector2(-1030.4719, 446.78857)
+rotation = -0.6091199
+scale = Vector2(1.0000001, 1)
+shape = SubResource("RectangleShape2D_ga031")
+
+[node name="bunker3" type="CollisionShape2D" parent="Terreno/Entrada bunkers/StaticBody2D" unique_id=785208882]
+position = Vector2(-866.6667, -463.33334)
+rotation = -0.46949357
+scale = Vector2(1.0000002, 1.0000002)
+shape = SubResource("RectangleShape2D_c84dv")
+
+[node name="PuertaBunker1" type="Area2D" parent="Terreno/Entrada bunkers" unique_id=1886338094]
+script = ExtResource("5_vfhy8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/Entrada bunkers/PuertaBunker1" unique_id=1562205401]
+position = Vector2(938.6667, 139.99998)
+rotation = 0.4223697
+skew = 0.2687807
+shape = SubResource("RectangleShape2D_uxsw8")
+
+[node name="PuertaBunker2" type="Area2D" parent="Terreno/Entrada bunkers" unique_id=144039683]
+script = ExtResource("5_vfhy8")
+numero_bunker = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/Entrada bunkers/PuertaBunker2" unique_id=164051693]
+position = Vector2(-969.3333, 505.99994)
+rotation = -0.5637413
+skew = -0.082030475
+shape = SubResource("RectangleShape2D_q7072")
+
+[node name="PuertaBunker3" type="Area2D" parent="Terreno/Entrada bunkers" unique_id=876764379]
+script = ExtResource("5_vfhy8")
+numero_bunker = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terreno/Entrada bunkers/PuertaBunker3" unique_id=949604350]
+position = Vector2(-778.6667, -365.3333)
+rotation = -0.43807766
+skew = 0.15184367
+shape = SubResource("RectangleShape2D_4ey11")
+
+[node name="Jugador" type="CharacterBody2D" parent="." unique_id=1289495857]
+visibility_layer = 3
+scale = Vector2(0.2, 0.2)
+script = ExtResource("4_xhisd")
+velocidad = 150.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Jugador" unique_id=1335246660]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_uj04i")
+animation = &"caminar_lado"
+frame = 3
+frame_progress = 0.59976065
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Jugador" unique_id=1904440979]
+position = Vector2(15.000006, 102.4999)
+scale = Vector2(0.9999994, 0.9999994)
+shape = SubResource("RectangleShape2D_uj04i")
+
+[node name="Camera2D" type="Camera2D" parent="Jugador" unique_id=1684144013]
+limit_left = -2005
+limit_top = -1126
+limit_right = 2015
+limit_bottom = 1133
+position_smoothing_enabled = true
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=191048558]
+script = ExtResource("8_ga031")
+
+[node name="MarcoMinimapa" type="PanelContainer" parent="HUD" unique_id=934704101]
+custom_minimum_size = Vector2(264, 150)
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -150.0
+offset_right = 264.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_c84dv")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="HUD/MarcoMinimapa" unique_id=364211671]
+layout_mode = 2
+stretch = true
+
+[node name="ViewportMinimapa" type="SubViewport" parent="HUD/MarcoMinimapa/SubViewportContainer" unique_id=507282601]
+handle_input_locally = false
+canvas_cull_mask = 4294966273
+size = Vector2i(258, 144)
+render_target_update_mode = 4
+
+[node name="CamaraMinimapa" type="Camera2D" parent="HUD/MarcoMinimapa/SubViewportContainer/ViewportMinimapa" unique_id=205864186]
+zoom = Vector2(0.06, 0.06)
+
+[node name="PuntoJugador" type="ColorRect" parent="HUD" unique_id=928877257]
+z_index = 100
+offset_left = 3.0
+offset_top = 573.0
+offset_right = 9.0
+offset_bottom = 579.0
+color = Color(0, 1, 0.26666668, 1)

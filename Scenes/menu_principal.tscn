@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://bsp5orm7vuofu"]
+
+[ext_resource type="Script" uid="uid://4xyhpx3562qf" path="res://Scripts/menu_principal.gd" id="1_y4xp8"]
+[ext_resource type="FontFile" uid="uid://ceya8wj75l0d2" path="res://fonts/Bitcount_Grid_Double/BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="2_crked"]
+[ext_resource type="VideoStream" uid="uid://cxbqo8g5ekba8" path="res://video/post-apocalyptic-town-moewalls-com_1.ogv" id="2_y4xp8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uj04i"]
+content_margin_left = 32.0
+content_margin_top = 28.0
+content_margin_right = 32.0
+content_margin_bottom = 28.0
+bg_color = Color(0.07058824, 0.05490196, 0.039215688, 0.84313726)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.65882355, 0.39215687, 0.19607843, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y4xp8"]
+bg_color = Color(0.10980392, 0.09411765, 0.08235294, 0.9019608)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.54901963, 0.47843137, 0.41960785, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xe6lt"]
+bg_color = Color(0.10980392, 0.09411765, 0.08235294, 0.9019608)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.54901963, 0.47843137, 0.41960785, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="MenuPrincipal" type="Control" unique_id=1626616546]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_y4xp8")
+
+[node name="VideoFondo" type="VideoStreamPlayer" parent="." unique_id=1124021322]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("2_y4xp8")
+autoplay = true
+expand = true
+loop = true
+
+[node name="MarcoMenu" type="PanelContainer" parent="." unique_id=149271045]
+custom_minimum_size = Vector2(380, 260)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -134.5
+offset_top = -89.0
+offset_right = 134.5
+offset_bottom = 89.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uj04i")
+
+[node name="ContenedorCentral" type="VBoxContainer" parent="MarcoMenu" unique_id=2039859640]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TituloJuego" type="Label" parent="MarcoMenu/ContenedorCentral" unique_id=1452738541]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_crked")
+theme_override_font_sizes/font_size = 56
+text = "Manishan"
+horizontal_alignment = 1
+
+[node name="BotonJugar" type="Button" parent="MarcoMenu/ContenedorCentral" unique_id=1510442308]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_crked")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_y4xp8")
+text = "JUGAR"
+
+[node name="BotonSalir" type="Button" parent="MarcoMenu/ContenedorCentral" unique_id=1179548304]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_crked")
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_xe6lt")
+text = "SALIR
+"
+
+[node name="CortinaNegra" type="ColorRect" parent="." unique_id=1840582306]
+visible = false
+modulate = Color(0.6666667, 0.6666667, 0.6666667, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
