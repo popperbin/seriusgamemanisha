@@ -1,0 +1,21 @@
+# Decisiones pendientes de Mateo
+
+Se puede responder con «sí a todas las recomendaciones, menos…».
+
+| ID | Pregunta | Recomendación | Cuándo |
+|---|---|---|---|
+| DEC-01 | ¿Restauramos las frases recortadas antes de entregar? | Sí. Es solo texto y recupera la revelación final | Antes del 11-dic |
+| DEC-02 | Nombre del sistema de comunicaciones | **Sintonía** | Antes de la muestra |
+| DEC-03 | ¿«Cartógrafo» es el nombre que se ve en los diálogos? | Sí, como apodo; el nombre civil no se revela | Antes de la muestra |
+| DEC-04 | Refugio 07: ¿persona o fuente incierta? | Voz sin rostro ni nombre: parece humana, nada lo confirma | Antes de la muestra |
+| DEC-05 | ¿SIA significa «Sistema Integral de Asistencia»? | Sí | Sin prisa |
+| DEC-06 | Nombres de los bloques (Confederación de la Prosperidad, Unión de la Armonía) | Dejarlos provisionales; no mostrarlos en esta historia | Sin prisa |
+| DEC-07 | Emblema de SIA: tres nodos y un vacío | Aprobar como base para la muestra | Antes de la muestra |
+| DEC-08 | Emblema de UTOPIA: radial con centro lleno | Aprobar como idea; diseñar después | Después del MVP |
+| DEC-09 | Nombres de Aislados, Custodios, Recuperadores y Restauradores | Conservarlos | Después del MVP |
+| DEC-10 | [Fichas](04-facciones.md): símbolos, ropa, arquitectura y frases | Revisar y marcar lo que no suene a MATNICHAN | Después del MVP |
+| DEC-11 | ¿H04 (SIA y UTOPIA conversando) entra en esta historia? | No: reservarlo para la siguiente | Sin prisa |
+| DEC-12 | Origen de la criatura | Dejarlo abierto: experimento que se adaptó solo | Sin prisa |
+| DEC-13 | Dirección visual de [Sintonía](03-codec.md): dial horizontal y una sola ventana | Aprobar para hacer la muestra | Antes de la muestra |
+| DEC-14 | ¿Se muestra «año 12» en el juego? | No | Sin prisa |
+| DEC-15 | Frecuencias de cada emisor | Aceptar las provisionales | Antes de la muestra |
