@@ -1,6 +1,6 @@
 ﻿# MATNICHAN · candidata para la entrega del 11 de diciembre
 
-**Versión jugable** `b7e44c718367b89d565b770cc197addd6f0caed6` · Godot 4.7.2 estable · GL Compatibility. Los fondos de Chanty están incluidos. El menú es la escena inicial. [Procedencia del exterior](mapa-chanty.md) · [criterios y contratos](integracion-astra-13.md).
+**Versión jugable** `9341d79e26a1b09cf0cd6caec82b2dc9370f44d2` · Godot 4.7.2 estable · GL Compatibility. Los fondos de Chanty están incluidos. El menú es la escena inicial. [Procedencia del exterior](mapa-chanty.md) · [criterios y contratos](integracion-astra-13.md).
 
 ## Ejecutar y cronometrar
 
@@ -8,14 +8,29 @@
 
 | ZIP | SHA-256 |
 |---|---|
-| MATNICHAN-Windows-b7e44c7.zip | `d581d86bc7fea7424b4d12404e23cb407d8cbd98bca856bd8d9729095ea19604` |
-| MATNICHAN-Web-b7e44c7.zip | `daf29eb1c3555404f5c482af0fd43855d18b1df3c72e40f6a90b052c61c6f1fb` |
+| MATNICHAN-Windows-9341d79.zip | `67a88f8016b40bf263a601cdbf21a72ea906adf818b1ea2e40eb79638bdfd0d9` |
+| MATNICHAN-Web-9341d79.zip | `e6bc8627cb65852b046bd4ae8b2cd8428013badba826c542fea357895da22924` |
 
 La persona que prueba inicia el cronómetro al pulsar **Jugar** y lo detiene al aparecer **Victoria** o **Fin de la expedición**. Usar las flechas, E o Intro en los accesos y los botones en los desafíos. Tras Contención, elegir **Restablecer estación** en el HUD. Probar después **Reiniciar**. Registrar la primera partida con su duración real, aunque caiga fuera de 5–10 minutos.
 
 | Persona y plataforma | Tiempo hasta el almacén | Intentos y tiempo de parejas / puzzle / dados | Final y tiempo total | Orientación, dificultad o bloqueo observado |
 |---|---|---|---|---|
 | Pendiente de partida humana | | | | |
+
+## Versiones
+
+**Vigente: `9341d79`** (10 de diciembre). Frente a `b7e44c7` solo cambian textos en `scripts/flujo.gd`: se restauran las frases del guion en la intro, la radio, los tres documentos y el epílogo. El interlocutor del epílogo se identifica provisionalmente como «Ingeniero». Los ZIP incluyen además los créditos de parejas (iconos CC BY 3.0), tipografías, rompecabezas y Contención.
+
+Comprobado sobre esta versión: prueba `tests/p0_integracion.tscn`; las frases restauradas en las pantallas de intro, documentos, radio y epílogo cargadas desde cada paquete (`--main-pack`); arranque autónomo de `MATNICHAN.exe`; paquete Web servido por HTTP en un navegador, desde el menú y la intro hasta el exterior, sin errores en consola. No se hizo una partida humana completa.
+
+**Reversión.** La candidata anterior se conserva en el mismo borrador de Releases:
+
+| ZIP anterior | SHA-256 |
+|---|---|
+| MATNICHAN-Windows-b7e44c7.zip | `d581d86bc7fea7424b4d12404e23cb407d8cbd98bca856bd8d9729095ea19604` |
+| MATNICHAN-Web-b7e44c7.zip | `daf29eb1c3555404f5c482af0fd43855d18b1df3c72e40f6a90b052c61c6f1fb` |
+
+Para volver atrás basta con entregar esos ZIP. En el código: `git revert 9341d79`. Las secciones siguientes describen las pruebas originales sobre `b7e44c7`.
 
 ## Resultados reproducibles
 
