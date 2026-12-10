@@ -30,6 +30,7 @@ La humanidad construyó una IA para resolver todos sus problemas y olvidó cómo
 | El certificado D04 es del Ingeniero. Su educación estuvo mediada por SIA; lo que sabe lo aprendió después de El Silencio. No es incompetente: descubre la diferencia entre estar certificado y saber | Mateo, 10-dic |
 | La sátira universitaria es un sello de MATNICHAN | Mateo, 10-dic |
 | El Ingeniero estudió en el **Instituto SIA de Competencias** | Mateo, 10-dic |
+| El Codec es el **Medidor de campo**. El Folio de guardia y el Receptor de manivela se conservan como recursos del juego | Mateo, 10-dic, PR #19 |
 | Dirección narrativa: el contraste entre SIA y UTOPIA y las contradicciones humanas de las cuatro facciones | Mateo, 10-dic |
 | Última Señal no cuenta toda la historia personal del Ingeniero | Mateo, 10-dic |
 

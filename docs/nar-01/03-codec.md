@@ -2,6 +2,8 @@
 
 «Sintonía» es nombre provisional (DEC-02). Referencia explícita: el Codec de *Metal Gear Solid*. Se toma su función —una voz con cara y frecuencia, que se consulta aparte de la acción y da personalidad a cada interlocutor— y no su interfaz, personajes ni sonidos.
 
+**Aparato elegido por Mateo:** el [Medidor de campo](https://github.com/popperbin/seriusgamemanisha/pull/19). El Folio de guardia y el Receptor de manivela no se descartan: quedan como objetos del juego (OBJ-07 y OBJ-08). Propuesta de uso, sin aprobar: el Folio para abrir expedientes y el Receptor como la radio de los supervivientes.
+
 ## Qué se toma y qué se hace distinto
 
 | Del Codec | En Sintonía |

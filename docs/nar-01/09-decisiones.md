@@ -16,7 +16,7 @@ Se puede responder con «sí a todas las recomendaciones, menos…».
 | DEC-10 | [Fichas](04-facciones.md): símbolos, ropa, arquitectura y frases | Revisar y marcar lo que no suene a MATNICHAN | Después del MVP |
 | DEC-11 | ¿H04 (SIA y UTOPIA conversando) entra en esta historia? | No: reservarlo para la siguiente | Sin prisa |
 | DEC-12 | Origen de la criatura | Dejarlo abierto: experimento que se adaptó solo | Sin prisa |
-| DEC-13 | Dirección visual de [Sintonía](03-codec.md): dial horizontal y una sola ventana | Aprobar para hacer la muestra | Antes de la muestra |
+| DEC-13 | Dirección visual de [Sintonía](03-codec.md) | **Resuelta: el Medidor de campo.** El Folio de guardia y el Receptor de manivela se conservan como recursos del juego | Hecha |
 | DEC-14 | ¿Se muestra «año 12» en el juego? | No | Sin prisa |
 | DEC-15 | Frecuencias de cada emisor | Aceptar las provisionales | Antes de la muestra |
 | DEC-16 | ¿Cómo se llama el lugar donde estudió el Ingeniero? | **Resuelta: Instituto SIA de Competencias** | Hecha |
