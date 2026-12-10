@@ -83,3 +83,7 @@ Las fuentes de trabajo proceden de la biblioteca local ART-RES-01 de Codex Sol. 
 | ART-COR-03 | Arte del proyecto | Muros, recicladora, paneles y objetos de servicio en ambos interiores. `compuerta_03.png` reutiliza el dibujo original y añade tres estados. Las tres fachadas de `instalacion_*.png` son originales. |
 
 Las licencias CC0 permiten reutilización y redistribución. Se conservan copias de los avisos de los paquetes de producción. [Licencias](art_prod_01/licencias/).
+
+## ART-CHAR-01 · Conceptos del ingeniero
+
+Las tres láminas de `docs/referencias-visuales/art-char-01/` se generaron para el proyecto con ImageGen integrado. Son material de preproducción. La hoja de Lucca se consultó localmente junto con ilustraciones acreditadas a Akira Toriyama y documentación de Konami. Los archivos fuente de estas referencias permanecen fuera del repositorio. [Estudio, conceptos y procedencia](../docs/referencias-visuales/art-char-01/README.md).
