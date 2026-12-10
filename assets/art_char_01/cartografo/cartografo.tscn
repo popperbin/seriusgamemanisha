@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/art_char_01/cartografo/acciones.tres" id="acciones"]
+
+[node name="Cartografo" type="AnimatedSprite2D"]
+texture_filter = 1
+sprite_frames = ExtResource("acciones")
+animation = &"reposo_sur"
+autoplay = "reposo_sur"
+centered = false
+offset = Vector2(-12, -40)

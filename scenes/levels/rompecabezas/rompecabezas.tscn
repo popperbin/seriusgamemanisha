@@ -1,0 +1,415 @@
+[gd_scene format=3 uid="uid://cgl5upqckcjq8"]
+
+[ext_resource type="Script" uid="uid://bwq5huroxyx17" path="res://scripts/rompecabezas/rompecabezas.gd" id="1"]
+[ext_resource type="Shader" path="res://scenes/levels/rompecabezas/ambiente_laboratorio.gdshader" id="2"]
+[ext_resource type="FontFile" uid="uid://bdlre35mrhsm6" path="res://assets/parejas/tipografia/BarlowCondensed-SemiBold.ttf" id="3"]
+[ext_resource type="FontFile" uid="uid://dh0jm223k7jin" path="res://assets/parejas/tipografia/IBMPlexMono-Medium.ttf" id="4"]
+[ext_resource type="Texture2D" uid="uid://d25vj6o3greya" path="res://assets/rompecabezas/credencial.png" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/levels/rompecabezas/pieza.tscn" id="6"]
+[ext_resource type="Texture2D" path="res://assets/fondos/sala_laboratorio.png" id="7"]
+[ext_resource type="Shader" path="res://scenes/levels/almacen/acierto_diagonal.gdshader" id="8"]
+
+[sub_resource type="StyleBoxFlat" id="Foco"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.97, 0.84, 0.6, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="BotonActivo"]
+bg_color = Color(0.245, 0.249, 0.17, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.937, 0.761, 0.478, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="BotonNormal"]
+content_margin_left = 14.0
+content_margin_right = 14.0
+bg_color = Color(0.157, 0.185, 0.149, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5, 0.48, 0.35, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="Theme" id="TemaRompecabezas"]
+default_font_size = 17
+Button/colors/font_color = Color(0.948, 0.925, 0.812, 1)
+Button/colors/font_focus_color = Color(1, 0.92, 0.72, 1)
+Button/colors/font_hover_color = Color(1, 0.92, 0.72, 1)
+Button/colors/font_pressed_color = Color(1, 0.92, 0.72, 1)
+Button/font_sizes/font_size = 14
+Button/fonts/font = ExtResource("4")
+Button/styles/focus = SubResource("Foco")
+Button/styles/hover = SubResource("BotonActivo")
+Button/styles/normal = SubResource("BotonNormal")
+Button/styles/pressed = SubResource("BotonActivo")
+Label/colors/font_color = Color(0.946, 0.937, 0.879, 1)
+
+[sub_resource type="ShaderMaterial" id="MaterialFondo"]
+shader = ExtResource("2")
+
+[sub_resource type="ShaderMaterial" id="MaterialLuzCredencial"]
+resource_local_to_scene = true
+shader = ExtResource("8")
+
+[sub_resource type="Gradient" id="HaloParticula"]
+offsets = PackedFloat32Array(0, 0.32, 0.58, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.9, 1, 1, 1, 0.36, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="TexturaParticula"]
+gradient = SubResource("HaloParticula")
+width = 12
+height = 12
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="TonosParticulas"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.44, 0.76, 1)
+colors = PackedColorArray(0.72, 0.83, 0.79, 0.88, 0.46, 0.77, 0.67, 0.88, 0.48, 1, 0.17, 1, 0.48, 1, 0.17, 1)
+
+[sub_resource type="Gradient" id="VidaParticula"]
+offsets = PackedFloat32Array(0, 0.19, 0.76, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.87, 1, 1, 1, 0.61, 1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="PanelReferencia"]
+content_margin_left = 21.0
+content_margin_top = 15.0
+content_margin_right = 21.0
+content_margin_bottom = 17.0
+bg_color = Color(0.106, 0.151, 0.139, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.44, 0.38, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="PanelOscuro"]
+content_margin_left = 19.0
+content_margin_top = 16.0
+content_margin_right = 19.0
+content_margin_bottom = 18.0
+bg_color = Color(0.076, 0.111, 0.102, 0.91)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.29, 0.42, 0.37, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="Capa Rompecabezas" type="CanvasLayer" unique_id=660837470]
+layer = 3
+script = ExtResource("1")
+imagen_credencial = ExtResource("5")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1529867074]
+
+[node name="Interfaz" type="Control" parent="Node2D" unique_id=1438673793]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+theme = SubResource("TemaRompecabezas")
+
+[node name="Fondo" type="TextureRect" parent="Node2D/Interfaz" unique_id=1410663833]
+texture_filter = 1
+material = SubResource("MaterialFondo")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ParticulasLaboratorio" type="CPUParticles2D" parent="Node2D/Interfaz"]
+unique_name_in_owner = true
+z_index = 1
+texture_filter = 1
+position = Vector2(640, 360)
+amount = 106
+lifetime = 7.0
+preprocess = 7.0
+lifetime_randomness = 0.35
+texture = SubResource("TexturaParticula")
+emission_shape = 3
+emission_rect_extents = Vector2(720, 405)
+direction = Vector2(1, -0.18)
+spread = 38.0
+gravity = Vector2(0, 1.2)
+initial_velocity_min = 14.0
+initial_velocity_max = 30.0
+scale_amount_min = 0.32
+scale_amount_max = 0.66
+color_ramp = SubResource("VidaParticula")
+color_initial_ramp = SubResource("TonosParticulas")
+
+[node name="Acento" type="ColorRect" parent="Node2D/Interfaz" unique_id=117682215]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 3.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.55, 0.79, 0.67, 1)
+
+[node name="Centrar" type="CenterContainer" parent="Node2D/Interfaz" unique_id=1341483124]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Contenido" type="VBoxContainer" parent="Node2D/Interfaz/Centrar" unique_id=797867986]
+custom_minimum_size = Vector2(1150, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Barra" type="HBoxContainer" parent="Node2D/Interfaz/Centrar/Contenido" unique_id=1279897479]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Lugar" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/Barra" unique_id=637409312]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.73, 0.82, 0.64, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 14
+text = "MATNICHAN: ÚLTIMA SEÑAL  /  LABORATORIO"
+
+[node name="ReiniciarPuzzle" type="Button" parent="Node2D/Interfaz/Centrar/Contenido/Barra" unique_id=287382630]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(135, 38)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Reiniciar"
+
+[node name="SalirPuzzle" type="Button" parent="Node2D/Interfaz/Centrar/Contenido/Barra" unique_id=1353418259]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(86, 38)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Salir"
+
+[node name="Divisor" type="ColorRect" parent="Node2D/Interfaz/Centrar/Contenido" unique_id=889198465]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.32, 0.37, 0.31, 1)
+
+[node name="Cabecera" type="HBoxContainer" parent="Node2D/Interfaz/Centrar/Contenido" unique_id=2110735052]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Titulos" type="VBoxContainer" parent="Node2D/Interfaz/Centrar/Contenido/Cabecera" unique_id=1152405670]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Titulo" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/Cabecera/Titulos" unique_id=1482344759]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 60
+text = "Credencial del último búnker"
+
+[node name="Instruccion" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/Cabecera/Titulos" unique_id=1877479832]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.9, 0.84, 1)
+theme_override_colors/font_shadow_color = Color(0.04, 0.06, 0.05, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+text = "Desliza las piezas hacia la casilla vacía hasta reconstruir la tarjeta."
+
+[node name="PanelMovimientos" type="PanelContainer" parent="Node2D/Interfaz/Centrar/Contenido/Cabecera" unique_id=1959565349]
+custom_minimum_size = Vector2(166, 82)
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("PanelReferencia")
+
+[node name="Contador" type="VBoxContainer" parent="Node2D/Interfaz/Centrar/Contenido/Cabecera/PanelMovimientos" unique_id=15179742]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Rotulo" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/Cabecera/PanelMovimientos/Contador" unique_id=2003503464]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.73, 0.76, 0.69, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 12
+text = "MOVIMIENTOS"
+
+[node name="ContadorMovimientos" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/Cabecera/PanelMovimientos/Contador" unique_id=97833002]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.937, 0.761, 0.478, 1)
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 31
+text = "0"
+
+[node name="ZonaJuego" type="HBoxContainer" parent="Node2D/Interfaz/Centrar/Contenido" unique_id=50833043]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="PanelTablero" type="PanelContainer" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego" unique_id=2047434466]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("PanelOscuro")
+
+[node name="Tablero" type="VBoxContainer" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelTablero" unique_id=698772084]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="IndicacionPuzzle" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelTablero/Tablero" unique_id=1135870360]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.678, 0.706, 0.631, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 13
+text = "Elige una pieza junto a la casilla vacía."
+
+[node name="CentrarTablero" type="CenterContainer" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelTablero/Tablero" unique_id=1882873381]
+layout_mode = 2
+
+[node name="Superficie" type="Control" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelTablero/Tablero/CentrarTablero" unique_id=1751424018]
+custom_minimum_size = Vector2(750, 372)
+layout_mode = 2
+
+[node name="Piezas" type="GridContainer" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelTablero/Tablero/CentrarTablero/Superficie" unique_id=334724822]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 10
+columns = 3
+
+[node name="Pieza01" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelTablero/Tablero/CentrarTablero/Superficie/Piezas" unique_id=1830449447 instance=ExtResource("6")]
+layout_mode = 2
+
+[node name="Pieza02" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelTablero/Tablero/CentrarTablero/Superficie/Piezas" unique_id=491591486 instance=ExtResource("6")]
+layout_mode = 2
+
+[node name="Pieza03" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelTablero/Tablero/CentrarTablero/Superficie/Piezas" unique_id=109125807 instance=ExtResource("6")]
+layout_mode = 2
+
+[node name="Pieza04" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelTablero/Tablero/CentrarTablero/Superficie/Piezas" unique_id=352338624 instance=ExtResource("6")]
+layout_mode = 2
+
+[node name="Pieza05" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelTablero/Tablero/CentrarTablero/Superficie/Piezas" unique_id=1595318335 instance=ExtResource("6")]
+layout_mode = 2
+
+[node name="Pieza06" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelTablero/Tablero/CentrarTablero/Superficie/Piezas" unique_id=201242054 instance=ExtResource("6")]
+layout_mode = 2
+
+[node name="CredencialArmada" type="TextureRect" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelTablero/Tablero/CentrarTablero/Superficie" unique_id=1113050481]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LuzCredencial" type="TextureRect" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelTablero/Tablero/CentrarTablero/Superficie/CredencialArmada"]
+unique_name_in_owner = true
+visible = false
+material = SubResource("MaterialLuzCredencial")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PanelReferencia" type="PanelContainer" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego" unique_id=498084265]
+custom_minimum_size = Vector2(326, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("PanelReferencia")
+
+[node name="Referencia" type="VBoxContainer" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelReferencia" unique_id=1108009106]
+layout_mode = 2
+theme_override_constants/separation = 13
+
+[node name="Titulo" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelReferencia/Referencia" unique_id=1731502477]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 32
+text = "Tarjeta de referencia"
+
+[node name="ImagenReferencia" type="TextureRect" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelReferencia/Referencia" unique_id=1815212225]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 142)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Divisor" type="ColorRect" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelReferencia/Referencia" unique_id=1270513356]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.32, 0.37, 0.31, 1)
+
+[node name="EstadoAcceso" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelReferencia/Referencia" unique_id=2016837634]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.937, 0.761, 0.478, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 14
+text = "ACCESO PENDIENTE"
+
+[node name="MensajeAcceso" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelReferencia/Referencia" unique_id=1881771600]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(235, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.79, 0.82, 0.74, 1)
+text = "Reconstruye la tarjeta para usarla en el lector del último búnker."
+autowrap_mode = 3
+
+[node name="SonidoRompecabezas" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+volume_db = -5.0
+
+[connection signal="pressed" from="Node2D/Interfaz/Centrar/Contenido/Barra/ReiniciarPuzzle" to="." method="_iniciar_partida"]
+[connection signal="pressed" from="Node2D/Interfaz/Centrar/Contenido/Barra/SalirPuzzle" to="." method="_finalizar" binds= ["abandono"]]

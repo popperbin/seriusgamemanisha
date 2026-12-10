@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+(1.0, 0.0)(1333.984, 0.0)
+(-1.0, 0.0)(-1333.984, 0.0)
+(0.0, -1.0)(0.0, -745.9863)
+(0.0, 1.0)(0.0, 745.9863)
+OK ["almacen", "laboratorio", "contencion"] recorrido, retorno, camara y cuatro bordes

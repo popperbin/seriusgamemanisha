@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://la5prhr5pq0s"]
+
+[ext_resource type="Texture2D" uid="uid://d4yo453lbq5b" path="res://assets/mapa_exterior/pieza_1_arriba_izquierda.png" id="1_3c7bk"]
+[ext_resource type="Texture2D" uid="uid://3gwark5k2f82" path="res://assets/mapa_exterior/pieza_2_arriba_derecha.png" id="2_vfhy8"]
+[ext_resource type="Texture2D" uid="uid://45mdn6kqlfnn" path="res://assets/mapa_exterior/pieza_3_abajo_izquierda.png" id="3_ga031"]
+[ext_resource type="Texture2D" uid="uid://bewt6a4opdp44" path="res://assets/mapa_exterior/pieza_4_abajo_derecha.png" id="4_c84dv"]
+[ext_resource type="Script" uid="uid://c5p1bnpiq1h7m" path="res://scripts/character_body_2d.gd" id="4_xhisd"]
+
+[ext_resource type="Script" path="res://scripts/mapa.gd" id="mapa"]
+
+[ext_resource type="PackedScene" path="res://assets/art_char_01/cartografo/cartografo.tscn" id="cartografo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uj04i"]
+
+[sub_resource type="RectangleShape2D" id="Horizontal"]
+size = Vector2(2752, 32)
+
+[sub_resource type="RectangleShape2D" id="Vertical"]
+size = Vector2(32, 1512)
+
+[sub_resource type="CircleShape2D" id="RadioAcceso"]
+radius = 52.0
+
+[sub_resource type="World2D" id="Exterior2D"]
+
+[node name="MapaCompleto" type="Node2D" unique_id=995396890]
+script = ExtResource("mapa")
+metadata/_edit_group_ = true
+
+[node name="Pantalla" type="SubViewportContainer" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+stretch = true
+stretch_shrink = 2
+texture_filter = 1
+mouse_filter = 2
+
+[node name="Mundo" type="SubViewport" parent="Pantalla"]
+size = Vector2i(640, 360)
+disable_3d = true
+world_2d = SubResource("Exterior2D")
+canvas_item_default_texture_filter = 0
+
+[node name="Terreno" type="Node2D" parent="Pantalla/Mundo" unique_id=1784611560]
+z_index = -1
+
+[node name="Pieza1ArribaIzquierda" type="Sprite2D" parent="Pantalla/Mundo/Terreno" unique_id=1918843343]
+position = Vector2(-672, -378)
+texture = ExtResource("1_3c7bk")
+
+[node name="Pieza2ArribaDerecha" type="Sprite2D" parent="Pantalla/Mundo/Terreno" unique_id=574798859]
+position = Vector2(672, -378)
+texture = ExtResource("2_vfhy8")
+
+[node name="Pieza3AbajoIzquierda" type="Sprite2D" parent="Pantalla/Mundo/Terreno" unique_id=1440672354]
+position = Vector2(-672, 378)
+texture = ExtResource("3_ga031")
+
+[node name="Pieza4AbajoDerecha" type="Sprite2D" parent="Pantalla/Mundo/Terreno" unique_id=1751182857]
+position = Vector2(672, 378)
+texture = ExtResource("4_c84dv")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1289495857]
+script = ExtResource("4_xhisd")
+velocidad = 100.0
+
+[node name="Marcador" type="RemoteTransform2D" parent="CharacterBody2D"]
+remote_path = NodePath("../../Pantalla/Mundo/Avatar")
+update_rotation = false
+update_scale = false
+
+[node name="Avatar" type="Node2D" parent="Pantalla/Mundo"]
+
+[node name="Cartografo" parent="Pantalla/Mundo/Avatar" instance=ExtResource("cartografo")]
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1904440979]
+shape = SubResource("RectangleShape2D_uj04i")
+
+[node name="Camera2D" type="Camera2D" parent="Pantalla/Mundo/Avatar" unique_id=1684144013]
+zoom = Vector2(0.5, 0.5)
+limit_left = -1344
+limit_top = -756
+limit_right = 1344
+limit_bottom = 756
+position_smoothing_enabled = true
+
+[node name="Perimetro" type="StaticBody2D" parent="."]
+
+[node name="Accesos" type="Node2D" parent="."]
+
+[node name="almacen" type="Area2D" parent="Accesos"]
+position = Vector2(-1008, -468)
+collision_layer = 0
+
+[node name="Zona" type="CollisionShape2D" parent="Accesos/almacen"]
+shape = SubResource("RadioAcceso")
+
+[node name="almacen" type="Label" parent="Pantalla/Mundo"]
+offset_left = -1102.0
+offset_right = -914.0
+offset_top = -510.0
+horizontal_alignment = 1
+mouse_filter = 2
+theme_override_constants/outline_size = 5
+text = "Almacén"
+
+[node name="laboratorio" type="Area2D" parent="Accesos"]
+position = Vector2(1080, 84)
+collision_layer = 0
+
+[node name="Zona" type="CollisionShape2D" parent="Accesos/laboratorio"]
+shape = SubResource("RadioAcceso")
+
+[node name="laboratorio" type="Label" parent="Pantalla/Mundo"]
+offset_left = 986.0
+offset_right = 1174.0
+offset_top = 42.0
+horizontal_alignment = 1
+mouse_filter = 2
+theme_override_constants/outline_size = 5
+text = "Laboratorio"
+
+[node name="contencion" type="Area2D" parent="Accesos"]
+position = Vector2(-976, 484)
+collision_layer = 0
+
+[node name="Zona" type="CollisionShape2D" parent="Accesos/contencion"]
+shape = SubResource("RadioAcceso")
+
+[node name="contencion" type="Label" parent="Pantalla/Mundo"]
+offset_left = -1070.0
+offset_right = -882.0
+offset_top = 442.0
+horizontal_alignment = 1
+mouse_filter = 2
+theme_override_constants/outline_size = 5
+text = "Contención"
+
+[node name="Norte" type="CollisionShape2D" parent="Perimetro"]
+position = Vector2(0, -772)
+shape = SubResource("Horizontal")
+
+[node name="Sur" type="CollisionShape2D" parent="Perimetro"]
+position = Vector2(0, 772)
+shape = SubResource("Horizontal")
+
+[node name="Oeste" type="CollisionShape2D" parent="Perimetro"]
+position = Vector2(-1360, 0)
+shape = SubResource("Vertical")
+
+[node name="Este" type="CollisionShape2D" parent="Perimetro"]
+position = Vector2(1360, 0)
+shape = SubResource("Vertical")

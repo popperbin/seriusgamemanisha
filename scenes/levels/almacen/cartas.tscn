@@ -1,0 +1,714 @@
+[gd_scene format=3 uid="uid://d3mtt2aokuaiu"]
+
+[ext_resource type="Script" uid="uid://daiiuum3mvo4w" path="res://scripts/parejas/tablero.gd" id="1"]
+[ext_resource type="Shader" path="res://scenes/levels/almacen/ambiente_almacen.gdshader" id="2"]
+[ext_resource type="FontFile" uid="uid://bdlre35mrhsm6" path="res://assets/parejas/tipografia/BarlowCondensed-SemiBold.ttf" id="3"]
+[ext_resource type="FontFile" uid="uid://dh0jm223k7jin" path="res://assets/parejas/tipografia/IBMPlexMono-Medium.ttf" id="4"]
+[ext_resource type="Texture2D" uid="uid://bvanxd4fo1fi5" path="res://assets/parejas/caja.png" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/levels/almacen/carta.tscn" id="6"]
+[ext_resource type="Texture2D" uid="uid://d1k1tc0mqowr0" path="res://assets/parejas/botiquin.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://dxpa31g5t5noj" path="res://assets/parejas/agua.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://bkhugxelht81l" path="res://assets/parejas/barras.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://btt4b7mrp0fx2" path="res://assets/parejas/racion.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://ud8b1i6obuev" path="res://assets/parejas/inyeccion.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://btsl7c37vl18f" path="res://assets/parejas/radio.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/parejas/almacen_3_4.png" id="13"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Foco"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.976, 0.824, 0.57, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_BotonHover"]
+bg_color = Color(0.251, 0.238, 0.16, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.937, 0.761, 0.478, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Boton"]
+content_margin_left = 19.0
+content_margin_top = 7.0
+content_margin_right = 19.0
+content_margin_bottom = 8.0
+bg_color = Color(0.156, 0.177, 0.139, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.54, 0.47, 0.32, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Divisor"]
+content_margin_top = 1.0
+content_margin_bottom = 0.0
+bg_color = Color(0.32, 0.345, 0.269, 1)
+
+[sub_resource type="Theme" id="Theme_Parejas"]
+default_font_size = 17
+Button/colors/font_color = Color(0.948, 0.925, 0.812, 1)
+Button/colors/font_focus_color = Color(1, 0.92, 0.72, 1)
+Button/colors/font_hover_color = Color(1, 0.92, 0.72, 1)
+Button/colors/font_pressed_color = Color(1, 0.92, 0.72, 1)
+Button/styles/focus = SubResource("StyleBox_Foco")
+Button/styles/hover = SubResource("StyleBox_BotonHover")
+Button/styles/normal = SubResource("StyleBox_Boton")
+Button/styles/pressed = SubResource("StyleBox_BotonHover")
+HSeparator/styles/separator = SubResource("StyleBox_Divisor")
+Label/colors/font_color = Color(0.946, 0.937, 0.879, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_Fondo"]
+shader = ExtResource("2")
+
+[sub_resource type="Gradient" id="SiluetaCeniza"]
+offsets = PackedFloat32Array(0, 0.48, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.74, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="MotaCeniza"]
+gradient = SubResource("SiluetaCeniza")
+width = 6
+height = 4
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="TonosCeniza"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.44, 0.81, 1)
+colors = PackedColorArray(0.93, 0.87, 0.77, 1, 0.81, 0.83, 0.77, 0.94, 0.87, 0.86, 0.67, 0.97, 0.87, 0.86, 0.67, 0.97)
+
+[sub_resource type="Gradient" id="VidaCeniza"]
+offsets = PackedFloat32Array(0, 0.2, 0.73, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.94, 1, 1, 1, 0.74, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="BrilloMotaRadiactiva"]
+offsets = PackedFloat32Array(0, 0.23, 0.48, 0.76, 1)
+colors = PackedColorArray(0.63, 1, 0.16, 1, 0.32, 1, 0.045, 0.97, 0.21, 0.94, 0.025, 0.48, 0.16, 0.81, 0.015, 0.16, 0.13, 0.67, 0.01, 0)
+
+[sub_resource type="GradientTexture2D" id="MotaRadiactiva"]
+gradient = SubResource("BrilloMotaRadiactiva")
+width = 15
+height = 15
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Inventario"]
+content_margin_left = 22.0
+content_margin_top = 18.0
+content_margin_right = 22.0
+content_margin_bottom = 17.0
+bg_color = Color(0.112, 0.133, 0.106, 0.93)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.43, 0.37, 0.26, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Tablero"]
+content_margin_left = 19.0
+content_margin_top = 15.0
+content_margin_right = 19.0
+content_margin_bottom = 18.0
+bg_color = Color(0.073, 0.09, 0.075, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.35, 0.245, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.23)
+shadow_size = 14
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Dato"]
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 13.0
+bg_color = Color(0.14, 0.157, 0.12, 1)
+border_width_left = 3
+border_color = Color(0.86, 0.671, 0.36, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 4
+
+[node name="Capa Cartas" type="CanvasLayer" unique_id=95251090]
+layer = 2
+script = ExtResource("1")
+escena_carta = ExtResource("6")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=359464892]
+
+[node name="Interfaz" type="Control" parent="Node2D" unique_id=1797055851]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+theme = SubResource("Theme_Parejas")
+
+[node name="Fondo" type="TextureRect" parent="Node2D/Interfaz" unique_id=1034077377]
+texture_filter = 1
+material = SubResource("ShaderMaterial_Fondo")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("13")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CenizaAmbiental" type="CPUParticles2D" parent="Node2D/Interfaz"]
+unique_name_in_owner = true
+z_index = 1
+texture_filter = 1
+position = Vector2(640, 360)
+amount = 88
+lifetime = 6.5
+preprocess = 6.5
+lifetime_randomness = 0.35
+texture = SubResource("MotaCeniza")
+emission_shape = 3
+emission_rect_extents = Vector2(720, 405)
+direction = Vector2(1, 0.22)
+spread = 36.0
+gravity = Vector2(0, 2)
+initial_velocity_min = 19.0
+initial_velocity_max = 36.0
+angle_min = -180.0
+angle_max = 180.0
+angular_velocity_min = -24.0
+angular_velocity_max = 24.0
+scale_amount_min = 0.54
+scale_amount_max = 0.99
+color_ramp = SubResource("VidaCeniza")
+color_initial_ramp = SubResource("TonosCeniza")
+
+[node name="MotasRadiactivas" type="CPUParticles2D" parent="Node2D/Interfaz"]
+unique_name_in_owner = true
+z_index = 2
+texture_filter = 1
+position = Vector2(640, 360)
+amount = 24
+lifetime = 6.5
+preprocess = 6.5
+lifetime_randomness = 0.35
+texture = SubResource("MotaRadiactiva")
+emission_shape = 3
+emission_rect_extents = Vector2(720, 405)
+direction = Vector2(1, 0.22)
+spread = 32.0
+gravity = Vector2(0, 2)
+initial_velocity_min = 19.0
+initial_velocity_max = 36.0
+scale_amount_min = 0.50
+scale_amount_max = 0.75
+color_ramp = SubResource("VidaCeniza")
+
+[node name="Acento" type="ColorRect" parent="Node2D/Interfaz" unique_id=579060444]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 3.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.83, 0.649, 0.36, 1)
+
+[node name="Centrar" type="CenterContainer" parent="Node2D/Interfaz" unique_id=412029515]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Contenido" type="VBoxContainer" parent="Node2D/Interfaz/Centrar" unique_id=62467192]
+custom_minimum_size = Vector2(1150, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 15
+
+[node name="Barra" type="HBoxContainer" parent="Node2D/Interfaz/Centrar/Contenido" unique_id=61152297]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Caja" type="TextureRect" parent="Node2D/Interfaz/Centrar/Contenido/Barra" unique_id=736686556]
+modulate = Color(0.937, 0.761, 0.478, 1)
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Lugar" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/Barra" unique_id=1443582522]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.937, 0.761, 0.478, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 14
+text = "MATNICHAN: ÚLTIMA SEÑAL  /  ALMACÉN ABANDONADO"
+
+[node name="Reiniciar" type="Button" parent="Node2D/Interfaz/Centrar/Contenido/Barra" unique_id=1259532769]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(135, 38)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 14
+text = "Reiniciar"
+
+[node name="Salir" type="Button" parent="Node2D/Interfaz/Centrar/Contenido/Barra" unique_id=1510046465]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(88, 38)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 14
+text = "Salir"
+
+[node name="Divisor" type="HSeparator" parent="Node2D/Interfaz/Centrar/Contenido" unique_id=291839275]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Cabecera" type="HBoxContainer" parent="Node2D/Interfaz/Centrar/Contenido" unique_id=776318874]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 15
+
+[node name="Presentacion" type="VBoxContainer" parent="Node2D/Interfaz/Centrar/Contenido/Cabecera" unique_id=314275282]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Titulo" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/Cabecera/Presentacion" unique_id=1005044564]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 64
+text = "Parejas de suministros"
+
+[node name="Instruccion" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/Cabecera/Presentacion" unique_id=166273264]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.87, 0.79, 1)
+theme_override_colors/font_shadow_color = Color(0.04, 0.05, 0.04, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+text = "Voltea dos cartas por turno y reúne los seis suministros del almacén."
+
+[node name="Contadores" type="HBoxContainer" parent="Node2D/Interfaz/Centrar/Contenido/Cabecera" unique_id=881947479]
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Parejas" type="PanelContainer" parent="Node2D/Interfaz/Centrar/Contenido/Cabecera/Contadores" unique_id=1391584841]
+custom_minimum_size = Vector2(152, 82)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_Inventario")
+
+[node name="Contenido" type="VBoxContainer" parent="Node2D/Interfaz/Centrar/Contenido/Cabecera/Contadores/Parejas" unique_id=481738109]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Rotulo" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/Cabecera/Contadores/Parejas/Contenido" unique_id=428053783]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.725, 0.755, 0.678, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 12
+text = "PAREJAS"
+
+[node name="ContadorParejas" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/Cabecera/Contadores/Parejas/Contenido" unique_id=899128056]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.937, 0.761, 0.478, 1)
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 31
+text = "0 / 6"
+
+[node name="Intentos" type="PanelContainer" parent="Node2D/Interfaz/Centrar/Contenido/Cabecera/Contadores" unique_id=1419491621]
+custom_minimum_size = Vector2(152, 82)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_Inventario")
+
+[node name="Contenido" type="VBoxContainer" parent="Node2D/Interfaz/Centrar/Contenido/Cabecera/Contadores/Intentos" unique_id=67286266]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Rotulo" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/Cabecera/Contadores/Intentos/Contenido" unique_id=624854806]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.725, 0.755, 0.678, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 12
+text = "INTENTOS"
+
+[node name="ContadorIntentos" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/Cabecera/Contadores/Intentos/Contenido" unique_id=1730139805]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 31
+text = "0"
+
+[node name="ZonaJuego" type="HBoxContainer" parent="Node2D/Interfaz/Centrar/Contenido" unique_id=1785087771]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="PanelTablero" type="PanelContainer" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego" unique_id=568023764]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_Tablero")
+
+[node name="Contenido" type="VBoxContainer" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelTablero" unique_id=1340003310]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Indicacion" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelTablero/Contenido" unique_id=1556361899]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 13
+text = "Elige una carta para empezar."
+
+[node name="EspacioCartas" type="Control" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelTablero/Contenido" unique_id=538872633]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(778, 313)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PanelInventario" type="PanelContainer" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego" unique_id=680892052]
+custom_minimum_size = Vector2(316, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_Inventario")
+
+[node name="Contenido" type="VBoxContainer" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario" unique_id=1223552199]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 9
+
+[node name="Titulo" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido" unique_id=937407671]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 34
+text = "Inventario"
+
+[node name="EstadoInventario" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido" unique_id=615110160]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.725, 0.755, 0.678, 1)
+text = "Objetos del refugio"
+
+[node name="Divisor" type="HSeparator" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido" unique_id=1947460336]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Inventario" type="VBoxContainer" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido" unique_id=295265210]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Botiquin" type="HBoxContainer" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido/Inventario" unique_id=608257948]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icono" type="TextureRect" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido/Inventario/Botiquin" unique_id=77256464]
+self_modulate = Color(0.651, 0.678, 0.592, 1)
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nombre" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido/Inventario/Botiquin" unique_id=1778179977]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 24
+text = "Botiquín"
+
+[node name="Marca" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido/Inventario/Botiquin" unique_id=1403816814]
+custom_minimum_size = Vector2(23, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.678, 0.706, 0.631, 1)
+text = "○"
+horizontal_alignment = 1
+
+[node name="Agua" type="HBoxContainer" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido/Inventario" unique_id=1421239172]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icono" type="TextureRect" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido/Inventario/Agua" unique_id=300570577]
+self_modulate = Color(0.651, 0.678, 0.592, 1)
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nombre" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido/Inventario/Agua" unique_id=1413556393]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 24
+text = "Botella de agua"
+
+[node name="Marca" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido/Inventario/Agua" unique_id=1360412060]
+custom_minimum_size = Vector2(23, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.678, 0.706, 0.631, 1)
+text = "○"
+horizontal_alignment = 1
+
+[node name="Barras" type="HBoxContainer" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido/Inventario" unique_id=237952708]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icono" type="TextureRect" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido/Inventario/Barras" unique_id=1740257321]
+self_modulate = Color(0.651, 0.678, 0.592, 1)
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("9")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nombre" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido/Inventario/Barras" unique_id=820522133]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 24
+text = "Barras de energía"
+
+[node name="Marca" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido/Inventario/Barras" unique_id=1329227436]
+custom_minimum_size = Vector2(23, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.678, 0.706, 0.631, 1)
+text = "○"
+horizontal_alignment = 1
+
+[node name="Racion" type="HBoxContainer" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido/Inventario" unique_id=1339021136]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icono" type="TextureRect" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido/Inventario/Racion" unique_id=1228969005]
+self_modulate = Color(0.651, 0.678, 0.592, 1)
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("10")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nombre" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido/Inventario/Racion" unique_id=806841014]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 24
+text = "Kit de alimento militar"
+
+[node name="Marca" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido/Inventario/Racion" unique_id=638428075]
+custom_minimum_size = Vector2(23, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.678, 0.706, 0.631, 1)
+text = "○"
+horizontal_alignment = 1
+
+[node name="Inyeccion" type="HBoxContainer" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido/Inventario" unique_id=201281195]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icono" type="TextureRect" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido/Inventario/Inyeccion" unique_id=436051045]
+self_modulate = Color(0.651, 0.678, 0.592, 1)
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("11")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nombre" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido/Inventario/Inyeccion" unique_id=2115043376]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 24
+text = "Inyección"
+
+[node name="Marca" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido/Inventario/Inyeccion" unique_id=2137513271]
+custom_minimum_size = Vector2(23, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.678, 0.706, 0.631, 1)
+text = "○"
+horizontal_alignment = 1
+
+[node name="Radio" type="HBoxContainer" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido/Inventario" unique_id=40449834]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icono" type="TextureRect" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido/Inventario/Radio" unique_id=1467718464]
+self_modulate = Color(0.651, 0.678, 0.592, 1)
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("12")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nombre" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido/Inventario/Radio" unique_id=1295640773]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 24
+text = "Radio de emergencia"
+
+[node name="Marca" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/ZonaJuego/PanelInventario/Contenido/Inventario/Radio" unique_id=2120852153]
+custom_minimum_size = Vector2(23, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.678, 0.706, 0.631, 1)
+text = "○"
+horizontal_alignment = 1
+
+[node name="PanelDato" type="PanelContainer" parent="Node2D/Interfaz/Centrar/Contenido" unique_id=1043097788]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_Dato")
+
+[node name="Contenido" type="VBoxContainer" parent="Node2D/Interfaz/Centrar/Contenido/PanelDato" unique_id=1797003645]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="EncabezadoDato" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/PanelDato/Contenido" unique_id=915860610]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.937, 0.761, 0.478, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 13
+text = "CUADERNO DEL REFUGIO"
+
+[node name="Dato" type="Label" parent="Node2D/Interfaz/Centrar/Contenido/PanelDato/Contenido" unique_id=899959954]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.833, 0.85, 0.769, 1)
+text = "En una emergencia radiológica, entra en un edificio, permanece adentro y sigue los avisos oficiales."
+autowrap_mode = 3
+
+[node name="Tablero" type="Node2D" parent="Node2D" unique_id=999851761]
+unique_name_in_owner = true
+position = Vector2(84, 269)
+metadata/_edit_group_ = true
+
+[node name="Cartas" type="Node2D" parent="Node2D/Tablero" unique_id=1405795801]
+unique_name_in_owner = true
+
+[node name="Posiciones" type="Node2D" parent="Node2D/Tablero" unique_id=1855606354]
+unique_name_in_owner = true
+
+[node name="Posicion01" type="Marker2D" parent="Node2D/Tablero/Posiciones" unique_id=901517473]
+position = Vector2(92, 48.5)
+
+[node name="Posicion02" type="Marker2D" parent="Node2D/Tablero/Posiciones" unique_id=688857933]
+position = Vector2(290, 48.5)
+
+[node name="Posicion03" type="Marker2D" parent="Node2D/Tablero/Posiciones" unique_id=1469590026]
+position = Vector2(488, 48.5)
+
+[node name="Posicion04" type="Marker2D" parent="Node2D/Tablero/Posiciones" unique_id=483565298]
+position = Vector2(686, 48.5)
+
+[node name="Posicion05" type="Marker2D" parent="Node2D/Tablero/Posiciones" unique_id=1689403811]
+position = Vector2(92, 156.5)
+
+[node name="Posicion06" type="Marker2D" parent="Node2D/Tablero/Posiciones" unique_id=2117598761]
+position = Vector2(290, 156.5)
+
+[node name="Posicion07" type="Marker2D" parent="Node2D/Tablero/Posiciones" unique_id=1875789420]
+position = Vector2(488, 156.5)
+
+[node name="Posicion08" type="Marker2D" parent="Node2D/Tablero/Posiciones" unique_id=1756341054]
+position = Vector2(686, 156.5)
+
+[node name="Posicion09" type="Marker2D" parent="Node2D/Tablero/Posiciones" unique_id=915519131]
+position = Vector2(92, 264.5)
+
+[node name="Posicion10" type="Marker2D" parent="Node2D/Tablero/Posiciones" unique_id=854162633]
+position = Vector2(290, 264.5)
+
+[node name="Posicion11" type="Marker2D" parent="Node2D/Tablero/Posiciones" unique_id=277741720]
+position = Vector2(488, 264.5)
+
+[node name="Posicion12" type="Marker2D" parent="Node2D/Tablero/Posiciones" unique_id=1801965220]
+position = Vector2(686, 264.5)
+
+[node name="Espera" type="Timer" parent="." unique_id=135952835]
+unique_name_in_owner = true
+one_shot = true
+
+[node name="SonidoCartas" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+volume_db = -4.0
+
+[connection signal="pressed" from="Node2D/Interfaz/Centrar/Contenido/Barra/Reiniciar" to="." method="_iniciar_partida"]
+[connection signal="pressed" from="Node2D/Interfaz/Centrar/Contenido/Barra/Salir" to="." method="_finalizar" binds= ["abandono"]]
+[connection signal="timeout" from="Espera" to="." method="_cerrar_distintas"]

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://ccfbqkl1p2nvg"]
+
+[ext_resource type="Script" uid="uid://brwxx2r4v285w" path="res://scripts/minijuegos.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/levels/almacen/cartas.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://cgl5upqckcjq8" path="res://scenes/levels/rompecabezas/rompecabezas.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://bh3n1mexn1cn8" path="res://scenes/levels/contencion/dados.tscn" id="4"]
+[ext_resource type="Script" path="res://scripts/mochila.gd" id="5"]
+
+[node name="Jugabilidad" type="Node2D" unique_id=928441828]
+
+[node name="Minijuegos" type="Node2D" parent="." unique_id=2012648604]
+script = ExtResource("1")
+
+[node name="Capa Cartas" parent="Minijuegos" unique_id=95251090 instance=ExtResource("2")]
+visible = false
+
+[node name="Capa Rompecabezas" parent="Minijuegos" unique_id=693303502 instance=ExtResource("3")]
+visible = false
+
+[node name="Capa Dados" parent="Minijuegos" unique_id=1077897664 instance=ExtResource("4")]
+
+[node name="Player" type="Node2D" parent="." unique_id=1320940031]
+
+[node name="Enemy" type="Node2D" parent="." unique_id=591906563]
+
+[node name="Mochila" type="Node" parent="."]
+script = ExtResource("5")
+
+[connection signal="suministro_recuperado" from="Minijuegos/Capa Cartas" to="Mochila" method="guardar_objeto"]
