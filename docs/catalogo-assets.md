@@ -6,7 +6,7 @@ Estados: PENDIENTE → CONCEPTO → APROBADO (Mateo) → EXPORTADO → INTEGRADO
 
 | ID | Prioridad | Activo / salida sugerida | Ruta destino | Responsable creativo / integración | Estado |
 |---|---|---|---|---|---|
-| ART-001 | P0 | Búnker de abastecimiento, fondo PNG; capas opcionales | assets/environments/almacen_bg_v01.png | Mateo / Nicolain | Brief listo, pendiente |
+| ART-001 | P0 | Búnker de abastecimiento, fondo PNG; capas opcionales | assets/environments/almacen_bg_v01.png | Mateo / Nicolain | Bloqueo técnico v01 en [art-001](referencias-visuales/art-001/README.md); pendiente de aprobación de Mateo |
 | ART-002 | P0 | Mapa exterior, fondo PNG con tres instalaciones identificables | assets/environments/mapa_bg_v01.png | Mateo / Chanty | Pendiente |
 | ART-003 | P0 | Laboratorio, fondo PNG | assets/environments/laboratorio_bg_v01.png | Mateo / Nicolain | Pendiente |
 | ART-004 | P0 | Contención, fondo PNG | assets/environments/contencion_bg_v01.png | Mateo / Nicolain | Pendiente |
