@@ -1,6 +1,6 @@
 # Informe de inconsistencias
 
-Contradicciones, documentos viejos y duplicados encontrados el 10-dic. **No se corrigió ninguno**: cada uno tiene propuesta y responsable.
+Contradicciones, documentos viejos y duplicados encontrados el 10-dic. La [especificación artística v1.0](04-arte.md) resuelve INC-03 e INC-04. DEC-20 resuelve INC-05. La producción de las pistas de INC-02 y el fondo 3/4 de INC-11 se puede revisar en [ART-ENM-02](https://github.com/popperbin/seriusgamemanisha/pull/28). Las tablas conservan los hallazgos de la auditoría inicial.
 
 ## Afectan la entrega o una decisión
 
