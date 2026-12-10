@@ -22,7 +22,7 @@ Se puede responder con «sí a todas las recomendaciones, menos…».
 | DEC-16 | ¿Cómo se llama el lugar donde estudió el Ingeniero? | **Resuelta: Instituto SIA de Competencias** | Hecha |
 | DEC-17 | ¿Los supervivientes tienen rostro? | Sí, uno por facción; Refugio 07 sigue sin rostro | Antes de los retratos |
 | DEC-18 | ¿Cuándo entra el arco al juego? | En la primera actualización después de la entrega | Después del 11-dic |
-| DEC-19 | [Jefe de Contención](../nar-02/03-contencion.md): ¿espécimen, confinado o guardián? | **El confinado**, sin confirmar nunca qué era | Antes de redibujar la criatura |
+| DEC-19 | [Jefe de Contención](../nar-02/03-contencion.md): ¿espécimen, confinado o guardián? | **Resuelta: el confinado**, sin confirmar nunca qué era | Hecha |
 | DEC-20 | ¿Valen las cuatro familias y las criaturas del [bestiario](../nar-02/02-bestiario.md)? | Aprobar las familias; revisar nombres uno a uno | Antes de producir enemigos |
 | DEC-21 | ¿Habrá encuentros que se resuelvan sin combate? | Sí, a partir del segundo capítulo; el combate actual no cambia | Al planear el segundo capítulo |
 | DEC-22 | ¿Valen los cuatro [personajes](../nar-02/04-personajes.md) y sus nombres? | Sí como base | Antes de los retratos |

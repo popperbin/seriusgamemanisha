@@ -6,8 +6,8 @@ Nada se produce en cantidad antes de que Mateo apruebe la muestra.
 
 ### Muestra, en este orden
 
-1. **ENM-09 · Las tres lecturas de la criatura.** Una silueta por lectura, con su pose y un detalle: [expediente](03-contencion.md). Que se distingan en gris y a tamaño de juego.
-2. **Las pistas que sirven para las tres** (I05, I07, I09, I11, I13, I15): cartel de horario, guantes, par de lámparas, ficha de incidente.
+1. **ENM-09 · El confinado.** Según el [expediente](03-contencion.md#b-el-confinado): encorvado junto a la terminal de salida, con restos que pudieron ser tela o piel. Primero da miedo; después, otra cosa. Que se lea en gris y a tamaño de juego.
+2. **Sus pistas:** bandeja de comida contra la compuerta, rayas contando días, cartel de horario, guantes, par de lámparas y ficha de incidente (I05, I07, I09, I11, I13, I15).
 3. **Una figura por familia:** el Ordenanza, un perro de la jauría, una mancha de musgo filtro y un hombre del peaje.
 
 ### Después de aprobada

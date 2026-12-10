@@ -1,6 +1,6 @@
 # Expediente de Contención
 
-El jefe de Última Señal. Aquí se estudian tres lecturas; **ninguna es canon** y el origen sigue abierto (DEC-12, DEC-19).
+El jefe de Última Señal es **el confinado** (decidido por Mateo, DEC-19). Nada confirma qué era antes y su origen sigue abierto (DEC-12). Las otras dos lecturas quedan como referencia.
 
 ## Lo que ya está escrito (no cambia)
 
@@ -44,9 +44,9 @@ Un lugar para criar vida que ayudara a las personas a sobrevivir donde ya no se 
 - **Se prepara con:** huellas que van y vienen siempre por el mismo arco; calor que sale de una puerta; objetos pequeños ordenados con cuidado en un rincón.
 - **Para Astra:** cuerpo ancho que ocupa el paso, dando la espalda a una puerta. Postura defensiva, no de ataque.
 
-## Cómo preparar su llegada sin decidir todavía
+## Cómo preparar su llegada
 
-Estas pistas sirven para las tres lecturas, así que se pueden producir ya y elegir la interpretación después.
+A las tres pistas propias del confinado (la bandeja, las rayas y las solicitudes en espera) se suman estas:
 
 | Momento | Pista | Texto |
 |---|---|---|
@@ -65,8 +65,8 @@ Los textos están en el [catálogo ambiental](05-ambiental.md). Aparecen en la e
 - No dice quién ordenó nada, no menciona la guerra y no enfrenta a SIA con UTOPIA.
 - La recompensa sigue siendo la llave. D03 sigue siendo el documento principal.
 
-## Recomendación
+## Por qué el confinado
 
-**B, el confinado.** Es la que mejor rima con lo que ya está en el juego: R03 exige permiso para salir y D01 habla de ocupantes sin validar. La pista debe quedarse en rima: el jugador puede sospecharlo y no puede probarlo.
+Rima con lo que ya está en el juego: R03 exige permiso para salir y D01 habla de ocupantes sin validar. Debe quedarse en rima: el jugador puede sospecharlo y no puede probarlo.
 
-El riesgo de B es que el combate se sienta injusto. Si eso preocupa, C da un clímax más claro.
+Riesgo a vigilar: que ganar el combate se sienta injusto. La meta es dejar duda, no culpar al jugador.
