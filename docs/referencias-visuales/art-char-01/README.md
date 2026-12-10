@@ -38,3 +38,5 @@ La galería de ilustraciones de Chrono Trigger se consultó para la expresión y
 Crear primero reposo y marcha en cuatro direcciones, con pivote en el suelo, cabeza y mochila estables entre vistas, y un perfil por lado si el equipo asimétrico cambia el contorno. Probar la navegación y lectura dentro del almacén y después producir terminal, radio, herramienta, daño y reacción de sorpresa. Carrera, victoria y derrota completan el juego si el calendario académico lo permite. El atlas de cuadros y el recurso `SpriteFrames` se producirán a partir del diseño aprobado.
 
 Las láminas son diseños conceptuales generados con la herramienta integrada ImageGen para revisión. [Prompts de las tres propuestas](prompts.txt). La hoja de Lucca es una referencia privada de Square Enix y se conserva fuera del repositorio. El comparador conserva solo coordenadas de estudio y acepta el archivo local durante la sesión.
+
+[Ver las tres propuestas en una composición](comparativa.png).
