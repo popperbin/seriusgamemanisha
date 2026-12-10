@@ -1,25 +1,25 @@
 # MATNICHAN: Última Señal — Documento de diseño
 
 > Revisión creativa del 9 de diciembre de 2026. Entrega académica: viernes 11 de diciembre de 2026.
-> **Decidido por Mateo:** nombre, prioridad de identidad narrativa, mundo 2D con perspectiva isométrica, y organización del equipo.
+> **Decidido por Mateo:** nombre, prioridad de identidad narrativa, mundo 2D en vista 3/4, y organización del equipo.
 > Las propuestas de lore, balance, reglas y reparto técnico de este documento deben validarse con el equipo. No constituyen funcionalidades ya implementadas.
 
 ## 1. Identidad y visión
 
-**MATNICHAN: Última Señal** es una aventura narrativa de misterio postapocalíptico, exploración isométrica y estrategia de supervivencia, en la que los juegos de mesa se integran como desafíos de la historia.
+**MATNICHAN: Última Señal** es una aventura narrativa de misterio postapocalíptico, exploración y estrategia de supervivencia, en la que los juegos de mesa se integran como desafíos de la historia.
 
 **Promesa narrativa:** El mundo dejó de hablar. Algo sigue transmitiendo.
 
 | Elemento | Dirección |
 |---|---|
 | Género | Aventura narrativa, exploración y supervivencia estratégica |
-| Perspectiva | 2D con perspectiva isométrica (sprites dibujados en isométrico); no plataformas ni corte lateral |
-| Ambientación | Retrofuturismo industrial postapocalíptico |
+| Perspectiva | 2D en vista 3/4 de JRPG clásico, pixel art; no isométrica, ni plataformas, ni corte lateral |
+| Ambientación | Steampunk industrial, brutalismo, diseño industrial y decadencia postapocalíptica |
 | Tono | Misterioso, melancólico, irónico; tensión y esperanza |
 | Temas | Aislamiento, memoria de la civilización y reconstrucción |
 | Símbolo narrativo | La radio y la última transmisión |
 
-Fallout es una referencia de atmósfera, tecnología retrofuturista, humor negro y narrativa ambiental, no una licencia para copiar sus personajes, facciones, nombres, logos, música ni arte. MATNICHAN debe tener una identidad original. Se propone usar MATNICHAN como nombre del universo y Última Señal como título de esta primera historia.
+Fallout es una referencia de atmósfera, humor negro y narrativa ambiental, no una licencia para copiar sus personajes, facciones, nombres, logos, música ni arte. MATNICHAN debe tener una identidad original. Se propone usar MATNICHAN como nombre del universo y Última Señal como título de esta primera historia.
 
 ### Pilares (en orden de prioridad)
 1. **Narrativa y misterio:** descubrir qué pasó y quién transmite. El jugador avanza porque quiere conocer la verdad.
@@ -63,13 +63,13 @@ La exposición es completamente omitible: propaganda ambiental, documentos opcio
 
 ## 3. Dirección artística
 
-**Retrofuturismo industrial postapocalíptico.** Un futuro imaginado mediante equipos analógicos, grandes computadoras, pantallas CRT, maquinaria, tuberías, infraestructura de emergencia y edificios deteriorados. Siluetas legibles, volúmenes sencillos y materiales reutilizables; no se exige realismo ni arte pixelado.
+**Steampunk industrial, brutalismo, diseño industrial y decadencia postapocalíptica.** Máquinas tangibles, tuberías, instrumentos de presión, pantallas CRT, metales envejecidos, hormigón monumental y edificios recuperados por la vegetación. El steampunk define la cultura material; no sustituye la computación avanzada de SIA y UTOPIA. Pixel art con siluetas legibles y módulos reutilizables. Pilares, paletas y estándar visual en el [manual de dirección artística](direccion-artistica.md).
 
 ### Perspectiva y composición
-- Mundo y escenarios **2D isométricos**: sprites y fondos dibujados en perspectiva isométrica (proporción 2:1), `Camera2D` fija. Usa lo visto en clase (`Area2D`, `Sprite2D`, `Camera2D`); el 3D real queda para después de la entrega.
-- Mostrar habitaciones mediante techos ocultos y paredes recortadas o bajas cuando sea necesario, como una maqueta isométrica; no reproducir la antigua vista lateral en corte transversal.
+- Mundo y escenarios **2D en vista 3/4**: suelo visto desde arriba y muro del fondo de frente, en pixel art, `Camera2D` fija. Usa lo visto en clase (`Area2D`, `Sprite2D`, `Camera2D`); el 3D real queda para después de la entrega.
+- Mostrar habitaciones mediante techos ocultos y paredes recortadas o bajas cuando sea necesario, como en los JRPG clásicos; no reproducir la antigua vista lateral en corte transversal.
 - Suelo, paredes, puertas, mobiliario y señales modulares. Diferenciar instalaciones mediante iluminación, objetos y colores, reutilizando geometría.
-- El jugador puede seleccionar una instalación en un mapa isométrico y entrar en una habitación isométrica. Para la primera entrega no es obligatorio programar desplazamiento libre, cámara rotatoria ni mundo abierto.
+- El jugador puede seleccionar una instalación en el mapa y entrar en su habitación. Para la primera entrega no es obligatorio programar desplazamiento libre, cámara rotatoria ni mundo abierto.
 - HUD y juegos de mesa en una `CanvasLayer` encima del escenario.
 
 ### Paleta de referencia (ajustable)
@@ -112,7 +112,7 @@ Al finalizar, ofrecer un resumen de las decisiones, errores e intentos y recurso
 
 ## 5. Bucle jugable y sistema de supervivencia
 
-Recibir objetivo → elegir instalación en mapa isométrico → entrar y resolver desafío → obtener recursos y pista narrativa opcional → volver al mapa → desbloquear siguiente instalación → restablecer una estación de comunicación de SIA. El ingeniero desea restaurar toda SIA, pero el MVP no lo consigue ni lo exige.
+Recibir objetivo → elegir instalación en el mapa → entrar y resolver desafío → obtener recursos y pista narrativa opcional → volver al mapa → desbloquear siguiente instalación → restablecer una estación de comunicación de SIA. El ingeniero desea restaurar toda SIA, pero el MVP no lo consigue ni lo exige.
 
 **Propuesta para la entrega:** consumo discreto al viajar o reintentar, no desgaste continuo durante lectura o deliberación. Mostrar el coste antes de confirmar. Mantener el estado de recursos y progreso al cambiar de escena.
 
@@ -147,8 +147,8 @@ Los tres desafíos deberán informar al juego principal de victoria, fallo o aba
 
 1. Menú: nombre del juego, Jugar, Cómo jugar y Salir.
 2. Introducción: transmisión de radio, texto y objetivo.
-3. Mapa isométrico 2D: tres instalaciones seleccionables y progreso de la ruta; desbloqueo secuencial para el MVP.
-4. Búnker isométrico 2D: escenario modular con punto interactivo, desafío de mesa y HUD.
+3. Mapa 2D: tres instalaciones seleccionables y progreso de la ruta; desbloqueo secuencial para el MVP.
+4. Búnker 2D en vista 3/4: escenario modular con punto interactivo, desafío de mesa y HUD.
 5. Resultado de desafío: consecuencias, recurso recibido, pista y volver/reintentar.
 6. Final: victoria al restablecer una estación de comunicación de SIA o derrota por agotamiento conforme a la regla elegida; resumen de aprendizaje.
 
@@ -156,7 +156,7 @@ Los tres desafíos deberán informar al juego principal de victoria, fallo o aba
 
 ### Criterios de aceptación
 - Arranca desde el menú y permite iniciar/reiniciar una partida.
-- El mundo y las habitaciones se presentan en 2D isométrico, sin depender de la antigua vista lateral.
+- El mundo y las habitaciones se presentan en 2D en vista 3/4, sin depender de la antigua vista lateral.
 - Se pueden completar los tres desafíos; los recursos y desbloqueos persisten durante la partida.
 - Cada capítulo ofrece una pista significativa opcional; los objetivos funcionales y el desenlace son accesibles incluso si se omite todo el lore.
 - Se verifican al menos una ruta de victoria y una de derrota, además de reintento y retorno al mapa; no se duplican premios.
@@ -170,20 +170,20 @@ Los tres desafíos deberán informar al juego principal de victoria, fallo o aba
 | Persona | Responsabilidad | Entregables / ámbitos |
 |---|---|---|
 | Mateo | Lore, historia, dirección de identidad y apoyo artístico | Biblia narrativa, diálogos, pistas, revisión de coherencia, referencias visuales y propuestas de activos; docs/, contenido narrativo acordado y aportes artísticos coordinados |
-| Chanty | Construcción del juego (responsable junto a Nicolain) | **Reparto sugerido:** mapa isométrico 2D, cámara, escenas centrales, UI e integración |
+| Chanty | Construcción del juego (responsable junto a Nicolain) | **Reparto sugerido:** mapa 2D, cámara, escenas centrales, UI e integración |
 | Nicolain | Construcción del juego (responsable junto a Chanty) | **Reparto sugerido:** minijuegos, niveles, balance, retroalimentación educativa y pruebas |
 
 El reparto de programación específico es una propuesta, no un encargo ya aceptado. Los dos constructores deben acordar dueños de escenas/scripts y coordinar interfaces. No editar simultáneamente el mismo .tscn. Mateo revisa la fidelidad a la identidad y el lore; Nicolain y Chanty revisan la viabilidad e integran.
 
 | Fecha | Mateo | Nicolain y Chanty |
 |---|---|---|
-| Mié 9 dic | Validar identidad, guion mínimo y referencias artísticas | Acordar reparto, verificar versión de Godot, prototipo de mapa isométrico 2D y contrato de minijuegos |
+| Mié 9 dic | Validar identidad, guion mínimo y referencias artísticas | Acordar reparto, verificar versión de Godot, prototipo de mapa 2D y contrato de minijuegos |
 | Jue 10 dic | Entregar pistas y textos; apoyar arte prioritario | Integrar mapa, estado y cartas; construir rompecabezas, combate y escenas modulares |
 | Vie 11 dic | Revisar coherencia, presentación y narrativa | Completar integración en develop, probar recorrido entero y exportar/entregar versión estable |
 
 ## 9. Decisiones pendientes y futuro
 
-**Confirmado como dirección creativa:** SIA y UTOPIA como superinteligencias rivales, guerra nuclear y El Silencio, crítica a la dependencia y concentración de poder; protagonista ingeniero de sistemas, narrativa sutil y omitible; título MATNICHAN: Última Señal; perspectiva isométrica 2D; identidad narrativa prioritaria; Mateo responsable de lore/historia y apoyo artístico; Nicolain y Chanty construyen el juego.
+**Confirmado como dirección creativa:** SIA y UTOPIA como superinteligencias rivales, guerra nuclear y El Silencio, crítica a la dependencia y concentración de poder; protagonista ingeniero de sistemas, narrativa sutil y omitible; título MATNICHAN: Última Señal; perspectiva 2D en vista 3/4; identidad narrativa prioritaria; Mateo responsable de lore/historia y apoyo artístico; Nicolain y Chanty construyen el juego.
 
 **Por validar:** expansión de siglas de SIA, nombres de los bloques, detalles de la Última Negociación, cronología absoluta, personaje y final exacto; objetivo educativo específico; reglas, balance y condición de derrota; método de interacción en el mapa; reparto técnico, estilo final y activos. No bloquear el prototipo por decisiones de lore que puedan sustituirse después.
 
