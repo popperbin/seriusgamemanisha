@@ -1,0 +1,85 @@
+{
+  "resolucion": [
+    1920,
+    1080
+  ],
+  "camara": {
+    "tipo": "ORTHO",
+    "ortho_scale": 21.2132,
+    "elevacion_grados": 30.0,
+    "azimut_grados": 45.0,
+    "shift_y": 0.066667
+  },
+  "baldosa_px": [
+    128.0,
+    64.0
+  ],
+  "origen_px": [
+    960.0,
+    668.0
+  ],
+  "px_por_metro": {
+    "+x": [
+      64.0,
+      32.0
+    ],
+    "+y": [
+      64.0,
+      -32.0
+    ],
+    "+z": [
+      0.0,
+      -78.384
+    ]
+  },
+  "puntos": {
+    "origen_suelo": [
+      960.0,
+      668.0
+    ],
+    "puerta": [
+      1312.0,
+      486.1
+    ],
+    "terminal_pantalla": [
+      1120.6,
+      406.1
+    ],
+    "tubo_envio": [
+      1172.5,
+      472.0
+    ],
+    "estanteria_a": [
+      537.6,
+      493.9
+    ],
+    "estanteria_b": [
+      736.0,
+      394.7
+    ],
+    "valvula": [
+      933.8,
+      315.4
+    ],
+    "deposito": [
+      459.5,
+      554.1
+    ],
+    "panel_reles": [
+      1498.2,
+      584.7
+    ],
+    "cajas_palet": [
+      1024.0,
+      773.1
+    ],
+    "cartel_P08": [
+      1065.6,
+      323.0
+    ],
+    "zona_libre_centro": [
+      928.0,
+      716.0
+    ]
+  }
+}

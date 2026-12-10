@@ -1,6 +1,6 @@
 # ART-001 — Búnker de abastecimiento (escenario patrón)
 
-Estado: brief listo; no hay render ni aprobación visual. Mateo dirige y selecciona el concepto; Nicolain integra el nivel; Chanty confirma dimensiones y restricciones del HUD común. No bloquear la entrega por falta de render.
+Estado: referencia artística v02 renderizada en Blender ([art-001/](art-001/README.md), [decisiones](art-001/decisiones.md)); v01 queda como bloqueo técnico. Sin aprobación visual. Mateo dirige y selecciona el concepto; Nicolain integra el nivel; Chanty confirma dimensiones y restricciones del HUD común. No bloquear la entrega por falta de render.
 
 ## Función y composición
 
