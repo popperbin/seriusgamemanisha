@@ -1,8 +1,12 @@
 extends CanvasLayer
 
 signal terminado(resultado: String)
+signal suministro_recuperado(id: StringName, nombre: String, icono: Texture2D)
 
 const Carta := preload("res://scripts/parejas/carta.gd")
+const SONIDO_ERROR := preload("res://assets/audio/juego/error.ogg")
+const SONIDO_ACIERTO := preload("res://assets/audio/juego/acierto.ogg")
+const SONIDO_VICTORIA := preload("res://assets/audio/juego/victoria_cartas.ogg")
 const COLOR_SECUNDARIO := Color("#adb4a1")
 const COLOR_AMBAR := Color("#efc27a")
 const COLOR_ACIERTO := Color("#c5d9a2")
@@ -10,36 +14,42 @@ const COLOR_ERROR := Color("#f5a594")
 
 const SUMINISTROS := [
 	{
+		"id": &"botiquin",
 		"nombre": "Botiquín",
 		"imagen": preload("res://assets/parejas/botiquin.png"),
 		"color": Color("#f0aa91"),
 		"dato": "Guarda un botiquín de primeros auxilios con tus suministros de emergencia.",
 	},
 	{
+		"id": &"agua",
 		"nombre": "Botella de agua",
 		"imagen": preload("res://assets/parejas/agua.png"),
 		"color": Color("#8cd6eb"),
 		"dato": "Reserva agua embotellada y sellada para beber durante una emergencia radiológica.",
 	},
 	{
+		"id": &"barras",
 		"nombre": "Barras de energía",
 		"imagen": preload("res://assets/parejas/barras.png"),
 		"color": Color("#efc27a"),
 		"dato": "Elige alimentos que puedas comer sin cocinarlos y conserva sus envoltorios cerrados.",
 	},
 	{
+		"id": &"racion",
 		"nombre": "Kit de alimento militar",
 		"imagen": preload("res://assets/parejas/racion.png"),
 		"color": Color("#c0d39a"),
 		"dato": "Guarda raciones y otros alimentos en envases bien cerrados.",
 	},
 	{
+		"id": &"inyeccion",
 		"nombre": "Inyección",
 		"imagen": preload("res://assets/parejas/inyeccion.png"),
 		"color": Color("#c9b8eb"),
 		"dato": "Si tienes un medicamento inyectable recetado, consérvalo según las indicaciones del personal de salud.",
 	},
 	{
+		"id": &"radio",
 		"nombre": "Radio de emergencia",
 		"imagen": preload("res://assets/parejas/radio.png"),
 		"color": Color("#a1bf82"),
@@ -57,6 +67,7 @@ const SUMINISTROS := [
 @onready var _posiciones: Node2D = %Posiciones
 @onready var _contenedor_cartas: Node2D = %Cartas
 @onready var _interfaz: Control = %Interfaz
+@onready var _particulas_ambientales: Array[CPUParticles2D] = [%CenizaAmbiental, %MotasRadiactivas]
 @onready var _espacio_cartas: Control = %EspacioCartas
 @onready var _inventario: VBoxContainer = %Inventario
 @onready var _estado_inventario: Label = %EstadoInventario
@@ -68,6 +79,8 @@ const SUMINISTROS := [
 @onready var _reiniciar: Button = %Reiniciar
 @onready var _salir: Button = %Salir
 @onready var _espera: Timer = %Espera
+@onready var _sonido_cartas: AudioStreamPlayer = %SonidoCartas
+@onready var _volumen_base_db := _sonido_cartas.volume_db
 
 var _cartas: Array[Carta] = []
 var _abiertas: Array[Carta] = []
@@ -112,6 +125,10 @@ func _distinguir_prueba_local() -> void:
 
 func _ajustar_interfaz() -> void:
 	_interfaz.size = get_viewport().get_visible_rect().size
+	var centro := _interfaz.size * 0.5
+	for emisor in _particulas_ambientales:
+		emisor.position = centro
+		emisor.emission_rect_extents = centro + Vector2(80, 45)
 	_ubicar_cartas.call_deferred()
 
 
@@ -121,6 +138,7 @@ func _ubicar_cartas() -> void:
 
 func _iniciar_partida() -> void:
 	_espera.stop()
+	_sonido_cartas.stop()
 	_abiertas.clear()
 	_parejas = 0
 	_intentos = 0
@@ -165,6 +183,7 @@ func _elegir(carta: Carta) -> void:
 		primera.mostrar(Carta.Estado.DISTINTA)
 		carta.mostrar(Carta.Estado.DISTINTA)
 		_estado("No coinciden. Recuerda sus posiciones.", COLOR_ERROR)
+		_reproducir_sonido(SONIDO_ERROR, 7.0)
 		_espera.start()
 		return
 
@@ -178,10 +197,12 @@ func _elegir(carta: Carta) -> void:
 	var suministro: Dictionary = SUMINISTROS[carta.suministro]
 	_encabezado_dato.text = "CUADERNO · " + String(suministro["nombre"]).to_upper()
 	_dato.text = suministro["dato"]
+	suministro_recuperado.emit(suministro["id"], suministro["nombre"], suministro["imagen"])
 
 	if _parejas == SUMINISTROS.size():
 		_finalizar("victoria")
 		return
+	_reproducir_sonido(SONIDO_ACIERTO)
 	if _agoto_intentos():
 		_finalizar("derrota")
 		return
@@ -224,16 +245,24 @@ func _finalizar(resultado: String) -> void:
 		"victoria":
 			_estado("¡Almacén completo! Recuperaste agua, comida y el registro.", COLOR_ACIERTO)
 			_estado_inventario.text = "Todos los objetos recuperados"
+			_reproducir_sonido(SONIDO_VICTORIA, 7.0)
 		"derrota":
 			_estado("Agotaste los intentos del almacén.", COLOR_ERROR)
 		"abandono":
 			_estado("Saliste del almacén.", COLOR_SECUNDARIO)
+			_sonido_cartas.stop()
 
 	_salir.disabled = true
 	_reiniciar.text = "Volver a jugar"
 	if _reiniciar.visible:
 		_reiniciar.grab_focus()
 	terminado.emit(resultado)
+
+
+func _reproducir_sonido(sonido: AudioStream, ganancia_db: float = 0.0) -> void:
+	_sonido_cartas.stream = sonido
+	_sonido_cartas.volume_db = _volumen_base_db + ganancia_db
+	_sonido_cartas.play()
 
 
 func _actualizar_inventario(indice: int, recuperado: bool) -> void:

@@ -1,8 +1,9 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/parejas/carta.gd" id="1"]
 [ext_resource type="FontFile" path="res://assets/parejas/tipografia/BarlowCondensed-SemiBold.ttf" id="2"]
 [ext_resource type="Texture2D" path="res://assets/parejas/caja.png" id="3"]
+[ext_resource type="Shader" path="res://scenes/levels/almacen/acierto_diagonal.gdshader" id="4"]
 
 [sub_resource type="RectangleShape2D" id="RectanguloCarta"]
 size = Vector2(184, 97)
@@ -30,6 +31,10 @@ corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
+
+[sub_resource type="ShaderMaterial" id="MaterialLuzPareja"]
+resource_local_to_scene = true
+shader = ExtResource("4")
 
 [sub_resource type="StyleBoxEmpty" id="SinFondo"]
 
@@ -67,6 +72,16 @@ offset_right = 92.0
 offset_bottom = 48.5
 mouse_filter = 2
 theme_override_styles/panel = SubResource("EstiloDorso")
+
+[node name="LuzPareja" type="ColorRect" parent="Visual"]
+unique_name_in_owner = true
+visible = false
+material = SubResource("MaterialLuzPareja")
+offset_left = -85.0
+offset_top = -41.5
+offset_right = 85.0
+offset_bottom = 41.5
+mouse_filter = 2
 
 [node name="Marco" type="Panel" parent="Visual"]
 unique_name_in_owner = true

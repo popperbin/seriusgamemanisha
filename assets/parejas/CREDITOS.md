@@ -16,4 +16,14 @@ Las tipografías [Barlow Condensed](https://fonts.google.com/specimen/Barlow+Con
 
 La ambientación toma como referencia la búsqueda de suministros en un refugio de [60 Seconds! Reatomized](https://robotgentleman.com/presskit/60SecondsReatomized.htm).
 
+`almacen_3_4.png` es la muestra provisional original del equipo de MATNICHAN para el fondo del almacén. [PR ART-COR-01](https://github.com/popperbin/seriusgamemanisha/pull/8)
+
+## Sonidos
+
+Los sonidos de `assets/audio/juego/` provienen del [paquete P0 del proyecto](https://github.com/popperbin/seriusgamemanisha/blob/arte/p0-recursos-mvp/assets/CREDITOS.md#sonido-assetsaudio) y se distribuyen bajo CC0.
+
+- `error.ogg` usa el efecto de error de HaelDB. [Card Game sounds](https://opengameart.org/content/card-game-sounds)
+- `acierto.ogg` usa el efecto de acierto de flush. [16bit Success sound](https://opengameart.org/content/16bit-success-sound)
+- `victoria_cartas.ogg` usa 2,6 segundos de la pista de yd, con fundidos y ajuste de volumen. [Forgotten Victory](https://opengameart.org/content/forgotten-victory)
+
 Los datos sobre emergencias se basan en guías de los CDC sobre [agua, alimentos y medicamentos](https://www.cdc.gov/radiation-emergencies/es/safety/seguridad-de-los-alimentos-el-agua-potable-y-los-medicamentos-en-una-emergencia-por-radiacion.html), [preparación](https://www.cdc.gov/radiation-emergencies/es/features/para-todos.html), [refugio](https://www.cdc.gov/radiation-emergencies/es/response/que-hacer-vaya-adentro.html) y [avisos por radio](https://www.cdc.gov/radiation-emergencies/es/response/que-hacer-mantengase-en-sintonia.html).
