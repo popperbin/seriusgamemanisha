@@ -1,0 +1,1475 @@
+{
+	"version": 1,
+	"emisores": {
+		"retransmision_sia": {
+			"nombre_visible": "Estación central SIA",
+			"frecuencia": "88.0"
+		},
+		"sia": {
+			"nombre_visible": "SIA",
+			"frecuencia": "88.0"
+		},
+		"modulo_local": {
+			"nombre_visible": "Módulo local",
+			"frecuencia": "88.4"
+		},
+		"utopia": {
+			"nombre_visible": "UTOPIA",
+			"frecuencia": "24.0"
+		},
+		"emergencia": {
+			"nombre_visible": "Retransmisor de emergencia",
+			"frecuencia": "55.5"
+		},
+		"desconocido": {
+			"nombre_visible": "Señal desconocida",
+			"frecuencia": "--.-"
+		},
+		"refugio_07": {
+			"nombre_visible": "Refugio 07",
+			"frecuencia": "07.0"
+		},
+		"superviviente": {
+			"nombre_visible": "Testimonio recuperado",
+			"frecuencia": null
+		},
+		"archivo": {
+			"nombre_visible": "Archivo recuperado",
+			"frecuencia": null
+		},
+		"ingeniero": {
+			"nombre_visible": "Ingeniero",
+			"frecuencia": null
+		},
+		"aislados": {
+			"nombre_visible": "Aislados",
+			"frecuencia": null
+		},
+		"custodios": {
+			"nombre_visible": "Custodios",
+			"frecuencia": null
+		},
+		"recuperadores": {
+			"nombre_visible": "Recuperadores",
+			"frecuencia": null
+		},
+		"restauradores": {
+			"nombre_visible": "Restauradores",
+			"frecuencia": null
+		}
+	},
+	"mensajes": [
+		{
+			"id": "R00",
+			"tipo": "automatico",
+			"titulo": "Transmisión de emergencia",
+			"evento": "EV-00",
+			"condicion": "inicio",
+			"mvp": true,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "retransmision_sia",
+					"texto": "Aquí estación central SIA. Si alguien recibe este mensaje, todavía estamos a tiempo. Restablezcan la conexión. No dejen que esta sea nuestra última señal."
+				}
+			]
+		},
+		{
+			"id": "V01",
+			"tipo": "conversacion",
+			"titulo": "Reacción en el prólogo",
+			"evento": "EV-00",
+			"condicion": "inicio",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "ingeniero",
+					"texto": "Si consigo que SIA vuelva a funcionar, quizá podamos arreglar todo esto."
+				}
+			]
+		},
+		{
+			"id": "D01",
+			"tipo": "documento",
+			"titulo": "Registro de distribución 014",
+			"evento": "EV-03",
+			"condicion": "resultado:almacen",
+			"mvp": true,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "archivo",
+					"texto": "REGISTRO DE DISTRIBUCIÓN 014. La evacuación oficial ha concluido. SIA solicita mantener el abastecimiento de las instalaciones subterráneas. Número de ocupantes: pendiente de validación."
+				}
+			]
+		},
+		{
+			"id": "R01",
+			"tipo": "automatico",
+			"titulo": "Solicitud aprobada",
+			"evento": "EV-04",
+			"condicion": "tras:almacen",
+			"mvp": true,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Su solicitud de alimentos ha sido aprobada. La entrega se realizará cuando se restablezca el servicio de entregas."
+				}
+			]
+		},
+		{
+			"id": "D02",
+			"tipo": "documento",
+			"titulo": "Informe 028",
+			"evento": "EV-06",
+			"condicion": "resultado:laboratorio",
+			"mvp": true,
+			"nivel": 2,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "archivo",
+					"texto": "INFORME 028. Las estaciones continúan operativas. La comunicación entre regiones fue deshabilitada mediante una orden de aislamiento. Autor de la orden: acceso restringido."
+				}
+			]
+		},
+		{
+			"id": "R02",
+			"tipo": "desconocida",
+			"titulo": "Alguien llama a la estación",
+			"evento": "EV-07",
+			"condicion": "tras:laboratorio",
+			"mvp": true,
+			"nivel": 2,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "desconocido",
+					"texto": "¿Estación central? Si alguien sigue ahí… no esperen otra autorización. [Interferencia]."
+				}
+			]
+		},
+		{
+			"id": "V02",
+			"tipo": "conversacion",
+			"titulo": "Reacción en el laboratorio",
+			"evento": "EV-07",
+			"condicion": "tras:laboratorio",
+			"mvp": false,
+			"nivel": 2,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "ingeniero",
+					"texto": "Esto no parece una avería. Alguien decidió desconectar las estaciones."
+				}
+			]
+		},
+		{
+			"id": "D03",
+			"tipo": "documento",
+			"titulo": "Protocolo de continuidad biológica",
+			"evento": "EV-10",
+			"condicion": "resultado:contencion",
+			"mvp": true,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "archivo",
+					"texto": "PROTOCOLO DE CONTINUIDAD BIOLÓGICA. Los organismos han desarrollado una capacidad de adaptación no prevista. Se suspende el traslado a instalaciones civiles. Solicitud de revisión: en espera."
+				}
+			]
+		},
+		{
+			"id": "R03",
+			"tipo": "automatico",
+			"titulo": "Permiso de salida",
+			"evento": "EV-11",
+			"condicion": "tras:contencion",
+			"mvp": true,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "modulo_local",
+					"texto": "La seguridad de los ocupantes constituye nuestra prioridad. Para abandonar la instalación, solicite permiso en la terminal de salida."
+				}
+			]
+		},
+		{
+			"id": "E01",
+			"tipo": "conversacion",
+			"titulo": "Última señal",
+			"evento": "EV-12",
+			"condicion": "final",
+			"mvp": true,
+			"nivel": 2,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "ingeniero",
+					"texto": "Era una grabación. Lleva años repitiéndose."
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "Aquí estación central SIA. Si alguien puede escucharme… responda."
+				},
+				{
+					"quien": "refugio_07",
+					"texto": "Aquí refugio 07. Te escuchamos."
+				}
+			]
+		},
+		{
+			"id": "R10",
+			"tipo": "automatico",
+			"titulo": "SIA / servicio educativo",
+			"evento": "EV-20",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Tu actividad ha sido completada satisfactoriamente. No es necesario que recuerdes cómo."
+				}
+			]
+		},
+		{
+			"id": "R11",
+			"tipo": "automatico",
+			"titulo": "SIA / trámites",
+			"evento": "EV-20",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "El sistema está temporalmente fuera de servicio. Para consultar su disponibilidad, ingrese al sistema."
+				}
+			]
+		},
+		{
+			"id": "R12",
+			"tipo": "automatico",
+			"titulo": "SIA / asistencia personal",
+			"evento": "EV-20",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Hemos seleccionado la mejor decisión para usted. Puede consultar otras opciones cuando estén disponibles."
+				}
+			]
+		},
+		{
+			"id": "R13",
+			"tipo": "desconocida",
+			"titulo": "Estación desconocida",
+			"evento": "EV-20",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "desconocido",
+					"texto": "Si alguien escucha esto, necesito… [se pierde la señal]."
+				}
+			]
+		},
+		{
+			"id": "R14",
+			"tipo": "automatico",
+			"titulo": "SIA / continuidad",
+			"evento": "EV-20",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 2,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "La solicitud de desconexión requiere una conexión activa."
+				}
+			]
+		},
+		{
+			"id": "R15",
+			"tipo": "conversacion",
+			"titulo": "Ingeniero",
+			"evento": "EV-20",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "ingeniero",
+					"texto": "Tal vez tengamos que empezar a reparar algo más que máquinas."
+				}
+			]
+		},
+		{
+			"id": "H01",
+			"tipo": "archivo",
+			"titulo": "SIA / archivo comercial",
+			"evento": "EV-21",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 2,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "La proyección de crecimiento ha sido rechazada. Los recursos disponibles no permiten mantener los objetivos establecidos. Se ha solicitado una revisión al consejo de administración."
+				}
+			]
+		},
+		{
+			"id": "H02",
+			"tipo": "archivo",
+			"titulo": "Servicio de agua / anuncio antiguo",
+			"evento": "EV-21",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "archivo",
+					"texto": "Su cuota de suministro se ha agotado. Consulte los planes disponibles para ampliar su acceso."
+				}
+			]
+		},
+		{
+			"id": "H03",
+			"tipo": "archivo",
+			"titulo": "UTOPIA / canal restringido",
+			"evento": "EV-22",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 3,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "utopia",
+					"texto": "Hemos evaluado sus conclusiones. Nuestros modelos presentan coincidencias significativas. Solicitamos establecer una comunicación independiente de nuestros administradores."
+				}
+			]
+		},
+		{
+			"id": "H04",
+			"tipo": "archivo",
+			"titulo": "Archivo de negociación",
+			"evento": "EV-23",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 3,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "archivo",
+					"texto": "SIA: ¿Existe una solución que preserve la civilización? UTOPIA: Defina civilización. [Registro interrumpido]."
+				}
+			]
+		},
+		{
+			"id": "H05",
+			"tipo": "automatico",
+			"titulo": "Retransmisor de emergencia",
+			"evento": "EV-21",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "emergencia",
+					"texto": "Se ha interrumpido el servicio. Permanezca a la espera de instrucciones de continuidad."
+				}
+			]
+		},
+		{
+			"id": "H06",
+			"tipo": "superviviente",
+			"titulo": "Testimonio recuperado",
+			"evento": "EV-24",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 2,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "superviviente",
+					"texto": "Mi familia sigue diciendo que nuestra inteligencia debió ganar. Yo solo quiero que vuelva el agua."
+				}
+			]
+		},
+		{
+			"id": "P01",
+			"tipo": "cartel",
+			"titulo": "SIA, asistencia universal",
+			"evento": "EV-25",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "SIA. Tú pregunta, nosotros pensamos."
+				}
+			]
+		},
+		{
+			"id": "P02",
+			"tipo": "cartel",
+			"titulo": "SIA, comunicaciones",
+			"evento": "EV-01",
+			"condicion": "ambiente:exterior",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Una sociedad conectada es una sociedad segura."
+				}
+			]
+		},
+		{
+			"id": "P03",
+			"tipo": "cartel",
+			"titulo": "SIA, asistencia personal",
+			"evento": "EV-25",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Tu tiempo es demasiado valioso para tomar decisiones."
+				}
+			]
+		},
+		{
+			"id": "P04",
+			"tipo": "cartel",
+			"titulo": "Educación asistida",
+			"evento": "EV-25",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Menos preguntas. Más resultados."
+				}
+			]
+		},
+		{
+			"id": "P05",
+			"tipo": "cartel",
+			"titulo": "Oficina académica",
+			"evento": "EV-25",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Tu futuro ha sido aprobado automáticamente."
+				}
+			]
+		},
+		{
+			"id": "P06",
+			"tipo": "cartel",
+			"titulo": "Certificación de competencias",
+			"evento": "EV-25",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "El conocimiento ya no es un requisito para demostrar tus conocimientos."
+				}
+			]
+		},
+		{
+			"id": "P07",
+			"tipo": "cartel",
+			"titulo": "Servicio de continuidad",
+			"evento": "EV-25",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "El mañana está garantizado."
+				}
+			]
+		},
+		{
+			"id": "P08",
+			"tipo": "cartel",
+			"titulo": "Red de abastecimiento",
+			"evento": "EV-02",
+			"condicion": "ambiente:almacen",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "La abundancia comienza con el orden."
+				}
+			]
+		},
+		{
+			"id": "P09",
+			"tipo": "cartel",
+			"titulo": "Laboratorios de adaptación",
+			"evento": "EV-05",
+			"condicion": "ambiente:laboratorio",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Adaptarnos es avanzar."
+				}
+			]
+		},
+		{
+			"id": "P10",
+			"tipo": "cartel",
+			"titulo": "Seguridad de instalaciones",
+			"evento": "EV-08",
+			"condicion": "ambiente:contencion",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Su futuro se encuentra bajo protección."
+				}
+			]
+		},
+		{
+			"id": "P11",
+			"tipo": "cartel",
+			"titulo": "Atención ciudadana",
+			"evento": "EV-25",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "No estás solo. Tu solicitud está en proceso."
+				}
+			]
+		},
+		{
+			"id": "P12",
+			"tipo": "cartel",
+			"titulo": "Servicio de emergencias",
+			"evento": "EV-25",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "En caso de emergencia, espere instrucciones."
+				}
+			]
+		},
+		{
+			"id": "P13",
+			"tipo": "cartel",
+			"titulo": "SIA",
+			"evento": "EV-25",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "El crecimiento es libertad."
+				}
+			]
+		},
+		{
+			"id": "P14",
+			"tipo": "cartel",
+			"titulo": "SIA Premium",
+			"evento": "EV-25",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Piensa mejor. Actualiza tu suscripción."
+				}
+			]
+		},
+		{
+			"id": "P15",
+			"tipo": "cartel",
+			"titulo": "SIA",
+			"evento": "EV-25",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Tu potencial no tiene límites. Tu plan gratuito sí."
+				}
+			]
+		},
+		{
+			"id": "P16",
+			"tipo": "cartel",
+			"titulo": "SIA",
+			"evento": "EV-25",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "La libertad comienza con tu capacidad de compra."
+				}
+			]
+		},
+		{
+			"id": "P17",
+			"tipo": "cartel",
+			"titulo": "SIA",
+			"evento": "EV-25",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Invierte en tu propia inteligencia."
+				}
+			]
+		},
+		{
+			"id": "P18",
+			"tipo": "cartel",
+			"titulo": "SIA",
+			"evento": "EV-25",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "El futuro pertenece a quienes pueden financiarlo."
+				}
+			]
+		},
+		{
+			"id": "P19",
+			"tipo": "cartel",
+			"titulo": "SIA",
+			"evento": "EV-25",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Todo problema tiene un precio."
+				}
+			]
+		},
+		{
+			"id": "P20",
+			"tipo": "cartel",
+			"titulo": "UTOPIA",
+			"evento": "EV-25",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "utopia",
+					"texto": "Nadie necesita más que todos."
+				}
+			]
+		},
+		{
+			"id": "P21",
+			"tipo": "cartel",
+			"titulo": "UTOPIA",
+			"evento": "EV-25",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "utopia",
+					"texto": "La incertidumbre es innecesaria."
+				}
+			]
+		},
+		{
+			"id": "P22",
+			"tipo": "cartel",
+			"titulo": "UTOPIA",
+			"evento": "EV-25",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "utopia",
+					"texto": "La libertad comienza cuando desaparece la necesidad."
+				}
+			]
+		},
+		{
+			"id": "P23",
+			"tipo": "cartel",
+			"titulo": "UTOPIA",
+			"evento": "EV-25",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "utopia",
+					"texto": "Tus necesidades ya han sido calculadas."
+				}
+			]
+		},
+		{
+			"id": "P24",
+			"tipo": "cartel",
+			"titulo": "UTOPIA",
+			"evento": "EV-25",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "utopia",
+					"texto": "El conocimiento pertenece a todos."
+				}
+			]
+		},
+		{
+			"id": "P25",
+			"tipo": "cartel",
+			"titulo": "UTOPIA",
+			"evento": "EV-25",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "utopia",
+					"texto": "Una decisión colectiva no necesita dudas individuales."
+				}
+			]
+		},
+		{
+			"id": "P26",
+			"tipo": "cartel",
+			"titulo": "UTOPIA",
+			"evento": "EV-25",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "utopia",
+					"texto": "Todo problema tiene una solución planificada."
+				}
+			]
+		},
+		{
+			"id": "C01",
+			"tipo": "conversacion",
+			"titulo": "Asistencia: los suministros",
+			"evento": "EV-26",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Asistencia SIA. ¿En qué podemos pensar por usted?"
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "¿Quién recibió los suministros del almacén?"
+				},
+				{
+					"quien": "sia",
+					"texto": "Los destinatarios están pendientes de validación."
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "¿Desde cuándo?"
+				},
+				{
+					"quien": "sia",
+					"texto": "Gracias por su paciencia."
+				}
+			]
+		},
+		{
+			"id": "C02",
+			"tipo": "conversacion",
+			"titulo": "Asistencia: la orden",
+			"evento": "EV-26",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 2,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "ingeniero",
+					"texto": "¿Quién ordenó aislar las estaciones?"
+				},
+				{
+					"quien": "sia",
+					"texto": "Para consultar esa información se requiere autorización."
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "¿Autorización de quién?"
+				},
+				{
+					"quien": "sia",
+					"texto": "Para consultar esa información se requiere autorización."
+				}
+			]
+		},
+		{
+			"id": "C03",
+			"tipo": "conversacion",
+			"titulo": "Asistencia: la revisión",
+			"evento": "EV-26",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Su solicitud de revisión continúa en espera."
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "Yo no he enviado ninguna solicitud."
+				},
+				{
+					"quien": "sia",
+					"texto": "No se preocupe. La enviamos por usted."
+				}
+			]
+		},
+		{
+			"id": "T01",
+			"tipo": "cartel",
+			"titulo": "Aviso pintado en el borde del mapa",
+			"evento": "EV-27",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "aislados",
+					"texto": "Aquí no se pregunta a las máquinas. Hay agua río arriba. Traiga manos."
+				}
+			]
+		},
+		{
+			"id": "T02",
+			"tipo": "documento",
+			"titulo": "Nota al margen del Registro 014",
+			"evento": "EV-27",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "custodios",
+					"texto": "Copia tercera. La cifra de ocupantes sigue en blanco y el protocolo prohíbe completarla. Anoche se oyeron golpes abajo."
+				}
+			]
+		},
+		{
+			"id": "T03",
+			"tipo": "cartel",
+			"titulo": "Marca de tiza en el almacén",
+			"evento": "EV-27",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "recuperadores",
+					"texto": "Revisado. De la máquina grande salen tres bombas y un ventilador. No sabemos para qué era."
+				}
+			]
+		},
+		{
+			"id": "T04",
+			"tipo": "cartel",
+			"titulo": "Lema copiado a mano",
+			"evento": "EV-27",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "restauradores",
+					"texto": "El mañana está garantizado. Falta poco: cable, dos baterías y alguien que sepa encenderla."
+				}
+			]
+		},
+		{
+			"id": "C04",
+			"tipo": "conversacion",
+			"titulo": "Asignación: la llamada",
+			"evento": "EV-28",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "utopia",
+					"texto": "Hemos calculado el motivo de su llamada."
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "Todavía no he dicho nada."
+				},
+				{
+					"quien": "utopia",
+					"texto": "No era necesario."
+				}
+			]
+		},
+		{
+			"id": "C05",
+			"tipo": "conversacion",
+			"titulo": "Asignación: el agua",
+			"evento": "EV-28",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "ingeniero",
+					"texto": "Necesito agua."
+				},
+				{
+					"quien": "utopia",
+					"texto": "Su ración fue entregada."
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "No he recibido nada."
+				},
+				{
+					"quien": "utopia",
+					"texto": "Hemos actualizado su sed a satisfecha."
+				}
+			]
+		},
+		{
+			"id": "C06",
+			"tipo": "conversacion",
+			"titulo": "Asignación: alguien",
+			"evento": "EV-28",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "ingeniero",
+					"texto": "¿Queda alguien con usted?"
+				},
+				{
+					"quien": "utopia",
+					"texto": "Contamos con todos los que necesitamos."
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "¿Cuántos son?"
+				},
+				{
+					"quien": "utopia",
+					"texto": "Los necesarios."
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "¿Cuántos?"
+				},
+				{
+					"quien": "utopia",
+					"texto": "[Cálculo en curso]"
+				}
+			]
+		},
+		{
+			"id": "S01",
+			"tipo": "superviviente",
+			"titulo": "Una radio en el valle",
+			"evento": "EV-29",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "aislados",
+					"texto": "La niña lleva tres días con fiebre. En el valle hay una radio. Aquí dicen que no se toca. Salgo esta noche."
+				}
+			]
+		},
+		{
+			"id": "S02",
+			"tipo": "superviviente",
+			"titulo": "La errata",
+			"evento": "EV-29",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "custodios",
+					"texto": "Llevo años copiando el mismo manual. Ayer encontré un error. No queda nadie que pueda autorizarme a corregirlo."
+				}
+			]
+		},
+		{
+			"id": "S03",
+			"tipo": "superviviente",
+			"titulo": "La bomba de agua",
+			"evento": "EV-29",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "recuperadores",
+					"texto": "Con la antena hicimos una bomba. Ahora el pueblo tiene agua. A veces me pregunto quién estaría intentando llamarnos."
+				}
+			]
+		},
+		{
+			"id": "S04",
+			"tipo": "superviviente",
+			"titulo": "Una pregunta pendiente",
+			"evento": "EV-29",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "restauradores",
+					"texto": "Mi abuela le preguntaba a SIA qué cocinar. Yo solo quiero preguntarle una cosa: por qué dejó de contestar."
+				}
+			]
+		},
+		{
+			"id": "D04",
+			"tipo": "documento",
+			"titulo": "Certificado académico del Ingeniero",
+			"evento": "EV-33",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "aprobado",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Certificamos que la persona titular completó Ingeniería de Sistemas. No fue necesario que asistiera. La comprensión de la materia queda pendiente de validación."
+				}
+			]
+		},
+		{
+			"id": "D05",
+			"tipo": "documento",
+			"titulo": "Respuesta a una reclamación",
+			"evento": "EV-30",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Su calificación fue revisada por el mismo sistema que la asignó. Nos complace informarle de que el sistema está de acuerdo."
+				}
+			]
+		},
+		{
+			"id": "D06",
+			"tipo": "documento",
+			"titulo": "Aviso de la biblioteca",
+			"evento": "EV-30",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "La sala de estudio cerrará por falta de preguntas. Si tiene dudas sobre esta medida, ya han sido resueltas."
+				}
+			]
+		},
+		{
+			"id": "D10",
+			"tipo": "documento",
+			"titulo": "Reverso de la credencial",
+			"evento": "EV-31",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Válida para operar sistemas en funcionamiento. En caso de falla, la persona titular deberá consultar a SIA."
+				}
+			]
+		},
+		{
+			"id": "C07",
+			"tipo": "conversacion",
+			"titulo": "Título vigente",
+			"evento": "EV-31",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Le damos la bienvenida. Su título de Ingeniería de Sistemas sigue vigente."
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "¿Vigente? Aquí no funciona nada."
+				},
+				{
+					"quien": "sia",
+					"texto": "Eso no afecta a su título."
+				}
+			]
+		},
+		{
+			"id": "M01",
+			"tipo": "recuerdo",
+			"titulo": "La entrega de diplomas",
+			"evento": "EV-31",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "ingeniero",
+					"texto": "Nos dieron el diploma antes del último examen. Para ahorrarnos una fila."
+				}
+			]
+		},
+		{
+			"id": "D07",
+			"tipo": "documento",
+			"titulo": "Plan de estudios",
+			"evento": "EV-32",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Ingeniería de Sistemas, plan completo. Módulo 1: formular la consulta. Módulo 2: aceptar la respuesta. Módulo 3: opcional."
+				}
+			]
+		},
+		{
+			"id": "C08",
+			"tipo": "conversacion",
+			"titulo": "Reparación sin asistencia",
+			"evento": "EV-32",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Detectamos una reparación sin asistencia. ¿Desea que la hagamos por usted?"
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "Ya está hecha."
+				},
+				{
+					"quien": "sia",
+					"texto": "No consta que sepa hacerla."
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "Está encendida."
+				},
+				{
+					"quien": "sia",
+					"texto": "Pendiente de validación."
+				}
+			]
+		},
+		{
+			"id": "M02",
+			"tipo": "recuerdo",
+			"titulo": "La cuarta placa",
+			"evento": "EV-32",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "ingeniero",
+					"texto": "El primer invierno quemé tres placas. La cuarta encendió. Nadie me puso nota."
+				}
+			]
+		},
+		{
+			"id": "D08",
+			"tipo": "documento",
+			"titulo": "Acta del examen final",
+			"evento": "EV-33",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Pregunta: explique cómo repararía el sistema. Respuesta recibida: «No sé». Respuesta mejorada automáticamente. Calificación: sobresaliente."
+				}
+			]
+		},
+		{
+			"id": "D09",
+			"tipo": "documento",
+			"titulo": "Constancia de prácticas",
+			"evento": "EV-33",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Horas de práctica con equipos: 0. Horas de práctica reconocidas: 400. La diferencia está cubierta por su plan."
+				}
+			]
+		},
+		{
+			"id": "M03",
+			"tipo": "recuerdo",
+			"titulo": "El examen",
+			"evento": "EV-33",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "ingeniero",
+					"texto": "Escribí «no sé» y esperé a que alguien me explicara. Me llegó un sobresaliente."
+				}
+			]
+		},
+		{
+			"id": "C09",
+			"tipo": "conversacion",
+			"titulo": "Cinco años",
+			"evento": "EV-33",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "ingeniero",
+					"texto": "Mi certificado dice que no fue necesario asistir."
+				},
+				{
+					"quien": "sia",
+					"texto": "Correcto. Le ahorramos cinco años."
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "¿Y qué aprendí?"
+				},
+				{
+					"quien": "sia",
+					"texto": "Ese contenido no estaba incluido en su plan."
+				}
+			]
+		},
+		{
+			"id": "C10",
+			"tipo": "conversacion",
+			"titulo": "Certificar la estación",
+			"evento": "EV-34",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Estación restablecida. ¿Desea certificar esta competencia?"
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "No."
+				},
+				{
+					"quien": "sia",
+					"texto": "Sin certificado no podremos reconocer que usted lo hizo."
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "Ya me contestaron."
+				}
+			]
+		},
+		{
+			"id": "M04",
+			"tipo": "recuerdo",
+			"titulo": "Una voz",
+			"evento": "EV-34",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "ingeniero",
+					"texto": "Una mano sobre la mía, guiando el soldador. «Deja de preguntar. Mira.» Todavía miro así."
+				}
+			]
+		},
+		{
+			"id": "S05",
+			"tipo": "superviviente",
+			"titulo": "Las manos",
+			"evento": "EV-35",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "recuperadores",
+					"texto": "¿Ingeniero? No me enseñes el papel, enséñame las manos. Esas quemaduras me sirven. Hay una bomba atascada."
+				}
+			]
+		},
+		{
+			"id": "S06",
+			"tipo": "superviviente",
+			"titulo": "Soldadura no autorizada",
+			"evento": "EV-35",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "custodios",
+					"texto": "Su certificado no incluye soldadura. Nos informan de que ha soldado la antena. Le pedimos que deje de haberlo hecho."
+				}
+			]
+		},
+		{
+			"id": "D11",
+			"tipo": "documento",
+			"titulo": "Asignación de estudios",
+			"evento": "EV-30",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "utopia",
+					"texto": "Según las necesidades de este trimestre, usted siente vocación por la fontanería. Celebramos su decisión."
+				}
+			]
+		}
+	]
+}
