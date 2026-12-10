@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cfc2b1hiswd84"]
+
+[ext_resource type="Script" uid="uid://brwxx2r4v285w" path="res://scripts/minijuegos.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/levels/almacen/cartas.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/levels/rompecabezas/rompecabezas.tscn" id="3"]
+
+[node name="Minijuegos" type="Node2D" unique_id=928441828 node_paths=PackedStringArray("capa_cartas", "capa_rompecabezas")]
+script = ExtResource("1")
+capa_cartas = NodePath("Capa Cartas")
+capa_rompecabezas = NodePath("Capa Rompecabezas")
+
+[node name="Capa Cartas" parent="." unique_id=95251090 instance=ExtResource("2")]
+
+[node name="Capa Rompecabezas" parent="." unique_id=693303502 instance=ExtResource("3")]
+visible = false
