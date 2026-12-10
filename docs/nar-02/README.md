@@ -11,7 +11,7 @@ Amplía [NAR-01](../nar-01/README.md). No cambia el juego, sus mecánicas ni la 
 | 3 | [Expediente de Contención](03-contencion.md) |
 | 4 | [Personajes secundarios](04-personajes.md) |
 | 5 | [Catálogo de narrativa ambiental](05-ambiental.md) |
-| 6 | [Tres caminos para un segundo capítulo](06-continuidad.md) |
+| 6 | [Tres caminos para un segundo capítulo](06-continuidad.md) · [Capítulo 2, escena por escena](08-capitulo-2.md) |
 | 7 | [Encargos para Astra, Chanty y Nicolain](07-encargos.md) |
 | 8 | [Decisiones pendientes](../nar-01/09-decisiones.md): resueltas DEC-19 y DEC-24; quedan DEC-20 a DEC-23 |
 

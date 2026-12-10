@@ -1,6 +1,6 @@
 # Después de Última Señal: tres caminos
 
-**El segundo capítulo es «El agua primero»** (decidido por Mateo, DEC-24), con los personajes de «Quien contesta» llegando de visita. Las otras dos opciones quedan guardadas.
+**El segundo capítulo es «El agua primero»** (decidido por Mateo, DEC-24), con los personajes de «Quien contesta» llegando de visita. Las otras dos opciones quedan guardadas. [Escena por escena](08-capitulo-2.md).
 
 ## El mapa de partida
 
