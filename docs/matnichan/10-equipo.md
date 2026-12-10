@@ -28,7 +28,7 @@ Según DIR-01: **cada responsable manda en lo operativo de su frente; la aprobac
 
 ### Astra
 
-Entregar la **especificación artística consolidada v1.0** para reemplazar las tablas de [04](04-arte.md):
+Pedida en [#24](https://github.com/popperbin/seriusgamemanisha/issues/24). Entregar la **especificación artística consolidada v1.0** para reemplazar las tablas de [04](04-arte.md):
 
 - [ ] Un solo documento que una el manual v0.2 (#14), el anexo de pixel art (#10) y el acta de #19.
 - [ ] Estándares: resoluciones, tamaños por tipo de recurso, pivotes, paletas, tipografías, nombres de archivo, formato de entrega y prueba en Godot.
