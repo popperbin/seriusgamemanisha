@@ -1,4 +1,57 @@
-# ART-001 v01 — Bloqueo técnico del búnker de abastecimiento
+# ART-001 — Búnker de abastecimiento
+
+## v02 — Referencia artística (propuesta)
+
+**Estado:** propuesta para revisión. **Mateo no la ha aprobado.** Herramienta: Blender 4.5.10 LTS (Cycles CPU, 128 muestras) · 9 dic 2026 · Autor: Claude · Licencia: propia del proyecto. Solo usa primitivas, nodos procedurales y las fuentes que trae Blender.
+
+Decisiones tomadas y preguntas abiertas: [decisiones.md](decisiones.md). Piezas reutilizables: [biblioteca industrial](../biblioteca-industrial/README.md).
+
+![v01 frente a v02](ref_art001_comparacion_v01_v02.png)
+*Izquierda v01 (bloqueo técnico) · derecha v02.*
+
+| Archivo | Qué es |
+|---|---|
+| `ref_art001_v02_fondo.png` | Fondo 1920×1080 |
+| `ref_art001_v02_cuadricula.png` / `ref_art001_v02_calibracion.png` | Cuadrícula de 1 m, sola y sobre el fondo |
+| `ref_art001_comparacion_v01_v02.png` | v01 y v02 lado a lado, a media resolución |
+| `art001_v02_puntos.json` | Píxeles de los puntos de interés |
+| `art001_almacen_v02.blend` | Escena fuente. Los textos están en la colección `TEXTOS`, que se puede ocultar |
+| [`tools/blender/art001_almacen_v02.py`](../../../tools/blender/art001_almacen_v02.py) | Script que regenera todo lo anterior |
+
+**Qué no cambia respecto a v01:** cámara, proyección, escala, origen, resolución, sol, tamaño de la sala, posición de la puerta y zona libre central. El script vuelve a comprobar que la baldosa mide 128×64 px y que el origen cae en (960, 668).
+
+**Qué cambia:**
+- Arquitectura: muros de 4 m y 0,6 m de grueso, pilastras con ménsulas, hormigón visto y un portal profundo con puerta blindada.
+- Materiales: humedad, chorreones, pintura saltada, cardenillo y polvo.
+- Maquinaria: depósito de presión, colector con válvula y manómetros, líneas de cobre y hierro, tubo de envío conectado a la terminal.
+- Identidad SIA: zócalo verde corporativo, terminal de asistencia, emblema provisional, cartel P08, rótulos de sector, códigos de pilastra y cajas R24 y AGUA-01.
+
+**Puntos de integración (px):**
+
+| Punto | v01 | v02 |
+|---|---|---|
+| puerta | (1312, 486) | (1312, 486), sin cambio |
+| terminal_pantalla | (1107, 381) | (1121, 406) |
+| tubo_envio | — | (1173, 472) |
+| estanteria_a / _b | (550, 497) / (755, 395) | (538, 494) / (736, 395) |
+| valvula | (896, 307) | (934, 315) |
+| deposito | — | (460, 554) |
+| panel_reles | — | (1498, 585) |
+| cajas_palet | (1024, 773) | (1024, 773), sin cambio |
+| cartel_P08 | placa en blanco (1008, 259) | (1066, 323), con el lema horneado |
+| zona_libre_centro | (928, 716) | (928, 716), sin cambio |
+
+**Repetir la exportación** (unos 3 min en CPU; `-- --muestras 16` hace una prueba rápida de 1 min):
+
+```bash
+"C:/Program Files/Blender Foundation/Blender 4.5/blender.exe" -b --factory-startup --python-exit-code 1 -P tools/blender/art001_almacen_v02.py
+```
+
+**Para no retrasar el MVP:** v01 y sus archivos siguen aquí sin cambios. Cualquiera de los dos fondos sirve como marcador provisional, porque la puerta, las cajas y la zona libre están en los mismos píxeles. Nada se ha copiado a `assets/` hasta que Mateo apruebe.
+
+---
+
+## v01 — Bloqueo técnico del búnker de abastecimiento
 
 **Estado:** prueba técnica con geometría provisional. **No es arte final** y no está aprobada: Mateo decide la dirección visual.
 Herramienta: Blender 4.5.10 LTS (Cycles CPU) · 9 dic 2026 · Autor: Claude, a partir del [brief ART-001](../art-001-abastecimiento.md) · Licencia: propia del proyecto (solo primitivas, sin recursos externos).

@@ -6,7 +6,7 @@ Estados: PENDIENTE → CONCEPTO → APROBADO (Mateo) → EXPORTADO → INTEGRADO
 
 | ID | Prioridad | Activo / salida sugerida | Ruta destino | Responsable creativo / integración | Estado |
 |---|---|---|---|---|---|
-| ART-001 | P0 | Búnker de abastecimiento, fondo PNG; capas opcionales | assets/environments/almacen_bg_v01.png | Mateo / Nicolain | Bloqueo técnico v01 en [art-001](referencias-visuales/art-001/README.md); pendiente de aprobación de Mateo |
+| ART-001 | P0 | Búnker de abastecimiento, fondo PNG; capas opcionales | assets/environments/almacen_bg_v01.png | Mateo / Nicolain | CONCEPTO: referencia v02 en [art-001](referencias-visuales/art-001/README.md) (v01 = bloqueo técnico); pendiente de aprobación de Mateo ([decisiones](referencias-visuales/art-001/decisiones.md)) |
 | ART-002 | P0 | Mapa exterior, fondo PNG con tres instalaciones identificables | assets/environments/mapa_bg_v01.png | Mateo / Chanty | Pendiente |
 | ART-003 | P0 | Laboratorio, fondo PNG | assets/environments/laboratorio_bg_v01.png | Mateo / Nicolain | Pendiente |
 | ART-004 | P0 | Contención, fondo PNG | assets/environments/contencion_bg_v01.png | Mateo / Nicolain | Pendiente |
@@ -20,7 +20,7 @@ Estados: PENDIENTE → CONCEPTO → APROBADO (Mateo) → EXPORTADO → INTEGRADO
 | ART-012 | P0 | Dados, caras 1–6 y estados de combate | assets/minigames/ | Mateo / Nicolain | Pendiente |
 | ART-013 | P0 | Iconos de agua, comida, salud, energía; botones y estados | assets/ui/ | Mateo / Chanty | Pendiente |
 | ART-014 | P0 | Icono radio con estados y contador, registro y emisor | assets/ui/ | Mateo / Chanty | Pendiente |
-| ART-015 | P1 | Cajas, terminal SIA, válvulas, lámpara y raciones aisladas | assets/props/ | Mateo / ambos | Pendiente |
+| ART-015 | P1 | Cajas, terminal SIA, válvulas, lámpara y raciones aisladas | assets/props/ | Mateo / ambos | CONCEPTO: [biblioteca industrial v01](referencias-visuales/biblioteca-industrial/README.md) (piezas 3D en Blender; sprites aislados pendientes) |
 | ART-016 | P1 | Carteles P08/P09/P10 y P02/P03 según escenario | assets/propaganda/ | Mateo / ambos | Pendiente |
 | ART-017 | P2 | Carteles UTOPIA / referencias al otro bloque | assets/propaganda/ | Mateo / ambos | Pendiente |
 | ART-018 | P1 | Estática de radio, ambiente industrial y efectos de interfaz | assets/audio/ | Mateo / ambos | Pendiente |
