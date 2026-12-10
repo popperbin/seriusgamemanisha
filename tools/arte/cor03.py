@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-from cor02 import EMBLEMA, cortar
+from cor02 import EMBLEMA, cortar, hoja_atlas
 
 RAIZ = Path(__file__).resolve().parents[2]
 OUT = RAIZ / "assets" / "cor03"
@@ -1052,6 +1052,27 @@ def hoja(filas, ruta, esc=6, fondo="#232a27"):
     guardar(img, ruta, esc)
 
 
+def animaciones(sprites, heroe, ruta, esc=5):
+    """GIF con todos los ciclos animados, lado a lado, a su velocidad en el juego."""
+    pistas = [(heroe["abajo"], 8), (heroe["arriba"], 8), (heroe["lado"], 8),
+              ([c[:, ::-1] for c in heroe["lado"]], 8), (sprites["mutante"], 2),
+              (sprites["mutante"][:1] + sprites["mutante_amenaza"], 1), (sprites["terminal"], 2),
+              (sprites["recicladora"], 4)]
+    alto = max(c[0].shape[0] for c, _ in pistas) + 8
+    ancho = sum(c[0].shape[1] + 8 for c, _ in pistas) + 8
+    cuadros = []
+    for t in range(24):                                      # 3 s a 8 fps
+        img = lienzo(ancho, alto)
+        img[:] = rgb("#232a27")
+        x = 8
+        for lista, fps in pistas:
+            sp = lista[(t * fps // 8) % len(lista)]
+            pegar(img, sp, x, alto - 4 - sp.shape[0])
+            x += sp.shape[1] + 8
+        cuadros.append(Image.fromarray(img, "RGBA").convert("RGB").resize((ancho * esc, alto * esc), Image.NEAREST))
+    cuadros[0].save(ruta, save_all=True, append_images=cuadros[1:], duration=125, loop=0)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     DOC.mkdir(parents=True, exist_ok=True)
@@ -1082,6 +1103,12 @@ def main():
     hoja([[("REPOSO", mutante(0)), ("INSPIRA", mutante(1)), ("AMENAZA", mutante(2))]], DOC / "mutante.png", 6)
     hoja([[("TERMINAL SIA", terminal(0)), ("PARPADEO", terminal(1)), ("RECICLADORA M-3", recicladora(0)),
            ("BURBUJEO", recicladora(1)), ("COMPUERTA 03", compuerta()), ("ABRE", compuerta(12))]], DOC / "tecnologia.png", 5)
+    hoja_atlas(atlas, etq, cols).save(DOC / "atlas.png")
+    hoja([[(r, sprites[n][0]) for n, r in (("estante", "ESTANTE"), ("cartel_sector", "CARTEL"), ("caja_a", "CAJA A7"),
+                                           ("caja_b", "CAJA M3"), ("bidon_rojo", "BIDON"), ("bidon_verde", "BIDON"))],
+          [(r, sprites[n][0]) for n, r in (("lector", "LECTOR"), ("camara", "CAMARA"), ("lampara", "LAMPARA"))]],
+         DOC / "objetos.png", 5)
+    animaciones(sprites, heroe, DOC / "animaciones.gif")
     print(f"mosaicos únicos: {len(etq)} de {MW * MH} · objetos: {len(sprites)}")
 
 

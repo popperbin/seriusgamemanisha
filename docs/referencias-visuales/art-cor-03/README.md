@@ -13,6 +13,10 @@
 
 Animación en ejecución: [recorrido.gif](recorrido.gif).
 
+**Capturas originales:** [Godot con efectos](godot_con_efectos.png) · [sin efectos](godot_sin_efectos.png) · [composición sin luz](almacen_sin_luz.png) · [solo mosaicos](solo_mosaicos.png)  
+**Recursos:** [atlas](atlas.png) · [objetos](objetos.png) · [animaciones](animaciones.gif) · cuadros sueltos en [`assets/cor03/`](../../../assets/cor03)  
+**Ejecución:** [registro de Godot](godot_ejecucion.txt) · [propuesta de integración](../../propuesta-integracion.md)
+
 ## Qué se tomó de cada referencia
 
 **Chrono Trigger** (hojas estudiadas localmente: Factory, Factories & Ruins, Geno Dome, Sealed Door, enemigos y menú; no están en el repositorio)
