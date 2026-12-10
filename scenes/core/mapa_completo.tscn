@@ -4,6 +4,8 @@
 
 [ext_resource type="Script" path="res://scripts/mapa.gd" id="mapa"]
 
+[ext_resource type="PackedScene" path="res://assets/art_char_01/cartografo/cartografo.tscn" id="cartografo"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uj04i"]
 
 [sub_resource type="RectangleShape2D" id="Horizontal"]
@@ -56,16 +58,13 @@ velocidad = 100.0
 
 [node name="Marcador" type="RemoteTransform2D" parent="CharacterBody2D"]
 remote_path = NodePath("../../Pantalla/Mundo/Avatar")
+update_rotation = false
+update_scale = false
 
 [node name="Avatar" type="Node2D" parent="Pantalla/Mundo"]
 
-[node name="Marcador" type="Polygon2D" parent="Pantalla/Mundo/Avatar"]
-color = Color(0.06, 0.12, 0.16, 1)
-polygon = PackedVector2Array(-10, -8, 11, 0, -10, 8)
-
-[node name="Relleno" type="Polygon2D" parent="Pantalla/Mundo/Avatar/Marcador"]
-color = Color(0.41, 0.91, 1, 1)
-polygon = PackedVector2Array(-7, -4, 5, 0, -7, 4)
+[node name="Cartografo" parent="Pantalla/Mundo/Avatar" instance=ExtResource("cartografo")]
+scale = Vector2(2, 2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1904440979]
 shape = SubResource("RectangleShape2D_uj04i")

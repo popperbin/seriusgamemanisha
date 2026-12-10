@@ -1,5 +1,6 @@
 extends Node
 
+const CARTOGRAFO := preload("res://assets/art_char_01/cartografo/cartografo.tscn")
 const CARTAS := preload("res://scenes/levels/almacen/cartas.tscn")
 const PUZZLE := preload("res://scenes/levels/rompecabezas/rompecabezas.tscn")
 const DADOS := preload("res://scenes/levels/contencion/dados.tscn")
@@ -72,6 +73,17 @@ func etiqueta(texto: String) -> Label:
 	caja.add_child(label)
 	return label
 
+func mostrar_gesto(accion: StringName) -> void:
+	var espacio := Control.new()
+	espacio.custom_minimum_size.y = 80
+	espacio.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	caja.add_child(espacio)
+	var actor: AnimatedSprite2D = CARTOGRAFO.instantiate()
+	espacio.add_child(actor)
+	actor.scale = Vector2(2, 2)
+	actor.position = Vector2(24, 80)
+	actor.play(accion)
+
 func boton(texto: String, accion: Callable) -> Button:
 	var b := Button.new()
 	b.text = texto
@@ -105,6 +117,7 @@ func iniciar() -> void:
 	leidos.clear()
 	recibidos = 0
 	abrir("intro", "Transmisión de emergencia")
+	mostrar_gesto("sorpresa")
 	etiqueta("Aquí estación central SIA. Si alguien recibe este mensaje, todavía estamos a tiempo. Restablezcan la conexión.")
 	boton("Omitir transmisión y explorar", exterior).grab_focus()
 
@@ -155,6 +168,7 @@ func exterior() -> void:
 
 func radio() -> void:
 	abrir("radio", "Registro de radio")
+	mostrar_gesto("radio")
 	if recibidos == 0:
 		etiqueta("A la espera de señal.")
 	for i in recibidos:
@@ -165,6 +179,7 @@ func leer(i: int) -> void:
 	if i not in leidos:
 		leidos.append(i)
 	abrir("mensaje", "R0%d" % (i+1))
+	mostrar_gesto("radio")
 	etiqueta(RADIO[i])
 	boton("Cerrar mensaje", radio)
 
@@ -173,6 +188,7 @@ func acceso(id: String) -> void:
 		return
 	var fondo := id if id != "almacen" else ""
 	abrir("entrada", NOMBRES[id], fondo)
+	mostrar_gesto("interaccion")
 	if id != estado.siguiente():
 		etiqueta("Instalación completada." if id in estado.completados else "Completa primero la instalación anterior.")
 	else:
@@ -222,16 +238,20 @@ func resultado(valor: String, id: String) -> void:
 	juego = null
 	if estado.derrota():
 		abrir("derrota", "Fin de la expedición")
+		mostrar_gesto("derrota")
 		etiqueta("Salud agotada. Instalaciones completadas · %d / 3" % estado.completados.size())
 		boton("Reiniciar", iniciar)
 		return
 	abrir("resultado", NOMBRES[id] + " · " + valor.capitalize(), id if id != "almacen" else "")
 	if valor == "victoria":
+		mostrar_gesto("victoria")
 		etiqueta({"almacen": "+25 agua y +20 comida. Ruta al laboratorio abierta.", "laboratorio": "+25 salud. Tarjeta del último búnker recuperada.", "contencion": "+25 energía. Llave de la estación recuperada."}[id])
 		var documento := etiqueta(DOCUMENTOS[estado.ORDEN.find(id)])
 		documento.hide()
 		boton("Leer registro", documento.show)
 	else:
+		if valor == "derrota":
+			mostrar_gesto("dano")
 		etiqueta("−15 salud." if valor == "derrota" else "Expedición interrumpida.")
 	boton("Volver al exterior", exterior)
 
@@ -244,5 +264,6 @@ func epilogo() -> void:
 
 func victoria() -> void:
 	abrir("victoria", "Victoria · Contacto restablecido")
+	mostrar_gesto("victoria")
 	etiqueta("Tres instalaciones recuperadas. Salud restante · %d / 100" % estado.barras.salud)
 	boton("Reiniciar", iniciar)

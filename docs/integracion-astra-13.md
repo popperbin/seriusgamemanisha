@@ -18,7 +18,7 @@ godot --headless --editor --path . --import
 godot --path .
 ~~~
 
-[Plano, accesos y ensayo de recorrido](mapa-integracion.md). La escala del sprite definitivo se revisa aparte en el [PR artístico #12](https://github.com/popperbin/seriusgamemanisha/pull/12). Para revisar la integración con los cambios de Chanty y Nicolain se debe respetar la historia de sus aportaciones. El PR ya contiene el commit de Nicolain. Si Chanty incorpora su prototipo a develop, conciliar project.godot y la escena de mapa antes de fusionar y revisar la licencia de los fondos también en la rama destino.
+[Plano, accesos y ensayo de recorrido](mapa-integracion.md). Mateo aprobó el Cartógrafo de 24×40. El exterior usa sus cuatro marchas con los pies en la posición del jugador, a dos unidades de mundo por píxel. El flujo reproduce los gestos de radio, acceso y resultado. La hoja y la prueba visual están en el [PR artístico #12](https://github.com/popperbin/seriusgamemanisha/pull/12). Para revisar la integración con los cambios de Chanty y Nicolain se debe respetar la historia de sus aportaciones. El PR ya contiene el commit de Nicolain. Si Chanty incorpora su prototipo a develop, conciliar project.godot y la escena de mapa antes de fusionar y revisar la licencia de los fondos también en la rama destino.
 
 ## Contrato del recorrido
 

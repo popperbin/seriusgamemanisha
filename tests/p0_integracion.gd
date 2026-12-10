@@ -26,6 +26,17 @@ func ejecutar() -> void:
 	assert(f.pantalla == "exterior")
 	var mapa: Node = f.mapa
 	var jugador := mapa.find_child("CharacterBody2D", true, false) as CharacterBody2D
+	var actor := mapa.find_child("Cartografo", true, false) as AnimatedSprite2D
+	var rumbos := {"ui_up": "norte", "ui_down": "sur", "ui_left": "oeste", "ui_right": "este"}
+	for tecla: String in rumbos:
+		Input.action_press(tecla)
+		for paso in 4:
+			await get_tree().physics_frame
+		assert(actor.animation == "caminar_" + rumbos[tecla])
+		Input.action_release(tecla)
+		for paso in 4:
+			await get_tree().physics_frame
+		assert(actor.animation == "reposo_" + rumbos[tecla])
 	var posicion := jugador.position
 	var camara := mapa.find_child("Camera2D", true, false) as Camera2D
 	assert(camara.enabled and mapa.visible)

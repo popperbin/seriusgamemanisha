@@ -7,6 +7,22 @@ const PIEZAS := [
 	"pieza_3_abajo_izquierda", "pieza_4_abajo_derecha"
 ]
 
+@onready var cartografo: AnimatedSprite2D = $Pantalla/Mundo/Avatar/Cartografo
+var rumbo := "sur"
+
+
+func _physics_process(_delta: float) -> void:
+	var paso: Vector2 = $CharacterBody2D.get_real_velocity()
+	if paso.is_zero_approx():
+		cartografo.play("reposo_" + rumbo)
+		return
+	if absf(paso.x) > absf(paso.y):
+		rumbo = "este" if paso.x > 0 else "oeste"
+	else:
+		rumbo = "sur" if paso.y > 0 else "norte"
+	cartografo.play("caminar_" + rumbo)
+
+
 func _ready() -> void:
 	ajustar_pantalla()
 	get_viewport().size_changed.connect(ajustar_pantalla)
