@@ -54,12 +54,12 @@ def actor(nombre):
             d.rectangle((x+4, 13, x+7, 75), fill="#98917a")
             d.rectangle((x, 67, x+15, 70), fill="#c78a42")
         poly([(1, 14), (3, 6), (18, 0), (79, 0), (93, 7), (92, 15), (73, 10), (20, 10)], "#706d61")
-        oval((16, 26, 88, 52), "#bcad90")
-        oval((16, 25, 43, 56), "#d5c5aa")
-        oval((18, 32, 31, 44), "#edb350")
-        d.line((24, 34, 24, 42), fill=INK, width=2)
-        poly([(24, 48), (39, 47), (36, 64), (27, 72), (26, 80), (8, 81), (11, 73), (23, 61)], "#c7b599")
-        oval((9, 74, 22, 81), "#c88b57")
+        oval((23, 26, 73, 52), "#bcad90")
+        oval((24, 25, 57, 56), "#d5c5aa")
+        oval((32, 32, 45, 42), "#edb350")
+        d.line((38, 34, 38, 40), fill=INK, width=2)
+        poly([(36, 48), (47, 47), (45, 64), (44, 72), (51, 78), (35, 81), (33, 74), (39, 62)], "#c7b599")
+        oval((35, 74, 49, 81), "#c88b57")
     return im
 
 
@@ -97,3 +97,12 @@ def render(nombre, titulo):
 if __name__ == "__main__":
     for name, title in [("especimen", "El espécimen"), ("confinado", "El confinado"), ("guardian", "El guardián")]:
         render(name, title)
+
+    reading = Image.new("RGB", (320, 180), "#c9c9c9")
+    hero = Image.open(ASSETS / "art_char_01/cartografo/acciones.png").convert("RGBA").crop((0, 0, 24, 40))
+    actors = [hero, actor("especimen"), actor("confinado"), actor("guardian")]
+    for x, sprite in zip((12, 52, 149, 213), actors):
+        alpha = sprite.getchannel("A")
+        reading.paste(sprite.convert("L"), (x, 87-sprite.height), alpha)
+        reading.paste(Image.new("RGB", sprite.size, "#272727"), (x, 177-sprite.height), alpha)
+    reading.resize((960, 540), Image.Resampling.NEAREST).save(OUT / "lectura.png")
