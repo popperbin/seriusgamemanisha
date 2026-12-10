@@ -5,7 +5,7 @@
 ## 1. Principio artístico
 La civilización anterior debe reconocerse por sus objetos cotidianos, no solamente por sus ruinas. La propaganda promete autonomía, seguridad y comodidad mientras la práctica institucional fomenta la dependencia. Los anuncios deben parecer sinceros en su contexto histórico; su absurdo aparece al contrastarlos con el mundo actual.
 
-Usar formas geométricas, diagramas sencillos, tipografía industrial o monoespaciada, bordes administrativos, códigos de servicio y paleta carbón/oliva/crema/verde terminal. Proponer un símbolo original para SIA: tres nodos unidos alrededor de un vacío central, o un motivo de circuito y señal; pendiente de diseño visual. Evitar el logotipo de la universidad, marcas de IA reales y recursos de Fallout. Para UTOPIA, explorar un símbolo radial con nodos unidos a un centro y una paleta de rojo terroso, crema y cobre. Los dos lenguajes visuales se distinguen por composición, emblema y texto, no solo por color; no copiar banderas ni símbolos de países reales.
+Usar formas geométricas, diagramas sencillos, tipografía industrial o monoespaciada, bordes administrativos, códigos de servicio y paleta carbón/oliva/crema/verde terminal. Aplicar la estética steampunk industrial a placas, diales, envases y señales; SIA y UTOPIA tienen gramáticas de marca diferenciadas. Las paletas y las tres identidades (incluida la marca externa MATNICHAN) se desarrollan en [dirección artística](direccion-artistica.md). Proponer un símbolo original para SIA: tres nodos unidos alrededor de un vacío central, o un motivo de circuito y señal; pendiente de diseño visual. Evitar el logotipo de la universidad, marcas de IA reales y recursos de Fallout. Para UTOPIA, explorar un símbolo radial con nodos unidos a un centro y una paleta de rojo terroso, crema y cobre. Los dos lenguajes visuales se distinguen por composición, emblema y texto, no solo por color; no copiar banderas ni símbolos de países reales.
 
 ## 2. Catálogo de mensajes
 | ID | Institución / producto ficticio | Mensaje de época | Soporte sugerido |
@@ -67,7 +67,7 @@ Prioridad de arte ambiental:
 - Almacén: P08, cajas etiquetadas, raciones y agua; registro D01 opcional.
 - Laboratorio: P09, terminal verde y panel reparable; registro D02.
 - Contención: P10 o P12, señalética roja y compuerta; registro D03.
-- Radio: símbolo de SIA, retransmisor y emisor desconocido; usar pequeñas tarjetas no intrusivas. UTOPIA puede aparecer como emisor de un archivo histórico opcional, sin exigir un nuevo escenario ni revelar la causa completa de la guerra.
+- Radio: símbolo de SIA, retransmisor y emisor desconocido; usar icono en HUD con contador y tarjetas del registro solo cuando el jugador lo abra, según [narrativa.md](narrativa.md). UTOPIA puede aparecer como emisor de un archivo histórico opcional, sin exigir un nuevo escenario ni revelar la causa completa de la guerra.
 - Epílogo: placa SIA y antena; una pantalla de texto es suficiente si no existe escenario final.
 
 Los carteles pueden ser texturas integradas en sprites o pequeños elementos separados. Los textos largos deben ser legibles al abrir un documento opcional; la imagen ambiental puede limitarse al lema. Mantener coherencia de proyección 2:1, sombras y escala. No exigir arte definitivo para la entrega: un marcador provisional con texto permite integrar y probar.

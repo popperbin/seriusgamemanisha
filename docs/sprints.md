@@ -44,7 +44,7 @@ Para que Nicolain y Chanty trabajen en paralelo sin pisarse:
 **Mateo — lore, textos y arte** (`docs/`, `assets/`)
 - [ ] Textos finales: transmisión de la intro, una pista por búnker, final, y "Cómo jugar".
 - [ ] Dato o retroalimentación educativa por minijuego (para la pantalla de resultado).
-- [ ] Arte prioritario: fondo del mapa isométrico y los 3 búnkeres; después la criatura y las cartas de suministros.
+- [ ] Arte prioritario: fondo del mapa isométrico y los 3 búnkeres; después la criatura y las cartas de suministros. Usar el [manual](direccion-artistica.md) y [catálogo](catalogo-assets.md); empezar por la prueba visual [ART-001](referencias-visuales/art-001-abastecimiento.md) como referencia de cámara y materiales, sin retrasar el recorrido con marcadores provisionales.
 - [ ] Revisar que todo sea coherente con el lore y que no haya nada copiado de Fallout.
 
 ### Calendario del crunch
