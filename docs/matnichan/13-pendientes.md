@@ -2,15 +2,9 @@
 
 Mateo puede responder «sí a las recomendaciones, menos…». Cada respuesta se anota en [08](08-decisiones.md).
 
-## Mateo · desbloquean trabajo
+## Mateo · aprobaciones resueltas el 10-dic-2026
 
-| # | ID | Pregunta | Recomendación | Desbloquea |
-|---|---|---|---|---|
-| 1 | ART-D13 | ¿Vale el diseño del confinado (silueta de 56×66, manómetro, cabestrillo)? ([ver](https://github.com/popperbin/seriusgamemanisha/pull/22)) | Aprobar con el ajuste de paño y piel que propone Astra, para que no parezca que fue una persona | Sprites del jefe |
-| 2 | INC-05, DEC-20 | ¿Qué bestiario es la base? | El narrativo (cada amenaza tiene salida sin combate); las figuras de Astra como reserva visual | Producir enemigos, capítulo 2 |
-| 3 | DEC-21 | ¿Encuentros sin combate? | Sí, desde el capítulo 2 | Capítulo 2 |
-| 4 | DEC-22, DEC-17 | ¿Valen los cuatro personajes y que cada facción tenga rostro? | Sí; Refugio 07 sin rostro | Retratos |
-| 5 | DEC-02, DEC-04, DEC-15 | ¿«Sintonía», Refugio 07 sin rostro y las frecuencias? | Sí a las tres | Pantalla Sintonía, audio |
+Las cinco decisiones fueron aprobadas sin observaciones adicionales. Véase el [acta de dirección](08-decisiones.md#acta-de-dirección-10-dic-2026). Quedan pendientes las entregas y validaciones, no estas aprobaciones.
 
 ## Mateo · sin prisa
 
@@ -44,6 +38,7 @@ Mateo puede responder «sí a las recomendaciones, menos…». Cada respuesta se
 
 | Quién | Qué |
 |---|---|
-| Astra | Especificación artística v1.0; ART-UI-01 |
+| Astra | Especificación artística v1.0; ART-UI-01; ART-ENM-02 (producción del Confinado) |
+| Claude | Consolidar canon y preparar capítulo 2 para revisión de escenas y diálogos |
 | Antigravity | Identidad sonora y tres bocetos |
 | Sol | Inventario de recursos y derechos |
