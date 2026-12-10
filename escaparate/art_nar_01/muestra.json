@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "emisores": {
+    "sia": {
+      "nombre_visible": "SIA",
+      "frecuencia": "88.0"
+    },
+    "utopia": {
+      "nombre_visible": "UTOPIA",
+      "frecuencia": "24.0"
+    },
+    "desconocido": {
+      "nombre_visible": "Señal desconocida",
+      "frecuencia": "--.-"
+    },
+    "refugio_07": {
+      "nombre_visible": "Refugio 07",
+      "frecuencia": "07.0"
+    },
+    "archivo": {
+      "nombre_visible": "Archivo recuperado",
+      "frecuencia": null
+    },
+    "ingeniero": {
+      "nombre_visible": "Ingeniero",
+      "frecuencia": null
+    }
+  },
+  "mensajes": [
+    {
+      "id": "D01",
+      "tipo": "documento",
+      "titulo": "Registro de distribución 014",
+      "evento": "EV-03",
+      "condicion": "resultado:almacen",
+      "mvp": true,
+      "nivel": 1,
+      "estado": "propuesto",
+      "lineas": [
+        {
+          "quien": "archivo",
+          "texto": "REGISTRO DE DISTRIBUCIÓN 014. La evacuación oficial ha concluido. SIA solicita mantener el abastecimiento de las instalaciones subterráneas. Número de ocupantes: pendiente de validación."
+        }
+      ]
+    },
+    {
+      "id": "R01",
+      "tipo": "automatico",
+      "titulo": "Solicitud aprobada",
+      "evento": "EV-04",
+      "condicion": "tras:almacen",
+      "mvp": true,
+      "nivel": 1,
+      "estado": "propuesto",
+      "lineas": [
+        {
+          "quien": "sia",
+          "texto": "Su solicitud de alimentos ha sido aprobada. La entrega se realizará cuando se restablezca el servicio de entregas."
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "tipo": "documento",
+      "titulo": "Informe 028",
+      "evento": "EV-06",
+      "condicion": "resultado:laboratorio",
+      "mvp": true,
+      "nivel": 2,
+      "estado": "propuesto",
+      "lineas": [
+        {
+          "quien": "archivo",
+          "texto": "INFORME 028. Las estaciones continúan operativas. La comunicación entre regiones fue deshabilitada mediante una orden de aislamiento. Autor de la orden: acceso restringido."
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "tipo": "desconocida",
+      "titulo": "Alguien llama a la estación",
+      "evento": "EV-07",
+      "condicion": "tras:laboratorio",
+      "mvp": true,
+      "nivel": 2,
+      "estado": "propuesto",
+      "lineas": [
+        {
+          "quien": "desconocido",
+          "texto": "¿Estación central? Si alguien sigue ahí… no esperen otra autorización. [Interferencia]."
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "tipo": "documento",
+      "titulo": "Protocolo de continuidad biológica",
+      "evento": "EV-10",
+      "condicion": "resultado:contencion",
+      "mvp": true,
+      "nivel": 1,
+      "estado": "propuesto",
+      "lineas": [
+        {
+          "quien": "archivo",
+          "texto": "PROTOCOLO DE CONTINUIDAD BIOLÓGICA. Los organismos han desarrollado una capacidad de adaptación no prevista. Se suspende el traslado a instalaciones civiles. Solicitud de revisión: en espera."
+        }
+      ]
+    },
+    {
+      "id": "E01",
+      "tipo": "conversacion",
+      "titulo": "Última señal",
+      "evento": "EV-12",
+      "condicion": "final",
+      "mvp": true,
+      "nivel": 2,
+      "estado": "propuesto",
+      "lineas": [
+        {
+          "quien": "ingeniero",
+          "texto": "Era una grabación. Lleva años repitiéndose."
+        },
+        {
+          "quien": "ingeniero",
+          "texto": "Aquí estación central SIA. Si alguien puede escucharme… responda."
+        },
+        {
+          "quien": "refugio_07",
+          "texto": "Aquí refugio 07. Te escuchamos."
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "tipo": "archivo",
+      "titulo": "UTOPIA / canal restringido",
+      "evento": "EV-22",
+      "condicion": "futuro",
+      "mvp": false,
+      "nivel": 3,
+      "estado": "propuesto",
+      "lineas": [
+        {
+          "quien": "utopia",
+          "texto": "Hemos evaluado sus conclusiones. Nuestros modelos presentan coincidencias significativas. Solicitamos establecer una comunicación independiente de nuestros administradores."
+        }
+      ]
+    }
+  ]
+}

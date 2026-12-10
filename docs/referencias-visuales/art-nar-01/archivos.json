@@ -1,0 +1,940 @@
+{
+  "catalogo": "data/narrativa/catalogo.json @ f3644be",
+  "version": 1,
+  "variantes": [
+    {
+      "recurso": "OBJ-01",
+      "variante": "aparato-1",
+      "version": 1,
+      "origen": "Derivación de ImageGen para MATNICHAN",
+      "descripcion": "Carcasa portátil del prototipo 1",
+      "vinculo_canon": "docs/nar-01/08-encargo-astra.md",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/aparatos.png",
+      "exportaciones": [
+        "assets/narrativa/codec/aparato-1.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Carcasa portátil del prototipo 1"
+    },
+    {
+      "recurso": "OBJ-01",
+      "variante": "aparato-2",
+      "version": 1,
+      "origen": "Derivación de ImageGen para MATNICHAN",
+      "descripcion": "Carcasa portátil del prototipo 2",
+      "vinculo_canon": "docs/nar-01/08-encargo-astra.md",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/aparatos.png",
+      "exportaciones": [
+        "assets/narrativa/codec/aparato-2.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Carcasa portátil del prototipo 2"
+    },
+    {
+      "recurso": "OBJ-01",
+      "variante": "aparato-3",
+      "version": 1,
+      "origen": "Derivación de ImageGen para MATNICHAN",
+      "descripcion": "Carcasa portátil del prototipo 3",
+      "vinculo_canon": "docs/nar-01/08-encargo-astra.md",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/aparatos.png",
+      "exportaciones": [
+        "assets/narrativa/codec/aparato-3.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Carcasa portátil del prototipo 3"
+    },
+    {
+      "recurso": "DOC-01",
+      "variante": "expediente",
+      "version": 1,
+      "origen": "Derivación de ImageGen para MATNICHAN",
+      "descripcion": "Detalle de archivo de laboratorio",
+      "vinculo_canon": "docs/marcas.md §4 y docs/narrativa.md",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/objetos.png",
+      "exportaciones": [
+        "assets/narrativa/documentos/expediente.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Detalle de archivo de laboratorio"
+    },
+    {
+      "recurso": "DOC-01",
+      "variante": "formulario-014",
+      "version": 1,
+      "origen": "Composición gráfica original",
+      "descripcion": "Hoja del registro de distribución D01",
+      "vinculo_canon": "docs/marcas.md §4 y docs/narrativa.md",
+      "maestro": "assets/narrativa/documentos/formulario-014.png",
+      "exportaciones": [
+        "assets/narrativa/documentos/formulario-014.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Hoja del registro de distribución D01"
+    },
+    {
+      "recurso": "INS-03",
+      "variante": "aislados-marca",
+      "version": 1,
+      "origen": "Grafismo original de la ficha",
+      "descripcion": "Vestigio en esténcil",
+      "vinculo_canon": "docs/nar-01/04-facciones.md",
+      "maestro": "assets/narrativa/facciones/aislados-marca.svg",
+      "exportaciones": [
+        "assets/narrativa/facciones/aislados-marca.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Vestigio en esténcil"
+    },
+    {
+      "recurso": "INS-03",
+      "variante": "aislados",
+      "version": 1,
+      "origen": "Derivación de ImageGen para MATNICHAN",
+      "descripcion": "Estudio de ropa, refugio y equipo",
+      "vinculo_canon": "docs/nar-01/04-facciones.md",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/facciones.png",
+      "exportaciones": [
+        "assets/narrativa/facciones/aislados.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Estudio de ropa, refugio y equipo"
+    },
+    {
+      "recurso": "INS-04",
+      "variante": "custodios-marca",
+      "version": 1,
+      "origen": "Grafismo original de la ficha",
+      "descripcion": "Vestigio en esténcil",
+      "vinculo_canon": "docs/nar-01/04-facciones.md",
+      "maestro": "assets/narrativa/facciones/custodios-marca.svg",
+      "exportaciones": [
+        "assets/narrativa/facciones/custodios-marca.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Vestigio en esténcil"
+    },
+    {
+      "recurso": "INS-04",
+      "variante": "custodios",
+      "version": 1,
+      "origen": "Derivación de ImageGen para MATNICHAN",
+      "descripcion": "Estudio de ropa, refugio y equipo",
+      "vinculo_canon": "docs/nar-01/04-facciones.md",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/facciones.png",
+      "exportaciones": [
+        "assets/narrativa/facciones/custodios.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Estudio de ropa, refugio y equipo"
+    },
+    {
+      "recurso": "INS-05",
+      "variante": "recuperadores-marca",
+      "version": 1,
+      "origen": "Grafismo original de la ficha",
+      "descripcion": "Vestigio en esténcil",
+      "vinculo_canon": "docs/nar-01/04-facciones.md",
+      "maestro": "assets/narrativa/facciones/recuperadores-marca.svg",
+      "exportaciones": [
+        "assets/narrativa/facciones/recuperadores-marca.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Vestigio en esténcil"
+    },
+    {
+      "recurso": "INS-05",
+      "variante": "recuperadores",
+      "version": 1,
+      "origen": "Derivación de ImageGen para MATNICHAN",
+      "descripcion": "Estudio de ropa, refugio y equipo",
+      "vinculo_canon": "docs/nar-01/04-facciones.md",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/facciones.png",
+      "exportaciones": [
+        "assets/narrativa/facciones/recuperadores.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Estudio de ropa, refugio y equipo"
+    },
+    {
+      "recurso": "INS-06",
+      "variante": "restauradores-marca",
+      "version": 1,
+      "origen": "Grafismo original de la ficha",
+      "descripcion": "Vestigio en esténcil",
+      "vinculo_canon": "docs/nar-01/04-facciones.md",
+      "maestro": "assets/narrativa/facciones/restauradores-marca.svg",
+      "exportaciones": [
+        "assets/narrativa/facciones/restauradores-marca.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Vestigio en esténcil"
+    },
+    {
+      "recurso": "INS-06",
+      "variante": "restauradores",
+      "version": 1,
+      "origen": "Derivación de ImageGen para MATNICHAN",
+      "descripcion": "Estudio de ropa, refugio y equipo",
+      "vinculo_canon": "docs/nar-01/04-facciones.md",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/facciones.png",
+      "exportaciones": [
+        "assets/narrativa/facciones/restauradores.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Estudio de ropa, refugio y equipo"
+    },
+    {
+      "recurso": "INS-01",
+      "variante": "sia-enlace-firma",
+      "version": 1,
+      "origen": "Dibujo vectorial original según el patrón documentado",
+      "descripcion": "Firma de servicio en credenciales y terminales",
+      "vinculo_canon": "docs/marcas.md",
+      "maestro": "assets/narrativa/instituciones/sia-enlace-firma.svg",
+      "exportaciones": [
+        "assets/narrativa/instituciones/sia-enlace-firma.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Firma de servicio en credenciales y terminales"
+    },
+    {
+      "recurso": "INS-01",
+      "variante": "sia-enlace",
+      "version": 1,
+      "origen": "Dibujo vectorial original según el patrón documentado",
+      "descripcion": "Sello institucional en señalética",
+      "vinculo_canon": "docs/marcas.md",
+      "maestro": "assets/narrativa/instituciones/sia-enlace.svg",
+      "exportaciones": [
+        "assets/narrativa/instituciones/sia-enlace.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Sello institucional en señalética"
+    },
+    {
+      "recurso": "INS-01",
+      "variante": "sia-servicio-firma",
+      "version": 1,
+      "origen": "Dibujo vectorial original según el patrón documentado",
+      "descripcion": "Firma de servicio en credenciales y terminales",
+      "vinculo_canon": "docs/marcas.md",
+      "maestro": "assets/narrativa/instituciones/sia-servicio-firma.svg",
+      "exportaciones": [
+        "assets/narrativa/instituciones/sia-servicio-firma.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Firma de servicio en credenciales y terminales"
+    },
+    {
+      "recurso": "INS-01",
+      "variante": "sia-servicio",
+      "version": 1,
+      "origen": "Dibujo vectorial original según el patrón documentado",
+      "descripcion": "Sello institucional en señalética",
+      "vinculo_canon": "docs/marcas.md",
+      "maestro": "assets/narrativa/instituciones/sia-servicio.svg",
+      "exportaciones": [
+        "assets/narrativa/instituciones/sia-servicio.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Sello institucional en señalética"
+    },
+    {
+      "recurso": "INS-02",
+      "variante": "utopia-cuota-firma",
+      "version": 1,
+      "origen": "Dibujo vectorial original según el patrón documentado",
+      "descripcion": "Firma de servicio en credenciales y terminales",
+      "vinculo_canon": "docs/marcas.md",
+      "maestro": "assets/narrativa/instituciones/utopia-cuota-firma.svg",
+      "exportaciones": [
+        "assets/narrativa/instituciones/utopia-cuota-firma.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Firma de servicio en credenciales y terminales"
+    },
+    {
+      "recurso": "INS-02",
+      "variante": "utopia-cuota",
+      "version": 1,
+      "origen": "Dibujo vectorial original según el patrón documentado",
+      "descripcion": "Sello institucional en señalética",
+      "vinculo_canon": "docs/marcas.md",
+      "maestro": "assets/narrativa/instituciones/utopia-cuota.svg",
+      "exportaciones": [
+        "assets/narrativa/instituciones/utopia-cuota.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Sello institucional en señalética"
+    },
+    {
+      "recurso": "INS-02",
+      "variante": "utopia-turno-firma",
+      "version": 1,
+      "origen": "Dibujo vectorial original según el patrón documentado",
+      "descripcion": "Firma de servicio en credenciales y terminales",
+      "vinculo_canon": "docs/marcas.md",
+      "maestro": "assets/narrativa/instituciones/utopia-turno-firma.svg",
+      "exportaciones": [
+        "assets/narrativa/instituciones/utopia-turno-firma.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Firma de servicio en credenciales y terminales"
+    },
+    {
+      "recurso": "INS-02",
+      "variante": "utopia-turno",
+      "version": 1,
+      "origen": "Dibujo vectorial original según el patrón documentado",
+      "descripcion": "Sello institucional en señalética",
+      "vinculo_canon": "docs/marcas.md",
+      "maestro": "assets/narrativa/instituciones/utopia-turno.svg",
+      "exportaciones": [
+        "assets/narrativa/instituciones/utopia-turno.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Sello institucional en señalética"
+    },
+    {
+      "recurso": "OBJ-03",
+      "variante": "agua-01",
+      "version": 1,
+      "origen": "Derivación de ImageGen para MATNICHAN",
+      "descripcion": "Objeto de utilería para ambientación: agua-01",
+      "vinculo_canon": "docs/marcas.md §4 y docs/narrativa.md",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/objetos.png",
+      "exportaciones": [
+        "assets/narrativa/objetos/agua-01.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Objeto de utilería para ambientación: agua-01"
+    },
+    {
+      "recurso": "OBJ-03",
+      "variante": "botiquin",
+      "version": 1,
+      "origen": "Derivación de ImageGen para MATNICHAN",
+      "descripcion": "Objeto de utilería para ambientación: botiquin",
+      "vinculo_canon": "docs/marcas.md §4 y docs/narrativa.md",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/objetos.png",
+      "exportaciones": [
+        "assets/narrativa/objetos/botiquin.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Objeto de utilería para ambientación: botiquin"
+    },
+    {
+      "recurso": "OBJ-02",
+      "variante": "credencial",
+      "version": 1,
+      "origen": "Derivación de ImageGen para MATNICHAN",
+      "descripcion": "Estudio de carcasa para la tarjeta de acceso",
+      "vinculo_canon": "docs/marcas.md §4 y docs/narrativa.md",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/objetos.png",
+      "exportaciones": [
+        "assets/narrativa/objetos/credencial.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Estudio de carcasa para la tarjeta de acceso"
+    },
+    {
+      "recurso": "INS-01",
+      "variante": "placa-lab",
+      "version": 1,
+      "origen": "Composición gráfica original",
+      "descripcion": "Identificación de la instalación",
+      "vinculo_canon": "docs/marcas.md §4 y docs/narrativa.md",
+      "maestro": "assets/narrativa/objetos/placa-lab.png",
+      "exportaciones": [
+        "assets/narrativa/objetos/placa-lab.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Identificación de la instalación"
+    },
+    {
+      "recurso": "OBJ-03",
+      "variante": "racion-24",
+      "version": 1,
+      "origen": "Derivación de ImageGen para MATNICHAN",
+      "descripcion": "Objeto de utilería para ambientación: racion-24",
+      "vinculo_canon": "docs/marcas.md §4 y docs/narrativa.md",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/objetos.png",
+      "exportaciones": [
+        "assets/narrativa/objetos/racion-24.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Objeto de utilería para ambientación: racion-24"
+    },
+    {
+      "recurso": "INS-01",
+      "variante": "terminal",
+      "version": 1,
+      "origen": "Derivación de ImageGen para MATNICHAN",
+      "descripcion": "Objeto de utilería para ambientación: terminal",
+      "vinculo_canon": "docs/marcas.md §4 y docs/narrativa.md",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/objetos.png",
+      "exportaciones": [
+        "assets/narrativa/objetos/terminal.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Objeto de utilería para ambientación: terminal"
+    },
+    {
+      "recurso": "PER-01",
+      "variante": "frente-32",
+      "version": 1,
+      "origen": "Derivación de ImageGen para MATNICHAN",
+      "descripcion": "Retrato de escucha, frente-32",
+      "vinculo_canon": "docs/nar-01/08-encargo-astra.md",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/rostros.png",
+      "exportaciones": [
+        "assets/narrativa/personajes/frente-32.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Retrato de escucha, frente-32"
+    },
+    {
+      "recurso": "PER-01",
+      "variante": "frente-64",
+      "version": 1,
+      "origen": "Derivación de ImageGen para MATNICHAN",
+      "descripcion": "Retrato de escucha, frente-64",
+      "vinculo_canon": "docs/nar-01/08-encargo-astra.md",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/rostros.png",
+      "exportaciones": [
+        "assets/narrativa/personajes/frente-64.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Retrato de escucha, frente-64"
+    },
+    {
+      "recurso": "PER-01",
+      "variante": "frente-96",
+      "version": 1,
+      "origen": "Derivación de ImageGen para MATNICHAN",
+      "descripcion": "Retrato de escucha, frente-96",
+      "vinculo_canon": "docs/nar-01/08-encargo-astra.md",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/rostros.png",
+      "exportaciones": [
+        "assets/narrativa/personajes/frente-96.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Retrato de escucha, frente-96"
+    },
+    {
+      "recurso": "PER-01",
+      "variante": "perfil-32",
+      "version": 1,
+      "origen": "Derivación de ImageGen para MATNICHAN",
+      "descripcion": "Retrato de escucha, perfil-32",
+      "vinculo_canon": "docs/nar-01/08-encargo-astra.md",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/rostros.png",
+      "exportaciones": [
+        "assets/narrativa/personajes/perfil-32.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Retrato de escucha, perfil-32"
+    },
+    {
+      "recurso": "PER-01",
+      "variante": "perfil-64",
+      "version": 1,
+      "origen": "Derivación de ImageGen para MATNICHAN",
+      "descripcion": "Retrato de escucha, perfil-64",
+      "vinculo_canon": "docs/nar-01/08-encargo-astra.md",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/rostros.png",
+      "exportaciones": [
+        "assets/narrativa/personajes/perfil-64.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Retrato de escucha, perfil-64"
+    },
+    {
+      "recurso": "PER-01",
+      "variante": "perfil-96",
+      "version": 1,
+      "origen": "Derivación de ImageGen para MATNICHAN",
+      "descripcion": "Retrato de escucha, perfil-96",
+      "vinculo_canon": "docs/nar-01/08-encargo-astra.md",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/rostros.png",
+      "exportaciones": [
+        "assets/narrativa/personajes/perfil-96.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Retrato de escucha, perfil-96"
+    },
+    {
+      "recurso": "PER-01",
+      "variante": "tres-cuartos-32",
+      "version": 1,
+      "origen": "Derivación de ImageGen para MATNICHAN",
+      "descripcion": "Retrato de escucha, tres-cuartos-32",
+      "vinculo_canon": "docs/nar-01/08-encargo-astra.md",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/rostros.png",
+      "exportaciones": [
+        "assets/narrativa/personajes/tres-cuartos-32.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Retrato de escucha, tres-cuartos-32"
+    },
+    {
+      "recurso": "PER-01",
+      "variante": "tres-cuartos-64",
+      "version": 1,
+      "origen": "Derivación de ImageGen para MATNICHAN",
+      "descripcion": "Retrato de escucha, tres-cuartos-64",
+      "vinculo_canon": "docs/nar-01/08-encargo-astra.md",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/rostros.png",
+      "exportaciones": [
+        "assets/narrativa/personajes/tres-cuartos-64.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Retrato de escucha, tres-cuartos-64"
+    },
+    {
+      "recurso": "PER-01",
+      "variante": "tres-cuartos-96",
+      "version": 1,
+      "origen": "Derivación de ImageGen para MATNICHAN",
+      "descripcion": "Retrato de escucha, tres-cuartos-96",
+      "vinculo_canon": "docs/nar-01/08-encargo-astra.md",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/rostros.png",
+      "exportaciones": [
+        "assets/narrativa/personajes/tres-cuartos-96.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Retrato de escucha, tres-cuartos-96"
+    },
+    {
+      "recurso": "PRO-02",
+      "variante": "p02-48",
+      "version": 1,
+      "origen": "Composición original, texto del repositorio",
+      "descripcion": "Cartel ambiental P02",
+      "vinculo_canon": "docs/marcas.md P02",
+      "maestro": "assets/narrativa/propaganda/p02.png",
+      "exportaciones": [
+        "assets/narrativa/propaganda/p02-48.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Cartel ambiental P02"
+    },
+    {
+      "recurso": "PRO-02",
+      "variante": "p02",
+      "version": 1,
+      "origen": "Composición original, texto del repositorio",
+      "descripcion": "Cartel ambiental P02",
+      "vinculo_canon": "docs/marcas.md P02",
+      "maestro": "assets/narrativa/propaganda/p02.png",
+      "exportaciones": [
+        "assets/narrativa/propaganda/p02.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Cartel ambiental P02"
+    },
+    {
+      "recurso": "PRO-01",
+      "variante": "p08-48",
+      "version": 1,
+      "origen": "Composición original, texto del repositorio",
+      "descripcion": "Cartel ambiental P08",
+      "vinculo_canon": "docs/marcas.md P08",
+      "maestro": "assets/narrativa/propaganda/p08.png",
+      "exportaciones": [
+        "assets/narrativa/propaganda/p08-48.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Cartel ambiental P08"
+    },
+    {
+      "recurso": "PRO-01",
+      "variante": "p08",
+      "version": 1,
+      "origen": "Composición original, texto del repositorio",
+      "descripcion": "Cartel ambiental P08",
+      "vinculo_canon": "docs/marcas.md P08",
+      "maestro": "assets/narrativa/propaganda/p08.png",
+      "exportaciones": [
+        "assets/narrativa/propaganda/p08.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Cartel ambiental P08"
+    },
+    {
+      "recurso": "PRO-01",
+      "variante": "p09-48",
+      "version": 1,
+      "origen": "Composición original, texto del repositorio",
+      "descripcion": "Cartel ambiental P09",
+      "vinculo_canon": "docs/marcas.md P09",
+      "maestro": "assets/narrativa/propaganda/p09.png",
+      "exportaciones": [
+        "assets/narrativa/propaganda/p09-48.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Cartel ambiental P09"
+    },
+    {
+      "recurso": "PRO-01",
+      "variante": "p09",
+      "version": 1,
+      "origen": "Composición original, texto del repositorio",
+      "descripcion": "Cartel ambiental P09",
+      "vinculo_canon": "docs/marcas.md P09",
+      "maestro": "assets/narrativa/propaganda/p09.png",
+      "exportaciones": [
+        "assets/narrativa/propaganda/p09.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Cartel ambiental P09"
+    },
+    {
+      "recurso": "PRO-01",
+      "variante": "p10-48",
+      "version": 1,
+      "origen": "Composición original, texto del repositorio",
+      "descripcion": "Cartel ambiental P10",
+      "vinculo_canon": "docs/marcas.md P10",
+      "maestro": "assets/narrativa/propaganda/p10.png",
+      "exportaciones": [
+        "assets/narrativa/propaganda/p10-48.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Cartel ambiental P10"
+    },
+    {
+      "recurso": "PRO-01",
+      "variante": "p10",
+      "version": 1,
+      "origen": "Composición original, texto del repositorio",
+      "descripcion": "Cartel ambiental P10",
+      "vinculo_canon": "docs/marcas.md P10",
+      "maestro": "assets/narrativa/propaganda/p10.png",
+      "exportaciones": [
+        "assets/narrativa/propaganda/p10.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Cartel ambiental P10"
+    },
+    {
+      "recurso": "PRO-03",
+      "variante": "p20-48",
+      "version": 1,
+      "origen": "Composición original, texto del repositorio",
+      "descripcion": "Cartel ambiental P20",
+      "vinculo_canon": "docs/marcas.md P20",
+      "maestro": "assets/narrativa/propaganda/p20.png",
+      "exportaciones": [
+        "assets/narrativa/propaganda/p20-48.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Cartel ambiental P20"
+    },
+    {
+      "recurso": "PRO-03",
+      "variante": "p20",
+      "version": 1,
+      "origen": "Composición original, texto del repositorio",
+      "descripcion": "Cartel ambiental P20",
+      "vinculo_canon": "docs/marcas.md P20",
+      "maestro": "assets/narrativa/propaganda/p20.png",
+      "exportaciones": [
+        "assets/narrativa/propaganda/p20.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Cartel ambiental P20"
+    },
+    {
+      "recurso": "PRO-01",
+      "variante": "salida",
+      "version": 1,
+      "origen": "Composición original, texto del repositorio",
+      "descripcion": "Señal de salida",
+      "vinculo_canon": "docs/marcas.md P12",
+      "maestro": "assets/narrativa/propaganda/salida.png",
+      "exportaciones": [
+        "assets/narrativa/propaganda/salida.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Señal de salida"
+    },
+    {
+      "recurso": "INS-01",
+      "variante": "sia-enlace-claro",
+      "version": 1,
+      "origen": "Vector original",
+      "descripcion": "Esténcil monocromo sobre material claro u oscuro",
+      "vinculo_canon": "docs/marcas.md",
+      "maestro": "assets/narrativa/instituciones/sia-enlace-claro.svg",
+      "exportaciones": [
+        "assets/narrativa/instituciones/sia-enlace-claro.svg"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Esténcil monocromo sobre material claro u oscuro"
+    },
+    {
+      "recurso": "INS-01",
+      "variante": "sia-enlace-oscuro",
+      "version": 1,
+      "origen": "Vector original",
+      "descripcion": "Esténcil monocromo sobre material claro u oscuro",
+      "vinculo_canon": "docs/marcas.md",
+      "maestro": "assets/narrativa/instituciones/sia-enlace-oscuro.svg",
+      "exportaciones": [
+        "assets/narrativa/instituciones/sia-enlace-oscuro.svg"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Esténcil monocromo sobre material claro u oscuro"
+    },
+    {
+      "recurso": "INS-01",
+      "variante": "sia-servicio-claro",
+      "version": 1,
+      "origen": "Vector original",
+      "descripcion": "Esténcil monocromo sobre material claro u oscuro",
+      "vinculo_canon": "docs/marcas.md",
+      "maestro": "assets/narrativa/instituciones/sia-servicio-claro.svg",
+      "exportaciones": [
+        "assets/narrativa/instituciones/sia-servicio-claro.svg"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Esténcil monocromo sobre material claro u oscuro"
+    },
+    {
+      "recurso": "INS-01",
+      "variante": "sia-servicio-oscuro",
+      "version": 1,
+      "origen": "Vector original",
+      "descripcion": "Esténcil monocromo sobre material claro u oscuro",
+      "vinculo_canon": "docs/marcas.md",
+      "maestro": "assets/narrativa/instituciones/sia-servicio-oscuro.svg",
+      "exportaciones": [
+        "assets/narrativa/instituciones/sia-servicio-oscuro.svg"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Esténcil monocromo sobre material claro u oscuro"
+    },
+    {
+      "recurso": "INS-02",
+      "variante": "utopia-cuota-claro",
+      "version": 1,
+      "origen": "Vector original",
+      "descripcion": "Esténcil monocromo sobre material claro u oscuro",
+      "vinculo_canon": "docs/marcas.md",
+      "maestro": "assets/narrativa/instituciones/utopia-cuota-claro.svg",
+      "exportaciones": [
+        "assets/narrativa/instituciones/utopia-cuota-claro.svg"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Esténcil monocromo sobre material claro u oscuro"
+    },
+    {
+      "recurso": "INS-02",
+      "variante": "utopia-cuota-oscuro",
+      "version": 1,
+      "origen": "Vector original",
+      "descripcion": "Esténcil monocromo sobre material claro u oscuro",
+      "vinculo_canon": "docs/marcas.md",
+      "maestro": "assets/narrativa/instituciones/utopia-cuota-oscuro.svg",
+      "exportaciones": [
+        "assets/narrativa/instituciones/utopia-cuota-oscuro.svg"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Esténcil monocromo sobre material claro u oscuro"
+    },
+    {
+      "recurso": "INS-02",
+      "variante": "utopia-turno-claro",
+      "version": 1,
+      "origen": "Vector original",
+      "descripcion": "Esténcil monocromo sobre material claro u oscuro",
+      "vinculo_canon": "docs/marcas.md",
+      "maestro": "assets/narrativa/instituciones/utopia-turno-claro.svg",
+      "exportaciones": [
+        "assets/narrativa/instituciones/utopia-turno-claro.svg"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Esténcil monocromo sobre material claro u oscuro"
+    },
+    {
+      "recurso": "INS-02",
+      "variante": "utopia-turno-oscuro",
+      "version": 1,
+      "origen": "Vector original",
+      "descripcion": "Esténcil monocromo sobre material claro u oscuro",
+      "vinculo_canon": "docs/marcas.md",
+      "maestro": "assets/narrativa/instituciones/utopia-turno-oscuro.svg",
+      "exportaciones": [
+        "assets/narrativa/instituciones/utopia-turno-oscuro.svg"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Esténcil monocromo sobre material claro u oscuro"
+    },
+    {
+      "recurso": "PER-01",
+      "variante": "retratos",
+      "version": 1,
+      "origen": "ImageGen y composición de Astra",
+      "descripcion": "Lámina comparativa para dirección: retratos",
+      "vinculo_canon": "NAR-01, catálogo y fichas",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/rostros.png",
+      "exportaciones": [
+        "docs/referencias-visuales/art-nar-01/retratos.jpg"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Lámina comparativa para dirección: retratos"
+    },
+    {
+      "recurso": "PER-01",
+      "variante": "gestos",
+      "version": 1,
+      "origen": "ImageGen y composición de Astra",
+      "descripcion": "Lámina comparativa para dirección: gestos",
+      "vinculo_canon": "NAR-01, catálogo y fichas",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/gestos.png",
+      "exportaciones": [
+        "docs/referencias-visuales/art-nar-01/gestos.jpg"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Lámina comparativa para dirección: gestos"
+    },
+    {
+      "recurso": "INS-01",
+      "variante": "instituciones",
+      "version": 1,
+      "origen": "ImageGen y composición de Astra",
+      "descripcion": "Lámina comparativa para dirección: instituciones",
+      "vinculo_canon": "NAR-01, catálogo y fichas",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/instituciones.png",
+      "exportaciones": [
+        "docs/referencias-visuales/art-nar-01/instituciones.jpg"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Lámina comparativa para dirección: instituciones"
+    },
+    {
+      "recurso": "INS-03",
+      "variante": "facciones",
+      "version": 1,
+      "origen": "ImageGen y composición de Astra",
+      "descripcion": "Lámina comparativa para dirección: facciones",
+      "vinculo_canon": "NAR-01, catálogo y fichas",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/facciones.png",
+      "exportaciones": [
+        "docs/referencias-visuales/art-nar-01/facciones.jpg"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Lámina comparativa para dirección: facciones"
+    },
+    {
+      "recurso": "OBJ-03",
+      "variante": "cultura-material",
+      "version": 1,
+      "origen": "ImageGen y composición de Astra",
+      "descripcion": "Lámina comparativa para dirección: cultura-material",
+      "vinculo_canon": "NAR-01, catálogo y fichas",
+      "maestro": "docs/referencias-visuales/art-nar-01/originales/objetos.png",
+      "exportaciones": [
+        "docs/referencias-visuales/art-nar-01/cultura-material.jpg"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Lámina comparativa para dirección: cultura-material"
+    },
+    {
+      "recurso": "COM-03",
+      "variante": "codec-medidor",
+      "version": 1,
+      "origen": "Capturas de la escena Godot",
+      "descripcion": "Revisión del dispositivo y lectura de comunicaciones",
+      "vinculo_canon": "docs/nar-01/03-codec.md",
+      "maestro": "escaparate/art_nar_01/sintonia.tscn",
+      "exportaciones": [
+        "docs/referencias-visuales/art-nar-01/codec-medidor.png",
+        "docs/referencias-visuales/art-nar-01/codec-folio.png",
+        "docs/referencias-visuales/art-nar-01/codec-receptor.png",
+        "docs/referencias-visuales/art-nar-01/refugio-07.png",
+        "docs/referencias-visuales/art-nar-01/desconocida.png",
+        "docs/referencias-visuales/art-nar-01/registro.png",
+        "docs/referencias-visuales/art-nar-01/documentos.png",
+        "docs/referencias-visuales/art-nar-01/sintonia.jpg"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Revisión del dispositivo y lectura de comunicaciones"
+    },
+    {
+      "recurso": "OBJ-03",
+      "variante": "aplicacion-almacen",
+      "version": 1,
+      "origen": "Composiciones sobre capturas y fondos del proyecto",
+      "descripcion": "Pruebas de emplazamiento en cuatro escenarios",
+      "vinculo_canon": "docs/narrativa.md",
+      "maestro": "docs/referencias-visuales/art-nar-01/aplicaciones.jpg",
+      "exportaciones": [
+        "docs/referencias-visuales/art-nar-01/aplicacion-almacen.jpg",
+        "docs/referencias-visuales/art-nar-01/aplicacion-contencion.jpg",
+        "docs/referencias-visuales/art-nar-01/aplicacion-exterior.jpg",
+        "docs/referencias-visuales/art-nar-01/aplicacion-laboratorio.jpg"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Pruebas de emplazamiento en cuatro escenarios"
+    },
+    {
+      "recurso": "INS-01",
+      "variante": "niveles-sia",
+      "version": 1,
+      "origen": "Comparación del sello COR-02 y variantes propias",
+      "descripcion": "Comparación de uso en niveles de servicio",
+      "vinculo_canon": "docs/marcas.md P14 y P15",
+      "maestro": "docs/referencias-visuales/art-nar-01/niveles-sia.jpg",
+      "exportaciones": [
+        "docs/referencias-visuales/art-nar-01/niveles-sia.jpg"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Comparación de uso en niveles de servicio"
+    },
+    {
+      "recurso": "INS-01",
+      "variante": "sia-plan",
+      "version": 1,
+      "origen": "Aplicación vectorial de Astra",
+      "descripcion": "SIA · Asistencia · Plan gratuito",
+      "vinculo_canon": "docs/marcas.md P14–P15 o P20–P26",
+      "maestro": "assets/narrativa/instituciones/sia-plan.svg",
+      "exportaciones": [
+        "assets/narrativa/instituciones/sia-plan.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Mostrador de asistencia o turno de distribución"
+    },
+    {
+      "recurso": "INS-01",
+      "variante": "sia-premium",
+      "version": 1,
+      "origen": "Aplicación vectorial de Astra",
+      "descripcion": "SIA Premium · Piensa mejor. Actualiza tu suscripción.",
+      "vinculo_canon": "docs/marcas.md P14–P15 o P20–P26",
+      "maestro": "assets/narrativa/instituciones/sia-premium.svg",
+      "exportaciones": [
+        "assets/narrativa/instituciones/sia-premium.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Mostrador de asistencia o turno de distribución"
+    },
+    {
+      "recurso": "INS-02",
+      "variante": "utopia-turno-papel",
+      "version": 1,
+      "origen": "Aplicación vectorial de Astra",
+      "descripcion": "UTOPIA · Turno de distribución",
+      "vinculo_canon": "docs/marcas.md P14–P15 o P20–P26",
+      "maestro": "assets/narrativa/instituciones/utopia-turno-papel.svg",
+      "exportaciones": [
+        "assets/narrativa/instituciones/utopia-turno-papel.png"
+      ],
+      "estado": "muestra pendiente de Mateo",
+      "aplicacion": "Mostrador de asistencia o turno de distribución"
+    }
+  ]
+}
