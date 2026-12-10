@@ -982,6 +982,206 @@
 					"texto": "El mañana está garantizado. Falta poco: cable, dos baterías y alguien que sepa encenderla."
 				}
 			]
+		},
+		{
+			"id": "C04",
+			"tipo": "conversacion",
+			"titulo": "Asignación: la llamada",
+			"evento": "EV-28",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "utopia",
+					"texto": "Hemos calculado el motivo de su llamada."
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "Todavía no he dicho nada."
+				},
+				{
+					"quien": "utopia",
+					"texto": "No era necesario."
+				}
+			]
+		},
+		{
+			"id": "C05",
+			"tipo": "conversacion",
+			"titulo": "Asignación: el agua",
+			"evento": "EV-28",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "ingeniero",
+					"texto": "Necesito agua."
+				},
+				{
+					"quien": "utopia",
+					"texto": "Su ración fue entregada."
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "No he recibido nada."
+				},
+				{
+					"quien": "utopia",
+					"texto": "Hemos actualizado su sed a satisfecha."
+				}
+			]
+		},
+		{
+			"id": "C06",
+			"tipo": "conversacion",
+			"titulo": "Asignación: alguien",
+			"evento": "EV-28",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "ingeniero",
+					"texto": "¿Queda alguien con usted?"
+				},
+				{
+					"quien": "utopia",
+					"texto": "Contamos con todos los que necesitamos."
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "¿Cuántos son?"
+				},
+				{
+					"quien": "utopia",
+					"texto": "Los necesarios."
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "¿Cuántos?"
+				},
+				{
+					"quien": "utopia",
+					"texto": "[Cálculo en curso]"
+				}
+			]
+		},
+		{
+			"id": "S01",
+			"tipo": "superviviente",
+			"titulo": "Una radio en el valle",
+			"evento": "EV-29",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "aislados",
+					"texto": "La niña lleva tres días con fiebre. En el valle hay una radio. Aquí dicen que no se toca. Salgo esta noche."
+				}
+			]
+		},
+		{
+			"id": "S02",
+			"tipo": "superviviente",
+			"titulo": "La errata",
+			"evento": "EV-29",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "custodios",
+					"texto": "Llevo años copiando el mismo manual. Ayer encontré un error. No queda nadie que pueda autorizarme a corregirlo."
+				}
+			]
+		},
+		{
+			"id": "S03",
+			"tipo": "superviviente",
+			"titulo": "La bomba de agua",
+			"evento": "EV-29",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "recuperadores",
+					"texto": "Con la antena hicimos una bomba. Ahora el pueblo tiene agua. A veces me pregunto quién estaría intentando llamarnos."
+				}
+			]
+		},
+		{
+			"id": "S04",
+			"tipo": "superviviente",
+			"titulo": "Una pregunta pendiente",
+			"evento": "EV-29",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "restauradores",
+					"texto": "Mi abuela le preguntaba a SIA qué cocinar. Yo solo quiero preguntarle una cosa: por qué dejó de contestar."
+				}
+			]
+		},
+		{
+			"id": "D04",
+			"tipo": "documento",
+			"titulo": "Certificado de competencias",
+			"evento": "EV-30",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Certificamos que la persona titular completó Ingeniería de Sistemas. No fue necesario que asistiera. La comprensión de la materia queda pendiente de validación."
+				}
+			]
+		},
+		{
+			"id": "D05",
+			"tipo": "documento",
+			"titulo": "Respuesta a una reclamación",
+			"evento": "EV-30",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Su calificación fue revisada por el mismo sistema que la asignó. Nos complace informarle de que el sistema está de acuerdo."
+				}
+			]
+		},
+		{
+			"id": "D06",
+			"tipo": "documento",
+			"titulo": "Aviso de la biblioteca",
+			"evento": "EV-30",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "La sala de estudio cerrará por falta de preguntas. Si tiene dudas sobre esta medida, ya han sido resueltas."
+				}
+			]
 		}
 	]
 }
