@@ -5,7 +5,7 @@
 ## 1. Principio artístico
 La civilización anterior debe reconocerse por sus objetos cotidianos, no solamente por sus ruinas. La propaganda promete autonomía, seguridad y comodidad mientras la práctica institucional fomenta la dependencia. Los anuncios deben parecer sinceros en su contexto histórico; su absurdo aparece al contrastarlos con el mundo actual.
 
-Usar formas geométricas, diagramas sencillos, tipografía industrial o monoespaciada, bordes administrativos, códigos de servicio y paleta carbón/oliva/crema/verde terminal. Proponer un símbolo original para SIA: tres nodos unidos alrededor de un vacío central, o un motivo de circuito y señal; pendiente de diseño visual. Evitar el logotipo de la universidad, marcas de IA reales y recursos de Fallout. Para UTOPIA, explorar un símbolo radial con nodos unidos a un centro y una paleta de rojo terroso, crema y cobre. Los dos lenguajes visuales se distinguen por composición, emblema y texto, no solo por color; no copiar banderas ni símbolos de países reales.
+Usar formas geométricas, diagramas sencillos, tipografía industrial o monoespaciada, bordes administrativos, códigos de servicio y paleta carbón/oliva/crema/verde terminal. Aplicar el steampunk industrial a placas, diales, envases y señales (paletas en [dirección artística](direccion-artistica.md)). Proponer un símbolo original para SIA: tres nodos unidos alrededor de un vacío central, o un motivo de circuito y señal; pendiente de diseño visual. Evitar el logotipo de la universidad, marcas de IA reales y recursos de Fallout. Para UTOPIA, explorar un símbolo radial con nodos unidos a un centro y una paleta de rojo terroso, crema y cobre. Los dos lenguajes visuales se distinguen por composición, emblema y texto, no solo por color; no copiar banderas ni símbolos de países reales.
 
 ## 2. Catálogo de mensajes
 | ID | Institución / producto ficticio | Mensaje de época | Soporte sugerido |
@@ -61,7 +61,7 @@ Las marcas de SIA pueden mostrar planes, precios, niveles de servicio y anuncios
 
 Antes de fijar marcas comerciales, comprobar posibles colisiones y elegir nombres originales. No utilizar emblemas protegidos como decoración.
 
-## 5. Aplicación al MVP 2D isométrico
+## 5. Aplicación al MVP 2D
 Prioridad de arte ambiental:
 - Mapa exterior: cartel P02 o P03 y antena; silueta reconocible de instalaciones.
 - Almacén: P08, cajas etiquetadas, raciones y agua; registro D01 opcional.

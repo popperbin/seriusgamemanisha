@@ -29,7 +29,7 @@ Para que Nicolain y Chanty trabajen en paralelo sin pisarse:
 - [ ] Autoload `Estado` con las 4 barras y el progreso.
 - [ ] Menú: Jugar / Cómo jugar / Salir.
 - [ ] Intro: pantalla con el texto de la transmisión de radio.
-- [ ] Mapa isométrico 2D: 3 búnkeres con `Area2D`, desbloqueo en orden y el resto con candado.
+- [ ] Mapa 2D: 3 búnkeres con `Area2D`, desbloqueo en orden y el resto con candado.
 - [ ] HUD con las 4 barras (`CanvasLayer` + `ProgressBar`) y el icono de radio con contador (ver [narrativa.md §2](narrativa.md#2-canales-de-información)).
 - [ ] Al entrar a un búnker, cargar su minijuego; al volver, aplicar el resultado y mostrar la pantalla de resultado con la pista.
 - [ ] Pantallas de victoria y derrota, con botón Reiniciar.
@@ -44,7 +44,7 @@ Para que Nicolain y Chanty trabajen en paralelo sin pisarse:
 **Mateo — lore, textos y arte** (`docs/`, `assets/`)
 - [ ] Textos finales: transmisión de la intro, una pista por búnker, final, y "Cómo jugar".
 - [ ] Dato o retroalimentación educativa por minijuego (para la pantalla de resultado).
-- [ ] Arte prioritario: fondo del mapa isométrico y los 3 búnkeres; después la criatura y las cartas de suministros.
+- [ ] Arte prioritario: fondo del mapa y los 3 búnkeres; después la criatura y las cartas de suministros.
 - [ ] Revisar que todo sea coherente con el lore y que no haya nada copiado de Fallout.
 
 ### Calendario del crunch

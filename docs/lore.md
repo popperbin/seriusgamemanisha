@@ -15,7 +15,7 @@ MATNICHAN retrata una civilización que convirtió la inteligencia artificial en
 
 La historia no dicta que toda IA sea perjudicial. Su crítica se dirige a la confianza acrítica, la concentración de decisiones, los incentivos institucionales y la falta de alternativas. El protagonista usa tecnología y necesita de su conocimiento técnico; su esperanza de restaurar SIA es comprensible, pero no necesariamente acertada.
 
-Tono: misterio, melancolía, humor negro burocrático y una esperanza pequeña pero genuina. La sátira no debe convertir todas las escenas en chistes. Fallout es referencia de tono, retrofuturismo y narrativa ambiental; la región, mitología, símbolos, personajes y recursos artísticos son propios.
+Tono: misterio, melancolía, humor negro burocrático y una esperanza pequeña pero genuina. La sátira no debe convertir todas las escenas en chistes. Fallout es referencia de tono y narrativa ambiental; la región, mitología, símbolos, personajes y recursos artísticos son propios.
 
 ## 2. La civilización anterior
 
@@ -35,7 +35,7 @@ En paralelo, otro bloque construyó UTOPIA como alternativa de administración c
 ### Era de la Continuidad
 La sociedad construyó almacenes, refugios, laboratorios, estaciones de radio y sistemas de respaldo. Sus protocolos prometían garantizar un futuro incluso ante una catástrofe, pero dependían del mismo sistema de decisión. Se conservaron copias de datos y equipos de emergencia; se descuidó la capacidad de operar sin SIA.
 
-El paisaje propuesto se inspira en ciudades montañosas latinoamericanas ficticias: laderas, cables aéreos, túneles, centrales hidroeléctricas, vegetación húmeda y arquitectura institucional de hormigón. No se fija país ni ciudad real. La estética retrofuturista usa terminales, interruptores y radios físicos, compatibles con una IA extraordinariamente avanzada cuya infraestructura se oculta detrás de interfaces envejecidas.
+El paisaje propuesto se inspira en ciudades montañosas latinoamericanas ficticias: laderas, cables aéreos, túneles, centrales hidroeléctricas, vegetación húmeda y arquitectura institucional de hormigón. No se fija país ni ciudad real. La estética steampunk industrial combina tuberías, válvulas, mecanismos visibles y radios físicos con arquitectura brutalista y decadencia. La computación avanzada de las IA convive con esa cultura material: el vapor no la reemplaza.
 
 ## 3. SIA
 
@@ -168,9 +168,9 @@ Reglas para futuras historias:
 | SIA, super IA; sátira de dependencia y burocracia universitaria | Expansión de siglas y lema |
 | Ingeniero de sistemas como protagonista | Nombre, historia personal y apariencia |
 | Narrativa sutil, opcional y fragmentada | Cronología de 12 años, región y grupos |
-| Mundo postapocalíptico retrofuturista; guerra nuclear causada por SIA y UTOPIA; El Silencio como consecuencia | Términos del pacto, responsabilidad institucional específica y alcance geográfico |
+| Mundo steampunk industrial y postapocalíptico; guerra nuclear causada por SIA y UTOPIA; El Silencio como consecuencia | Términos del pacto, responsabilidad institucional específica y alcance geográfico |
 | SIA corporativa, UTOPIA de planificación colectiva, carrera por recursos y supremacía | Nombres definitivos de bloques, lemas, cronología absoluta y detalles de la Última Negociación |
-| Perspectiva isométrica según GDD vigente (2D para el MVP) | Origen de la criatura y final exacto |
+| Vista 3/4 en 2D según el GDD vigente | Origen de la criatura y final exacto |
 
 La historia fundacional ampliada se aprueba como dirección creativa para revisión con Claude; las incógnitas de autor indicadas arriba se mantienen. No ampliar el MVP con un segundo bloque explorable ni revelar obligatoriamente la verdad de la guerra.
 
