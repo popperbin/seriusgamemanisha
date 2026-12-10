@@ -25,7 +25,7 @@ Son material de estudio: ningún píxel, personaje o diseño ajeno entra en el r
 | ART-005 | P1 | Marca MATNICHAN y título Última Señal | assets/branding/matnichan/ | Mateo / Chanty | — | Pendiente |
 | ART-006 | P1 | SIA: símbolo, logotipo y monocroma | assets/branding/sia/ | Mateo / ambos | MG | CONCEPTO: emblema de tres nodos en tres tamaños (`assets/cor02/sia_emblema_*`) |
 | ART-007 | P2 | UTOPIA: símbolo y logotipo | assets/branding/utopia/ | Mateo / ambos | — | Pendiente |
-| ART-008 | P1 | Ingeniero | `assets/cor03/ingeniero_*.png` (respaldo) | Codex Astra / por acordar | T, CT, MG | Tres conceptos para elección de Mateo. [ART-CHAR-01](referencias-visuales/art-char-01/README.md) |
+| ART-008 | P1 | Cartógrafo de señales | `assets/art_char_01/p1/` | Codex Astra / Mateo | T, CT, MG | Concepto A aprobado en el issue 13. [Tres pruebas estáticas para elegir escala](referencias-visuales/art-char-01/p1/README.md). |
 | ART-009 | P1 | Criatura de Contención | assets/characters/ | Mateo / Nicolain | T | CONCEPTO: mutante rediseñado, reposo y amenaza. El anterior queda como respaldo |
 | ART-010 | P0 | 6 motivos de parejas + reverso | assets/minigames/ | Mateo / Nicolain | T | Pendiente |
 | ART-011 | P0 | Rompecabezas de seis piezas | assets/minigames/ | Mateo / Nicolain | CT | Pendiente |

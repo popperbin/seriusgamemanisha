@@ -89,3 +89,5 @@ Las licencias CC0 permiten reutilización y redistribución. Se conservan copias
 Las tres láminas de `docs/referencias-visuales/art-char-01/` se generaron para el proyecto con ImageGen integrado. Son material de preproducción. La hoja de Lucca se consultó localmente junto con ilustraciones acreditadas a Akira Toriyama y documentación de Konami. Los archivos fuente de estas referencias permanecen fuera del repositorio. [Estudio, conceptos y procedencia](../docs/referencias-visuales/art-char-01/README.md).
 
 Los seis PNG fuente utilizados de AB-01, AB-02, AB-04, AB-05 y AB-06 se conservan con sus bytes originales en [fuentes](art_prod_01/fuentes/). La composición comparativa reúne las tres láminas de ImageGen con recortes de detalle.
+
+Las [tres pruebas estáticas](../docs/referencias-visuales/art-char-01/p1/README.md) traducen la lámina original del Cartógrafo a grupos de píxeles. Las capturas públicas usan el almacén ART-COR-03.

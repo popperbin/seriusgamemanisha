@@ -8,7 +8,7 @@
 | **B · Técnico de contención** | [Frente, perfil y espalda](b_contencion.png) | Lucca comunica acción sobre todo por manos y apoyos. Aquí una mano en el micrófono, el codo flexionado y la mirada fija cuentan una acción incluso de pie. Frente a la mochila que se funde con ART-COR-03, el trapecio dorsal y su ranura fría se leen de perfil y espaldas. Simplificar el faldón en dos masas durante la marcha. |
 | **C · Mecánico de altura** | [Frente, perfil y espalda](c_altura.png) | Recupera la claridad de las poses abiertas de Lucca con una sonrisa y una mano que muestra el comprobador. Añade a ART-COR-03 el arco claro de hombros, el cabello visible bajo la nuca y el rollo transversal. En pixel art conviene concentrar el arnés y los cables en sus cruces principales. |
 
-Las láminas estiran la anatomía más que Lucca. En la primera prueba de sprite del concepto elegido se calibrarán la proporción y la huella contra el ingeniero de 24 × 33 px de ART-COR-03 y en el almacén existente. **A, B y C están pendientes de decisión de Mateo.**
+Las láminas estiran la anatomía más que Lucca. En la primera prueba de sprite del concepto elegido se calibrarán la proporción y la huella contra el ingeniero de 24 × 33 px de ART-COR-03 y en el almacén existente. **Mateo aprobó A · Cartógrafo de señales.** [Pruebas estáticas de escala](p1/README.md).
 
 ## Estudio de la hoja local completa
 
