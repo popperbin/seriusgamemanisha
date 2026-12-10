@@ -1,0 +1,30 @@
+{
+  "imagen": "res://assets/fondos/mapa_exterior.png",
+  "resolucion": [
+    1280,
+    720
+  ],
+  "nota": "Centro aproximado (±12 px) para colocar Area2D de cada acceso.",
+  "puntos": {
+    "almacen_puerta": [
+      267,
+      399
+    ],
+    "laboratorio_puerta": [
+      627,
+      246
+    ],
+    "contencion_puerta": [
+      920,
+      459
+    ],
+    "antena_base": [
+      600,
+      479
+    ],
+    "cartel_p08": [
+      603,
+      517
+    ]
+  }
+}
