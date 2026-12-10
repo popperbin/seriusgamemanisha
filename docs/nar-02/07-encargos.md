@@ -21,7 +21,7 @@ Variantes (ENM-02, 04, 06, 08), resto de pistas ([catálogo](05-ambiental.md)) y
 
 ### Límites
 
-- No dibujar nada que confirme que la criatura fue una persona, ni qué hay detrás de la puerta.
+- No dibujar nada que confirme que la criatura fue una persona.
 - No dar rostro a Refugio 07.
 
 ## Chanty (mapa)
