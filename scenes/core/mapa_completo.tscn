@@ -1,5 +1,9 @@
 [gd_scene format=3 uid="uid://la5prhr5pq0s"]
 
+[ext_resource type="Texture2D" uid="uid://d4yo453lbq5b" path="res://assets/mapa_exterior/pieza_1_arriba_izquierda.png" id="1_3c7bk"]
+[ext_resource type="Texture2D" uid="uid://3gwark5k2f82" path="res://assets/mapa_exterior/pieza_2_arriba_derecha.png" id="2_vfhy8"]
+[ext_resource type="Texture2D" uid="uid://45mdn6kqlfnn" path="res://assets/mapa_exterior/pieza_3_abajo_izquierda.png" id="3_ga031"]
+[ext_resource type="Texture2D" uid="uid://bewt6a4opdp44" path="res://assets/mapa_exterior/pieza_4_abajo_derecha.png" id="4_c84dv"]
 [ext_resource type="Script" uid="uid://c5p1bnpiq1h7m" path="res://scripts/character_body_2d.gd" id="4_xhisd"]
 
 [ext_resource type="Script" path="res://scripts/mapa.gd" id="mapa"]
@@ -42,15 +46,19 @@ z_index = -1
 
 [node name="Pieza1ArribaIzquierda" type="Sprite2D" parent="Pantalla/Mundo/Terreno" unique_id=1918843343]
 position = Vector2(-672, -378)
+texture = ExtResource("1_3c7bk")
 
 [node name="Pieza2ArribaDerecha" type="Sprite2D" parent="Pantalla/Mundo/Terreno" unique_id=574798859]
 position = Vector2(672, -378)
+texture = ExtResource("2_vfhy8")
 
 [node name="Pieza3AbajoIzquierda" type="Sprite2D" parent="Pantalla/Mundo/Terreno" unique_id=1440672354]
 position = Vector2(-672, 378)
+texture = ExtResource("3_ga031")
 
 [node name="Pieza4AbajoDerecha" type="Sprite2D" parent="Pantalla/Mundo/Terreno" unique_id=1751182857]
 position = Vector2(672, 378)
+texture = ExtResource("4_c84dv")
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1289495857]
 script = ExtResource("4_xhisd")

@@ -7,7 +7,6 @@ const DADOS := preload("res://scenes/levels/contencion/dados.tscn")
 const Mochila := preload("res://scripts/mochila.gd")
 var mochila: Mochila
 const MAPA := "res://scenes/core/mapa_completo.tscn"
-const FONDOS := ["pieza_1_arriba_izquierda", "pieza_2_arriba_derecha", "pieza_3_abajo_izquierda", "pieza_4_abajo_derecha"]
 const RADIO := ["SIA · Su solicitud de alimentos ha sido aprobada. La entrega se realizará cuando se restablezca el servicio de entregas.", "Señal desconocida · ¿Estación central? Si alguien sigue ahí… no esperen otra autorización.", "Módulo local · Para abandonar la instalación, solicite permiso en la terminal de salida."]
 const DOCUMENTOS := ["Registro 014 · Evacuación concluida. Número de ocupantes pendiente de validación.", "Informe 028 · Una orden de aislamiento deshabilitó la comunicación entre regiones.", "Protocolo biológico · Se suspende el traslado a instalaciones civiles."]
 const NOMBRES := {"almacen": "Almacén", "laboratorio": "Laboratorio", "contencion": "Contención"}
@@ -121,21 +120,9 @@ func iniciar() -> void:
 	etiqueta("Aquí estación central SIA. Si alguien recibe este mensaje, todavía estamos a tiempo. Restablezcan la conexión.")
 	boton("Omitir transmisión y explorar", exterior).grab_focus()
 
-func fondos_disponibles() -> bool:
-	for pieza in FONDOS:
-		if not ResourceLoader.exists("res://assets/mapa_exterior/%s.png" % pieza):
-			return false
-	return true
-
 func exterior() -> void:
 	recibidos = estado.completados.size()
 	if not mapa:
-		if not fondos_disponibles():
-			abrir("sin_mapa", "Exterior pendiente de instalación")
-			etiqueta("Copia los cuatro PNG originales del mapa de Chanty en assets/mapa_exterior/ e impórtalos en Godot.")
-			boton("Reintentar", exterior)
-			boton("Menú", menu)
-			return
 		mapa = load(MAPA).instantiate()
 		add_child(mapa)
 		if mapa.has_signal("acceso"):
@@ -164,7 +151,27 @@ func exterior() -> void:
 		var pulso := aviso.create_tween().set_loops()
 		pulso.tween_property(aviso, "modulate", Color("#efc27a"), 0.9)
 		pulso.tween_property(aviso, "modulate", Color.WHITE, 0.9)
+	boton("Mochila", ver_mochila)
 	boton("Menú principal", menu)
+
+func ver_mochila() -> void:
+	abrir("mochila", "Mochila de suministros")
+	var objetos := mochila.obtener_objetos()
+	if objetos.is_empty():
+		etiqueta("Recupera suministros en el almacén.")
+	for objeto: Dictionary in objetos.values():
+		var fila := HBoxContainer.new()
+		caja.add_child(fila)
+		var icono := TextureRect.new()
+		icono.custom_minimum_size = Vector2(32, 32)
+		icono.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icono.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icono.texture = objeto.icono
+		fila.add_child(icono)
+		var nombre := Label.new()
+		nombre.text = objeto.nombre
+		fila.add_child(nombre)
+	boton("Volver al exterior", exterior).grab_focus()
 
 func radio() -> void:
 	abrir("radio", "Registro de radio")

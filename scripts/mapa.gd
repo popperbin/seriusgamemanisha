@@ -2,11 +2,6 @@ extends Node2D
 
 signal acceso(id: String)
 
-const PIEZAS := [
-	"pieza_1_arriba_izquierda", "pieza_2_arriba_derecha",
-	"pieza_3_abajo_izquierda", "pieza_4_abajo_derecha"
-]
-
 @onready var cartografo: AnimatedSprite2D = $Pantalla/Mundo/Avatar/Cartografo
 var rumbo := "sur"
 
@@ -26,11 +21,6 @@ func _physics_process(_delta: float) -> void:
 func _ready() -> void:
 	ajustar_pantalla()
 	get_viewport().size_changed.connect(ajustar_pantalla)
-	for i in PIEZAS.size():
-		var ruta := "res://assets/mapa_exterior/%s.png" % PIEZAS[i]
-		if ResourceLoader.exists(ruta):
-			var pieza := $Pantalla/Mundo/Terreno.get_child(i) as Sprite2D
-			pieza.texture = load(ruta)
 
 
 func _unhandled_input(event: InputEvent) -> void:

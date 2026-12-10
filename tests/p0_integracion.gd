@@ -3,25 +3,18 @@ extends Node
 const FLUJO := preload("res://scenes/core/flujo.tscn")
 func _ready() -> void:
 	# Un error de script o assert también debe producir salida de fallo en CI.
-	get_tree().create_timer(12).timeout.connect(func(): get_tree().quit(1))
+	get_tree().create_timer(30).timeout.connect(func(): get_tree().quit(1))
 	ejecutar.call_deferred()
 
 func ejecutar() -> void:
 	var f := FLUJO.instantiate()
 	add_child(f)
-	if not f.fondos_disponibles():
-		f.iniciar()
-		f.exterior()
-		assert(f.pantalla == "sin_mapa")
-		f.menu()
-		assert(f.pantalla == "menu")
-		print("Faltan las piezas locales del mapa para probar la partida completa.")
-		get_tree().quit(2)
-		return
 	var e = f.estado
+	await captura("menu")
 	f.ayuda()
 	assert(f.pantalla == "ayuda")
 	f.iniciar()
+	await comprobar_gesto(f, "sorpresa", "intro")
 	f.exterior()
 	assert(f.pantalla == "exterior")
 	var mapa: Node = f.mapa
@@ -33,6 +26,8 @@ func ejecutar() -> void:
 		for paso in 4:
 			await get_tree().physics_frame
 		assert(actor.animation == "caminar_" + rumbos[tecla])
+		if tecla == "ui_right":
+				await captura("exterior")
 		Input.action_release(tecla)
 		for paso in 4:
 			await get_tree().physics_frame
@@ -48,6 +43,7 @@ func ejecutar() -> void:
 		energia_visible = energia_visible or linea.text.begins_with("Energía")
 	assert(energia_visible)
 	mapa.acceso.emit("laboratorio")
+	await comprobar_gesto(f, "interaccion", "acceso")
 	assert(not camara.enabled and not mapa.visible)
 	assert(not e.entrar("laboratorio"))
 	f.exterior()
@@ -72,6 +68,7 @@ func ejecutar() -> void:
 		if i < 3:
 			f.exterior()
 	assert(f.pantalla == "derrota")
+	await comprobar_gesto(f, "derrota", "derrota")
 	for esperado in ["abandono", "derrota", "victoria"]:
 		f.iniciar()
 		assert(e.barras.energia == 60 and f.mochila.obtener_objetos().is_empty())
@@ -87,8 +84,13 @@ func ejecutar() -> void:
 		assert(f.mochila.obtener_objetos().size() == 6 and e.barras.agua == 75)
 		assert(f.pantalla == "resultado" and f.recibidos == 0)
 		f.exterior()
+		f.ver_mochila()
+		assert(f.caja.find_children("*", "TextureRect", true, false).size() == 6)
+		await captura("mochila")
+		f.exterior()
 		f.radio()
 		f.leer(0)
+		await comprobar_gesto(f, "radio", "radio")
 		assert(f.leidos == [0] and f.recibidos == 1)
 		f.exterior()
 		f.mapa.acceso.emit("laboratorio")
@@ -118,6 +120,8 @@ func ejecutar() -> void:
 				seed(semilla)
 				dados.get_node("%TiradaNormal").pressed.emit()
 		assert(dados._resultado == esperado and f.pantalla == "resultado")
+		if esperado == "derrota":
+				await comprobar_gesto(f, "dano", "dano")
 		var saldo := 50 if esperado == "victoria" else 25
 		assert(e.barras.energia == saldo and e.llave == (esperado == "victoria"))
 		assert(e.barras.salud == (70 if esperado == "derrota" else 85))
@@ -126,6 +130,7 @@ func ejecutar() -> void:
 	f.epilogo()
 	f.victoria()
 	assert(f.pantalla == "victoria" and f.recibidos == 3)
+	await comprobar_gesto(f, "victoria", "victoria")
 	f.iniciar()
 	assert(e.completados.is_empty() and f.leidos.is_empty() and f.recibidos == 0)
 	f.queue_free()
@@ -133,7 +138,7 @@ func ejecutar() -> void:
 	print("P0 OK: mochila, tarjeta, tres resultados reales de dados, energia, camara, radio y reinicio.")
 	get_tree().quit()
 
-# Busca una ruta sobre la disposici?n real del tablero sin modificar sus piezas.
+# Busca una ruta sobre la disposición real del tablero sin modificar sus piezas.
 func solucion_deslizante(inicial: Array[int]) -> Array:
 	var cola := [inicial.duplicate()]
 	var rutas := {inicial: []}
@@ -150,7 +155,7 @@ func solucion_deslizante(inicial: Array[int]) -> Array:
 			if not rutas.has(siguiente):
 				rutas[siguiente] = rutas[tablero] + [i]
 				cola.append(siguiente)
-	assert(false, "Tablero sin soluci?n")
+	assert(false, "Tablero sin solución")
 	return []
 
 func semilla_de_turno(gana: bool) -> int:
@@ -171,7 +176,18 @@ func comprobar_encuadre(capa: CanvasLayer, id: String) -> void:
 		if control.is_visible_in_tree() and (control is Button or control is Label):
 			var area := control.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, control.size)
 			assert(marco.encloses(area), "%s fuera del encuadre: %s %s" % [id, control.name, area])
+	await captura(id)
+
+func comprobar_gesto(flujo: Node, gesto: StringName, archivo: String) -> void:
+	var actor := flujo.caja.find_child("Cartografo", true, false) as AnimatedSprite2D
+	assert(actor and actor.animation == gesto)
+	await captura(archivo)
+
+func captura(id: String) -> void:
 	var destino := OS.get_environment("MATNICHAN_CAPTURAS_P0")
-	if destino != "":
-		await RenderingServer.frame_post_draw
-		assert(get_viewport().get_texture().get_image().save_png(destino.path_join(id + ".png")) == OK)
+	if destino.is_empty():
+		return
+	for i in 3:
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	assert(get_viewport().get_texture().get_image().save_png(destino.path_join(id + ".png")) == OK)
