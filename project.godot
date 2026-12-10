@@ -13,6 +13,7 @@ config_version=5
 config/name="seriusgamemanisha"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/main_scene="res://scenes/core/flujo.tscn"
+run/main_scene.confinado="res://scenes/arte/contencion/encuentro.tscn"
 config/icon="res://icon.svg"
 
 [autoload]
