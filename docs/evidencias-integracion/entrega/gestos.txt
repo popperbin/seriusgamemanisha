@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 592.27 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1650
+
+intro sorpresa cuadro 2
+acceso interaccion cuadro 2
+derrota derrota cuadro 4
+radio radio cuadro 2
+radio radio cuadro 2
+dano dano cuadro 2
+radio radio cuadro 2
+victoria victoria cuadro 2
+P0 OK: mochila, tarjeta, tres resultados reales de dados, energia, camara, radio y reinicio.

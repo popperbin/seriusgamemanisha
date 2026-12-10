@@ -32,3 +32,5 @@ Cada capa comunica su propio resultado. El almacén recupera suministros para la
 - La posición final de los accesos y los obstáculos interiores requieren la validación de Chanty. [Autorización de los fondos](mapa-chanty.md).
 
 Capturas de las escenas de Nicolain a 1280 × 720. [Parejas](evidencias-integracion/almacen.png) · [Rompecabezas](evidencias-integracion/laboratorio.png) · [Dados](evidencias-integracion/contencion.png).
+
+[Candidata del 11 de diciembre, ejecutables, revisión artística y orden de fusiones](entrega-11dic.md).
