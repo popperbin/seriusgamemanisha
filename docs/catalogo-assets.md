@@ -19,13 +19,13 @@ Son material de estudio: ningún píxel, personaje o diseño ajeno entra en el r
 | ID | P | Activo | Ruta destino | Creativo / integra | Ref. | Estado |
 |---|---|---|---|---|---|---|
 | ART-001 | P0 | Búnker de abastecimiento | assets/environments/almacen_bg_v01.png | Mateo / Nicolain | CT, MG | CONCEPTO: calibración 3/4 [ART-COR-03](referencias-visuales/art-cor-03/README.md) (`assets/cor03/`). Respaldos: [ART-COR-02](referencias-visuales/art-cor-02/README.md) y [referencia 3D](https://github.com/popperbin/seriusgamemanisha/blob/arte/art-001-blender/docs/referencias-visuales/art-001/README.md) |
-| ART-002 | P0 | Mapa exterior, tres instalaciones | assets/environments/mapa_bg_v01.png | Mateo / Chanty | CT | Pendiente (en espera de aprobar el almacén) |
-| ART-003 | P0 | Laboratorio | assets/environments/laboratorio_bg_v01.png | Mateo / Nicolain | CT, MG | Pendiente (en espera) |
-| ART-004 | P0 | Contención | assets/environments/contencion_bg_v01.png | Mateo / Nicolain | CT, MG | Pendiente (en espera) |
+| ART-002 | P0 | Mapa exterior, tres instalaciones | `assets/art_prod_01/exterior.png`, `atlas_montana.png`, `puente.png`, `instalacion_*.png` | Codex Astra / Chanty | CT, Octopath · AB-02/04 | Exportado y probado en muestra |
+| ART-003 | P0 | Laboratorio | `assets/art_prod_01/laboratorio.png`, `modulos_industriales.png`, `vapor.png` | Codex Astra / Nicolain | CT, MG · AB-01/04/05/06 | Exportado y probado en muestra |
+| ART-004 | P0 | Contención | `assets/art_prod_01/contencion.png`, `compuerta_03.png`, `mascara_luz.png` | Codex Astra / Nicolain | CT, MG · AB-01/04 y ART-COR-03 | Exportado y probado en muestra |
 | ART-005 | P1 | Marca MATNICHAN y título Última Señal | assets/branding/matnichan/ | Mateo / Chanty | — | Pendiente |
 | ART-006 | P1 | SIA: símbolo, logotipo y monocroma | assets/branding/sia/ | Mateo / ambos | MG | CONCEPTO: emblema de tres nodos en tres tamaños (`assets/cor02/sia_emblema_*`) |
 | ART-007 | P2 | UTOPIA: símbolo y logotipo | assets/branding/utopia/ | Mateo / ambos | — | Pendiente |
-| ART-008 | P1 | Ingeniero | assets/characters/ | Mateo / por acordar | T, CT | CONCEPTO: rediseño 24×32 (escala aprobada) con caminar en cuatro direcciones |
+| ART-008 | P1 | Cartógrafo de señales | `assets/art_char_01/p1/` | Codex Astra / Mateo | T, CT, MG | Concepto A aprobado en el issue 13. [Tres pruebas estáticas para elegir escala](referencias-visuales/art-char-01/p1/README.md). |
 | ART-009 | P1 | Criatura de Contención | assets/characters/ | Mateo / Nicolain | T | CONCEPTO: mutante rediseñado, reposo y amenaza. El anterior queda como respaldo |
 | ART-010 | P0 | 6 motivos de parejas + reverso | assets/minigames/ | Mateo / Nicolain | T | Pendiente |
 | ART-011 | P0 | Rompecabezas de seis piezas | assets/minigames/ | Mateo / Nicolain | CT | Pendiente |

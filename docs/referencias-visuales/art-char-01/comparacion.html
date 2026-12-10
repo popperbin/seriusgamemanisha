@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ART-CHAR-01 · Comparación del ingeniero</title>
+<style>
+  :root {color-scheme: dark; font: 16px/1.55 system-ui; background:#171b1a; color:#efeade}
+  body {max-width:1200px; margin:auto; padding:28px clamp(16px,4vw,48px)}
+  h1,h2 {line-height:1.2} a {color:#f6c97c} p {max-width:78ch}
+  table {border-collapse:collapse; text-align:center; width:min(100%,680px)}
+  th,td {border-bottom:1px solid #53584d; padding:8px 4px}
+  th[scope=row] {text-align:left}
+  canvas,.sprite {width:auto; height:104px; image-rendering:pixelated; background:#343b37}
+  .proposal {max-width:100%; height:auto; display:block; border:1px solid #53584d}
+  #sheet {display:block; margin-top:12px; width:min(100%,838px); height:auto}
+  input {max-width:100%; color:inherit} small {display:block}
+</style>
+<main>
+  <h1>Tres conceptos para el ingeniero</h1>
+  <p>Abre tu copia de <strong>SNES - Chrono Trigger - Playable Characters - Lucca.png</strong> para cargar los recortes de estudio. El archivo se usa en esta pestaña y permanece en tu equipo.</p>
+  <label for="lucca">Hoja local de Lucca</label>
+  <input id="lucca" type="file" accept="image/png">
+  <p id="status" role="status"></p>
+  <table>
+    <thead><tr><td></td><th scope="col">Frente</th><th scope="col">Perfil</th><th scope="col">Espalda</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Lucca<small>Referencia de animación</small></th>
+        <td><canvas width="24" height="33" aria-label="Lucca de frente"></canvas></td>
+        <td><canvas width="24" height="33" aria-label="Lucca de perfil"></canvas></td>
+        <td><canvas width="24" height="33" aria-label="Lucca de espaldas"></canvas></td></tr>
+      <tr><th scope="row">ART-COR-03<small>Ingeniero actual</small></th>
+        <td><img class="sprite" src="../../../assets/cor03/ingeniero_abajo_0.png" alt="Ingeniero de frente"></td>
+        <td><img class="sprite" src="../../../assets/cor03/ingeniero_lado_0.png" alt="Ingeniero de perfil"></td>
+        <td><img class="sprite" src="../../../assets/cor03/ingeniero_arriba_0.png" alt="Ingeniero de espaldas"></td></tr>
+    </tbody>
+  </table>
+  <h2>Cartógrafo aprobado · pruebas de escala</h2>
+  <p>Elige la hoja local de Lucca para comparar su reposo frontal con estas tres poses. Las figuras de esta fila están ampliadas exactamente 4× con vecino más cercano y apoyan los pies sobre la misma línea.</p>
+  <div style="display:flex;align-items:end;gap:16px;flex-wrap:wrap;text-align:center">
+    <figure style="margin:0"><canvas id="lucca-p1" width="24" height="33" style="height:132px;width:96px"></canvas><figcaption>Lucca</figcaption></figure>
+    <figure style="margin:0"><img style="image-rendering:pixelated" width="96" height="128" src="../../../assets/art_char_01/p1/a_24x32.png" alt="Cartógrafo a 24 por 32"><figcaption>24 × 32</figcaption></figure>
+    <figure style="margin:0"><img style="image-rendering:pixelated" width="96" height="160" src="../../../assets/art_char_01/p1/a_24x40.png" alt="Cartógrafo a 24 por 40"><figcaption>24 × 40</figcaption></figure>
+    <figure style="margin:0"><img style="image-rendering:pixelated" width="128" height="192" src="../../../assets/art_char_01/p1/a_32x48.png" alt="Cartógrafo a 32 por 48"><figcaption>32 × 48</figcaption></figure>
+  </div>
+  <details id="pose-study" hidden>
+    <summary>Ampliar la hoja local para revisar todas las poses</summary>
+    <canvas id="sheet" width="419" height="844" aria-label="Hoja local completa de Lucca"></canvas>
+  </details>
+  <section>
+    <h2>A · Cartógrafo de señales</h2>
+    <p>La antena pasa del casco al lateral de la mochila. Los puños claros separan brazos y torso. El medidor cuelga de un cinturón alto.</p>
+    <img class="proposal" src="a_cartografo.png" alt="Cartógrafo de frente, perfil y espaldas, con antena alta y chaqueta oliva">
+  </section>
+  <section>
+    <h2>B · Técnico de contención</h2>
+    <p>El trapecio dorsal ensancha el perfil, el faldón abre la silueta y la mano en el micrófono marca el gesto.</p>
+    <img class="proposal" src="b_contencion.png" alt="Técnico de frente, perfil y espaldas, con chaqueta roja, micrófono y mochila trapezoidal">
+  </section>
+  <section>
+    <h2>C · Mecánico de altura</h2>
+    <p>La capa corta enmarca los hombros. El comprobador se lee en el gesto y el rollo de herramientas refuerza la espalda.</p>
+    <img class="proposal" src="c_altura.png" alt="Mecánico de frente, perfil y espaldas, con equipo de escalada y comprobador">
+  </section>
+</main>
+<script>
+  const crops = [[59, 5], [57, 88], [59, 48]];
+  const canvases = document.querySelectorAll("table canvas");
+  const status = document.querySelector("#status");
+  const poseStudy = document.querySelector("#pose-study");
+  const sheet = document.querySelector("#sheet").getContext("2d");
+  document.querySelector("#lucca").addEventListener("change", async ({target}) => {
+    const file = target.files[0];
+    canvases.forEach(canvas => canvas.getContext("2d").clearRect(0, 0, 24, 33));
+    const front = document.querySelector("#lucca-p1").getContext("2d");
+    front.clearRect(0, 0, 24, 33);
+    sheet.clearRect(0, 0, 419, 844);
+    poseStudy.hidden = true;
+    status.textContent = "";
+    if (!file) return;
+    let bitmap;
+    try {
+      bitmap = await createImageBitmap(file);
+      if (bitmap.width !== 419 || bitmap.height !== 844) {
+        throw new Error("Se espera la hoja de 419 × 844 píxeles.");
+      }
+      canvases.forEach((canvas, index) => {
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(bitmap, ...crops[index], 24, 33, 0, 0, 24, 33);
+        const pixels = ctx.getImageData(0, 0, 24, 33);
+        for (let i = 0; i < pixels.data.length; i += 4) {
+          const [r, g, b] = pixels.data.subarray(i, i + 3);
+          if (r === 255 && g === 0 && b === 255) pixels.data[i + 3] = 0;
+        }
+        ctx.putImageData(pixels, 0, 0);
+      });
+      sheet.drawImage(bitmap, 0, 0);
+      front.drawImage(canvases[0], 0, 0);
+      poseStudy.hidden = false;
+      status.textContent = "Referencia cargada. Los cuadros tienen la misma ampliación.";
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      bitmap?.close();
+    }
+  });
+</script>
+</html>
