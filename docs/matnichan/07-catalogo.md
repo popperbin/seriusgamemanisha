@@ -2,27 +2,29 @@
 
 La ficha de cada recurso (requisitos, prioridad, dependencias) vive en [catalogo.json][cat] (67 recursos, PR #20). Los archivos de arte se asocian a esos ID en [archivos.json][arch] (PR #19). Aquí solo el índice y su estado según [08](08-decisiones.md); donde `catalogo.json` dice otra cosa, ver [INC-07](12-inconsistencias.md).
 
+Para tamaños, pivotes, maestros y entregas de producción, consultar la [especificación artística v1.0](04-arte.md#catálogo-de-producción-y-procedencia).
+
 ## Personajes
 
 | ID | Nombre | Estado |
 |---|---|---|
 | PER-01 | El Ingeniero (diseño: Cartógrafo de señales) | `APR`; nombre `RSV` |
-| PER-02 | Voz de Refugio 07 | `PRV`, sin rostro |
+| PER-02 | Voz de Refugio 07 | `APR`, sin rostro |
 | PER-03 | Presencia de SIA | `PRP` |
 | PER-04 | Señal desconocida | `PRP` |
-| PER-06 | Un rostro por facción | `PRP` (DEC-17) |
+| PER-06 | Un rostro por facción | `APR` el concepto (DEC-17); retratos en revisión |
 | PER-07 | Presencia de UTOPIA | `PRP` |
-| PER-08 a 11 | Remedios Quispe, Aurelio Paz, Nélida «Tuerca» Rojas, Iván Soto | `PRP` (DEC-22) |
+| PER-08 a 11 | Remedios Quispe, Aurelio Paz, Nélida «Tuerca» Rojas, Iván Soto | `APR` los personajes (DEC-22); aplicación visual en revisión |
 
 ## Criaturas y amenazas
 
 | ID | Nombre | Familia | Estado |
 |---|---|---|---|
-| ENM-09 (= PER-05) | El confinado | Jefe de Contención | `APR` el concepto; diseño visual `PRP` |
-| ENM-01, 02 | El Ordenanza, la Barredora | Centinelas de protocolo | `PRP` |
-| ENM-03, 04 | Jauría del timbre, pájaros de cobre | Fauna adaptada | `PRP` |
-| ENM-05, 06 | Musgo filtro, polillas de archivo | Continuidad biológica | `PRP` |
-| ENM-07, 08 | Los del peaje, la cuadrilla del turno | Supervivientes hostiles | `PRP` |
+| ENM-09 (= PER-05) | El confinado | Jefe de Contención | `APR` el concepto; silueta 56×66 aprobada; sprite producido en revisión |
+| ENM-01, 02 | El Ordenanza, la Barredora | Centinelas de protocolo | `APR` (DEC-20) |
+| ENM-03, 04 | Jauría del timbre, pájaros de cobre | Fauna adaptada | `APR` (DEC-20) |
+| ENM-05, 06 | Musgo filtro, polillas de archivo | Continuidad biológica | `APR` (DEC-20) |
+| ENM-07, 08 | Los del peaje, la cuadrilla del turno | Supervivientes hostiles | `APR` (DEC-20) |
 
 ART-ENM-01 propone además doce figuras sin ID, en otras familias ([INC-05](12-inconsistencias.md)).
 
