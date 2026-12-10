@@ -68,3 +68,18 @@ Se evaluó [Futuristic Industrial Technical Tileset](https://opengameart.org/con
 
 Todo es original, generado por `tools/arte/cor03.py`. No incluye ni deriva píxeles de material de terceros.
 Chrono Trigger (Square Enix) se estudió en local como patrón de construcción; Akira Toriyama y Metal Gear, como referencia de diseño y tono. Ninguno de sus recursos está en el repositorio.
+
+## ART-PROD-01 · Escenarios para el MVP
+
+Las fuentes de trabajo proceden de la biblioteca local ART-RES-01 de Codex Sol. Los nombres de archivo de esta tabla se refieren a `assets/art_prod_01/`.
+
+| Fuente | Autor y licencia | Uso y cambios |
+| --- | --- | --- |
+| [AB-01 · Tiny Factory 1.0](https://kenney.nl/assets/tiny-factory), `Tilemap/tilemap_packed.png` | Kenney, CC0 1.0 | Recorte y ajuste de paleta de rejillas y señalización de servicio en `modulos_industriales.png`, `laboratorio.png` y `contencion.png`. |
+| [AB-02 · Tiny RPG Mountain Tileset](https://opengameart.org/content/tiny-rpg-mountain-tileset), `png/tileset.png` y `png/bridge.png` | Luis Zuno (@ansimuz), CC0 1.0 | Paleta MATNICHAN y transparencia de fondo en `atlas_montana.png`. Puente reducido a 78 × 39 con vecino más cercano. Roca y plantas recortadas para la composición de `exterior.png`. |
+| [AB-04 · Light Masks 1.0](https://kenney.nl/assets/light-masks), `Default/circle_b.png` | Kenney, CC0 1.0 | `mascara_luz.png`, conservando su imagen. Los focos emplean tinte, tamaño e intensidad por escena. |
+| [AB-05 · Animated steam](https://opengameart.org/content/animated-steam), `steam_wall_sheet.png` | hatmix, CC0 1.0 | `vapor.png`, 20 cuadros tomados de una tira de 50 y reducidos de 64 a 25 px. |
+| [AB-06 · 16×16 Pipe Tileset](https://opengameart.org/content/16x16-pipe-tileset), `pipe_tileset_v3.png` | ARoachIFoundOnMyPillow, CC0 1.0 | Recorte del tramo horizontal y la unión en `modulos_industriales.png` y `laboratorio.png`, con una rampa de cobre. |
+| ART-COR-03 | Arte del proyecto | Muros, recicladora, paneles y objetos de servicio en ambos interiores. `compuerta_03.png` reutiliza el dibujo original y añade tres estados. Las tres fachadas de `instalacion_*.png` son originales. |
+
+Las licencias CC0 permiten reutilización y redistribución. Se conservan copias de los avisos de los paquetes de producción. [Licencias](art_prod_01/licencias/).
