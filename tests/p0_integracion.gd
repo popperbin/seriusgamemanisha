@@ -117,6 +117,8 @@ func ejecutar() -> void:
 	assert(f.pantalla == "victoria" and f.recibidos == 3)
 	f.iniciar()
 	assert(e.completados.is_empty() and f.leidos.is_empty() and f.recibidos == 0)
+	f.queue_free()
+	await get_tree().create_timer(1.5).timeout
 	print("P0 OK: mochila, tarjeta, tres resultados reales de dados, energia, camara, radio y reinicio.")
 	get_tree().quit()
 
