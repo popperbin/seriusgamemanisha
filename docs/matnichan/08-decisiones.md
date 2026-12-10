@@ -20,9 +20,9 @@ Manda sobre el estado de cualquier decisión. [Códigos de estado](README.md#est
 | NAR-D08 | Textos de radio, documentos, carteles y marcas (Ración 24, AGUA-01, Vitalis) | `PRV` | [Biblia][biblia] | ✅ |
 | NAR-D09 | Cronología de 12 años, región montañosa ficticia, nombres «Guerra de la Cognición» y «Última Negociación», final con Refugio 07 | `PRV` | [Biblia][biblia] | ✅ |
 | DEC-01 | Restaurar las frases recortadas del guion | `APR` | Commit `9341d79` | ✅ |
-| DEC-02 | El sistema de comunicaciones se llama «Sintonía» | `PRV` | [Sintonía][codec] | 📄 |
+| DEC-02 | El sistema de comunicaciones se llama «Sintonía» | `APR` |[Sintonía][codec] · [Acta 10-dic](#acta-de-dirección-10-dic-2026) | 📄 |
 | DEC-03 | Nombre narrativo del protagonista. Mientras tanto se rotula «Ingeniero» (el rótulo sí está decidido) | `RSV` | [#17](https://github.com/popperbin/seriusgamemanisha/issues/17) | ✅ |
-| DEC-04 | Refugio 07 es una voz sin rostro ni nombre | `PRV` | [DEC][dec] | 📄 |
+| DEC-04 | Refugio 07 es una voz sin rostro ni nombre | `APR` |[DEC][dec] · [Acta 10-dic](#acta-de-dirección-10-dic-2026) | 📄 |
 | DEC-05 | SIA = «Sistema Integral de Asistencia» | `PRV` | [DEC][dec] | ⬜ |
 | DEC-06 | Nombres de los dos bloques | `PRV` | [DEC][dec] | ⬜ |
 | DEC-07 | Emblema de SIA: **Enlace** (tres nodos alrededor de un centro vacío) | `APR` | [Acta #19][acta] | 📄 |
@@ -35,15 +35,15 @@ Manda sobre el estado de cualquier decisión. [Códigos de estado](README.md#est
 | DEC-13 | Sintonía usa el **Medidor de campo**; Folio de guardia y Receptor de manivela se conservan como objetos | `APR` | [#19](https://github.com/popperbin/seriusgamemanisha/pull/19#issuecomment-7599621818) | 📄 |
 | NAR-D11 | Uso del Folio (expedientes) y del Receptor (radio de supervivientes) | `PRP` | [#19](https://github.com/popperbin/seriusgamemanisha/pull/19#issuecomment-7599621818) | ⬜ |
 | DEC-14 | No mostrar «año 12» en el juego | `PRP` | [DEC][dec] | — |
-| DEC-15 | Frecuencias de cada emisor | `PRV` | [Sintonía][codec] | 📄 |
+| DEC-15 | Frecuencias de cada emisor | `APR` |[Sintonía][codec] · [Acta 10-dic](#acta-de-dirección-10-dic-2026) | 📄 |
 | DEC-16 | El Ingeniero estudió en el **Instituto SIA de Competencias** | `APR` | [#17](https://github.com/popperbin/seriusgamemanisha/issues/17#issuecomment-7599341576) | 📄 |
-| DEC-17 | Los supervivientes tienen rostro, uno por facción | `PRP` | [DEC][dec] | ⬜ |
+| DEC-17 | Los supervivientes tienen rostro, uno por facción | `APR` |[DEC][dec] · [Acta 10-dic](#acta-de-dirección-10-dic-2026) | ⬜ |
 | DEC-18 | El arco del Ingeniero entra en la primera actualización | `PRP` | [DEC][dec] | ⬜ |
 | DEC-19 | El jefe de Contención es **el confinado**; nunca se confirma qué era | `APR` | [#21](https://github.com/popperbin/seriusgamemanisha/issues/21#issuecomment-7600023675) | 📄 |
 | NAR-D12 | Lecturas «espécimen» y «guardián» del jefe | `DES` | DEC-19 | — |
-| DEC-20 | Cuatro familias y ocho criaturas del bestiario narrativo | `PRP` | [Bestiario][best] | ⬜ |
-| DEC-21 | Encuentros sin combate desde el capítulo 2 | `PRP` | [DEC][dec] | ⬜ |
-| DEC-22 | Cuatro personajes secundarios y sus nombres | `PRP` | [Personajes][pers] | ⬜ |
+| DEC-20 | Cuatro familias y ocho criaturas del bestiario narrativo como canon; bestiario visual de Astra como reserva | `APR` |[Bestiario][best] · [Acta 10-dic](#acta-de-dirección-10-dic-2026) | ⬜ |
+| DEC-21 | Encuentros sin combate desde el capítulo 2 | `APR` |[DEC][dec] · [Acta 10-dic](#acta-de-dirección-10-dic-2026) | ⬜ |
+| DEC-22 | Cuatro personajes secundarios y sus nombres | `APR` |[Personajes][pers] · [Acta 10-dic](#acta-de-dirección-10-dic-2026) | ⬜ |
 | DEC-23 | Nombres de los asentamientos | `PRP` | [Mundo][mundo] | ⬜ |
 | DEC-24 | Segundo capítulo: **«El agua primero»** | `APR` | [Biblia][biblia] | 📄 |
 | NAR-D13 | Escenas y diálogos del capítulo 2 | `PRP` | [Capítulo 2][cap2] | ⬜ |
@@ -79,8 +79,8 @@ Manda sobre el estado de cualquier decisión. [Códigos de estado](README.md#est
 | ART-D10 | Interiores de ART-PROD-01 para el MVP | `PRV` | [#13](https://github.com/popperbin/seriusgamemanisha/issues/13) | ✅ |
 | ART-D11 | Retratos del Ingeniero: 64×64 en Sintonía, 96×96 ampliados, rasgos del Cartógrafo A | `APR` | [Acta #19][acta] | 📄 |
 | ART-D12 | Dirección conceptual de envases, credenciales, documentos, propaganda y herramientas | `APR` | [Acta #19][acta] | 📄 |
-| ART-D13 | Diseño del Confinado: propuesta de Astra «B», caja 56×66 | `PRP` | [#22](https://github.com/popperbin/seriusgamemanisha/pull/22) | ⬜ |
-| ART-D14 | Bestiario visual de doce figuras (ART-ENM-01) | `PRP` | [#22](https://github.com/popperbin/seriusgamemanisha/pull/22) | ⬜ |
+| ART-D13 | Diseño conceptual del Confinado B, caja base 56×66, manómetro, cabestrillo y abrazadera abierta; refinamiento anatómico obligatorio sin confirmar origen humano | `APR` |[#22](https://github.com/popperbin/seriusgamemanisha/pull/22) · [Acta 10-dic](#acta-de-dirección-10-dic-2026) | ⬜ |
+| ART-D14 | Doce figuras de ART-ENM-01 como biblioteca visual de reserva, sin incorporación automática al canon | `RSV` |[#22](https://github.com/popperbin/seriusgamemanisha/pull/22) · [Acta 10-dic](#acta-de-dirección-10-dic-2026) | 📄 |
 | ART-D15 | Paletas ampliadas, tipografías y wordmark del manual | `PRP` | [Manual][manual] §2–3 | ⬜ |
 | ART-D16 | Pantalla de Sintonía sin el dibujo grande del aparato | `PRP` | [#19](https://github.com/popperbin/seriusgamemanisha/pull/19#issuecomment-7599621818) | ⬜ |
 
@@ -123,6 +123,18 @@ Ningún documento recoge una aprobación expresa de las reglas: funcionan en la 
 | PRO-06 | MATNICHAN se documenta como videojuego y propiedad intelectual ampliable | `APR` | DIR-01 | 📄 |
 
 DIR-01 es el encargo de Mateo del 10-dic que originó esta carpeta.
+
+## Acta de dirección 10-dic-2026
+
+Mateo confirmó expresamente las cinco decisiones en ChatGPT el 10 de diciembre de 2026, sin observaciones adicionales:
+
+- ART-D13: concepto, escala y refinamiento anatómico del Confinado.
+- DEC-20: bestiario narrativo como canon y bestiario artístico como reserva (ART-D14).
+- DEC-21: encuentros sin combate desde el capítulo 2.
+- DEC-22 / DEC-17: personajes secundarios y rostros de las facciones.
+- DEC-02 / DEC-04 / DEC-15: Sintonía, Refugio 07 sin rostro y frecuencias de radio.
+
+La aprobación es creativa, no certifica recursos definitivos ni pruebas técnicas. Mantener los misterios reservados, las demás decisiones pendientes y las reglas de combate vigentes. Los encargos se ejecutan en ramas propias; no fusionar ni modificar la candidata académica.
 
 [acta]: https://github.com/popperbin/seriusgamemanisha/pull/19#issuecomment-7599923678
 [dec]: https://github.com/popperbin/seriusgamemanisha/blob/2c661b4/docs/nar-01/09-decisiones.md
