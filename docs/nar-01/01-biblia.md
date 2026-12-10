@@ -91,7 +91,7 @@ El **Cartógrafo de señales** es el diseño aprobado del ingeniero de sistemas.
 
 | Desajuste | Dónde | Propuesta |
 |---|---|---|
-| **El juego integrado recortó los textos.** Faltan «No dejen que esta sea nuestra última señal», «Era una grabación. Lleva años repitiéndose», el abastecimiento a instalaciones subterráneas (D01), la adaptación no prevista (D03) y otras frases | `scripts/flujo.gd`, PR #15 | Restaurar: [06-mvp.md](06-mvp.md), P0 |
+| **El juego integrado recortó los textos.** Faltan «No dejen que esta sea nuestra última señal», «Era una grabación. Lleva años repitiéndose», el abastecimiento a instalaciones subterráneas (D01), la adaptación no prevista (D03) y otras frases | `scripts/flujo.gd`, PR #15 | Restaurado en `9341d79`: [06-mvp.md](06-mvp.md), P0 |
 | Los documentos solo se ven en la pantalla de resultado; narrativa.md pide poder guardarlos | `scripts/flujo.gd` | P1 |
 | diseno.md, marcas.md y sprints.md todavía dicen «isométrico» | `develop` | Lo corrige el PR #14 |
 | diseno.md descarta el desplazamiento libre; el juego integrado lo tiene (aprobado en #13) | diseno.md §3 | Actualizar al fusionar #15 |

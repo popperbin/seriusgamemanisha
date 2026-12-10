@@ -4,6 +4,8 @@ La entrega es el **11 de diciembre**. Antes de esa fecha solo vale la pena tocar
 
 ## P0 · Antes de entregar: devolver las frases recortadas
 
+**Hecho** el 10-dic en `9341d79` (PR #15). La tabla queda como registro de lo que faltaba. Los ejecutables publicados son anteriores y hay que volver a exportarlos.
+
 En `scripts/flujo.gd` de la rama `integracion/astra-mvp-01` (PR #15). Solo cambian cadenas de texto.
 
 | Dónde | Falta | Por qué importa |

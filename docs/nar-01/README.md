@@ -4,7 +4,7 @@ Propuesta para revisión de Mateo. No cambia el canon, ni el juego, ni los docum
 
 ## Por dónde empezar
 
-1. **[Contenido prioritario](06-mvp.md)** — el juego integrado perdió frases clave; se arreglan solo con texto antes de entregar.
+1. **[Contenido prioritario](06-mvp.md)** — las frases que había perdido el juego integrado ya se restauraron; lo siguiente es P1.
 2. **[Decisiones pendientes](09-decisiones.md)** — 15, cada una con recomendación.
 3. **[Sintonía](03-codec.md)** — nuestro sistema tipo Codec.
 

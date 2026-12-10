@@ -4,7 +4,7 @@ Se puede responder con «sí a todas las recomendaciones, menos…».
 
 | ID | Pregunta | Recomendación | Cuándo |
 |---|---|---|---|
-| DEC-01 | ¿Restauramos las frases recortadas antes de entregar? | Sí. Es solo texto y recupera la revelación final | Antes del 11-dic |
+| DEC-01 | ¿Restauramos las frases recortadas antes de entregar? | **Resuelta: sí.** Restauradas en `9341d79` | Hecha |
 | DEC-02 | Nombre del sistema de comunicaciones | **Sintonía** | Antes de la muestra |
 | DEC-03 | ¿«Cartógrafo» es el nombre que se ve en los diálogos? | Sí, como apodo; el nombre civil no se revela | Antes de la muestra |
 | DEC-04 | Refugio 07: ¿persona o fuente incierta? | Voz sin rostro ni nombre: parece humana, nada lo confirma | Antes de la muestra |
