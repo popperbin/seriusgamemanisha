@@ -1,0 +1,58 @@
+[gd_scene load_steps=5 format=3]
+
+[sub_resource type="StyleBoxFlat" id="BordeNormal"]
+bg_color = Color(0.15, 0.19, 0.16, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.33, 0.40, 0.34, 1)
+
+[sub_resource type="StyleBoxFlat" id="BordeActivo"]
+bg_color = Color(0.32, 0.28, 0.18, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.94, 0.76, 0.48, 1)
+
+[sub_resource type="StyleBoxFlat" id="BordeSeleccion"]
+bg_color = Color(0.38, 0.47, 0.31, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.77, 0.85, 0.64, 1)
+
+[sub_resource type="StyleBoxFlat" id="BordeFoco"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.97, 0.84, 0.60, 1)
+
+[node name="Pieza" type="Button"]
+custom_minimum_size = Vector2(242, 181)
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("BordeNormal")
+theme_override_styles/hover = SubResource("BordeActivo")
+theme_override_styles/pressed = SubResource("BordeSeleccion")
+theme_override_styles/hover_pressed = SubResource("BordeSeleccion")
+theme_override_styles/disabled = SubResource("BordeNormal")
+theme_override_styles/focus = SubResource("BordeFoco")
+toggle_mode = true
+
+[node name="Fragmento" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
