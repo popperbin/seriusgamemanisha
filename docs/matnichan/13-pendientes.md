@@ -6,6 +6,10 @@ Mateo puede responder «sí a las recomendaciones, menos…». Cada respuesta se
 
 Las cinco decisiones fueron aprobadas sin observaciones adicionales. Véase el [acta de dirección](08-decisiones.md#acta-de-dirección-10-dic-2026). Quedan pendientes las entregas y validaciones, no estas aprobaciones.
 
+## Revisión audiovisual · 10-dic-2026
+
+Cinco aprobaciones registradas en el [acta audiovisual](08-decisiones.md#acta-de-revisión-audiovisual-10-dic-2026). PR #27–#30 entregados. Tema principal único pendiente; se conservan todos los recursos sonoros y se autorizan variaciones contextuales. Integración y producción siguientes: [INT-02 #31](https://github.com/popperbin/seriusgamemanisha/issues/31) y [AUD-02 #32](https://github.com/popperbin/seriusgamemanisha/issues/32). Sin fusionar ni alterar la candidata académica.
+
 ## Mateo · sin prisa
 
 | ID | Pregunta | Recomendación |
@@ -38,7 +42,7 @@ Las cinco decisiones fueron aprobadas sin observaciones adicionales. Véase el [
 
 | Quién | Qué |
 |---|---|
-| Astra | Especificación artística v1.0; ART-UI-01; ART-ENM-02 (producción del Confinado) |
+| Astra | INT-02 (#31); arte/UI/especificación entregados y aprobados en revisión audiovisual |
 | Claude | Consolidar canon y preparar capítulo 2 para revisión de escenas y diálogos |
-| Antigravity | Identidad sonora y tres bocetos |
+| Antigravity | AUD-02 (#32); Fase 1 entregada, conservar todas las variantes |
 | Sol | Inventario de recursos y derechos |
