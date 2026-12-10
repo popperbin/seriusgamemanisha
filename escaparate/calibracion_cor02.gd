@@ -8,7 +8,7 @@ extends Node2D
 const DATOS := "res://assets/cor02/almacen.json"
 const CARPETA := "res://assets/cor02/"
 const ESCALA := 4.0
-const PENUMBRA := Color(0.3, 0.32, 0.42)
+const PENUMBRA := Color(0.74, 0.76, 0.82)  # auditoría PR #9: penumbra suave
 
 var _efectos: Array[CanvasItem] = []
 var _penumbra := CanvasModulate.new()
@@ -39,7 +39,7 @@ func _ready() -> void:
 		if o.sombra > 0:
 			sombras.add_child(_sombra(Vector2(o.x + s.texture.get_width() / 2.0, o.base), o.sombra))
 		if o.img == "ingeniero":
-			s.add_child(_luz(Vector2(12, -16), Color("#f0ebdd"), 0.5, 34.0))  # luz de lectura del personaje
+			s.add_child(_luz(Vector2(12, -16), Color("#f0ebdd"), 0.2, 34.0))  # luz de lectura del personaje
 	_haz(mundo, d.haz)
 	for l: Dictionary in d.luces:
 		var luz := _luz(Vector2(l.x, l.y), Color(l.color), l.energia, l.radio)
@@ -131,7 +131,7 @@ func _haz(mundo: Node2D, puntos: Array) -> void:
 	for q in puntos:
 		v.append(Vector2(q[0], q[1]))
 	p.polygon = v
-	var arriba := Color(0.95, 0.97, 0.9, 0.16)
+	var arriba := Color(0.95, 0.97, 0.9, 0.08)
 	var abajo := Color(0.95, 0.97, 0.9, 0.0)
 	p.vertex_colors = PackedColorArray([arriba, arriba, abajo, abajo])
 	var m := CanvasItemMaterial.new()
@@ -194,7 +194,7 @@ func _vineta() -> void:
 	sh.code = """shader_type canvas_item;
 void fragment() {
 	vec2 p = (UV - 0.5) * vec2(1.0, 1.2);
-	COLOR = vec4(0.03, 0.04, 0.05, smoothstep(0.38, 0.85, length(p)) * 0.8);
+	COLOR = vec4(0.03, 0.04, 0.05, smoothstep(0.48, 0.9, length(p)) * 0.4);
 }"""
 	var m := ShaderMaterial.new()
 	m.shader = sh

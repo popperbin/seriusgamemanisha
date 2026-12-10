@@ -51,13 +51,13 @@ RAMPAS = {k: [hx(c) for c in v.split()] for k, v in {
     "hueso": "#3a3226 #675b45 #958668 #c2b592 #DDD4B8 #f4eed9",
     "musgo": "#10160d #1f2b19 #334626 #4f6a35 #6f8f44 #95b45c",
     "oliva": "#1a1e13 #2e3421 #485033 #646E48 #7f8b5a #a1ad78",
+    "losa": "#15181a #272c2d #383e3d #4b514f #636862 #85867A",  # suelo: entre hierro ennegrecido y hormigón húmedo
 }.items()}
 MATS = list(RAMPAS)
 MI = {m: i for i, m in enumerate(MATS)}
 PAL = np.array([RAMPAS[m] for m in MATS], np.uint8)
 K = hx("#171D1A")
 BAYER = (np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) + 0.5) / 16
-MOTEADO = np.random.default_rng(7).random((64, 64))  # umbral aleatorio periódico: moteado de SNES sin damero
 
 
 def ruido(w, h, celda, semilla):
@@ -124,9 +124,8 @@ class Lamina:
                 V[y, x] -= oclusion
         return self
 
-    def imagen(self, contorno=True, tramado=.5, moteado=False):
-        umbral = MOTEADO[self.ys % 64, self.xs % 64] if moteado else BAYER[self.ys % 4, self.xs % 4]
-        b = .5 + (umbral - .5) * tramado
+    def imagen(self, contorno=True, tramado=.5):
+        b = .5 + (BAYER[self.ys % 4, self.xs % 4] - .5) * tramado
         fl = np.floor(self.V)
         i = np.clip(fl + ((self.V - fl) > b), 0, 5).astype(int)
         out = np.zeros((self.h, self.w, 4), np.uint8)
@@ -177,74 +176,172 @@ def texto(L, x, y, s, mat, v, esc=1):
         x += 4 * esc
 
 
-def logo_sia(L, x, y, mat, v):
-    """Tres nodos unidos alrededor de un vacío central (marcas.md); el lado inferior queda abierto."""
-    for dx, dy in ((4, 0), (0, 7), (8, 7)):
-        L.pinta(L.rect(x + dx, y + dy, x + dx + 2, y + dy + 2), mat, v)
-    L.linea(x + 4, y + 3, x + 1, y + 7, mat, v)
-    L.linea(x + 6, y + 3, x + 9, y + 7, mat, v)
+# Emblema maestro SIA (marcas.md): tres nodos unidos alrededor de un vacío; la base queda abierta.
+# Es la única fuente: carteles, compuerta, maquinaria y cajas usan uno de estos tres tamaños.
+EMBLEMA = {
+    "g": """
+......#####......
+.....#######.....
+.....###.###.....
+.....#######.....
+......#####......
+.....##...##.....
+....##.....##....
+...##.......##...
+..##.........##..
+.#####.....#####.
+#######...#######
+###.####.####.###
+#######...#######
+.#####.....#####.
+""",
+    "m": """
+....###....
+...##.##...
+....###....
+...#...#...
+..#.....#..
+.#.......#.
+###.....###
+#.##...##.#
+###.....###
+""",
+    "p": """
+..###..
+..###..
+.#...#.
+.#...#.
+###.###
+###.###
+""",
+}
+
+
+def logo_sia(L, x, y, mat, v, talla="m"):
+    for dy, fila in enumerate(EMBLEMA[talla].split()):
+        for dx, ch in enumerate(fila):
+            if ch == "#":
+                L.px(x + dx, y + dy, mat, v)
 
 
 # ======================================================================= escenario
+# Regla de valor (auditoría del PR #9): muro claro (hormigón 4) contra suelo oscuro (losa 3) y foso más oscuro.
+# Las superficies son planas; el detalle son juntas y marcas puntuales, nunca grano aleatorio.
+PY = 104                                  # borde superior de la rejilla de la pasarela
+BORDE_IZQ, BORDE_DER, BORDE_INF = 10, 310, 170
+ENTRADA = (80, 111)                       # hueco del muro inferior
+
+
 def textura_suelo():
-    v = 3.0 + .55 * (ruido(64, 64, 16, 1) - .5) + .35 * (ruido(64, 64, 4, 2) - .5) + .2 * (ruido(64, 64, 2, 3) - .5)
-    for sy in (0, 32):
-        for sx in (0, 32):
-            v[sy:sy + 32, sx:sx + 32] += ((.12, -.18), (-.08, .2))[sy // 32][sx // 32]
-    r = random.Random(4)
-    for _ in range(40):
-        x, y = r.randrange(64), r.randrange(64)
-        v[y, x] = r.choice((1.5, 1.7, 1.9, 4.3))
-    for j in (0, 32):                       # juntas de losa con bisel: línea oscura y labio claro
-        v[j, :], v[:, j] = 1.9, 1.9
-        v[(j + 1) % 64, :] += .35
-        v[:, (j + 1) % 64] += .25
-    for _ in range(6):                      # desconches en las juntas
-        x, y = r.choice((0, 32)) + r.randrange(-1, 2), r.randrange(64)
-        v[y % 64, x % 64] = 1.1
-        v[y % 64, (x + 1) % 64] = 1.8
+    v = np.full((64, 64), 3.0)
+    for j in (0, 32):                     # juntas de losa y labio claro bajo cada junta horizontal
+        v[j, :], v[:, j] = 2.0, 2.0
+        v[j + 1, :] = 4.0
+        v[j + 1, 0] = v[j + 1, 32] = 2.0
+    for x, y, forma in ((9, 12, ((0, 0), (1, 0), (2, 1))), (44, 7, ((0, 0), (1, 1), (2, 1))),
+                        (20, 47, ((0, 0), (1, 0))), (52, 52, ((0, 0), (0, 1), (1, 2)))):
+        for dx, dy in forma:              # desgaste puntual
+            v[y + dy, x + dx] = 2.0
     return v
 
 
 def textura_muro():
-    """Cara de muro de 32×48: hormigón con marcas de encofrado (brutalismo), tubería de cobre y zócalo SIA."""
+    """Cara de muro de 32×48: hormigón claro con encofrado (brutalismo), tubería de cobre y zócalo SIA."""
     L = Lamina(32, 48)
-    n = ruido(32, 48, 4, 11)
-    v = 3.25 - L.ys * .022 + .5 * (n - .5) + .35 * (ruido(32, 48, 2, 12) - .5)
-    v[L.ys % 8 == 0] -= .55                 # tablillas de encofrado
-    v[L.ys % 8 == 1] += .2
-    v[L.xs == 0] -= .9                      # junta vertical cada 32 px
-    v[L.xs == 1] += .25
-    for (hx_, hy) in ((8, 4), (24, 12), (8, 36)):  # pasantes del encofrado
-        v[hy:hy + 2, hx_:hx_ + 2] = .9
-        v[hy + 2, hx_:hx_ + 2] += .6
-    v[:3] -= np.array([1.2, .8, .4])[:, None]  # sombra bajo el dintel
-    L.pinta(L.ys >= 0, "hormigon", v)
-    for y, nivel in zip(range(19, 24), (1.6, 3.6, 4.7, 3.1, 1.8)):  # tubería de cobre
+    L.pinta(L.ys >= 0, "hormigon", 4)
+    L.pinta((L.ys == 8) | (L.ys == 32) | (L.xs == 0), "hormigon", 3)   # tablillas y junta vertical
+    for hx_, hy in ((8, 3), (24, 11)):                                  # pasantes del encofrado
+        L.pinta(L.rect(hx_, hy, hx_ + 1, hy + 1), "hormigon", 2)
+    L.pinta(L.ys == 0, "hormigon", 2)                                   # sombra bajo el dintel
+    L.pinta((L.ys == 1) | (L.ys == 2), "hormigon", 3)
+    for y, nivel in zip(range(19, 24), (2, 4, 5, 3, 2)):                # tubería de cobre
         L.pinta(L.ys == y, "cobre", nivel)
-    L.V[24] -= .9
-    for y, nivel in zip(range(27, 30), (2.2, 3.5, 1.6)):           # conducto de hierro
+    L.pinta(L.ys == 24, "hormigon", 3)
+    for y, nivel in zip(range(27, 30), (3, 4, 2)):                      # conducto de hierro
         L.pinta(L.ys == y, "hierro", nivel)
-    L.V[30] -= .7
-    for x0 in (20,):                                               # abrazadera
-        L.pinta(L.rect(x0, 18, x0 + 2, 30), "hierro", 2.6)
-        L.pinta(L.rect(x0, 18, x0, 30), "hierro", 3.8)
-    L.pinta(L.ys == 36, "crema", 3.2)                              # zócalo corporativo SIA
-    zocalo = (L.ys >= 37) & (L.ys <= 45)
-    L.pinta(zocalo, "sia", 3.2 - (L.ys - 37) * .09 + .4 * (n - .5))
-    gastado = zocalo & (ruido(32, 48, 2, 13) > .72)
-    L.pinta(gastado, "hormigon", 2.4)
-    L.pinta(L.ys >= 46, "hormigon", 1.5)
+    L.pinta(L.rect(20, 18, 22, 30), "hierro", 3)                        # abrazadera
+    L.pinta(L.rect(20, 18, 20, 30), "hierro", 4)
+    L.pinta(L.ys == 36, "crema", 3)                                     # zócalo corporativo SIA
+    L.pinta((L.ys >= 37) & (L.ys <= 45), "sia", 3)
+    L.pinta(L.ys == 37, "sia", 4)
+    for x0, y0, w in ((5, 42, 3), (17, 39, 2), (26, 44, 4)):            # desconchones
+        L.pinta(L.rect(x0, y0, x0 + w - 1, y0 + 1), "hormigon", 3)
+    L.pinta(L.ys >= 46, "hormigon", 2)
     return L.M.copy(), L.V.copy()
 
 
-def banda_techo(ly, x, n):
+def banda_techo(ly, x):
     """Grosor del muro visto desde arriba: vacío con vigas, canto del dintel iluminado y sombra."""
     if ly < 10:
         viga = (x % 64) in range(20, 26)
-        return ("hierro", (1.6 if (x % 64) == 20 else 1.1) if viga else 0.0)
-    return {10: ("hormigon", 2.0 + n), 11: ("hormigon", 2.3 + n), 12: ("hormigon", 2.6 + n),
-            13: ("hormigon", 4.3), 14: ("hormigon", 1.5), 15: ("hormigon", 1.0)}[ly]
+        return ("hierro", (2 if (x % 64) == 20 else 1) if viga else 0)
+    return ("hormigon", {10: 2, 11: 3, 12: 3, 13: 5, 14: 2, 15: 1}[ly])
+
+
+def arquitectura(C):
+    """Maquinaria integrada: nicho de los depósitos, ducto del ventilador, hornacina de la terminal y portal."""
+    xs, ys = C.xs, C.ys
+    # portal de la compuerta
+    C.pinta(C.rect(121, 8, 181, 11), "hormigon", 4)
+    C.pinta(C.rect(121, 8, 181, 8), "hormigon", 5)
+    for x0, x1 in ((121, 126), (178, 181)):
+        C.pinta(C.rect(x0, 12, x1, 63), "hormigon", 4)
+        C.pinta(C.rect(x0, 12, x0, 63), "hormigon", 5)
+        C.pinta(C.rect(x1, 12, x1, 63), "hormigon", 2)
+    # hornacina de la terminal, con su conducto hacia el techo
+    C.pinta(C.rect(182, 37, 206, 63), "hormigon", 2)
+    C.pinta(C.rect(182, 37, 206, 38), "hormigon", 1)
+    C.pinta(C.rect(182, 36, 206, 36), "hormigon", 5)
+    C.pinta(C.rect(182, 39, 182, 63) | C.rect(206, 39, 206, 63), "hormigon", 1)
+    C.pinta(C.rect(185, 12, 186, 35), "hierro", 3)
+    C.pinta(C.rect(187, 12, 187, 35), "hierro", 1)
+    # ducto del ventilador
+    C.pinta(C.rect(189, 2, 222, 35), "hormigon", 3)
+    C.pinta(C.rect(189, 2, 222, 2) | C.rect(189, 2, 189, 35), "hormigon", 5)
+    C.pinta(C.rect(189, 35, 222, 35) | C.rect(222, 2, 222, 35), "hormigon", 1)
+    C.pinta(C.rect(192, 5, 219, 32), "hierro", 0)
+    # nicho de los depósitos (el interior; el marco es un sprite que va delante de ellos) y su peana
+    C.pinta(C.rect(228, 8, 304, 65), "hierro", 1)
+    C.pinta(C.rect(228, 8, 304, 17), "hierro", 0)
+    C.pinta(C.rect(228, 18, 304, 65) & ((xs - 228) % 12 == 6), "hierro", 2)
+    C.pinta(C.rect(226, 66, 307, 68), "hormigon", 4)
+    C.pinta(C.rect(226, 69, 307, 73), "hormigon", 2)
+    C.pinta(C.rect(226, 74, 307, 74), "losa", 1)
+
+
+def limites(C):
+    """Cierra la sala por los cuatro lados: coronación de los muros vista desde arriba, con entrada y salida."""
+    xs, ys = C.xs, C.ys
+    izq = (xs < BORDE_IZQ) & (ys >= 61 - xs)
+    C.V[(xs >= BORDE_IZQ) & (xs < BORDE_IZQ + 4) & (ys >= 104)] -= 1      # sombra del muro izquierdo
+    C.pinta(izq, "hormigon", 3)
+    C.pinta(izq & (xs == BORDE_IZQ - 2), "hormigon", 4)
+    C.pinta(izq & (xs == BORDE_IZQ - 1), "hormigon", 1)
+    C.pinta(izq & (xs < 3), "hierro", 0)
+    salida = (ys >= PY) & (ys <= PY + 23)                                  # la pasarela sale por aquí
+    der = (xs >= BORDE_DER) & (ys >= 13) & ~salida
+    C.pinta((xs == BORDE_DER - 1) & (ys >= 76) & ~salida, "hierro", 1)
+    C.pinta(der, "hormigon", 3)
+    C.pinta(der & (xs == BORDE_DER), "hormigon", 5)
+    C.pinta(der & (xs == BORDE_DER + 1), "hormigon", 4)
+    C.pinta(der & (xs >= 317), "hierro", 0)
+    for y0 in (PY - 5, PY + 24):                                           # jambas de la salida
+        C.pinta(C.rect(BORDE_DER - 1, y0, ANCHO - 1, y0 + 4), "hierro", 3)
+        C.pinta(C.rect(BORDE_DER - 1, y0, ANCHO - 1, y0), "hierro", 5)
+    puerta = (xs >= ENTRADA[0]) & (xs <= ENTRADA[1])
+    inf = (ys >= BORDE_INF) & ~puerta
+    C.pinta((ys == BORDE_INF - 1) & ~puerta, "hierro", 1)
+    C.pinta(inf, "hormigon", 3)
+    C.pinta(inf & (ys == BORDE_INF), "hormigon", 5)
+    C.pinta(inf & (ys > BORDE_INF) & (xs % 32 == 16), "hormigon", 2)
+    C.pinta(inf & (ys >= 177), "hierro", 0)
+    umbral = puerta & (ys >= 164)                                          # umbral metálico de la entrada
+    C.pinta(umbral, "acero", 3)
+    C.pinta(umbral & (ys % 3 == 0), "acero", 2)
+    C.pinta(puerta & (ys == 164), "acero", 4)
+    for x0 in (ENTRADA[0] - 4, ENTRADA[1] + 1):
+        C.pinta(C.rect(x0, 164, x0 + 3, ALTO - 1), "hierro", 3)
+        C.pinta(C.rect(x0, 164, x0 + 3, 165), "ambar", 3)
 
 
 def pintar_mapa():
@@ -252,180 +349,157 @@ def pintar_mapa():
     M, V, ys, xs = C.M, C.V, C.ys, C.xs
     tags = [["suelo"] * MW for _ in range(MH)]
     n1 = ruido(ANCHO, ALTO, 4, 21)
-    n2 = ruido(ANCHO, ALTO, 2, 22)
-    p1 = np.tile(ruido(32, 32, 4, 25), (6, 10))
-    p2 = np.tile(ruido(32, 32, 2, 26), (6, 10))
+    manchas = ruido(ANCHO, ALTO, 8, 22)
 
-    # --- suelo base y oclusión junto a los muros
-    C.pinta(ys >= 0, "hormigon", np.tile(textura_suelo(), (3, 5))[:ALTO, :ANCHO])
-    pie = np.where(xs >= 48, 64, 64 + (48 - xs))           # línea de apoyo del muro (recta y diagonal)
-    d = ys - pie
-    V[(d >= 0) & (d < 8)] -= ((8 - d) / 8 * 1.2)[(d >= 0) & (d < 8)]
+    # --- suelo y oclusión en bandas sólidas al pie de los muros
+    C.pinta(ys >= 0, "losa", np.tile(textura_suelo(), (3, 5))[:ALTO, :ANCHO])
+    d = ys - np.where(xs >= 48, 64, 64 + (48 - xs))
+    V[(d >= 0) & (d < 3)] -= 2
+    V[(d >= 3) & (d < 7)] -= 1
 
-    # --- grietas, mancha de aceite, rejilla de desagüe
+    # --- grietas, mancha de aceite y rejilla de desagüe
     r = random.Random(31)
-    for x, y, pasos in ((70, 150, 22), (190, 100, 14), (118, 178, 16)):
+    for x, y, pasos in ((60, 154, 12), (122, 84, 9)):
         for _ in range(pasos):
-            C.px(x, y, "hormigon", 1.2)
-            C.px(x + 1, y + 1, "hormigon", 3.9)
+            C.px(x, y, "losa", 1)
             x, y = x + r.choice((-1, 1, 1)), y + r.choice((0, 1))
-    mancha = C.elipse(176, 162, 12, 5) & (n1 > .35)
-    V[mancha] -= 1.0
-    C.pinta(C.rect(92, 138, 107, 145), "hierro", 2.8)
-    C.pinta(C.rect(93, 139, 106, 144) & (xs % 3 == 0), "hierro", .6)
-    C.pinta(C.rect(92, 138, 107, 138), "hierro", 3.9)
+    C.pinta(C.elipse(176, 152, 11, 4), "losa", 2)
+    C.pinta(C.rect(92, 138, 107, 145), "hierro", 3)
+    C.pinta(C.rect(93, 139, 106, 144) & (xs % 3 == 0), "hierro", 0)
+    C.pinta(C.rect(92, 138, 107, 138), "hierro", 4)
 
-    # --- franja de peligro frente a la compuerta y línea guía SIA hacia la pasarela
-    franja = C.rect(130, 65, 173, 71) & (n2 < .82)
-    C.pinta(franja & (((xs + ys) // 3) % 2 == 0), "ambar", 3.2 + .4 * (n1 - .5))
-    C.pinta(franja & (((xs + ys) // 3) % 2 == 1), "hierro", 1.4)
-    guia = (C.rect(150, 76, 152, 127) | C.rect(150, 125, 213, 127)) & (n2 < .8)
-    C.pinta(guia, "sia", 3.5 + .5 * (n1 - .5))
-    for cx in (186, 198, 210):                               # chevrones hacia la salida
+    # --- franja de peligro, línea guía SIA hacia la salida y zonas de carga
+    franja = C.rect(130, 66, 173, 71)
+    C.pinta(franja & (((xs + ys) // 4) % 2 == 0), "ambar", 3)
+    C.pinta(franja & (((xs + ys) // 4) % 2 == 1), "hierro", 1)
+    C.pinta(C.rect(150, 76, 152, 115) | C.rect(150, 113, 213, 115), "sia", 4)
+    for cx in (186, 198, 210):
         for k in range(3):
-            C.px(cx - 3 + k, 122 + k, "crema", 3.6)
-            C.px(cx - 3 + k, 130 - k, "crema", 3.6)
-
-    for x0, y0, x1, y1 in ((112, 146, 158, 180), (170, 80, 214, 112)):   # zonas de carga (esquinas pintadas)
+            C.px(cx - 3 + k, 110 + k, "crema", 3)
+            C.px(cx - 3 + k, 118 - k, "crema", 3)
+    for x0, y0, x1, y1 in ((112, 130, 158, 162), (170, 80, 214, 109)):
         for cx_, cy_, dx_, dy_ in ((x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)):
-            for k in range(7):
-                for g in range(2):
-                    C.px(cx_ + k * dx_, cy_ + g * dy_, "ambar", 3.0)
-                    C.px(cx_ + g * dx_, cy_ + k * dy_, "ambar", 3.0)
+            for k in range(6):
+                C.px(cx_ + k * dx_, cy_, "ambar", 3)
+                C.px(cx_, cy_ + k * dy_, "ambar", 3)
 
     # --- humedad, charco y musgo bajo la brecha
-    humedo = C.elipse(40, 118, 34, 16)
-    V[humedo] -= (.7 * (1 - ((xs[humedo] + .5 - 40) / 34) ** 2))
-    musgo = humedo & (n1 > .55) & ~C.elipse(40, 118, 16, 7)
-    C.pinta(musgo, "musgo", 2.6 + 1.2 * (n2 - .5))
-    charco = C.elipse(42, 119, 16, 6) & (n1 > .25)
-    C.pinta(charco, "azul", 2.2 + .5 * (n2 - .5))
-    C.pinta(charco & (ys == 117) & (xs % 5 < 3), "azul", 4.4)  # reflejo de la luz de la brecha
-    C.pinta(charco & (ys == 121) & (xs % 7 < 2), "azul", 3.6)
+    humedo = C.elipse(40, 122, 28, 13)
+    V[humedo] -= 1
+    C.pinta(humedo & ~C.elipse(42, 122, 19, 8) & (manchas > .55), "musgo", 3)
+    charco = C.elipse(42, 122, 16, 6)
+    C.pinta(charco, "azul", 2)
+    C.pinta(charco & (ys == 120) & (xs % 9 < 4), "azul", 4)
 
-    # --- borde del foso con franja de peligro y umbral metálico de la pasarela
+    # --- borde del foso y umbral de la pasarela
     banda = C.rect(216, 80, 223, ALTO - 1)
-    C.pinta(banda & (((xs - ys) // 3) % 2 == 0), "ambar", 3.0 + .4 * (n1 - .5))
-    C.pinta(banda & (((xs - ys) // 3) % 2 == 1), "hierro", 1.3)
-    C.pinta(C.rect(216, 116, 223, 139), "acero", 3.2)
-    C.pinta(C.rect(216, 116, 223, 116), "acero", 4.4)
-    C.pinta(C.rect(216, 139, 223, 139), "acero", 1.8)
+    C.pinta(banda & (((xs - ys) // 4) % 2 == 0), "ambar", 3)
+    C.pinta(banda & (((xs - ys) // 4) % 2 == 1), "hierro", 1)
+    C.pinta(C.rect(216, PY, 223, PY + 23), "acero", 3)
+    C.pinta(C.rect(216, PY, 223, PY), "acero", 4)
+    C.pinta(C.rect(216, PY + 23, 223, PY + 23), "acero", 2)
 
-    # --- foso (nivel inferior) a la derecha
+    # --- foso (nivel inferior)
     fx = xs >= 224
-    C.pinta(fx & (ys == 79), "hormigon", 4.4)                # canto iluminado de la cornisa
+    C.pinta(fx & (ys == 79), "hormigon", 5)
     cara = fx & (ys >= 80) & (ys < 96)
-    C.pinta(cara, "hormigon", 2.3 - (ys - 80) * .07 + .4 * (p1 - .5))
-    V[cara & ((ys - 80) % 6 == 0)] -= .5
-    fondo = fx & (ys >= 96)
-    C.pinta(fondo, "hormigon", 1.75 + .5 * (p1 - .5) + .3 * (p2 - .5))
-    V[fondo & (ys < 102)] -= ((102 - ys) * .15)[fondo & (ys < 102)]
-    V[fondo & (xs < 230)] -= ((230 - xs) * .13)[fondo & (xs < 230)]
-    for px_ in (245, 279):                                   # bajantes de los depósitos
-        C.pinta(C.rect(px_, 80, px_ + 4, 104), "cobre", 3.0)
-        for k, nv in enumerate((1.6, 3.6, 4.6, 3.0, 1.8)):
-            C.pinta(C.rect(px_ + k, 80, px_ + k, 104), "cobre", nv)
-        V[(xs == px_ + 5) & (ys >= 80) & (ys <= 104)] -= .7
-    C.pinta(C.rect(245, 100, ANCHO - 1, 104), "cobre", 3.0)
-    for y, nv in zip(range(100, 105), (1.6, 3.6, 4.6, 3.0, 1.8)):
-        C.pinta(C.rect(250, y, ANCHO - 1, y) | C.rect(284, y, ANCHO - 1, y), "cobre", nv)
-    canal = fx & (ys >= 164) & (ys <= 174)                   # canal de agua
-    C.pinta(canal, "azul", 2.0 + .5 * (p1 - .5))
-    C.pinta(canal & (p2 > .8) & (xs % 4 != 0), "azul", 4.0)
-    C.pinta(fx & (ys == 163), "hormigon", 3.3)
-    C.pinta(fx & (ys == 175), "hormigon", 1.1)
-    C.pinta(fx & ((ys == 162) | (ys == 176)) & (p1 > .6), "musgo", 3.0)
-    for gx in (232, 296):                                    # rejillas
-        C.pinta(C.rect(gx, 182, gx + 12, 189), "hierro", 2.6)
-        C.pinta(C.rect(gx + 1, 183, gx + 11, 188) & (xs % 2 == 0), "hierro", .5)
+    C.pinta(cara, "hormigon", 2)
+    C.pinta(cara & ((ys - 80) % 8 == 7), "hormigon", 1)
+    C.pinta(fx & (ys >= 96), "losa", 1)
+    for px_ in (245, 283):                                   # bajantes de los depósitos
+        for k, nv in enumerate((2, 4, 5, 3, 2)):
+            C.pinta(C.rect(px_ + k, 80, px_ + k, 92), "cobre", nv)
+        C.pinta(C.rect(px_ + 5, 80, px_ + 5, 87), "hormigon", 1)
+    for y, nv in zip(range(88, 93), (2, 4, 5, 3, 2)):
+        C.pinta(C.rect(250, y, ANCHO - 1, y), "cobre", nv)
+    canal = fx & (ys >= 150) & (ys <= 159)                   # canal de agua
+    C.pinta(canal, "azul", 2)
+    C.pinta(canal & (((ys == 153) & (xs % 16 < 5)) | ((ys == 156) & ((xs + 8) % 16 < 3))), "azul", 4)
+    C.pinta(fx & (ys == 149), "hormigon", 3)
+    C.pinta(fx & (ys == 160), "hormigon", 1)
 
-    # --- pasarela metálica sobre el foso (filas 7–8)
-    C.pinta(fx & (ys >= 105) & (ys <= 106), "hierro", 3.4)  # barandilla trasera
-    C.pinta(fx & (ys == 105), "hierro", 4.5)
-    C.pinta(fx & (ys >= 107) & (ys <= 115) & ((xs - 224) % 16 == 8), "hierro", 2.8)
-    C.pinta(fx & (ys >= 107) & (ys <= 115) & ((xs - 224) % 16 == 9), "hierro", 1.6)
-    C.pinta(fx & (ys == 111), "hierro", 2.2)
-    rejilla = fx & (ys >= 116) & (ys <= 139)
-    C.pinta(rejilla, "acero", 3.0)
-    C.pinta(rejilla & ((xs % 4 == 1) | (ys % 4 == 1)) & (ys > 118) & (ys < 137), "acero", .9)
-    C.pinta(fx & ((ys == 116) | (ys == 117)), "acero", 4.3)
-    C.pinta(fx & (ys == 118), "acero", 3.4)
-    C.pinta(fx & ((ys == 137) | (ys == 138)), "acero", 2.6)
-    C.pinta(fx & (ys == 139), "acero", 1.6)
-    C.pinta(fx & (ys >= 140) & (ys <= 145), "hierro", 1.7)   # larguero frontal con remaches
-    C.pinta(fx & (ys == 140), "hierro", 3.2)
-    C.pinta(fx & (ys == 142) & ((xs - 224) % 8 == 4), "hierro", 4.2)
-    V[fx & (ys >= 146) & (ys <= 153)] -= 0.9                  # sombra de la pasarela sobre el foso
+    # --- pasarela metálica sobre el foso
+    C.pinta(fx & ((ys == PY - 11) | (ys == PY - 10)), "hierro", 3)
+    C.pinta(fx & (ys == PY - 11), "hierro", 5)
+    C.pinta(fx & (ys >= PY - 9) & (ys < PY) & ((xs - 224) % 16 == 8), "hierro", 3)
+    rejilla = fx & (ys >= PY) & (ys <= PY + 23)
+    C.pinta(rejilla, "acero", 3)
+    C.pinta(rejilla & ((xs % 6 == 1) | (ys % 6 == 1)) & (ys > PY + 2) & (ys < PY + 21), "acero", 1)
+    C.pinta(fx & ((ys == PY) | (ys == PY + 1)), "acero", 4)
+    C.pinta(fx & (ys == PY + 23), "acero", 2)
+    C.pinta(fx & (ys >= PY + 24) & (ys <= PY + 29), "hierro", 2)
+    C.pinta(fx & (ys == PY + 24), "hierro", 3)
+    C.pinta(fx & (ys == PY + 26) & ((xs - 224) % 16 == 4), "hierro", 5)
+    C.pinta(fx & (ys >= PY + 30) & (ys <= PY + 35), "losa", 0)
     for sx in (252, 300):                                    # pilares de apoyo
-        C.pinta(C.rect(sx, 146, sx + 3, 162), "hierro", 2.2)
-        C.pinta(C.rect(sx, 146, sx, 162), "hierro", 3.4)
+        C.pinta(C.rect(sx, PY + 30, sx + 3, 148), "hierro", 2)
+        C.pinta(C.rect(sx, PY + 30, sx, 148), "hierro", 3)
 
-    # --- muro del fondo y techo (filas 0–3) desde la columna 3
+    # --- muro del fondo y techo desde la columna 3
     Mf, Vf = textura_muro()
-    nb = ruido(ANCHO, 16, 4, 23)
     for x in range(48, ANCHO):
         for y in range(0, 64):
             if y < 16:
-                mat, nv = banda_techo(y, x, nb[y, x] - .5)
+                mat, nv = banda_techo(y, x)
                 M[y, x], V[y, x] = MI[mat], nv
             else:
                 M[y, x], V[y, x] = Mf[y - 16, x % 32], Vf[y - 16, x % 32]
 
-    # --- muro diagonal (columnas 0–2): la cara se desplaza 1 px abajo por cada px a la izquierda
+    # --- muro diagonal: la cara se desplaza 1 px abajo por cada px a la izquierda y queda un tono en sombra
     for x in range(0, 48):
         s = 48 - x
         for y in range(ALTO):
             ly = y - s
             if ly < 0:
-                M[y, x], V[y, x] = MI["hierro"], 0.0
+                M[y, x], V[y, x] = MI["hierro"], 0
             elif ly < 16:
-                mat, nv = banda_techo(ly, x, nb[ly, x] - .5)
+                mat, nv = banda_techo(ly, x)
                 M[y, x], V[y, x] = MI[mat], nv
             elif ly < 64:
-                M[y, x], V[y, x] = Mf[ly - 16, x % 32], Vf[ly - 16, x % 32] - .55
-    C.pinta((xs == 48) & (ys >= 16) & (ys < 64), "hormigon", 1.2)  # arista de la esquina
-    C.pinta((xs == 47) & (ys >= 17) & (ys < 65), "hormigon", 2.9)
+                M[y, x], V[y, x] = Mf[ly - 16, x % 32], Vf[ly - 16, x % 32] - 1
+    C.pinta((xs == 48) & (ys >= 16) & (ys < 64), "hormigon", 2)  # arista de la esquina
+    C.pinta((xs == 47) & (ys >= 17) & (ys < 65), "hormigon", 4)
 
     # --- brecha en el muro diagonal: se ve la ladera húmeda de la cordillera
     lyc = ys - (48 - xs) - 16
     borde = ruido(ANCHO, ALTO, 4, 24)
     hueco = (xs < 46) & (((xs + .5 - 23) / 12) ** 2 + ((lyc - 19) / 14) ** 2 + .45 * (borde - .5) < 1)
-    C.pinta(hueco, "azul", 4.3 - (ys - 40) * .03)
+    C.pinta(hueco, "azul", 4)
     cresta = 50 + 4 * np.sin(xs * .5) + 2 * np.sin(xs * 1.7 + 1)
-    C.pinta(hueco & (ys > cresta), "acero", 2.6 + .4 * (n1 - .5))
-    C.pinta(hueco & (ys > cresta) & (ys < cresta + 2), "azul", 3.6)
+    C.pinta(hueco & (ys > cresta), "acero", 3)
     ladera = 57 + (xs - 6) * .3 + 2 * np.sin(xs * .9)
-    C.pinta(hueco & (ys > ladera), "sia", 3.0 + .6 * (n2 - .5))
-    follaje = hueco & (ys > ladera + 4 + 3 * np.sin(xs * 1.1)) & (n2 > .3)
-    C.pinta(follaje, "musgo", 3.6 + 1.2 * (n1 - .5))
+    C.pinta(hueco & (ys > ladera), "sia", 3)
+    C.pinta(hueco & (ys > ladera + 4 + 3 * np.sin(xs * 1.1)) & (n1 > .4), "musgo", 4)
     sh = np.zeros_like(hueco)                                # canto roto: grosor del muro en sombra
     for dx, dy in ((1, 0), (0, 1), (1, 1), (2, 1)):
         sh |= np.roll(np.roll(~hueco, -dy, 0), -dx, 1) & hueco
     lit = np.zeros_like(hueco)
     for dx, dy in ((-1, 0), (0, -1)):
         lit |= np.roll(np.roll(~hueco, -dy, 0), -dx, 1) & hueco
-    C.pinta(sh, "hormigon", 1.6)
-    C.pinta(lit, "hormigon", 4.2)
+    C.pinta(sh, "hormigon", 2)
+    C.pinta(lit, "hormigon", 5)
     for x0, y0, x1, y1 in ((12, 50, 17, 46), (30, 68, 26, 64), (34, 49, 31, 52)):  # varillas de refuerzo
-        C.linea(x0, y0, x1, y1, "oxido", 3.6)
-    verdin = (xs < 48) & (lyc > 26) & (lyc < 48) & (n1 > .58) & ~hueco & (M == MI["hormigon"])
-    C.pinta(verdin, "musgo", 2.6 + (n2 - .5))
-    for x0 in (110, 238, 300):                               # chorreones de óxido bajo las abrazaderas
-        chorro = (xs >= x0) & (xs <= x0 + 1) & (ys >= 41) & (ys < 41 + 10 + (x0 % 7)) & (M == MI["hormigon"])
-        C.pinta(chorro, "oxido", 2.7 - (ys - 41) * .06)
+        C.linea(x0, y0, x1, y1, "oxido", 4)
+    C.pinta((xs < 48) & (lyc > 34) & (lyc < 46) & (manchas > .6) & ~hueco & (M == MI["hormigon"]), "musgo", 3)
+    C.pinta((xs >= 110) & (xs <= 111) & (ys >= 41) & (ys < 52) & (M == MI["hormigon"]), "oxido", 3)  # chorreón
+
+    arquitectura(C)
+    limites(C)
 
     for cy in range(MH):                                     # etiquetas de los mosaicos
         for cx in range(MW):
             if cx >= 3 and cy == 0:
                 tags[cy][cx] = "techo"
             elif cx >= 3 and cy <= 3:
-                tags[cy][cx] = "muro"
+                tags[cy][cx] = "nicho_y_ducto" if cx >= 11 else "muro"
             elif cx <= 2 and cy <= 6:
                 tags[cy][cx] = "muro_diagonal"
             if cx >= 14 and cy >= 5:
-                tags[cy][cx] = "pasarela" if cy in (6, 7, 8, 9) else "foso"
+                tags[cy][cx] = "pasarela" if 5 <= cy <= 8 else "foso"
             if cx == 13 and cy >= 5:
                 tags[cy][cx] = "borde_foso"
+            if (cx == 0 and cy >= 4) or (cx == MW - 1 and cy >= 1) or cy >= 10:
+                tags[cy][cx] = "limite_sala"
     return C, tags
 
 
@@ -460,7 +534,7 @@ def deposito():
         L.pinta(L.rect(xr, 25, xr, 29 + xr % 5), "oxido", 1.9)
     L.pinta(L.rect(13, 30, 25, 40), "sia", 2.6)              # placa SIA
     L.pinta(L.rect(13, 30, 25, 30), "sia", 3.8)
-    logo_sia(L, 14, 31, "crema", 3.8)
+    logo_sia(L, 14, 31, "crema", 4)
     L.pinta(L.elipse(8, 44, 4, 4), "laton", 3.6)              # manómetro
     L.pinta(L.elipse(8, 44, 3, 3), "crema", 4.2)
     L.fija(8, 43, "#B7493D"), L.fija(9, 42, "#B7493D")
@@ -471,7 +545,30 @@ def deposito():
         L.pinta(L.rect(xl, 61, xl + 3, 68), "hierro", 2.4)
         L.pinta(L.rect(xl, 61, xl, 68), "hierro", 3.5)
     L.pinta(L.rect(3, 58, 30, 61), "acero", 1.3)
-    return L.imagen()
+    return L.imagen(tramado=0)[8:]                                     # la tubería entra en el dintel del nicho
+
+
+def nicho_marco():
+    """Marco de hormigón del nicho: va delante de los depósitos y los mete dentro del muro."""
+    L = Lamina(84, 70)
+    marco = L.rect(0, 0, 83, 9) | L.rect(0, 0, 6, 69) | L.rect(39, 0, 44, 69) | L.rect(77, 0, 83, 69)
+    for x, lado in ((7, 1), (38, -1), (45, 1), (76, -1)):     # chaflanes bajo el dintel
+        for k in range(4):
+            otro = x + lado * (3 - k)
+            marco |= L.rect(min(x, otro), 10 + k, max(x, otro), 10 + k)
+    L.pinta(marco, "hormigon", 4)
+    L.pinta(L.rect(0, 0, 83, 1), "hormigon", 5)
+    L.pinta(L.rect(11, 9, 34, 9) | L.rect(49, 9, 72, 9), "hormigon", 2)
+    for x in (0, 39, 77):
+        L.pinta(L.rect(x, 10, x, 57), "hormigon", 5)
+    for x in (6, 44, 83):
+        L.pinta(L.rect(x, 14, x, 57), "hormigon", 2)
+    base = (L.rect(0, 58, 6, 69) | L.rect(39, 58, 44, 69) | L.rect(77, 58, 83, 69))
+    L.pinta(base & (((L.xs + L.ys) // 3) % 2 == 0), "ambar", 3)
+    L.pinta(base & (((L.xs + L.ys) // 3) % 2 == 1), "hierro", 1)
+    L.pinta(L.rect(34, 0, 49, 11), "sia", 2)                  # placa SIA en el dintel
+    logo_sia(L, 36, 1, "crema", 4)
+    return L.imagen(tramado=0)
 
 
 def estanteria(semilla):
@@ -519,7 +616,7 @@ def estanteria(semilla):
         L.pinta(L.rect(xu, 0, xu, 49), "acero", 4.0)
         L.pinta(L.rect(xu + 1, 0, xu + 1, 49) & (L.ys % 4 == 2), "hierro", .8)
     L.pinta(L.rect(0, 0, 33, 1), "acero", 4.2)                # balda superior vista desde arriba
-    return L.imagen()
+    return L.imagen(tramado=0)
 
 
 def palet_cajas():
@@ -537,11 +634,11 @@ def palet_cajas():
             L.pinta(L.rect(x0, yy, x0 + w - 1, yy), "carton", 2.4)
         L.pinta(L.rect(x0, y0, x0, y0 + h - 1), "carton", 4.2)
         L.pinta(L.rect(x0 + w - 1, y0 + 3, x0 + w - 1, y0 + h - 1), "carton", 1.8)
-    logo_sia(L, 21, 16, "sia", 3.2)
+    logo_sia(L, 22, 17, "sia", 2, "p")                        # estarcido
     texto(L, 3, 18, "07", "sia", 3.0)
     L.pinta(L.rect(13, 2, 14, 25), "hierro", 2.6)             # fleje
     L.pinta(L.rect(13, 2, 13, 25), "hierro", 3.8)
-    return L.sombrear(.3, .3, 0).imagen()
+    return L.sombrear(.3, .3, 0).imagen(tramado=0)
 
 
 def bidones():
@@ -556,7 +653,7 @@ def bidones():
     L.pinta(L.rect(4, 12, 6, 14), "crema", 3.8)
     for y in (6, 12):
         L.pinta(L.rect(13, y, 21, y), "oxido", 1.8)
-    return L.imagen()
+    return L.imagen(tramado=0)
 
 
 def terminal():
@@ -577,12 +674,12 @@ def terminal():
     L.pinta(L.rect(2, 19, 17, 21), "crema", 3.0)              # teclado
     L.pinta(L.rect(2, 19, 17, 19), "crema", 4.2)
     L.pinta(L.rect(3, 20, 16, 20) & (L.xs % 2 == 0), "crema", 1.8)
-    L.pinta(L.rect(2, 24, 17, 24), "crema", 3.6)              # filete crema
-    logo_sia(L, 5, 25, "crema", 3.8)
+    L.pinta(L.rect(2, 23, 17, 23), "crema", 3.6)              # filete crema
+    logo_sia(L, 5, 24, "crema", 4)
     L.pinta(L.rect(15, 26, 16, 31) & (L.ys % 2 == 0), "sia", 1.4)
     L.fija(16, 3, "#d3e8b8")
     L.pinta(L.rect(18, 27, 19, 33), "hierro", 2.0)            # cable
-    return L.imagen()
+    return L.imagen(tramado=0)
 
 
 def compuerta():
@@ -603,19 +700,21 @@ def compuerta():
         for x in (10, 22, 27, 39):
             L.px(x, y, "acero", 4.8)
     L.pinta(L.rect(24, 13, 25, 52), "hierro", .8)             # junta de las hojas
-    L.pinta(L.elipse(25, 33, 6, 6) & ~L.elipse(25, 33, 4, 4), "laton", 3.4)  # volante de cierre
-    L.pinta(L.elipse(25, 33, 6, 6) & ~L.elipse(25, 33, 4, 4) & (L.ys < 31), "laton", 4.6)
-    L.pinta(L.rect(24, 28, 25, 38) | L.rect(20, 32, 30, 33), "laton", 3.0)
-    L.pinta(L.elipse(25, 33, 1.6, 1.6), "laton", 4.8)
-    texto(L, 11, 16, "03", "crema", 3.6, esc=2)
-    n = ruido(50, 54, 2, 51)
-    L.pinta(hoja & (n > .86) & (L.ys > 40), "oxido", 2.2)
+    L.pinta(L.rect(14, 14, 35, 31), "sia", 2)                 # placa con el emblema SIA
+    L.pinta(L.rect(14, 14, 35, 14), "crema", 3)
+    logo_sia(L, 16, 16, "crema", 4, "g")
+    volante = L.elipse(25, 41, 6, 6) & ~L.elipse(25, 41, 4, 4)
+    L.pinta(volante, "laton", 3)
+    L.pinta(volante & (L.ys < 39), "laton", 5)
+    L.pinta(L.rect(24, 36, 25, 46) | L.rect(20, 40, 30, 41), "laton", 3)
+    L.pinta(L.elipse(25, 41, 1.6, 1.6), "laton", 5)
+    texto(L, 10, 43, "03", "crema", 4)
     L.pinta(L.rect(8, 51, 41, 53), "hierro", 2.4)
     L.pinta(L.rect(21, 0, 28, 5), "hierro", 2.2)              # baliza de alarma
     for x in range(22, 28):
         for y in range(1, 4):
             L.fija(x, y, "#d1715c" if y == 1 else "#B7493D")
-    return L.imagen()
+    return L.imagen(tramado=0)
 
 
 def cartel_sia():
@@ -624,19 +723,17 @@ def cartel_sia():
     L.pinta(L.rect(1, 1, 64, 1) | L.rect(1, 1, 1, 30), "crema", 3.4)
     L.pinta(L.rect(1, 30, 64, 30) | L.rect(64, 1, 64, 30), "crema", 2.2)
     L.pinta(L.rect(3, 3, 62, 3), "crema", 2.8)
-    n = ruido(66, 40, 4, 61)
-    L.pinta(L.rect(2, 4, 63, 29) & (n > .8), "sia", 1.8)              # manchas de humedad
-    logo_sia(L, 5, 6, "terminal", 3.8)
-    texto(L, 19, 6, "SIA", "crema", 4.2, esc=2)
-    texto(L, 5, 18, "EL CRECIMIENTO", "crema", 3.6)
-    texto(L, 5, 24, "ES LIBERTAD", "crema", 3.6)
+    logo_sia(L, 5, 4, "crema", 4, "g")
+    texto(L, 27, 6, "SIA", "crema", 4, esc=2)
+    texto(L, 5, 19, "EL CRECIMIENTO", "crema", 4)
+    texto(L, 5, 25, "ES LIBERTAD", "crema", 4)
     pelado = L.rect(50, 1, 64, 12) & ((L.xs - 50) - (L.ys - 1) * 1.2 > 4) & (L.M >= 0)
     L.pinta(pelado, "hormigon", 3.0 + ruido(66, 40, 2, 62))
     for x, y in ((3, 3), (62, 3), (3, 28), (62, 28)):
         L.px(x, y, "laton", 4.6)
     for x in (4, 61):                                         # chorreones de óxido bajo los pernos
         L.pinta(L.rect(x, 31, x, 31 + 4 + x % 5), "oxido", 2.6)
-    return L.imagen()
+    return L.imagen(tramado=0)
 
 
 def lampara():
@@ -646,7 +743,7 @@ def lampara():
     for x, y in ((4, 5), (5, 5), (6, 5), (7, 5), (5, 6), (6, 6), (5, 4), (6, 4), (4, 6), (7, 6)):
         L.fija(x, y, "#fff2c8" if (x, y) in ((5, 5), (6, 5)) else "#f2cf86")
     L.pinta(L.rect(3, 3, 8, 3) | L.rect(3, 8, 8, 8), "hierro", 3.4)
-    return L.imagen()
+    return L.imagen(tramado=0)
 
 
 def ventilador():
@@ -663,19 +760,19 @@ def ventilador():
     L.px(13, 13, "laton", 4.8)
     for x, y in ((14, 2), (2, 14), (25, 14), (14, 25)):
         L.px(x, y, "laton", 4.4)
-    return L.imagen()
+    return L.imagen(tramado=0)
 
 
 def baranda():
-    L = Lamina(98, 16)
-    for x in range(8, 98, 16):
+    L = Lamina(87, 16)
+    for x in range(8, 87, 16):
         L.pinta(L.rect(x, 2, x + 1, 14), "hierro", 2.4)
         L.pinta(L.rect(x, 2, x, 14), "hierro", 3.6)
-    L.pinta(L.rect(0, 2, 97, 3), "hierro", 3.2)
-    L.pinta(L.rect(0, 2, 97, 2), "hierro", 4.5)
-    L.pinta(L.rect(0, 8, 97, 8), "hierro", 2.6)
-    L.pinta(L.rect(0, 2, 97, 3) & (ruido(98, 16, 2, 71) > .75), "oxido", 3.0)
-    return L.imagen()
+    L.pinta(L.rect(0, 2, 86, 3), "hierro", 3.2)
+    L.pinta(L.rect(0, 2, 86, 2), "hierro", 4.5)
+    L.pinta(L.rect(0, 8, 86, 8), "hierro", 2.6)
+    L.pinta(L.rect(0, 2, 86, 3) & (ruido(88, 16, 2, 71)[:, :87] > .75), "oxido", 3.0)
+    return L.imagen(tramado=0)
 
 
 def carretilla():
@@ -688,7 +785,7 @@ def carretilla():
     L.linea(17, 7, 21, 1, "hierro", 2.8, 2)
     L.pinta(L.rect(19, 0, 23, 1), "rojo", 3.6)
     L.pinta(L.elipse(15, 16, 2, 1.6), "hierro", 1.6)
-    return L.imagen()
+    return L.imagen(tramado=0)
 
 
 def escombros(semilla):
@@ -700,7 +797,7 @@ def escombros(semilla):
         L.pinta(trozo, "hormigon", 3.0 + r.uniform(-.4, .4))
     L.linea(8, 4, 13, 9, "oxido", 3.4)
     L.linea(19, 3, 17, 9, "oxido", 3.0)
-    return L.sombrear().imagen()
+    return L.sombrear().imagen(tramado=0)
 
 
 def planta(tipo, semilla):
@@ -905,7 +1002,7 @@ SPRITES = {}
 
 def objetos():
     SPRITES.update({
-        "compuerta": compuerta(), "deposito": deposito(), "terminal": terminal(), "cartel_sia": cartel_sia(),
+        "compuerta": compuerta(), "deposito": deposito(), "nicho_marco": nicho_marco(), "terminal": terminal(), "cartel_sia": cartel_sia(),
         "lampara": lampara(), "ventilador": ventilador(), "baranda": baranda(), "carretilla": carretilla(),
         "estanteria_a": estanteria(1), "estanteria_b": estanteria(2), "estanteria_c": estanteria(3),
         "palet_cajas": palet_cajas(), "bidones": bidones(), "escombros_a": escombros(1), "escombros_b": escombros(2),
@@ -916,28 +1013,29 @@ def objetos():
 
 # nombre, x (izquierda), base (y del punto de apoyo), ancho de la sombra de contacto (0 = sin sombra), en mundo de 320×192
 COLOCACION = [
-    ("cartel_sia", 56, 50, 0), ("compuerta", 127, 65, 0), ("lampara", 146, 14, 0), ("ventilador", 194, 44, 0),
-    ("lampara", 214, 30, 0), ("enredadera", 113, 60, 0), ("deposito", 230, 79, 28), ("deposito", 264, 79, 28),
-    ("terminal", 180, 74, 16), ("bidones", 202, 79, 18), ("estanteria_a", 50, 100, 34), ("estanteria_b", 84, 100, 34),
-    ("estanteria_c", 34, 150, 34), ("estanteria_a", 68, 150, 34), ("palet_cajas", 118, 176, 34),
-    ("palet_cajas", 176, 108, 34), ("carretilla", 160, 168, 18), ("escombros_a", 8, 98, 0), ("escombros_b", 50, 132, 0),
-    ("helecho", 2, 104, 0), ("matorral", 58, 126, 0), ("helecho", 24, 92, 0), ("ingeniero", 140, 126, 14),
-    ("mutante", 250, 179, 34), ("baranda", 223, 144, 0),
+    ("cartel_sia", 56, 50, 0), ("compuerta", 127, 65, 0), ("lampara", 146, 14, 0), ("ventilador", 192, 33, 0),
+    ("enredadera", 113, 60, 0), ("deposito", 230, 72, 28), ("deposito", 268, 72, 28), ("nicho_marco", 224, 73, 0),
+    ("terminal", 184, 70, 16), ("bidones", 188, 158, 18), ("estanteria_a", 50, 100, 34), ("estanteria_b", 84, 100, 34),
+    ("estanteria_c", 34, 150, 34), ("estanteria_a", 68, 150, 34), ("palet_cajas", 118, 160, 34),
+    ("palet_cajas", 176, 106, 34), ("carretilla", 160, 156, 18), ("escombros_a", 12, 98, 0), ("escombros_b", 50, 134, 0),
+    ("helecho", 11, 110, 0), ("matorral", 58, 128, 0), ("helecho", 24, 92, 0), ("ingeniero", 140, 126, 14),
+    ("mutante", 250, 168, 34), ("baranda", 223, 132, 0),
 ]
-LUCES = [  # x, y, color, energía, radio (px de mundo); pulso = luz de alarma. Guían: brecha → compuerta → terminal → pasarela
-    {"x": 151, "y": 22, "color": "#f2cf86", "energia": 1.6, "radio": 90},
-    {"x": 151, "y": 16, "color": "#d1715c", "energia": 1.0, "radio": 30, "pulso": True},
-    {"x": 190, "y": 54, "color": "#A1BF82", "energia": 1.3, "radio": 46},
-    {"x": 220, "y": 36, "color": "#f2cf86", "energia": 1.3, "radio": 72},
-    {"x": 34, "y": 104, "color": "#e8efe0", "energia": 1.6, "radio": 110},
-    {"x": 304, "y": 124, "color": "#f2cf86", "energia": 1.1, "radio": 56},
-    {"x": 272, "y": 166, "color": "#B7493D", "energia": 1.3, "radio": 70, "pulso": True},
-    {"x": 266, "y": 152, "color": "#7fd07a", "energia": .6, "radio": 30},
+# Auditoría del PR #9: la luz orienta sin quemar (energía ≤ 0,45 sobre una penumbra suave).
+LUCES = [  # x, y, color, energía, radio (px de mundo); pulso = luz de alarma
+    {"x": 151, "y": 26, "color": "#f2cf86", "energia": .4, "radio": 84},                   # compuerta
+    {"x": 151, "y": 14, "color": "#d1715c", "energia": .25, "radio": 26, "pulso": True},   # baliza
+    {"x": 194, "y": 58, "color": "#A1BF82", "energia": .35, "radio": 40},                  # terminal
+    {"x": 266, "y": 26, "color": "#f2cf86", "energia": .3, "radio": 56},                   # nicho
+    {"x": 34, "y": 104, "color": "#e8efe0", "energia": .4, "radio": 104},                  # brecha
+    {"x": 300, "y": 114, "color": "#f2cf86", "energia": .35, "radio": 60},                 # salida
+    {"x": 272, "y": 156, "color": "#B7493D", "energia": .35, "radio": 56, "pulso": True},  # foso
+    {"x": 96, "y": 166, "color": "#9cc4cc", "energia": .25, "radio": 46},                  # entrada
 ]
 PARTICULAS = [  # tipo, x, y, ancho, alto
-    {"tipo": "polvo", "x": 20, "y": 60, "ancho": 70, "alto": 80},
-    {"tipo": "vapor", "x": 261, "y": 38, "ancho": 4, "alto": 2},
-    {"tipo": "goteo", "x": 300, "y": 100, "ancho": 20, "alto": 2},
+    {"tipo": "polvo", "x": 30, "y": 70, "ancho": 60, "alto": 70},
+    {"tipo": "vapor", "x": 285, "y": 18, "ancho": 4, "alto": 2},
+    {"tipo": "goteo", "x": 298, "y": 94, "ancho": 18, "alto": 2},
 ]
 HAZ = [[14, 40], [40, 44], [110, 150], [44, 156]]  # haz de luz de la brecha (polígono, px de mundo)
 
@@ -1028,6 +1126,43 @@ def hoja_atlas(atlas, etq, cols):
     return lienzo
 
 
+def emblema_png(talla, tinta="#EAE7DA"):
+    filas = EMBLEMA[talla].split()
+    im = np.zeros((len(filas), len(filas[0]), 4), np.uint8)
+    for y, fila in enumerate(filas):
+        for x, ch in enumerate(fila):
+            if ch == "#":
+                im[y, x] = (*hx(tinta), 255)
+    return im
+
+
+def hoja_emblema():
+    """Los tres tamaños en sus dos versiones y dónde se aplica cada uno."""
+    lienzo = Image.new("RGB", (1000, 470), (23, 29, 26))
+    d = ImageDraw.Draw(lienzo)
+    d.text((16, 10), "Emblema SIA: crema sobre verde profundo / estarcido verde sobre carton", fill=(240, 235, 221))
+    x = 16
+    for talla, nombre in (("g", "grande 17x14"), ("m", "mediano 11x9"), ("p", "pequeno 7x6")):
+        for i, (tinta, fondo) in enumerate((("#EAE7DA", "#29362C"), ("#29362C", "#b8946a"))):
+            e = Image.fromarray(emblema_png(talla, tinta))
+            caja = Image.new("RGB", (21, 18), fondo)
+            caja.paste(e, ((21 - e.width) // 2, (18 - e.height) // 2), e)
+            lienzo.paste(caja.resize((147, 126), Image.NEAREST), (x + i * 155, 34))
+        d.text((x, 166), nombre, fill=(240, 235, 221))
+        x += 325
+    x = 16
+    for n, t in (("cartel_sia", "cartel: grande"), ("compuerta", "compuerta: grande"), ("nicho_marco", "nicho: mediano"),
+                 ("terminal", "terminal: mediano"), ("deposito", "deposito: mediano"), ("palet_cajas", "cajas: pequeno")):
+        im = Image.fromarray(SPRITES[n])
+        im = im.resize((im.width * 3, im.height * 3), Image.NEAREST)
+        if x + im.width > 990:
+            break
+        lienzo.paste(im, (x, 200), im)
+        d.text((x, 200 + im.height + 6), t, fill=(240, 235, 221))
+        x += max(im.width, int(d.textlength(t))) + 14
+    return lienzo
+
+
 def comparar():
     """Muestra anterior (PR #8) · nueva sin luz · nueva en Godot con luz, a 640×360 cada una."""
     rutas = [RAIZ / "docs/referencias-visuales/art-cor-01/muestra_almacen_3_4.png", DOC / "almacen_sin_luz.png",
@@ -1047,7 +1182,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     DOC.mkdir(parents=True, exist_ok=True)
     C, tags = pintar_mapa()
-    base = C.imagen(contorno=False, tramado=.8, moteado=True)
+    base = C.imagen(contorno=False, tramado=0)
     atlas, celdas, etq, cols = cortar(base, tags)
     guardar(atlas, OUT / "tiles_almacen.png")
     objetos()
@@ -1066,6 +1201,9 @@ def main():
     guardar(base[:VISIBLE], DOC / "solo_mosaicos.png", 4)
     guardar(hoja_personajes(), DOC / "personajes_escala.png", 6)
     hoja_atlas(atlas, etq, cols).save(DOC / "atlas.png")
+    for talla, nombre in (("g", "grande"), ("m", "mediano"), ("p", "pequeno")):
+        guardar(emblema_png(talla), OUT / f"sia_emblema_{nombre}.png")
+    hoja_emblema().save(DOC / "emblema_sia.png")
     print(f"mosaicos únicos: {len(etq)} de {MW * MH} celdas · sprites: {len(SPRITES)}")
     if "--comparar" in sys.argv:
         comparar()
