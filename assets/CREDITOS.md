@@ -63,3 +63,8 @@ Todos los archivos se convirtieron a OGG Vorbis a 44,1 kHz; los efectos cortos p
 Todo es original, generado por `tools/arte/cor02.py` con la paleta del manual. No incluye material de terceros.
 Chrono Trigger (Square Enix) se usó solo como referencia visual para estudiar perspectiva, rampas y composición, sin copiar píxeles.
 Se evaluó [Futuristic Industrial Technical Tileset](https://opengameart.org/content/futuristic-industrial-technical-tileset) (bitbotzgames, CC0) y se descartó por estilo; no está incluido.
+
+## ART-COR-03 (`assets/cor03/`)
+
+Todo es original, generado por `tools/arte/cor03.py`. No incluye ni deriva píxeles de material de terceros.
+Chrono Trigger (Square Enix) se estudió en local como patrón de construcción; Akira Toriyama y Metal Gear, como referencia de diseño y tono. Ninguno de sus recursos está en el repositorio.

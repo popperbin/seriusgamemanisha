@@ -2,13 +2,15 @@
 
 Biblioteca de referencia de MATNICHAN. Actualizada el 10 de diciembre de 2026.
 
-## Referentes oficiales
+## Referentes oficiales, por jerarquía (ART-COR-03)
 
-| Referente | Para qué se usa |
-|---|---|
-| Chrono Trigger | Construcción visual: perspectiva, mosaicos, escenarios y sprites |
-| Octopath Traveler | Iluminación y atmósfera |
-| Akira Toriyama | Diseño conceptual, sobre todo de personajes, criaturas y maquinaria (incorporado por Mateo el 10-dic-2026) |
+| Orden | Referente | Para qué se usa |
+|---|---|---|
+| 1 | Akira Toriyama | Diseño conceptual de personajes, criaturas, maquinaria y tecnología |
+| 2 | Chrono Trigger | Composición de escenarios, mosaicos, perspectiva 3/4, pixel art, proporciones y animación |
+| 3 | Metal Gear | Tono militar e industrial, instalaciones, señalización, equipo e interfaces sobrias |
+
+Octopath Traveler sigue como apoyo para la iluminación. Qué activo usa cada una: [catálogo](../catalogo-assets.md). Cómo se aplicaron: [ART-COR-03](art-cor-03/README.md).
 
 **Regla de uso:** son material de estudio. Ningún píxel, personaje o diseño ajeno entra en el repositorio, Vercel o el APK. Todo lo del juego es original. Las hojas de Chrono Trigger (Square Enix) se descargaron solo para estudio local y no se redistribuyen.
 
@@ -48,12 +50,6 @@ El ingeniero y el mutante actuales se dibujaron antes de incorporar esta referen
 
 Pixel art nítido con luz suave por encima: penumbra fría, focos cálidos, haces visibles, motas en suspensión y viñeta. Criterio tomado del conocimiento general; no se revisaron capturas una por una. Cómo se hace en Godot: [anexo del manual](../manual-pixel-3-4.md).
 
-## Brechas detectadas, por impacto
+## Brechas detectadas
 
-Para la siguiente iteración, después de la auditoría visual:
-
-1. Oscurecer el suelo para separarlo de la pared.
-2. Cerrar la sala con un borde en los cuatro lados.
-3. Dar estados a la compuerta y un emblema SIA grande.
-4. Dibujar direcciones y caminar del ingeniero, y reposo y ataque del mutante.
-5. Empotrar parte de la maquinaria en los muros.
+Las de ART-COR-02 (suelo contra muro, borde de la sala, máquinas empotradas) se resolvieron en la auditoría y en ART-COR-03. Lo pendiente está en [ART-COR-03](art-cor-03/README.md#lo-que-falta).
