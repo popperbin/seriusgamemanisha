@@ -7,8 +7,8 @@ const DADOS := preload("res://scenes/levels/contencion/dados.tscn")
 const Mochila := preload("res://scripts/mochila.gd")
 var mochila: Mochila
 const MAPA := "res://scenes/core/mapa_completo.tscn"
-const RADIO := ["SIA · Su solicitud de alimentos ha sido aprobada. La entrega se realizará cuando se restablezca el servicio de entregas.", "Señal desconocida · ¿Estación central? Si alguien sigue ahí… no esperen otra autorización.", "Módulo local · Para abandonar la instalación, solicite permiso en la terminal de salida."]
-const DOCUMENTOS := ["Registro 014 · Evacuación concluida. Número de ocupantes pendiente de validación.", "Informe 028 · Una orden de aislamiento deshabilitó la comunicación entre regiones.", "Protocolo biológico · Se suspende el traslado a instalaciones civiles."]
+const RADIO := ["SIA · Su solicitud de alimentos ha sido aprobada. La entrega se realizará cuando se restablezca el servicio de entregas.", "Señal desconocida · ¿Estación central? Si alguien sigue ahí… no esperen otra autorización. [Interferencia].", "Módulo local · La seguridad de los ocupantes constituye nuestra prioridad. Para abandonar la instalación, solicite permiso en la terminal de salida."]
+const DOCUMENTOS := ["Registro de distribución 014 · La evacuación oficial ha concluido. SIA solicita mantener el abastecimiento de las instalaciones subterráneas. Número de ocupantes: pendiente de validación.", "Informe 028 · Las estaciones continúan operativas. La comunicación entre regiones fue deshabilitada mediante una orden de aislamiento. Autor de la orden: acceso restringido.", "Protocolo de continuidad biológica · Los organismos han desarrollado una capacidad de adaptación no prevista. Se suspende el traslado a instalaciones civiles. Solicitud de revisión: en espera."]
 const NOMBRES := {"almacen": "Almacén", "laboratorio": "Laboratorio", "contencion": "Contención"}
 const EstadoPartida := preload("res://scripts/estado.gd")
 @onready var estado: EstadoPartida = get_node("/root/Estado")
@@ -117,7 +117,7 @@ func iniciar() -> void:
 	recibidos = 0
 	abrir("intro", "Transmisión de emergencia")
 	mostrar_gesto("sorpresa")
-	etiqueta("Aquí estación central SIA. Si alguien recibe este mensaje, todavía estamos a tiempo. Restablezcan la conexión.")
+	etiqueta("Aquí estación central SIA. Si alguien recibe este mensaje, todavía estamos a tiempo. Restablezcan la conexión. No dejen que esta sea nuestra última señal.")
 	boton("Omitir transmisión y explorar", exterior).grab_focus()
 
 func exterior() -> void:
@@ -266,7 +266,7 @@ func epilogo() -> void:
 	if not estado.llave:
 		return
 	abrir("final", "Estación restablecida")
-	etiqueta("Aquí estación central SIA. Si alguien puede escucharme… responda.\n\nAquí refugio 07. Te escuchamos.")
+	etiqueta("[Ingeniero] Era una grabación. Lleva años repitiéndose.\n\n[Ingeniero] Aquí estación central SIA. Si alguien puede escucharme… responda.\n\n[Estática]\n\n[Refugio 07] Aquí refugio 07. Te escuchamos.")
 	boton("Omitir y ver resultado", victoria)
 
 func victoria() -> void:
