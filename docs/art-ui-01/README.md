@@ -19,3 +19,5 @@ Abrir el proyecto con Godot 4.7.2 y pulsar **F5**. El menú da acceso a la parti
 **Validación.** Ejecutar `godot --fixed-fps 60 res://tests/p0_integracion.tscn` para recorrer el MVP y `godot --fixed-fps 60 --script res://tests/art_ui_revision.gd` para comprobar retratos, anonimato y cierre de la presentación. En Windows arrancó el ejecutable exportado. Chrome recorrió menú, intro y exterior en la exportación Web. [Exterior en Chrome](capturas/web-exterior.png)
 
 El dispositivo y los personajes tienen aprobación conceptual. La aplicación visual, los cuatro dibujos de producción, las fuentes como estándar de marca y la decisión ART-D16 siguen en revisión con Mateo. Esta muestra mantiene el aparato visible.
+
+[Hoja de sincronía para Antigravity](sincronia.md)
