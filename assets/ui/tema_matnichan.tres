@@ -1,0 +1,68 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://assets/parejas/tipografia/BarlowCondensed-SemiBold.ttf" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.083, 0.107, 0.092, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.283, 0.329, 0.267, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="boton"]
+bg_color = Color(0.156, 0.177, 0.139, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.54, 0.47, 0.32, 1)
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="boton_activo"]
+bg_color = Color(0.251, 0.238, 0.16, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.937, 0.761, 0.478, 1)
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="barra_fondo"]
+bg_color = Color(0.06, 0.07, 0.06, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.283, 0.329, 0.267, 1)
+
+[sub_resource type="StyleBoxFlat" id="barra_relleno"]
+bg_color = Color(0.843, 0.639, 0.302, 1)
+
+[resource]
+default_font = ExtResource("1")
+default_font_size = 22
+Button/colors/font_color = Color(0.948, 0.925, 0.812, 1)
+Button/colors/font_hover_color = Color(1, 0.92, 0.72, 1)
+Button/colors/font_focus_color = Color(1, 0.92, 0.72, 1)
+Button/colors/font_pressed_color = Color(1, 0.92, 0.72, 1)
+Button/styles/normal = SubResource("boton")
+Button/styles/hover = SubResource("boton_activo")
+Button/styles/focus = SubResource("boton_activo")
+Button/styles/pressed = SubResource("boton_activo")
+Label/colors/font_color = Color(0.946, 0.937, 0.879, 1)
+Panel/styles/panel = SubResource("panel")
+PanelContainer/styles/panel = SubResource("panel")
+ProgressBar/colors/font_color = Color(0.946, 0.937, 0.879, 1)
+ProgressBar/styles/background = SubResource("barra_fondo")
+ProgressBar/styles/fill = SubResource("barra_relleno")

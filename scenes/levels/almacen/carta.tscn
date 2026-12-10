@@ -1,0 +1,127 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/parejas/carta.gd" id="1"]
+[ext_resource type="FontFile" path="res://assets/parejas/tipografia/BarlowCondensed-SemiBold.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://assets/parejas/caja.png" id="3"]
+
+[sub_resource type="RectangleShape2D" id="RectanguloCarta"]
+size = Vector2(184, 97)
+
+[sub_resource type="StyleBoxFlat" id="EstiloDorso"]
+bg_color = Color(0.141, 0.165, 0.141, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.278, 0.318, 0.271, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="EstiloMarco"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.278, 0.318, 0.271, 0.4)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="SinFondo"]
+
+[sub_resource type="StyleBoxFlat" id="EstiloFoco"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.961, 0.792, 0.502, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Carta" type="Area2D"]
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("1")
+reverso = ExtResource("3")
+posicion_frente = Vector2(-50, 0)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectanguloCarta")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Fondo" type="Panel" parent="Visual"]
+unique_name_in_owner = true
+offset_left = -92.0
+offset_top = -48.5
+offset_right = 92.0
+offset_bottom = 48.5
+mouse_filter = 2
+theme_override_styles/panel = SubResource("EstiloDorso")
+
+[node name="Marco" type="Panel" parent="Visual"]
+unique_name_in_owner = true
+offset_left = -85.0
+offset_top = -41.5
+offset_right = 85.0
+offset_bottom = 41.5
+mouse_filter = 2
+theme_override_styles/panel = SubResource("EstiloMarco")
+
+[node name="Dibujo" type="Sprite2D" parent="Visual"]
+unique_name_in_owner = true
+self_modulate = Color(0.643, 0.596, 0.459, 1)
+scale = Vector2(0.234375, 0.234375)
+texture = ExtResource("3")
+
+[node name="Nombre" type="Label" parent="Visual"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(102, 0)
+offset_left = -20.0
+offset_top = -25.0
+offset_right = 82.0
+offset_bottom = 25.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.946, 0.937, 0.879, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Marca" type="Label" parent="Visual"]
+unique_name_in_owner = true
+offset_left = 56.0
+offset_top = -41.0
+offset_right = 82.0
+offset_bottom = -21.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.77, 0.85, 0.63, 1)
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FocoTeclado" type="Button" parent="."]
+unique_name_in_owner = true
+offset_left = -92.0
+offset_top = -48.5
+offset_right = 92.0
+offset_bottom = 48.5
+mouse_filter = 2
+theme_override_styles/normal = SubResource("SinFondo")
+theme_override_styles/hover = SubResource("SinFondo")
+theme_override_styles/pressed = SubResource("SinFondo")
+theme_override_styles/disabled = SubResource("SinFondo")
+theme_override_styles/focus = SubResource("EstiloFoco")
+
+[connection signal="input_event" from="." to="." method="_al_recibir_clic"]
+[connection signal="pressed" from="FocoTeclado" to="." method="_seleccionar"]

@@ -1,0 +1,82 @@
+# ART-COR-02: elevación del estándar artístico (pendiente de aprobación de Mateo)
+
+## Correcciones de la auditoría
+
+![Antes y después de la auditoría](auditoria_antes_despues.png)
+
+Decisiones de Mateo: se adopta **24×32**, se conservan paleta, arquitectura modular e iluminación en Godot, y el mutante queda como referencia provisional. Sin aprobar: diseños definitivos de personajes, maquinaria e identidad SIA.
+
+| Corrección | Qué se hizo | Medida |
+|---|---|---|
+| Separar suelo y muro | Muro claro sobre suelo oscuro | Relación de brillo muro/suelo: de 0,99 a 1,91 |
+| Menos ruido | Superficies planas, sin tramado aleatorio en suelo, muro ni objetos | Variación del suelo: de 18,5 a 13,6 |
+| Límites de la sala | Coronación de muro en los cuatro lados, con entrada y salida | — |
+| Maquinaria integrada | Depósitos en nicho, ventilador en ducto, terminal en hornacina | — |
+| Penumbra y focos | Penumbra suave y luces con menos energía | Píxeles quemados: de 1,84 % a 0,41 %; casi negros: de 26,5 % a 17,8 % |
+| Emblema SIA | Un diseño maestro en tres tamaños ([hoja](emblema_sia.png)) | Propuesta, sin aprobar |
+
+Los sprites del ingeniero y del mutante no cambiaron.
+
+![Comparación](comparacion.png)
+
+1. Muestra anterior del PR #8.
+2. Nueva propuesta sin iluminación, compuesta en Python.
+3. Nueva propuesta en Godot, sin efectos.
+4. Nueva propuesta en Godot, con penumbra, luces, haz, partículas y viñeta.
+
+Las capturas de Chrono Trigger no se incluyen porque es material protegido. Se estudiaron directamente en el navegador; los enlaces están abajo.
+
+## 1. Estudio visual de referencias
+
+Las 7 referencias prioritarias y las de montañas, enemigos, efectos e interfaz están en la [biblioteca de referencias](../REFERENCIAS_ART_COR_02.md), con lo observado, lo aplicado y lo pendiente. La tabla siguiente resume los principios con los que se construyó esta muestra.
+
+| Qué se observó en Chrono Trigger | Principio que se aplica a MATNICHAN |
+|---|---|
+| Los muros miden 3 mosaicos de alto, con una franja oscura de techo y un canto iluminado; la cara se oscurece hacia el suelo. | Muro de fondo de 3 + 1 mosaicos con degradado vertical tramado y sombra bajo el dintel. |
+| Las esquinas de las salas son muros en diagonal: la cara baja 1 px por cada px y se ve de frente. | El muro izquierdo es diagonal y se genera cizallando la misma textura, de modo que el encofrado, la tubería y el zócalo continúan sin cortes. |
+| Las salas (Arris Dome) son plataformas a distintas alturas sobre un foso con tuberías, con contornos irregulares y asimétricos. | Foso a la derecha, con su cara de caída, una pasarela de rejilla, bajantes de cobre y un canal de agua. La planta no es rectangular. |
+| Los suelos son moteados de baja frecuencia que ocultan la cuadrícula; las juntas se marcan con 1 px oscuro y 1 px claro. | El suelo es una losa de 32 px con juntas biseladas; el moteado se retiró tras la auditoría por ruidoso. |
+| Rampas de 4 o 5 tonos con desplazamiento de tono: sombras frías y violáceas, luces cálidas; contorno casi negro, nunca negro puro. | 20 rampas de 6 tonos que parten de la paleta del manual, con contorno selectivo: oscuro del propio material y un tono más claro en el borde superior. |
+| La densidad viene de muchas piezas pequeñas superpuestas: luces de 2 px, remaches, rótulos y cables. | Remaches, manómetro, placas SIA, chorreones, pasantes del encofrado y mercancía variada en cada balda. |
+| Lucca mide unos 16×32 y 2,5 cabezas; un accesorio (antena, casco) define su silueta y cada material tiene 3 o 4 tonos con contorno cálido. | El ingeniero mide 24×32, con casco con linterna, gafas, pañuelo rojo, mochila y antena de radio que sobresale. |
+| Los enemigos tienen volúmenes claros, contraste fuerte y detalles brillantes (ojos, órganos). | El mutante combina volúmenes anatómicos con pliegues, placas de hueso, ojos en racimo y pústulas bioluminiscentes. |
+
+**Iluminación (referencia de Octopath Traveler):** el pixel art es nítido y la luz es suave y continua por encima, con penumbra ambiental fría, focos cálidos, haces volumétricos, motas en suspensión y viñeta. En Godot se hace con `CanvasModulate`, `PointLight2D`, un `Polygon2D` aditivo y `CPUParticles2D`, todo en el renderer Compatibility.
+
+## 2. Reutilización y licencias
+
+- **Chrono Trigger:** solo como referencia visual. No se copió ningún píxel ni hay material de Square Enix en el repositorio, Vercel o el APK.
+- **OpenGameArt:** la búsqueda «industrial tileset» devuelve sobre todo plataformas en vista lateral, que no sirven para 3/4. Se evaluó [Futuristic Industrial Technical Tileset](https://opengameart.org/content/futuristic-industrial-technical-tileset) (bitbotzgames, CC0, 16 px, vista cenital). Es ciencia ficción limpia y clara, así que chocaría con el hormigón húmedo y el óxido; se descartó. LPC usa 32 px y un estilo más blando, por lo que mezclarlo rompería la coherencia.
+- **Resultado:** todos los mosaicos, objetos y personajes de `assets/cor02/` son originales, generados por `tools/arte/cor02.py`. Ver [CREDITOS](../../../assets/CREDITOS.md).
+
+## 3. Qué hay y cómo se reutiliza
+
+- `assets/cor02/tiles_almacen.png`: 156 mosaicos únicos de 16 px, de un total de 240 celdas, ordenados por etiqueta. Ver [atlas](atlas.png).
+- `assets/cor02/tileset_almacen.tres`: el TileSet guardado por Godot, listo para pintar otras salas.
+- 22 sprites con transparencia (más 3 tamaños del emblema SIA): marco del nicho, compuerta, depósito, terminal, cartel SIA, estanterías (3), palé, bidones, carretilla, ventilador, lámpara, baranda, escombros (2), helecho, enredadera, matorral, ingeniero (16×24 y 24×32) y mutante.
+- `assets/cor02/almacen.json`: celdas, objetos con su punto de apoyo, luces, partículas y haz. Python y Godot leen la misma fuente.
+- Escena: `escaparate/calibracion_cor02.tscn`. La tecla **E** alterna los efectos.
+
+Reproducir:
+
+```
+python tools/arte/cor02.py
+Godot --path . res://escaparate/calibracion_cor02.tscn -- --capturas=<carpeta>
+python tools/arte/cor02.py --comparar
+```
+
+**Evidencia de ejecución en Godot:** [animación](godot_en_ejecucion.gif) · [registro de consola](godot_ejecucion.txt) · [captura sin efectos](godot_sin_efectos.png) · [captura con efectos](godot_con_efectos.png) · [sprites ampliados ×4](sprites/).
+
+## 4. Personaje y criatura
+
+![Escala](personajes_escala.png)
+
+Mateo adoptó **24×32** en la auditoría: a 16×24 se perdían el pañuelo, las gafas y la herramienta. El mutante (52×48) es asimétrico y queda como referencia provisional.
+
+## 5. Pendiente
+
+- Estados de la compuerta (cerrada, activándose, abierta).
+- Direcciones y animación de caminar.
+- Las estanterías repiten un patrón procedimental.
+
+La continuación de este trabajo es ART-COR-03, en un PR aparte. Los recursos del PR #7 y del PR #8 siguen intactos como respaldo.

@@ -1,0 +1,14 @@
+# Comando: Godot --path . res://escaparate/calibracion_cor02.tscn --write-movie <temp>/movie/f.png --fixed-fps 10 --quit-after 40
+# Salida: código 0, sin errores ni advertencias. 10-dic-2026, tras las correcciones de la auditoría.
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 - Compatibility
+
+Movie Maker mode enabled, recording movie in 1280×720 @ 10 FPS...
+--------------------------------------------------------------------------------
+Done recording movie at path: <temp>/movie/f.png
+38 frames at 10 FPS (movie length: 00:00:03:08), recorded in 00:00:05 (60% of real-time speed).
+CPU render time: 0.02 seconds (average: 0.63 ms/frame)
+GPU render time: 0.05 seconds (average: 1.30 ms/frame)
+Encoding time: 3.71 seconds (average: 97.58 ms/frame)
+--------------------------------------------------------------------------------
