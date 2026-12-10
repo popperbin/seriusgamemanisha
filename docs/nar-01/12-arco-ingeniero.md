@@ -2,7 +2,7 @@
 
 **La contradicción:** tiene un título que certifica lo que nunca estudió, y sabe hacer lo que ningún papel le reconoce.
 
-**Aprobado por Mateo:** el certificado D04 es suyo; su educación estuvo mediada por SIA; lo que sabe lo aprendió después de El Silencio, por experiencia, necesidad y cuenta propia; no es incompetente; parte de su pasado se reserva. Los textos de abajo, salvo D04, siguen **propuestos**.
+**Aprobado por Mateo:** estudió en el Instituto SIA de Competencias; el certificado D04 es suyo; su educación estuvo mediada por SIA; lo que sabe lo aprendió después de El Silencio, por experiencia, necesidad y cuenta propia; no es incompetente; parte de su pasado se reserva. Los textos de abajo, salvo D04, siguen **propuestos**.
 
 ## Cuatro etapas
 
@@ -142,7 +142,7 @@ Coordinados con Astra en [el issue 17](https://github.com/popperbin/seriusgamema
 | ID | Recurso | Prioridad |
 |---|---|---|
 | DOC-04 | Certificado académico | P1, primero como muestra |
-| INS-07 | Identidad del instituto de SIA | P1 |
+| INS-07 | Identidad del Instituto SIA de Competencias | P1 |
 | OBJ-05 | Terminal académica | P1 |
 | OBJ-06 | Credencial profesional | P1 |
 | PER-01 | Retratos del Ingeniero | P1 |

@@ -29,6 +29,7 @@ La humanidad construyó una IA para resolver todos sus problemas y olvidó cómo
 | El misterio sobre la responsabilidad de SIA y UTOPIA se mantiene | encargo NAR-01 |
 | El certificado D04 es del Ingeniero. Su educación estuvo mediada por SIA; lo que sabe lo aprendió después de El Silencio. No es incompetente: descubre la diferencia entre estar certificado y saber | Mateo, 10-dic |
 | La sátira universitaria es un sello de MATNICHAN | Mateo, 10-dic |
+| El Ingeniero estudió en el **Instituto SIA de Competencias** | Mateo, 10-dic |
 | Dirección narrativa: el contraste entre SIA y UTOPIA y las contradicciones humanas de las cuatro facciones | Mateo, 10-dic |
 | Última Señal no cuenta toda la historia personal del Ingeniero | Mateo, 10-dic |
 

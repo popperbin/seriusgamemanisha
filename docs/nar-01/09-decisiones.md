@@ -19,6 +19,6 @@ Se puede responder con «sí a todas las recomendaciones, menos…».
 | DEC-13 | Dirección visual de [Sintonía](03-codec.md): dial horizontal y una sola ventana | Aprobar para hacer la muestra | Antes de la muestra |
 | DEC-14 | ¿Se muestra «año 12» en el juego? | No | Sin prisa |
 | DEC-15 | Frecuencias de cada emisor | Aceptar las provisionales | Antes de la muestra |
-| DEC-16 | ¿Cómo se llama el lugar donde estudió el Ingeniero? | **Instituto SIA de Competencias**, con el lema P06 | Antes de dibujar el certificado |
+| DEC-16 | ¿Cómo se llama el lugar donde estudió el Ingeniero? | **Resuelta: Instituto SIA de Competencias** | Hecha |
 | DEC-17 | ¿Los supervivientes tienen rostro? | Sí, uno por facción; Refugio 07 sigue sin rostro | Antes de los retratos |
 | DEC-18 | ¿Cuándo entra el arco al juego? | En la primera actualización después de la entrega | Después del 11-dic |
