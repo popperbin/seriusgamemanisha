@@ -22,3 +22,10 @@ Se puede responder con «sí a todas las recomendaciones, menos…».
 | DEC-16 | ¿Cómo se llama el lugar donde estudió el Ingeniero? | **Resuelta: Instituto SIA de Competencias** | Hecha |
 | DEC-17 | ¿Los supervivientes tienen rostro? | Sí, uno por facción; Refugio 07 sigue sin rostro | Antes de los retratos |
 | DEC-18 | ¿Cuándo entra el arco al juego? | En la primera actualización después de la entrega | Después del 11-dic |
+| DEC-19 | [Jefe de Contención](../nar-02/03-contencion.md): ¿espécimen, confinado o guardián? | **Resuelta: el confinado**, sin confirmar nunca qué era | Hecha |
+| DEC-20 | ¿Valen las cuatro familias y las criaturas del [bestiario](../nar-02/02-bestiario.md)? | Aprobar las familias; revisar nombres uno a uno | Antes de producir enemigos |
+| DEC-21 | ¿Habrá encuentros que se resuelvan sin combate? | Sí, a partir del segundo capítulo; el combate actual no cambia | Al planear el segundo capítulo |
+| DEC-22 | ¿Valen los cuatro [personajes](../nar-02/04-personajes.md) y sus nombres? | Sí como base | Antes de los retratos |
+| DEC-23 | ¿Valen los nombres de los [asentamientos](../nar-02/01-mundo.md#asentamientos-propuestos)? | La Terraza, el Depósito Seco, el Taller del Puente, la Antena Madre | Sin prisa |
+| DEC-24 | [Segundo capítulo](../nar-02/06-continuidad.md): ¿comunidades, agua o UTOPIA? | **Resuelta: el agua primero**, con los personajes de visita | Hecha |
+| DEC-25 | ¿El [capítulo 2](../nar-02/08-capitulo-2.md) incluye el quinto cable al subsuelo? | **Resuelta: sí.** No se revela qué hay abajo | Hecha |

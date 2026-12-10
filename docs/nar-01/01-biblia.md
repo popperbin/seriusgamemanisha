@@ -31,6 +31,9 @@ La humanidad construyó una IA para resolver todos sus problemas y olvidó cómo
 | La sátira universitaria es un sello de MATNICHAN | Mateo, 10-dic |
 | El Ingeniero estudió en el **Instituto SIA de Competencias** | Mateo, 10-dic |
 | El Codec es el **Medidor de campo**. El Folio de guardia y el Receptor de manivela se conservan como recursos del juego | Mateo, 10-dic, PR #19 |
+| La criatura de Contención es **el confinado**: algo o alguien que quedó encerrado y se adaptó para seguir vivo. Nunca se confirma qué era; su origen sigue abierto | Mateo, 10-dic, DEC-19 |
+| El segundo capítulo es **«El agua primero»**: reparar una central que no alcanza para todos y decidir a quién va, reutilizando el mapa de Chanty | Mateo, 10-dic, DEC-24 |
+| En el capítulo 2 hay un **quinto cable** que lleva energía al subsuelo, con ocupantes «pendientes de validación». El jugador puede cortarlo; no se revela qué hay abajo | Mateo, 10-dic, DEC-25 |
 | Dirección narrativa: el contraste entre SIA y UTOPIA y las contradicciones humanas de las cuatro facciones | Mateo, 10-dic |
 | Última Señal no cuenta toda la historia personal del Ingeniero | Mateo, 10-dic |
 

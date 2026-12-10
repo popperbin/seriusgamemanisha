@@ -56,6 +56,22 @@
 		"restauradores": {
 			"nombre_visible": "Restauradores",
 			"frecuencia": null
+		},
+		"remedios": {
+			"nombre_visible": "Remedios",
+			"frecuencia": null
+		},
+		"aurelio": {
+			"nombre_visible": "Aurelio",
+			"frecuencia": null
+		},
+		"tuerca": {
+			"nombre_visible": "Tuerca",
+			"frecuencia": null
+		},
+		"ivan": {
+			"nombre_visible": "Iván",
+			"frecuencia": null
 		}
 	},
 	"mensajes": [
@@ -1468,6 +1484,358 @@
 				{
 					"quien": "utopia",
 					"texto": "Según las necesidades de este trimestre, usted siente vocación por la fontanería. Celebramos su decisión."
+				}
+			]
+		},
+		{
+			"id": "I01",
+			"tipo": "cartel",
+			"titulo": "Comprobante de turno",
+			"evento": "EV-40",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Turno 4.112. Conserve su comprobante."
+				}
+			]
+		},
+		{
+			"id": "I02",
+			"tipo": "cartel",
+			"titulo": "Tiza junto al dispensador",
+			"evento": "EV-40",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "recuperadores",
+					"texto": "No toques el timbre."
+				}
+			]
+		},
+		{
+			"id": "I03",
+			"tipo": "documento",
+			"titulo": "Placa de la sala subterránea",
+			"evento": "EV-41",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "archivo",
+					"texto": "Sala de espera subterránea. Capacidad: 40. Ocupación registrada: pendiente."
+				}
+			]
+		},
+		{
+			"id": "I04",
+			"tipo": "cartel",
+			"titulo": "Planta AGUA-01",
+			"evento": "EV-40",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "AGUA-01. Filtro biológico en periodo de prueba. No retirar."
+				}
+			]
+		},
+		{
+			"id": "I05",
+			"tipo": "cartel",
+			"titulo": "Horario de alimentación",
+			"evento": "EV-41",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "No alimente a los organismos fuera del horario establecido."
+				}
+			]
+		},
+		{
+			"id": "I06",
+			"tipo": "cartel",
+			"titulo": "Aviso a las visitas",
+			"evento": "EV-40",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "El acceso sin credencial constituye una visita. Las visitas deben esperar."
+				}
+			]
+		},
+		{
+			"id": "I07",
+			"tipo": "documento",
+			"titulo": "Incidente 31",
+			"evento": "EV-41",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "archivo",
+					"texto": "INCIDENTE 31. El sujeto abrió la puerta interior y volvió a cerrarla desde su lado. Acción correctiva: no prevista."
+				}
+			]
+		},
+		{
+			"id": "I08",
+			"tipo": "documento",
+			"titulo": "Incidente 12",
+			"evento": "EV-40",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "archivo",
+					"texto": "INCIDENTE 12. El carro de limpieza retiró una mochila con su propietario sujeto a ella. Se recuerda no sujetarse a las mochilas."
+				}
+			]
+		},
+		{
+			"id": "I09",
+			"tipo": "documento",
+			"titulo": "Etiqueta de unos guantes",
+			"evento": "EV-41",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "archivo",
+					"texto": "Guantes de manipulación. Lavar después de cada contacto. No usar para saludar."
+				}
+			]
+		},
+		{
+			"id": "I10",
+			"tipo": "cartel",
+			"titulo": "Dispensador de reparto",
+			"evento": "EV-40",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Ración 24. Su pedido sonará al llegar."
+				}
+			]
+		},
+		{
+			"id": "I11",
+			"tipo": "automatico",
+			"titulo": "La cena",
+			"evento": "EV-41",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "modulo_local",
+					"texto": "Es la hora de la cena. Por favor, aléjese de la compuerta."
+				}
+			]
+		},
+		{
+			"id": "I12",
+			"tipo": "desconocida",
+			"titulo": "Cerca de la subestación",
+			"evento": "EV-40",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "desconocido",
+					"texto": "…están junto a la subestación. No lleven nada que suene…"
+				}
+			]
+		},
+		{
+			"id": "I13",
+			"tipo": "documento",
+			"titulo": "Expediente C-7",
+			"evento": "EV-41",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "archivo",
+					"texto": "EXPEDIENTE C-7. El organismo responde a la voz de quien lo alimenta. Se recomienda rotar al personal para evitar vínculos."
+				}
+			]
+		},
+		{
+			"id": "I14",
+			"tipo": "documento",
+			"titulo": "Cepa filtrante",
+			"evento": "EV-40",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "archivo",
+					"texto": "La cepa limpia el agua y crece hacia el calor. Conviene recordar que las personas están tibias."
+				}
+			]
+		},
+		{
+			"id": "I15",
+			"tipo": "cartel",
+			"titulo": "Código de luces",
+			"evento": "EV-41",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Si la luz es ámbar, espere. Si la luz es roja, espere en silencio."
+				}
+			]
+		},
+		{
+			"id": "I16",
+			"tipo": "automatico",
+			"titulo": "Aviso de ruta",
+			"evento": "EV-40",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "emergencia",
+					"texto": "Aviso de ruta: peaje no autorizado en el puente norte. Este aviso tampoco está autorizado."
+				}
+			]
+		},
+		{
+			"id": "I17",
+			"tipo": "superviviente",
+			"titulo": "El peaje",
+			"evento": "EV-40",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "recuperadores",
+					"texto": "Pagamos el peaje dos veces. La pantalla estaba apagada. El hombre se sabía los precios de memoria."
+				}
+			]
+		},
+		{
+			"id": "I18",
+			"tipo": "superviviente",
+			"titulo": "La luz de abajo",
+			"evento": "EV-41",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "aislados",
+					"texto": "Mi abuelo decía que ahí abajo no había un animal. Decía que había alguien que dejaba la luz encendida."
+				}
+			]
+		},
+		{
+			"id": "S07",
+			"tipo": "superviviente",
+			"titulo": "Un termómetro",
+			"evento": "EV-42",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "remedios",
+					"texto": "No quiero que vuelvan las máquinas. Quiero un termómetro. No me digan que es lo mismo."
+				}
+			]
+		},
+		{
+			"id": "S08",
+			"tipo": "superviviente",
+			"titulo": "Abrir o cerrar",
+			"evento": "EV-42",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "aurelio",
+					"texto": "La errata dice “abrir” donde debe decir “cerrar”. Llevamos nueve años cumpliéndola."
+				}
+			]
+		},
+		{
+			"id": "S09",
+			"tipo": "superviviente",
+			"titulo": "Sombra y viento",
+			"evento": "EV-42",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "tuerca",
+					"texto": "No sé qué hacía esta máquina. Ahora hace sombra y sopla. Seguro que antes hacía menos."
+				}
+			]
+		},
+		{
+			"id": "S10",
+			"tipo": "superviviente",
+			"titulo": "Que no diga eso",
+			"evento": "EV-42",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "ivan",
+					"texto": "Cuando vuelva le voy a preguntar por qué se calló. Y que ni se le ocurra decirme que está en proceso."
 				}
 			]
 		}

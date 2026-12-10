@@ -74,3 +74,6 @@ Cada evento se entiende solo, porque cualquiera puede haberse omitido.
 | EV-33 | Arco, etapa 3: el certificado D04 | N0–N1 | Contención: se abre el expediente |
 | EV-34 | Arco, etapa 4: la renuncia | N0–N1 | Después del epílogo |
 | EV-35 | Las facciones ante su título | N0 | Segunda historia |
+| EV-40 | [Pistas de las amenazas](../nar-02/05-ambiental.md) | N0–N1 | Exterior, entradas y resultados |
+| EV-41 | Pistas de la criatura de Contención | N0–N1 | Antes y después del encuentro, nunca durante |
+| EV-42 | [Voces de los personajes secundarios](../nar-02/04-personajes.md) S07–S10 | N0 | Segunda historia |
