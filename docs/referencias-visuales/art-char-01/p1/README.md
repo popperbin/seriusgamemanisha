@@ -17,3 +17,5 @@ Capturas de Godot 4.7.2, OpenGL Compatibility, 1280×720. Se sustituyó la figur
 Para animación, 24 × 40 conserva la anchura de paso de 24 × 32 y aporta ocho filas para separar hombros, giro del torso y flexión de rodillas. Es una estimación a partir de las poses estáticas. La decisión de producir fotogramas corresponde a Mateo. El [comparador local](../comparacion.html) permite inspeccionar el frente de Lucca y las tres pruebas a la misma ampliación. Las capturas del exterior se conservan en la copia local de revisión.
 
 Procedencia de los sprites: interpretación en píxeles de la propuesta A de ImageGen para MATNICHAN. Las imágenes públicas del entorno proceden del almacén ART-COR-03. La hoja local de Lucca se usó para observación.
+
+Mateo aprobó la versión de 24×40. [Animaciones de producción y prueba en Godot](../animaciones/README.md).
