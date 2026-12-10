@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/contencion/dados.tscn" id="dados"]
+[ext_resource type="Script" path="res://scenes/arte/contencion/actores.gd" id="arte"]
+
+[node name="Encuentro" instance=ExtResource("dados")]
+
+[node name="EscenaActores" type="Node2D" parent="Interfaz"]
+script = ExtResource("arte")
