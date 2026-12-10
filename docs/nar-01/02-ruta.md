@@ -30,7 +30,7 @@ Prólogo ─► Exterior ─► ALMACÉN ──────► Exterior ─► L
 | EV-09 | Contención | Encuentro de dados | La criatura | El propio juego | Obligatorio (sin texto) |
 | EV-10 | Resultado de contención | Victoria | Archivo | Documento D03 | Opcional |
 | EV-11 | Exterior | Regreso con la llave | Módulo local | Radio R03 | Opcional |
-| EV-12 | Estación | Botón «Restablecer estación» | Cartógrafo (E01) | Conversación | Obligatorio |
+| EV-12 | Estación | Botón «Restablecer estación» | Ingeniero (E01) | Conversación | Obligatorio |
 | EV-13 | Estación | Continuación de E01 | Refugio 07 | Conversación | Obligatorio |
 
 ## Qué transmite
@@ -64,3 +64,5 @@ Cada evento se entiende solo, porque cualquiera puede haberse omitido.
 | EV-23 | H04: fragmento de la negociación (reservado) | N3 | Segunda historia |
 | EV-24 | H06: testimonio de superviviente | N2 | Primera frecuencia humana |
 | EV-25 | Resto de la propaganda P01–P26 | N0 | Escenarios nuevos |
+| EV-26 | [Llamadas a Asistencia SIA](10-muestra-universo.md) C01–C03 | N1–N2 | El jugador marca 88.0 después de cada capítulo |
+| EV-27 | [Huellas de las cuatro facciones](10-muestra-universo.md) T01–T04 | N0–N1 | Objetos en el escenario |

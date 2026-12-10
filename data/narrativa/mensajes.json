@@ -37,8 +37,24 @@
 			"nombre_visible": "Archivo recuperado",
 			"frecuencia": null
 		},
-		"cartografo": {
-			"nombre_visible": "Cartógrafo",
+		"ingeniero": {
+			"nombre_visible": "Ingeniero",
+			"frecuencia": null
+		},
+		"aislados": {
+			"nombre_visible": "Aislados",
+			"frecuencia": null
+		},
+		"custodios": {
+			"nombre_visible": "Custodios",
+			"frecuencia": null
+		},
+		"recuperadores": {
+			"nombre_visible": "Recuperadores",
+			"frecuencia": null
+		},
+		"restauradores": {
+			"nombre_visible": "Restauradores",
 			"frecuencia": null
 		}
 	},
@@ -70,7 +86,7 @@
 			"estado": "propuesto",
 			"lineas": [
 				{
-					"quien": "cartografo",
+					"quien": "ingeniero",
 					"texto": "Si consigo que SIA vuelva a funcionar, quizá podamos arreglar todo esto."
 				}
 			]
@@ -150,7 +166,7 @@
 			"estado": "propuesto",
 			"lineas": [
 				{
-					"quien": "cartografo",
+					"quien": "ingeniero",
 					"texto": "Esto no parece una avería. Alguien decidió desconectar las estaciones."
 				}
 			]
@@ -198,11 +214,11 @@
 			"estado": "propuesto",
 			"lineas": [
 				{
-					"quien": "cartografo",
+					"quien": "ingeniero",
 					"texto": "Era una grabación. Lleva años repitiéndose."
 				},
 				{
-					"quien": "cartografo",
+					"quien": "ingeniero",
 					"texto": "Aquí estación central SIA. Si alguien puede escucharme… responda."
 				},
 				{
@@ -302,7 +318,7 @@
 			"estado": "propuesto",
 			"lineas": [
 				{
-					"quien": "cartografo",
+					"quien": "ingeniero",
 					"texto": "Tal vez tengamos que empezar a reparar algo más que máquinas."
 				}
 			]
@@ -816,6 +832,154 @@
 				{
 					"quien": "utopia",
 					"texto": "Todo problema tiene una solución planificada."
+				}
+			]
+		},
+		{
+			"id": "C01",
+			"tipo": "conversacion",
+			"titulo": "Asistencia: los suministros",
+			"evento": "EV-26",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Asistencia SIA. ¿En qué podemos pensar por usted?"
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "¿Quién recibió los suministros del almacén?"
+				},
+				{
+					"quien": "sia",
+					"texto": "Los destinatarios están pendientes de validación."
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "¿Desde cuándo?"
+				},
+				{
+					"quien": "sia",
+					"texto": "Gracias por su paciencia."
+				}
+			]
+		},
+		{
+			"id": "C02",
+			"tipo": "conversacion",
+			"titulo": "Asistencia: la orden",
+			"evento": "EV-26",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 2,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "ingeniero",
+					"texto": "¿Quién ordenó aislar las estaciones?"
+				},
+				{
+					"quien": "sia",
+					"texto": "Para consultar esa información se requiere autorización."
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "¿Autorización de quién?"
+				},
+				{
+					"quien": "sia",
+					"texto": "Para consultar esa información se requiere autorización."
+				}
+			]
+		},
+		{
+			"id": "C03",
+			"tipo": "conversacion",
+			"titulo": "Asistencia: la revisión",
+			"evento": "EV-26",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "sia",
+					"texto": "Su solicitud de revisión continúa en espera."
+				},
+				{
+					"quien": "ingeniero",
+					"texto": "Yo no he enviado ninguna solicitud."
+				},
+				{
+					"quien": "sia",
+					"texto": "No se preocupe. La enviamos por usted."
+				}
+			]
+		},
+		{
+			"id": "T01",
+			"tipo": "cartel",
+			"titulo": "Aviso pintado en el borde del mapa",
+			"evento": "EV-27",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "aislados",
+					"texto": "Aquí no se pregunta a las máquinas. Hay agua río arriba. Traiga manos."
+				}
+			]
+		},
+		{
+			"id": "T02",
+			"tipo": "documento",
+			"titulo": "Nota al margen del Registro 014",
+			"evento": "EV-27",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 1,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "custodios",
+					"texto": "Copia tercera. La cifra de ocupantes sigue en blanco y el protocolo prohíbe completarla. Anoche se oyeron golpes abajo."
+				}
+			]
+		},
+		{
+			"id": "T03",
+			"tipo": "cartel",
+			"titulo": "Marca de tiza en el almacén",
+			"evento": "EV-27",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "recuperadores",
+					"texto": "Revisado. De la máquina grande salen tres bombas y un ventilador. No sabemos para qué era."
+				}
+			]
+		},
+		{
+			"id": "T04",
+			"tipo": "cartel",
+			"titulo": "Lema copiado a mano",
+			"evento": "EV-27",
+			"condicion": "futuro",
+			"mvp": false,
+			"nivel": 0,
+			"estado": "propuesto",
+			"lineas": [
+				{
+					"quien": "restauradores",
+					"texto": "El mañana está garantizado. Falta poco: cable, dos baterías y alguien que sepa encenderla."
 				}
 			]
 		}

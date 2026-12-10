@@ -20,7 +20,8 @@ Resto de expresiones y marcos (PER-01 a PER-04), carteles PRO-01 y PRO-02, icono
 ## Restricciones técnicas
 
 - Godot 4.7.2, GL Compatibility, 1280×720, filtro Nearest, pixel art según ART-COR-03.
-- Partir de la integración (PR #15, o `develop` si ya está fusionado).
+- Partir de la integración (PR #15 en `9341d79` o posterior, o `develop` si ya está fusionado).
+- El protagonista se rotula «Ingeniero» hasta que Mateo defina su nombre.
 - No tocar `Estado`, el contrato `terminado(resultado)` de los minijuegos ni los PNG del mapa de Chanty.
 - Respetar las reglas de interrupción de Sintonía.
 - Comprobar que los `.json` entran en las exportaciones Web y Windows (si no, añadir `data/*.json` a `include_filter`).

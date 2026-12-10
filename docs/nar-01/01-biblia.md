@@ -71,7 +71,7 @@ Región montañosa latinoamericana ficticia: laderas húmedas, túneles, hidroel
 
 ## 5. Protagonista
 
-El **Cartógrafo de señales** es el diseño aprobado del ingeniero de sistemas.
+El **Cartógrafo de señales** es la identidad conceptual y el diseño aprobado del ingeniero de sistemas. En los diálogos aparece, provisionalmente, como **Ingeniero**; su nombre narrativo está por definir.
 - Quiere restaurar SIA y reconectar a la gente.
 - Necesita aprender que reparar un sistema no es reparar una sociedad.
 - Habla poco, en frases cortas y concretas, como quien diagnostica una avería. Sus dudas se oyen en lo que pregunta, no en discursos.

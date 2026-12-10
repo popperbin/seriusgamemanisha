@@ -6,7 +6,7 @@ Se puede responder con «sí a todas las recomendaciones, menos…».
 |---|---|---|---|
 | DEC-01 | ¿Restauramos las frases recortadas antes de entregar? | **Resuelta: sí.** Restauradas en `9341d79` | Hecha |
 | DEC-02 | Nombre del sistema de comunicaciones | **Sintonía** | Antes de la muestra |
-| DEC-03 | ¿«Cartógrafo» es el nombre que se ve en los diálogos? | Sí, como apodo; el nombre civil no se revela | Antes de la muestra |
+| DEC-03 | ¿Cuál es el nombre narrativo del protagonista? | Por ahora se rotula **«Ingeniero»** (decidido). «Cartógrafo de señales» es su identidad conceptual; el nombre sigue por definir | Abierta, no bloquea |
 | DEC-04 | Refugio 07: ¿persona o fuente incierta? | Voz sin rostro ni nombre: parece humana, nada lo confirma | Antes de la muestra |
 | DEC-05 | ¿SIA significa «Sistema Integral de Asistencia»? | Sí | Sin prisa |
 | DEC-06 | Nombres de los bloques (Confederación de la Prosperidad, Unión de la Armonía) | Dejarlos provisionales; no mostrarlos en esta historia | Sin prisa |

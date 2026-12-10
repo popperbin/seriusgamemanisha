@@ -50,7 +50,7 @@ El campo `tipo` del mensaje decide el marco.
 
 | Quién | Expresiones |
 |---|---|
-| Cartógrafo | neutra, concentrada, sorpresa, abatimiento (las mismas emociones que sus gestos ya animados) |
+| Ingeniero (el Cartógrafo) | neutra, concentrada, sorpresa, abatimiento (las mismas emociones que sus gestos ya animados) |
 | SIA | estable, degradada |
 | UTOPIA | estable, interrumpida |
 | Desconocido | ruido (2–3 fotogramas) |
