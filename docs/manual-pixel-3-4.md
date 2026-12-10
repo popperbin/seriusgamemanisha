@@ -1,6 +1,8 @@
 # Manual artístico · Anexo: pixel art JRPG 3/4 (ART-COR-02)
 
-Este anexo sustituye, para escenarios y personajes, la sección de isometría prerenderizada del manual (PR #3), según la decisión de Mateo (vista 3/4 con mosaicos). La paleta (§3) no cambia. Pendiente de aprobación.
+Este anexo sustituye, para escenarios y personajes, la sección de isometría prerenderizada del manual (PR #3), según la decisión de Mateo (vista 3/4 con mosaicos). La paleta (§3) no cambia. Pendiente de aprobación; en particular, la escala del personaje, la iluminación y la identidad gráfica SIA esperan la auditoría visual de Mateo.
+
+**Referentes:** Chrono Trigger (construcción), Octopath Traveler (iluminación) y Akira Toriyama (diseño conceptual de personajes, criaturas y maquinaria). Detalle y límites en la [biblioteca de referencias](referencias-visuales/REFERENCIAS_ART_COR_02.md).
 
 **Construcción (referencia: Chrono Trigger)**
 - Mosaicos de 16 px. Base de 320×180 ampliada ×4 a 1280×720 con filtro *nearest*.
@@ -15,7 +17,8 @@ Este anexo sustituye, para escenarios y personajes, la sección de isometría pr
 - Los colores emisivos (pantallas, ojos, lámparas) son fijos y saturados; el resto se mantiene apagado (regla 60/30/10 del manual).
 
 **Personajes**
-- 24×32, unas 2,5 cabezas, con un accesorio que defina la silueta (antena, casco). Comparten rampas y contorno con el escenario.
+- 24×32 (propuesta, pendiente de auditoría), unas 2,5 cabezas, con un accesorio que defina la silueta (antena, casco). Comparten rampas y contorno con el escenario.
+- Diseño según los principios de Toriyama: silueta primero, una idea de forma dominante y maquinaria que se entienda.
 - Las criaturas son asimétricas y anatómicas: volúmenes con pliegues y detalle brillante en puntos focales.
 
 **Iluminación (referencia: Octopath Traveler, en Godot, nunca horneada)**

@@ -11,15 +11,7 @@ Las capturas de Chrono Trigger no se incluyen porque es material protegido. Se e
 
 ## 1. Estudio visual de referencias
 
-Hojas inspeccionadas ampliando cada píxel en el navegador (Spriters Resource bloquea la descarga automática):
-[Factories & Ruins](https://www.spriters-resource.com/snes/chronotrigger/asset/58028/) ·
-[Arris Dome](https://www.spriters-resource.com/snes/chronotrigger/asset/3105/) ·
-[Lucca](https://www.spriters-resource.com/snes/chronotrigger/asset/3614/).
-Por tiempo, no se revisaron Factory, Geno Dome, Future Map, Sealed Door ni las hojas de montañas, enemigos, efectos e interfaz:
-[Factory](https://www.spriters-resource.com/snes/chronotrigger/asset/54232/) ·
-[Geno Dome](https://www.spriters-resource.com/snes/chronotrigger/asset/57085/) ·
-[Future Map](https://www.spriters-resource.com/snes/chronotrigger/asset/57036/) ·
-[Sealed Door](https://www.spriters-resource.com/snes/chronotrigger/asset/87298/).
+Las 7 referencias prioritarias y las de montañas, enemigos, efectos e interfaz están en la [biblioteca de referencias](../REFERENCIAS_ART_COR_02.md), con lo observado, lo aplicado y lo pendiente. La tabla siguiente resume los principios con los que se construyó esta muestra.
 
 | Qué se observó en Chrono Trigger | Principio que se aplica a MATNICHAN |
 |---|---|
@@ -56,6 +48,8 @@ Godot --path . res://escaparate/calibracion_cor02.tscn -- --capturas=<carpeta>
 python tools/arte/cor02.py --comparar
 ```
 
+**Evidencia de ejecución en Godot:** [animación](godot_en_ejecucion.gif) · [registro de consola](godot_ejecucion.txt) · [captura sin efectos](godot_sin_efectos.png) · [captura con efectos](godot_con_efectos.png) · [sprites ampliados ×4](sprites/).
+
 ## 4. Personaje y criatura
 
 ![Escala](personajes_escala.png)
@@ -80,6 +74,7 @@ La versión sin efectos ya se sostiene sola: la mejora no depende de la luz. En 
 
 **Lo que todavía no alcanza el nivel de Chrono Trigger (siguiente iteración si lo apruebas):**
 
+- El suelo tiene casi el mismo valor que el muro; en Geno Dome y Factory se separan con claridad.
 - El moteado del suelo sigue algo ruidoso.
 - Las estanterías repiten un patrón procedimental.
 - El emblema SIA es demasiado pequeño para leerse como tres nodos.

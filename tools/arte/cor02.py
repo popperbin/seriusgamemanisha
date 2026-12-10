@@ -1051,8 +1051,10 @@ def main():
     atlas, celdas, etq, cols = cortar(base, tags)
     guardar(atlas, OUT / "tiles_almacen.png")
     objetos()
+    (DOC / "sprites").mkdir(exist_ok=True)
     for k, v in SPRITES.items():
         guardar(v, OUT / f"{k}.png")
+        guardar(v, DOC / "sprites" / f"{k}.png", 4)  # ampliados para revisarlos en el PR
     datos = {
         "mosaico": T, "atlas_columnas": cols, "num_mosaicos": len(etq), "etiquetas": etq, "celdas": celdas,
         "objetos": [{"img": n, "x": x, "y": b - SPRITES[n].shape[0], "base": b, "sombra": s} for n, x, b, s in COLOCACION],
