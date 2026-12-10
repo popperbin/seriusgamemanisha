@@ -1,6 +1,6 @@
 # Capítulo 2 · El agua primero
 
-El rumbo está aprobado (DEC-24). **Las escenas y los diálogos son propuesta.**
+Aprobados por Mateo: el rumbo (DEC-24) y **el quinto cable** (DEC-25). El resto de escenas y los diálogos son propuesta.
 
 **La historia en tres líneas:** el Ingeniero reparó una radio y ahora la gente viene a buscarlo. Hay que encender una central que dé agua y luz. Cuando por fin enciende, no alcanza para todos.
 
