@@ -10,6 +10,7 @@ func ejecutar() -> void:
 	var f := FLUJO.instantiate()
 	add_child(f)
 	var e = f.estado
+	assert(f.caja.find_children("*", "Label", false, false).any(func(l): return l.text.begins_with("Versión ")))
 	await captura("menu")
 	f.ayuda()
 	assert(f.pantalla == "ayuda")

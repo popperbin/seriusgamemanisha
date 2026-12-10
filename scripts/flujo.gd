@@ -98,6 +98,7 @@ func menu() -> void:
 	boton("Jugar", iniciar).grab_focus()
 	boton("Cómo jugar", ayuda)
 	boton("Salir", get_tree().quit)
+	etiqueta("Versión " + str(ProjectSettings.get_setting("application/config/version"))).modulate.a = 0.6
 
 func ayuda() -> void:
 	abrir("ayuda", "Cómo jugar")
