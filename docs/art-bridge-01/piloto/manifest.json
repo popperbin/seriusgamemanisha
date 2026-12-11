@@ -1,0 +1,30 @@
+{
+  "id": "5e5de36054a94e22b7c62dca20420c07",
+  "actor": "confinado_maestro",
+  "provider": "imagegen-manual",
+  "prompt": "Production pose sheet of exact supplied pixel sprite, preserve its identity, orientation facing left, proportions, gear, inclined pressure gauge and palette. Three equally spaced cells in a single horizontal row, wide aspect, identical scale and feet baseline. Left idle matching reference; middle wind-up crouching and coiling arm; right contact leaning forward extending arm to left. Empty pure magenta #FF00FF background, no shadows or text, complete separated silhouettes with margin. Crisp pixel art.",
+  "master_sha256": "d3ea45c4b40b3f190aba310a93b2876ea787fc0727e1929f5dc08505c7ea38a1",
+  "pivot": "(28, 66)",
+  "atlas_sha256": "4a6e4ccd5d6fe910ebebb32931729aeefbd1b9ef0e1c5c8001537c91c88833aa",
+  "approval": "pending_mateo",
+  "frames": [
+    {
+      "pose": "contacto",
+      "source": "ImageGen original.png sha256:4fcf59a8e88a00e0e711eacd9cfa6e36a50587d73c8ecd271b6625884cefbb78 crop:(1452, 152, 2063, 585) scale:1/11",
+      "source_sha256": "5cdb00afff6f9f4ac0fbd88eb9e6de91c1021153964d53c8fff6b3b310e16925",
+      "sprite_sha256": "2761afa8c858f3b8c84c1592194167c0f657a6df7f8af545984e34b7152427ae"
+    },
+    {
+      "pose": "preparacion",
+      "source": "ImageGen original.png sha256:4fcf59a8e88a00e0e711eacd9cfa6e36a50587d73c8ecd271b6625884cefbb78 crop:(840, 162, 1280, 585) scale:1/11",
+      "source_sha256": "452fe7bbe02b2f4dc9c37d8f5cb0b5d6bd22338b80904f9cd42bb4f59ed95af6",
+      "sprite_sha256": "e983bcdb4151ed7630cd2df87a9d3e4abda584ad210aaeb779698547b16eb31c"
+    },
+    {
+      "pose": "reposo",
+      "source": "ImageGen original.png sha256:4fcf59a8e88a00e0e711eacd9cfa6e36a50587d73c8ecd271b6625884cefbb78 crop:(120, 137, 555, 585) scale:1/11",
+      "source_sha256": "6b3aafaf0f7fa1a70823bfb106b6e7ccb8f697bdc57f41d26592826fb79febc1",
+      "sprite_sha256": "cf8642db863ad7f8786fd321a358943b53f7c1c99a23751d833b6821c9c2896b"
+    }
+  ]
+}

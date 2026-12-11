@@ -1,0 +1,13 @@
+[gd_resource type="SpriteFrames" format=3]
+[ext_resource type="Texture2D" path="atlas.png" id="atlas"]
+[sub_resource type="AtlasTexture" id="reposo"]
+atlas = ExtResource("atlas")
+region = Rect2(0,0,56,66)
+[sub_resource type="AtlasTexture" id="preparacion"]
+atlas = ExtResource("atlas")
+region = Rect2(56,0,56,66)
+[sub_resource type="AtlasTexture" id="contacto"]
+atlas = ExtResource("atlas")
+region = Rect2(112,0,56,66)
+[resource]
+animations = [{"name": &"reposo", "loop": false, "speed": 1.0, "frames": [{"duration":1.0,"texture":SubResource("reposo")}]},{"name": &"preparacion", "loop": false, "speed": 1.0, "frames": [{"duration":1.0,"texture":SubResource("preparacion")}]},{"name": &"contacto", "loop": false, "speed": 1.0, "frames": [{"duration":1.0,"texture":SubResource("contacto")}]}]
