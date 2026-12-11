@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dados/dado_visual.gd" id="1"]
+[ext_resource type="Shader" path="res://scenes/levels/contencion/dado_metal.gdshader" id="2"]
+[ext_resource type="Shader" path="res://scenes/levels/contencion/bandeja_dados.gdshader" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/combate/dado_caras.png" id="4"]
+
+[sub_resource type="ShaderMaterial" id="Metal"]
+resource_local_to_scene = true
+shader = ExtResource("2")
+
+[sub_resource type="ShaderMaterial" id="Bandeja"]
+resource_local_to_scene = true
+shader = ExtResource("3")
+
+[node name="Dado" type="Control"]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 0
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="Bandeja" type="ColorRect" parent="."]
+material = SubResource("Bandeja")
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -124.0
+offset_top = 3.0
+offset_right = 124.0
+offset_bottom = 115.0
+mouse_filter = 2
+
+[node name="Sprite" type="TextureRect" parent="."]
+texture_filter = 1
+material = SubResource("Metal")
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -56.0
+offset_top = 2.0
+offset_right = 56.0
+offset_bottom = 114.0
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+
+[node name="Resultado" type="Label" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+offset_top = 115.0
+offset_bottom = 140.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 21
+text = "—"
+horizontal_alignment = 1
+vertical_alignment = 1

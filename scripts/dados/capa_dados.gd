@@ -4,11 +4,14 @@ extends CanvasLayer
 signal turno_resuelto(dado_jugador: int, dado_enemigo: int, impulso: int, dano_jugador: int, dano_enemigo: int)
 signal terminado(resultado: String)
 
+const DadoVisual := preload("res://scripts/dados/dado_visual.gd")
+const ActorContencion := preload("res://scripts/dados/actor_contencion.gd")
 const SONIDO_GOLPE := preload("res://assets/audio/juego/impacto_golpe.ogg")
 const SONIDO_METAL := preload("res://assets/audio/juego/impacto_metal.ogg")
 const SONIDO_VICTORIA := preload("res://assets/audio/juego/acierto.ogg")
 const SONIDO_DERROTA := preload("res://assets/audio/juego/derrota.ogg")
 const CARAS_DADO := 6
+const DURACION_TIRADA := 0.68
 const COSTE_IMPULSO := 5
 const BONO_IMPULSO := 1
 const COLOR_NEUTRO := Color("#c0c3ad")
@@ -31,8 +34,10 @@ const COLOR_IMPACTO := Color("#dd563b")
 @onready var _vida_enemigo: ProgressBar = %VidaEnemigo
 @onready var _texto_vida_jugador: Label = %PVJugador
 @onready var _texto_vida_enemigo: Label = %PVEnemigo
-@onready var _dado_jugador: Label = %DadoJugador
-@onready var _dado_enemigo: Label = %DadoEnemigo
+@onready var _dado_jugador: DadoVisual = %DadoJugador
+@onready var _dado_enemigo: DadoVisual = %DadoEnemigo
+@onready var _actor_jugador: ActorContencion = %ActorJugador
+@onready var _actor_enemigo: ActorContencion = %ActorEnemigo
 @onready var _energia: Label = %Energia
 @onready var _mensaje: Label = %Mensaje
 @onready var _tirada_normal: Button = %TiradaNormal
@@ -46,6 +51,7 @@ var _pv_jugador := 0
 var _pv_enemigo := 0
 var _energia_gastada := 0
 var _resultado := ""
+var _animacion_tirada: Tween
 var _pulso_impacto: Tween
 
 
@@ -68,6 +74,16 @@ func configurar_prueba_local(activa: bool) -> void:
 	_reiniciar.visible = activa
 
 
+func obtener_boton_salida() -> Button:
+	return _salir
+
+
+func mostrar_consecuencia_derrota(mensaje: String, partida_perdida: bool) -> void:
+	_mensaje.text = mensaje
+	if partida_perdida:
+		_ronda.text = "PARTIDA PERDIDA"
+
+
 func _distinguir_prueba_local() -> void:
 	configurar_prueba_local(get_tree().current_scene == self)
 
@@ -81,21 +97,45 @@ func _iniciar_combate() -> void:
 	_pv_enemigo = vida_inicial
 	_vida_jugador.max_value = vida_inicial
 	_vida_enemigo.max_value = vida_inicial
-	_dado_jugador.text = "—"
-	_dado_enemigo.text = "—"
+	_dado_jugador.mostrar_resultado(0)
+	_dado_enemigo.mostrar_resultado(0)
+	_actor_jugador.reiniciar()
+	_actor_enemigo.reiniciar()
 	_mostrar_estado("La criatura bloquea el paso. Tira para iniciar el combate.", COLOR_NEUTRO)
 	_tirada_normal.grab_focus()
 
 
 func _tirar(usar_energia: bool) -> void:
-	_resolver_turno(randi_range(1, CARAS_DADO), randi_range(1, CARAS_DADO), usar_energia)
+	if not _resultado.is_empty() or (_animacion_tirada and _animacion_tirada.is_running()):
+		return
+	if usar_energia and _energia_disponible() < COSTE_IMPULSO:
+		return
+
+	var jugador := randi_range(1, CARAS_DADO)
+	var enemigo := randi_range(1, CARAS_DADO)
+	_tirada_normal.disabled = true
+	_tirada_impulsada.disabled = true
+	_mensaje.text = "Tirando los dados…"
+	_mensaje.add_theme_color_override(&"font_color", COLOR_NEUTRO)
+	_dado_jugador.iniciar_tirada()
+	_dado_enemigo.iniciar_tirada()
+	_actor_jugador.preparar_tirada()
+	_actor_enemigo.preparar_tirada()
+	_sonido_tirada.play()
+	_animacion_tirada = create_tween()
+	_animacion_tirada.tween_method(_animar_dados, 0.0, 1.0, DURACION_TIRADA)
+	_animacion_tirada.tween_callback(_resolver_turno.bind(jugador, enemigo, usar_energia))
+
+
+func _animar_dados(progreso: float) -> void:
+	_dado_jugador.animar_tirada(progreso)
+	_dado_enemigo.animar_tirada(progreso)
 
 
 func _resolver_turno(dado_jugador: int, dado_enemigo: int, usar_energia: bool) -> void:
 	if not _resultado.is_empty() or (usar_energia and _energia_disponible() < COSTE_IMPULSO):
 		return
 
-	_sonido_tirada.play()
 	var impulso := BONO_IMPULSO if usar_energia else 0
 	if usar_energia:
 		_energia_gastada += COSTE_IMPULSO
@@ -106,8 +146,10 @@ func _resolver_turno(dado_jugador: int, dado_enemigo: int, usar_energia: bool) -
 	var dano_enemigo := int(diferencia > 0)
 	_pv_jugador -= dano_jugador
 	_pv_enemigo -= dano_enemigo
-	_dado_jugador.text = "%d + %d" % [dado_jugador, impulso] if usar_energia else str(dado_jugador)
-	_dado_enemigo.text = str(dado_enemigo)
+	_dado_jugador.mostrar_resultado(dado_jugador, impulso)
+	_dado_enemigo.mostrar_resultado(dado_enemigo)
+	_actor_jugador.reaccionar(dano_jugador, dano_enemigo, _pv_jugador == 0, _pv_enemigo == 0)
+	_actor_enemigo.reaccionar(dano_enemigo, dano_jugador, _pv_enemigo == 0, _pv_jugador == 0)
 
 	var mensaje := "Empate. Ambos conservan sus puntos de vida."
 	var color := COLOR_NEUTRO
@@ -142,6 +184,9 @@ func _resolver_turno(dado_jugador: int, dado_enemigo: int, usar_energia: bool) -
 	turno_resuelto.emit(dado_jugador, dado_enemigo, impulso, dano_jugador, dano_enemigo)
 	if not resultado_turno.is_empty():
 		terminado.emit(resultado_turno)
+	elif get_viewport().gui_get_focus_owner() == null:
+		var accion := _tirada_impulsada if usar_energia and not _tirada_impulsada.disabled else _tirada_normal
+		accion.grab_focus()
 
 
 func _abandonar() -> void:
@@ -149,6 +194,8 @@ func _abandonar() -> void:
 		return
 	_resultado = "abandono"
 	_detener_efectos()
+	_actor_jugador.reiniciar()
+	_actor_enemigo.reiniciar()
 	_mostrar_estado("Te retiras de Contención.", COLOR_NEUTRO)
 	terminado.emit(_resultado)
 
@@ -179,6 +226,11 @@ func _apagar_impactos() -> void:
 
 
 func _detener_efectos() -> void:
+	if _animacion_tirada and _animacion_tirada.is_running():
+		_animacion_tirada.kill()
+		_dado_jugador.restaurar()
+		_dado_enemigo.restaurar()
+	_animacion_tirada = null
 	_sonido_tirada.stop()
 	_sonido_resultado.stop()
 	_apagar_impactos()

@@ -7,6 +7,11 @@
 [ext_resource type="Shader" path="res://scenes/levels/contencion/ambiente_contencion.gdshader" id="5"]
 [ext_resource type="Shader" path="res://scenes/levels/contencion/impacto_contencion.gdshader" id="6"]
 [ext_resource type="AudioStream" path="res://assets/audio/juego/dado.ogg" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/levels/contencion/dado_visual.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/levels/contencion/actor_contencion.tscn" id="9"]
+[ext_resource type="Texture2D" path="res://assets/art_char_01/p1/a_24x40.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/combate/mutante.png" id="11"]
+[ext_resource type="SpriteFrames" path="res://assets/art_char_01/cartografo/acciones.tres" id="12"]
 
 [sub_resource type="ShaderMaterial" id="MaterialAlarma"]
 shader = ExtResource("5")
@@ -37,9 +42,9 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.88, 1, 1, 1, 0.62, 1, 1, 1, 0)
 
 [sub_resource type="StyleBoxFlat" id="Panel"]
 content_margin_left = 28.0
-content_margin_top = 18.0
+content_margin_top = 12.0
 content_margin_right = 28.0
-content_margin_bottom = 22.0
+content_margin_bottom = 14.0
 bg_color = Color(0.107, 0.107, 0.09, 0.9)
 border_width_left = 1
 border_width_top = 1
@@ -183,7 +188,7 @@ theme_override_constants/margin_right = 44
 [node name="Contenido" type="VBoxContainer" parent="Interfaz/Margen"]
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_constants/separation = 16
+theme_override_constants/separation = 10
 
 [node name="Barra" type="HBoxContainer" parent="Interfaz/Margen/Contenido"]
 layout_mode = 2
@@ -214,7 +219,7 @@ text = "Retirarse"
 [node name="Titulo" type="Label" parent="Interfaz/Margen/Contenido"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2")
-theme_override_font_sizes/font_size = 68
+theme_override_font_sizes/font_size = 54
 text = "Contención"
 
 [node name="Reglas" type="Label" parent="Interfaz/Margen/Contenido"]
@@ -244,7 +249,7 @@ mouse_filter = 2
 
 [node name="Datos" type="VBoxContainer" parent="Interfaz/Margen/Contenido/Contrincantes/Jugador"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 6
 
 [node name="Nombre" type="Label" parent="Interfaz/Margen/Contenido/Contrincantes/Jugador/Datos"]
 layout_mode = 2
@@ -252,14 +257,19 @@ theme_override_fonts/font = ExtResource("2")
 theme_override_font_sizes/font_size = 33
 text = "Tú"
 
-[node name="DadoJugador" type="Label" parent="Interfaz/Margen/Contenido/Contrincantes/Jugador/Datos"]
+[node name="DadoJugador" parent="Interfaz/Margen/Contenido/Contrincantes/Jugador/Datos" instance=ExtResource("8")]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.80, 0.86, 0.66, 1)
-theme_override_fonts/font = ExtResource("2")
-theme_override_font_sizes/font_size = 76
-text = "—"
-horizontal_alignment = 1
+
+[node name="ActorJugador" parent="Interfaz/Margen/Contenido/Contrincantes/Jugador/Datos" instance=ExtResource("9")]
+unique_name_in_owner = true
+layout_mode = 2
+pose_provisional = ExtResource("10")
+animaciones = ExtResource("12")
+clip_reposo = &"reposo_este"
+clip_tirada = &"interaccion"
+clip_derrota = &"derrota"
+escala_sprite = 2.65
 
 [node name="PVJugador" type="Label" parent="Interfaz/Margen/Contenido/Contrincantes/Jugador/Datos"]
 unique_name_in_owner = true
@@ -287,7 +297,7 @@ mouse_filter = 2
 
 [node name="Datos" type="VBoxContainer" parent="Interfaz/Margen/Contenido/Contrincantes/Enemigo"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 6
 
 [node name="Nombre" type="Label" parent="Interfaz/Margen/Contenido/Contrincantes/Enemigo/Datos"]
 layout_mode = 2
@@ -295,14 +305,18 @@ theme_override_fonts/font = ExtResource("2")
 theme_override_font_sizes/font_size = 33
 text = "Criatura"
 
-[node name="DadoEnemigo" type="Label" parent="Interfaz/Margen/Contenido/Contrincantes/Enemigo/Datos"]
+[node name="DadoEnemigo" parent="Interfaz/Margen/Contenido/Contrincantes/Enemigo/Datos" instance=ExtResource("8")]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.65, 0.56, 1)
-theme_override_fonts/font = ExtResource("2")
-theme_override_font_sizes/font_size = 76
-text = "—"
-horizontal_alignment = 1
+luz = Color(0.96, 0.52, 0.39, 1)
+variante = 1
+
+[node name="ActorEnemigo" parent="Interfaz/Margen/Contenido/Contrincantes/Enemigo/Datos" instance=ExtResource("9")]
+unique_name_in_owner = true
+layout_mode = 2
+pose_provisional = ExtResource("11")
+escala_sprite = 0.91
+lado_enemigo = true
 
 [node name="PVEnemigo" type="Label" parent="Interfaz/Margen/Contenido/Contrincantes/Enemigo/Datos"]
 unique_name_in_owner = true
@@ -328,14 +342,14 @@ theme_override_constants/separation = 12
 
 [node name="TiradaNormal" type="Button" parent="Interfaz/Margen/Contenido/Acciones"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(160, 52)
+custom_minimum_size = Vector2(160, 48)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "Tirar dados"
 
 [node name="TiradaImpulsada" type="Button" parent="Interfaz/Margen/Contenido/Acciones"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 52)
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "Impulsar"

@@ -61,6 +61,10 @@ func configurar_prueba_local(activa: bool) -> void:
 	_reiniciar.visible = activa
 
 
+func obtener_boton_salida() -> Button:
+	return _salir
+
+
 func obtener_recompensa() -> StringName:
 	return TARJETA_BUNKER_FINAL if _resultado == "victoria" else &""
 

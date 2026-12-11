@@ -1,0 +1,255 @@
+[gd_scene format=3]
+
+[sub_resource type="RectangleShape2D" id="BordeHorizontal"]
+size = Vector2(2816, 64)
+
+[sub_resource type="RectangleShape2D" id="BordeVertical"]
+size = Vector2(64, 1512)
+
+[node name="ColisionesEntorno" type="Node2D"]
+
+[node name="LimitesMapa" type="StaticBody2D" parent="."]
+
+[node name="Norte" type="CollisionShape2D" parent="LimitesMapa"]
+position = Vector2(0, -788)
+shape = SubResource("BordeHorizontal")
+
+[node name="Sur" type="CollisionShape2D" parent="LimitesMapa"]
+position = Vector2(0, 788)
+shape = SubResource("BordeHorizontal")
+
+[node name="Oeste" type="CollisionShape2D" parent="LimitesMapa"]
+position = Vector2(-1376, 0)
+shape = SubResource("BordeVertical")
+
+[node name="Este" type="CollisionShape2D" parent="LimitesMapa"]
+position = Vector2(1376, 0)
+shape = SubResource("BordeVertical")
+
+[node name="Noroeste" type="StaticBody2D" parent="."]
+
+[node name="AcantiladoNoroeste" type="CollisionPolygon2D" parent="Noroeste"]
+position = Vector2(-933, -508)
+polygon = PackedVector2Array(-411, -248, 411, -248, 399, -164, 335, -104, 369, -60, 289, -24, 193, -56, 83, -90, 9, -108, -83, -68, -195, -18, -283, 54, -291, 142, -261, 190, -317, 240, -411, 248)
+
+[node name="LaderaDelDeposito" type="CollisionPolygon2D" parent="Noroeste"]
+position = Vector2(-453, -520)
+polygon = PackedVector2Array(-59, -46, -13, -22, 33, -28, 71, 2, -15, 46, -71, 8)
+
+[node name="RiscoDelCaminoNorte" type="CollisionPolygon2D" parent="Noroeste"]
+position = Vector2(-402, -407)
+polygon = PackedVector2Array(-40, -47, -4, -41, 46, -3, 76, 35, 20, 47, -52, 13, -76, -5)
+
+[node name="CumbreNorte" type="CollisionPolygon2D" parent="Noroeste"]
+position = Vector2(11, -673)
+polygon = PackedVector2Array(-275, -83, 237, -83, 275, -35, 237, 9, 147, 25, 97, 67, 17, 83, -77, 63, -143, 75, -215, 47, -255, 21)
+
+[node name="BarrancoNorte" type="CollisionPolygon2D" parent="Noroeste"]
+position = Vector2(-62, -530)
+polygon = PackedVector2Array(-166, -22, -52, -42, 56, -34, 166, -16, 128, 12, 58, 42, -26, 40, -122, 16)
+
+[node name="RocaDelCaminoNorte" type="CollisionPolygon2D" parent="Noroeste"]
+position = Vector2(-385, -651)
+polygon = PackedVector2Array(-39, -19, 3, -27, 39, -5, 17, 27, -37, 17)
+
+[node name="AcantiladoOeste" type="CollisionPolygon2D" parent="Noroeste"]
+position = Vector2(-1181, 13)
+polygon = PackedVector2Array(-163, -117, -55, -99, 5, -95, 89, -81, 135, -31, 163, 13, 123, 53, 27, 101, -75, 117, -163, 109)
+
+[node name="RuinasDelCaminoOeste" type="CollisionPolygon2D" parent="Noroeste"]
+position = Vector2(-1188, -214)
+polygon = PackedVector2Array(-86, -34, -34, -46, 40, -36, 86, 0, 58, 30, -8, 46, -66, 18)
+
+[node name="RiscosDelCaminoOeste" type="CollisionPolygon2D" parent="Noroeste"]
+position = Vector2(-936, -170)
+polygon = PackedVector2Array(-52, -30, -8, -52, 44, -44, 66, -12, 22, 38, -10, 52, -52, 32, -66, 12)
+
+[node name="EstacionTurquesa" type="CollisionPolygon2D" parent="Noroeste"]
+position = Vector2(-678, -239)
+polygon = PackedVector2Array(-158, -23, -82, -43, -10, -91, 60, -95, 96, -57, 82, -23, 154, 3, 186, 27, 150, 55, 74, 69, 26, 45, -36, 65, -92, 95, -150, 75, -186, 35)
+
+[node name="LaderaEstacionTurquesa" type="CollisionPolygon2D" parent="Noroeste"]
+position = Vector2(-766, -114)
+polygon = PackedVector2Array(-66, -10, -16, -28, 44, -40, 82, -30, 40, 20, -20, 40, -82, 12)
+
+[node name="PeñascoNorteCentral" type="CollisionPolygon2D" parent="Noroeste"]
+position = Vector2(-214, -333)
+polygon = PackedVector2Array(-68, -67, -26, -77, 22, -61, 68, -15, 84, 31, 54, 69, -10, 77, -26, 41, -70, 21, -84, -29)
+
+[node name="MesaNorteCentral" type="CollisionPolygon2D" parent="Noroeste"]
+position = Vector2(-306, -201)
+polygon = PackedVector2Array(-146, -45, -88, -55, -18, -25, 22, -1, 80, -31, 126, -55, 162, -29, 130, 13, 64, 55, -16, 53, -118, 3, -162, -11)
+
+[node name="RiscoDelCruce" type="CollisionPolygon2D" parent="Noroeste"]
+position = Vector2(-436, -83)
+polygon = PackedVector2Array(-94, -9, -50, -29, 8, -41, 66, -37, 94, 1, 46, 31, -40, 41, -82, 29)
+
+[node name="PatioDeCaravanas" type="CollisionPolygon2D" parent="Noroeste"]
+position = Vector2(-768, 16)
+polygon = PackedVector2Array(-104, -26, -60, -58, 8, -80, 60, -76, 104, -34, 98, 16, 78, 64, 42, 80, -16, 50, -88, 18)
+
+[node name="AlmacenRuinosoOeste" type="CollisionPolygon2D" parent="Noroeste"]
+position = Vector2(-586, -7)
+polygon = PackedVector2Array(-52, -29, -18, -45, 20, -17, 52, 25, 22, 45, -22, 25, -52, 7)
+
+[node name="Noreste" type="StaticBody2D" parent="."]
+
+[node name="PobladoNorte" type="CollisionPolygon2D" parent="Noreste"]
+position = Vector2(58, -436)
+polygon = PackedVector2Array(-100, -26, -44, -64, 16, -90, 58, -76, 76, -44, 48, -10, 8, 12, 46, 40, 100, 64, 66, 90, 6, 86, -46, 48, -94, 32)
+
+[node name="TallerNorte" type="CollisionPolygon2D" parent="Noreste"]
+position = Vector2(225, -448)
+polygon = PackedVector2Array(-65, -56, -13, -56, 23, -26, 65, 12, 53, 52, 11, 56, -21, 22, -63, 6)
+
+[node name="PenasDeLaCurva" type="CollisionPolygon2D" parent="Noreste"]
+position = Vector2(359, -512)
+polygon = PackedVector2Array(-49, -36, -9, -50, 45, -20, 71, 8, 27, 34, -33, 50, -71, 30)
+
+[node name="RiscoBajoElPuente" type="CollisionPolygon2D" parent="Noreste"]
+position = Vector2(422, -331)
+polygon = PackedVector2Array(-134, 13, -70, -11, -2, -13, 50, -55, 108, -69, 136, -39, 108, 1, 56, 21, 0, 51, -86, 69, -136, 55)
+
+[node name="RefugioCentralNorte" type="CollisionPolygon2D" parent="Noreste"]
+position = Vector2(-12, -266)
+polygon = PackedVector2Array(-68, -14, -18, -42, 32, -20, 68, 8, 56, 30, -6, 42, -50, 24)
+
+[node name="CortadoNorte" type="CollisionPolygon2D" parent="Noreste"]
+position = Vector2(502, -681)
+polygon = PackedVector2Array(-108, -75, 116, -75, 154, -21, 112, 9, 68, 11, 32, 55, -10, 75, -86, 71, -136, 41, -154, -5)
+
+[node name="Cantera" type="CollisionPolygon2D" parent="Noreste"]
+position = Vector2(780, -652)
+polygon = PackedVector2Array(-130, -56, -50, -84, 20, -78, 82, -58, 130, -20, 140, 20, 96, 64, 16, 84, -52, 58, -108, 28, -140, -8)
+
+[node name="SierraNoreste" type="CollisionPolygon2D" parent="Noreste"]
+position = Vector2(1229, -655)
+polygon = PackedVector2Array(-85, -101, 115, -101, 115, 101, 37, 99, -31, 55, -65, 7, -115, -29)
+
+[node name="PobladoNoresteOeste" type="CollisionPolygon2D" parent="Noreste"]
+position = Vector2(839, -476)
+polygon = PackedVector2Array(-77, -2, -19, -40, 51, -58, 79, -30, 43, 12, -7, 26, -37, 58, -79, 38)
+
+[node name="PobladoNoresteCentro" type="CollisionPolygon2D" parent="Noreste"]
+position = Vector2(966, -456)
+polygon = PackedVector2Array(-68, 24, -62, -18, -16, -44, 36, -66, 68, -38, 52, 10, 6, 58, -46, 66)
+
+[node name="PobladoNoresteEste" type="CollisionPolygon2D" parent="Noreste"]
+position = Vector2(1082, -419)
+polygon = PackedVector2Array(-42, -55, 2, -51, 54, -33, 78, -1, 42, 37, -38, 55, -78, 49, -60, 9)
+
+[node name="SubestacionEste" type="CollisionPolygon2D" parent="Noreste"]
+position = Vector2(827, -248)
+polygon = PackedVector2Array(-75, -14, -11, -46, 41, -26, 75, -2, 69, 26, 23, 46, -39, 32)
+
+[node name="CampamentoCentralEste" type="CollisionPolygon2D" parent="Noreste"]
+position = Vector2(463, -30)
+polygon = PackedVector2Array(-89, -20, -59, -58, 1, -66, 45, -48, 87, -20, 89, 24, 53, 54, -9, 66, -47, 50, -77, 26)
+
+[node name="RiscoSobreLaboratorio" type="CollisionPolygon2D" parent="Noreste"]
+position = Vector2(1152, -138)
+polygon = PackedVector2Array(-180, -32, -126, -60, -90, -88, 6, -112, 98, -120, 192, -134, 192, 104, 154, 134, 104, 94, 38, 54, -38, 16, -98, 14, -158, 36, -192, 8)
+
+[node name="RocasEntreCarreteraYCantera" type="CollisionPolygon2D" parent="Noreste"]
+position = Vector2(680, -141)
+polygon = PackedVector2Array(-36, -17, 26, -35, 62, -7, 38, 23, -10, 35, -62, 19)
+
+[node name="Suroeste" type="StaticBody2D" parent="."]
+
+[node name="CanteraAbandonadaOeste" type="CollisionPolygon2D" parent="Suroeste"]
+position = Vector2(-1090, 159)
+polygon = PackedVector2Array(-172, -21, -122, -69, -48, -93, 10, -87, 52, -59, 108, -45, 158, -11, 172, 25, 136, 49, 70, 67, 12, 87, -58, 93, -114, 61, -156, 37)
+
+[node name="ParedonOeste" type="CollisionPolygon2D" parent="Suroeste"]
+position = Vector2(-1302, 158)
+polygon = PackedVector2Array(-42, -64, 14, -72, 42, -26, 34, 18, -4, 64, -42, 72)
+
+[node name="EscombrosDelCaminoSur" type="CollisionPolygon2D" parent="Suroeste"]
+position = Vector2(-1136, 292)
+polygon = PackedVector2Array(-102, -14, -66, -34, 10, -28, 82, -8, 102, 16, 56, 34, -12, 32, -84, 18)
+
+[node name="LaderaSuroeste" type="CollisionPolygon2D" parent="Suroeste"]
+position = Vector2(-1306, 413)
+polygon = PackedVector2Array(-38, -63, 6, -73, 38, -35, 20, -1, -2, 49, -38, 73)
+
+[node name="MaquinariaDelAlmacen" type="CollisionPolygon2D" parent="Suroeste"]
+position = Vector2(-1165, 455)
+polygon = PackedVector2Array(-57, 5, -13, -37, 35, -49, 57, -17, 35, 21, 13, 49, -35, 37)
+
+[node name="FabricaSur" type="CollisionPolygon2D" parent="Suroeste"]
+position = Vector2(-599, 443)
+polygon = PackedVector2Array(-187, -3, -123, -57, -59, -87, 3, -79, 67, -135, 139, -121, 177, -63, 187, -1, 147, 41, 111, 69, 63, 75, 11, 135, -57, 117, -113, 77, -173, 47)
+
+[node name="DepositosFabrica" type="CollisionPolygon2D" parent="Suroeste"]
+position = Vector2(-305, 463)
+polygon = PackedVector2Array(-87, 7, -53, -45, -9, -73, 43, -57, 83, -29, 87, 17, 61, 59, 1, 73, -53, 53)
+
+[node name="ColinaOesteDelCruce" type="CollisionPolygon2D" parent="Suroeste"]
+position = Vector2(-427, 184)
+polygon = PackedVector2Array(-83, -34, -13, -42, 51, -44, 101, -6, 105, 16, 37, 32, -45, 44, -105, 10)
+
+[node name="EdificiosDelCruce" type="CollisionPolygon2D" parent="Suroeste"]
+position = Vector2(-297, 100)
+polygon = PackedVector2Array(-69, -2, -55, -28, -3, -44, 41, -20, 69, 8, 41, 36, -7, 44, -49, 32)
+
+[node name="CortadoSurCentral" type="CollisionPolygon2D" parent="Suroeste"]
+position = Vector2(-217, 172)
+polygon = PackedVector2Array(-85, -2, -23, -34, 29, -34, 85, -2, 59, 26, -1, 34, -51, 18)
+
+[node name="ChatarraDelCaminoSur" type="CollisionPolygon2D" parent="Suroeste"]
+position = Vector2(-457, 268)
+polygon = PackedVector2Array(-73, -14, -19, -38, 29, -24, 73, 2, 63, 28, 17, 38, -45, 18)
+
+[node name="PeñasDelPasoSur" type="CollisionPolygon2D" parent="Suroeste"]
+position = Vector2(-773, 582)
+polygon = PackedVector2Array(-117, -20, -59, -46, 15, -36, 67, -26, 117, 4, 81, 26, 15, 46, -47, 34, -115, 18)
+
+[node name="CanteraDeLasVias" type="CollisionPolygon2D" parent="Suroeste"]
+position = Vector2(-345, 600)
+polygon = PackedVector2Array(-171, 2, -79, -24, -15, -48, 59, -44, 131, -60, 181, -36, 129, -2, 73, 30, -35, 54, -111, 60, -181, 40)
+
+[node name="RiscosSuroeste" type="CollisionPolygon2D" parent="Suroeste"]
+position = Vector2(-932, 695)
+polygon = PackedVector2Array(-132, -17, -84, -47, -38, -61, 2, -51, 38, -19, 84, -11, 134, 31, 114, 61, -134, 61)
+
+[node name="Sureste" type="StaticBody2D" parent="."]
+
+[node name="CortadoEste" type="CollisionPolygon2D" parent="Sureste"]
+position = Vector2(558, 240)
+polygon = PackedVector2Array(-192, -64, -124, -88, -58, -78, -2, -62, 70, -54, 132, -30, 182, 8, 192, 50, 150, 88, 96, 86, 44, 66, -12, 48, -68, 14, -128, -4, -184, -22)
+
+[node name="ComplejoSurEste" type="CollisionPolygon2D" parent="Sureste"]
+position = Vector2(360, 409)
+polygon = PackedVector2Array(-188, -39, -148, -61, -98, -55, -46, -101, 16, -81, 70, -55, 90, 1, 138, 7, 188, 47, 152, 75, 90, 91, 36, 101, -30, 93, -84, 55, -130, 59, -170, 25)
+
+[node name="PatioAlSurDelComplejo" type="CollisionPolygon2D" parent="Sureste"]
+position = Vector2(183, 511)
+polygon = PackedVector2Array(-43, -15, -15, -45, 23, -35, 49, -15, 33, 15, -3, 45, -49, 39)
+
+[node name="CasasDelSur" type="CollisionPolygon2D" parent="Sureste"]
+position = Vector2(20, 495)
+polygon = PackedVector2Array(-78, -33, -24, -57, 24, -47, 62, -39, 94, -13, 78, 21, 44, 49, -18, 57, -72, 33, -94, 5)
+
+[node name="PeñasDelPuenteRoto" type="CollisionPolygon2D" parent="Sureste"]
+position = Vector2(704, 526)
+polygon = PackedVector2Array(-56, -52, -8, -32, 28, -8, 70, 4, 60, 34, 16, 52, -36, 40, -70, -2)
+
+[node name="RiscosSur" type="CollisionPolygon2D" parent="Sureste"]
+position = Vector2(153, 688)
+polygon = PackedVector2Array(-81, -32, -25, -50, 23, -42, 55, -8, 81, 18, 51, 50, -39, 48, -77, 16)
+
+[node name="CasasSuresteAbajo" type="CollisionPolygon2D" parent="Sureste"]
+position = Vector2(442, 693)
+polygon = PackedVector2Array(-124, -5, -88, -29, -50, -41, -12, -39, 32, -63, 76, -43, 124, -11, 114, 33, 82, 63, -78, 63, -122, 37)
+
+[node name="AcantiladoExteriorEste" type="CollisionPolygon2D" parent="Sureste"]
+position = Vector2(1200, 330)
+polygon = PackedVector2Array(-120, -78, -64, -72, -14, -90, 58, -78, 144, -82, 144, 88, 72, 90, 20, 62, -36, 36, -100, 10, -144, -30)
+
+[node name="CaserioSureste" type="CollisionPolygon2D" parent="Sureste"]
+position = Vector2(1186, 550)
+polygon = PackedVector2Array(-158, -44, -110, -76, -66, -98, -28, -90, 6, -102, 56, -88, 96, -58, 158, -66, 158, 102, 96, 82, 40, 62, -22, 40, -68, 4, -110, 2, -154, -20)
+
+[node name="EscarpesDelBordeSur" type="CollisionPolygon2D" parent="Sureste"]
+position = Vector2(948, 688)
+polygon = PackedVector2Array(-124, -50, -72, -68, -22, -56, 12, -22, 68, -8, 124, 22, 168, 42, 146, 68, -132, 68, -168, 30)

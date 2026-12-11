@@ -4,26 +4,48 @@
 [ext_resource type="PackedScene" path="res://scenes/levels/almacen/cartas.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://cgl5upqckcjq8" path="res://scenes/levels/rompecabezas/rompecabezas.tscn" id="3"]
 [ext_resource type="PackedScene" uid="uid://bh3n1mexn1cn8" path="res://scenes/levels/contencion/dados.tscn" id="4"]
-[ext_resource type="Script" path="res://scripts/mochila.gd" id="5"]
+[ext_resource type="Script" uid="uid://dwv2d360y83w3" path="res://scripts/mochila.gd" id="5"]
+[ext_resource type="PackedScene" uid="uid://la5prhr5pq0s" path="res://scenes/core/mapa_completo.tscn" id="6"]
+[ext_resource type="Script" uid="uid://cfb3tgd4lkkxf" path="res://scripts/jugabilidad.gd" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/core/bunquer.tscn" id="8"]
 
-[node name="Jugabilidad" type="Node2D" unique_id=928441828]
+[node name="Jugabilidad" unique_id=1022410519 instance=ExtResource("6")]
+position = Vector2(7, -41)
+script = ExtResource("7")
 
-[node name="Minijuegos" type="Node2D" parent="." unique_id=2012648604]
+[node name="Minijuegos" type="Node2D" parent="." index="3" unique_id=2012648604]
 script = ExtResource("1")
 
-[node name="Capa Cartas" parent="Minijuegos" unique_id=95251090 instance=ExtResource("2")]
+[node name="Capa Cartas" parent="Minijuegos" index="0" unique_id=95251090 instance=ExtResource("2")]
 visible = false
 
-[node name="Capa Rompecabezas" parent="Minijuegos" unique_id=693303502 instance=ExtResource("3")]
+[node name="Capa Rompecabezas" parent="Minijuegos" index="1" unique_id=693303502 instance=ExtResource("3")]
 visible = false
 
-[node name="Capa Dados" parent="Minijuegos" unique_id=1077897664 instance=ExtResource("4")]
+[node name="Capa Dados" parent="Minijuegos" index="2" unique_id=1077897664 instance=ExtResource("4")]
+visible = false
 
-[node name="Player" type="Node2D" parent="." unique_id=1320940031]
+[node name="Enemy" type="Node2D" parent="." index="4" unique_id=591906563]
 
-[node name="Enemy" type="Node2D" parent="." unique_id=591906563]
-
-[node name="Mochila" type="Node" parent="."]
+[node name="Mochila" type="Node" parent="." index="5" unique_id=132206444]
 script = ExtResource("5")
+
+[node name="Bunqueres" type="Node2D" parent="." index="6" unique_id=1450727429]
+
+[node name="Almacen" parent="Bunqueres" index="0" unique_id=1942936150 instance=ExtResource("8")]
+position = Vector2(-958, 523)
+titulo = "Almacén"
+minijuego = ExtResource("2")
+
+[node name="Laboratorio" parent="Bunqueres" index="1" unique_id=1696054105 instance=ExtResource("8")]
+position = Vector2(930, 160)
+titulo = "Laboratorio"
+minijuego = ExtResource("3")
+
+[node name="Contencion" parent="Bunqueres" index="2" unique_id=1163529301 instance=ExtResource("8")]
+position = Vector2(-772, -352)
+titulo = "Contención"
+minijuego = ExtResource("4")
+requiere_tarjeta = true
 
 [connection signal="suministro_recuperado" from="Minijuegos/Capa Cartas" to="Mochila" method="guardar_objeto"]

@@ -4,6 +4,7 @@ signal terminado(resultado: String)
 signal suministro_recuperado(id: StringName, nombre: String, icono: Texture2D)
 
 const Carta := preload("res://scripts/parejas/carta.gd")
+const BOTIQUIN := &"botiquin"
 const SONIDO_ERROR := preload("res://assets/audio/juego/error.ogg")
 const SONIDO_ACIERTO := preload("res://assets/audio/juego/acierto.ogg")
 const SONIDO_VICTORIA := preload("res://assets/audio/juego/victoria_cartas.ogg")
@@ -14,7 +15,7 @@ const COLOR_ERROR := Color("#f5a594")
 
 const SUMINISTROS := [
 	{
-		"id": &"botiquin",
+		"id": BOTIQUIN,
 		"nombre": "Botiquín",
 		"imagen": preload("res://assets/parejas/botiquin.png"),
 		"color": Color("#f0aa91"),
@@ -104,6 +105,10 @@ func _ready() -> void:
 
 func configurar_prueba_local(activa: bool) -> void:
 	_reiniciar.visible = activa
+
+
+func obtener_boton_salida() -> Button:
+	return _salir
 
 
 func _crear_cartas() -> void:
