@@ -1,30 +1,30 @@
 # Catálogo
 
-La ficha de cada recurso (requisitos, prioridad, dependencias) vive en [catalogo.json][cat] (67 recursos, PR #20). Los archivos de arte se asocian a esos ID en [archivos.json][arch] (PR #19). Aquí solo el índice y su estado según [08](08-decisiones.md); donde `catalogo.json` dice otra cosa, ver [INC-07](12-inconsistencias.md).
+La ficha de cada recurso (requisitos, prioridad, dependencias) vive en [catalogo.json][cat] (77 recursos, PR #33). Los archivos de arte se asocian a esos ID en [archivos.json][arch] (PR #19). Aquí solo el índice y su estado según [08](08-decisiones.md); Tamaños, pivotes y entregas: [especificación artística v1.0](https://github.com/popperbin/seriusgamemanisha/blob/3b543d5/docs/matnichan/04-arte.md).
 
 ## Personajes
 
 | ID | Nombre | Estado |
 |---|---|---|
 | PER-01 | El Ingeniero (diseño: Cartógrafo de señales) | `APR`; nombre `RSV` |
-| PER-02 | Voz de Refugio 07 | `PRV`, sin rostro |
+| PER-02 | Voz de Refugio 07 | `APR`, sin rostro |
 | PER-03 | Presencia de SIA | `PRP` |
 | PER-04 | Señal desconocida | `PRP` |
-| PER-06 | Un rostro por facción | `PRP` (DEC-17) |
+| PER-06 | Un rostro por facción | `APR` |
 | PER-07 | Presencia de UTOPIA | `PRP` |
-| PER-08 a 11 | Remedios Quispe, Aurelio Paz, Nélida «Tuerca» Rojas, Iván Soto | `PRP` (DEC-22) |
+| PER-08 a 11 | Remedios Quispe, Aurelio Paz, Nélida «Tuerca» Rojas, Iván Soto | Personajes y [retratos](https://github.com/popperbin/seriusgamemanisha/pull/29) `APR`; arcos `PRP` |
 
 ## Criaturas y amenazas
 
 | ID | Nombre | Familia | Estado |
 |---|---|---|---|
-| ENM-09 (= PER-05) | El confinado | Jefe de Contención | `APR` el concepto; diseño visual `PRP` |
-| ENM-01, 02 | El Ordenanza, la Barredora | Centinelas de protocolo | `PRP` |
-| ENM-03, 04 | Jauría del timbre, pájaros de cobre | Fauna adaptada | `PRP` |
-| ENM-05, 06 | Musgo filtro, polillas de archivo | Continuidad biológica | `PRP` |
-| ENM-07, 08 | Los del peaje, la cuadrilla del turno | Supervivientes hostiles | `PRP` |
+| ENM-09 (= PER-05) | El confinado | Jefe de Contención | `APR`, con [sprite y nueve animaciones](https://github.com/popperbin/seriusgamemanisha/pull/28) |
+| ENM-01, 02 | El Ordenanza, la Barredora | Centinelas de protocolo | `APR`; arte pendiente |
+| ENM-03, 04 | Jauría del timbre, pájaros de cobre | Fauna adaptada | `APR`; arte pendiente |
+| ENM-05, 06 | Musgo filtro, polillas de archivo | Continuidad biológica | `APR`; arte pendiente |
+| ENM-07, 08 | Los del peaje, la cuadrilla del turno | Supervivientes hostiles | `APR`; arte pendiente |
 
-ART-ENM-01 propone además doce figuras sin ID, en otras familias ([INC-05](12-inconsistencias.md)).
+Las doce figuras de ART-ENM-01 quedan como reserva visual (`RSV`), sin entrar al canon.
 
 ## Instituciones y facciones
 
@@ -40,7 +40,7 @@ ART-ENM-01 propone además doce figuras sin ID, en otras familias ([INC-05](12-i
 
 | ID | Nombre | Estado |
 |---|---|---|
-| COM-03 | Medidor de campo (Sintonía) | `APR` |
+| COM-03 | Medidor de campo (Sintonía) | `APR`, con [interfaz](https://github.com/popperbin/seriusgamemanisha/pull/29) |
 | OBJ-07, 08 | Folio de guardia, Receptor de manivela | Conservados `APR`; uso `PRP` |
 | OBJ-01 | Radio portátil | Pendiente |
 | OBJ-02 | Credencial del último búnker | `PRV`, en el juego |
@@ -51,7 +51,7 @@ ART-ENM-01 propone además doce figuras sin ID, en otras familias ([INC-05](12-i
 
 ## Lugares
 
-`catalogo.json` no tiene categoría de lugares; esta es su lista.
+Los lugares del capítulo 2 tienen ID `LUG` en `catalogo.json`; los anteriores, solo aquí.
 
 | Lugar | Dónde | Estado |
 |---|---|---|
@@ -60,8 +60,8 @@ ART-ENM-01 propone además doce figuras sin ID, en otras familias ([INC-05](12-i
 | Laboratorio | Este | En el juego |
 | Contención | Suroeste | En el juego |
 | Estación central SIA | Epílogo | En el juego, como pantalla |
-| Central hidroeléctrica | Noreste | Capítulo 2, `PRP` |
-| Planta AGUA-01 y subestación | Capítulo 2 | `PRP` |
+| La central y su tablero (LUG-01, 02) | Noreste | Capítulo 2, `PRP`; el quinto cable `APR` |
+| Puente del peaje, planta AGUA-01, subestación (LUG-03 a 05) | Capítulo 2 | `PRP` |
 | El subsuelo | Bajo la central | `RSV` |
 | La Terraza, Depósito Seco, Taller del Puente, Antena Madre | Asentamientos | `PRP` (DEC-23) |
 
@@ -69,5 +69,5 @@ ART-ENM-01 propone además doce figuras sin ID, en otras familias ([INC-05](12-i
 
 Comunicaciones (`COM`), propaganda (`PRO`), secuencias (`SEC`), sonido (`SON`) y pistas ambientales (`AMB`): en [catalogo.json][cat].
 
-[cat]: https://github.com/popperbin/seriusgamemanisha/blob/2c661b4/data/narrativa/catalogo.json
+[cat]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/data/narrativa/catalogo.json
 [arch]: https://github.com/popperbin/seriusgamemanisha/blob/9eabe16/docs/referencias-visuales/art-nar-01/archivos.json

@@ -10,6 +10,19 @@ Las cinco decisiones fueron aprobadas sin observaciones adicionales. Véase el [
 
 Cinco aprobaciones registradas en el [acta audiovisual](08-decisiones.md#acta-de-revisión-audiovisual-10-dic-2026). PR #27–#30 entregados. Tema principal único pendiente; se conservan todos los recursos sonoros y se autorizan variaciones contextuales. Integración y producción siguientes: [INT-02 #31](https://github.com/popperbin/seriusgamemanisha/issues/31) y [AUD-02 #32](https://github.com/popperbin/seriusgamemanisha/issues/32). Sin fusionar ni alterar la candidata académica.
 
+## Mateo · capítulo 2
+
+Se revisa jugándolo ([#33](https://github.com/popperbin/seriusgamemanisha/pull/33)). Cuatro puntos cambian el esquema o rozan un misterio:
+
+| # | Pregunta | Recomendación |
+|---|---|---|
+| 1 | ¿El certificado puede conservarse? (tres salidas en la puerta) | Sí |
+| 2 | ¿El peaje entra en la ruta principal? | Sí |
+| 3 | ¿UTOPIA habla dos veces? | Sí |
+| 4 | ¿Se puede escuchar el quinto cable sin saber qué es? | Sí |
+
+Con eso quedan por aprobar NAR-D13, 15, 16 y 17.
+
 ## Mateo · sin prisa
 
 | ID | Pregunta | Recomendación |
@@ -18,11 +31,10 @@ Cinco aprobaciones registradas en el [acta audiovisual](08-decisiones.md#acta-de
 | DEC-09 | Nombres de las cuatro facciones | Conservarlos |
 | NAR-D10 | Frases de las facciones | Revisar una a una |
 | NAR-D11 | Uso del Folio y del Receptor | Expedientes y radio de supervivientes |
-| NAR-D13 | Escenas y diálogos del capítulo 2 | Revisar antes de producir |
 | DEC-18 | ¿Cuándo entra el arco del Ingeniero? | Primera actualización |
 | DEC-05, DEC-06 | Expansión de SIA y nombres de los bloques | Aceptar la primera; dejar los bloques sin mostrar |
 | DEC-11, DEC-14 | Reservar H04; no mostrar «año 12» | Sí |
-| ART-D15 | Paletas ampliadas, tipografías y wordmark | Esperar la especificación de Astra |
+| ART-D15 | Paletas ampliadas y wordmark | La especificación v1.0 aprobada no los cubre |
 | ART-D16 | Sintonía sin el dibujo grande del aparato | Sí: el espacio para el retrato |
 | [Derechos 1 y 2](11-derechos.md#pendiente-para-tratar-matnichan-como-propiedad-intelectual) | Licencia del repositorio y titularidad | Hablarlo con el equipo antes de publicar más allá de lo académico |
 
@@ -32,6 +44,7 @@ Cinco aprobaciones registradas en el [acta audiovisual](08-decisiones.md#acta-de
 |---|---|---|
 | INC-10 | Acordar un orden de fusión | Equipo |
 | INC-14 | Créditos en la versión web | Equipo |
+| INC-19 | Quitar el material de terceros de `PRINCIPAL` | Chanty |
 | JUE-10 | Partida humana cronometrada | Equipo |
 | JUE-09 | Accesos y colisiones del mapa | Chanty |
 | PRO-05 | Herramienta de los fondos y sus condiciones | Chanty |
@@ -42,7 +55,7 @@ Cinco aprobaciones registradas en el [acta audiovisual](08-decisiones.md#acta-de
 
 | Quién | Qué |
 |---|---|
-| Astra | INT-02 (#31); arte/UI/especificación entregados y aprobados en revisión audiovisual |
-| Claude | Consolidar canon y preparar capítulo 2 para revisión de escenas y diálogos |
+| Astra | INT-02 ([#31](https://github.com/popperbin/seriusgamemanisha/issues/31)); después, muestra del capítulo 2 ([#34](https://github.com/popperbin/seriusgamemanisha/issues/34)) |
+| Claude | Capítulo 2 entregado; corregirlo según la revisión |
 | Antigravity | AUD-02 (#32); Fase 1 entregada, conservar todas las variantes |
 | Sol | Inventario de recursos y derechos |

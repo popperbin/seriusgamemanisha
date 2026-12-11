@@ -28,20 +28,15 @@ Según DIR-01: **cada responsable manda en lo operativo de su frente; la aprobac
 
 ### Astra
 
-Pedida en [#24](https://github.com/popperbin/seriusgamemanisha/issues/24). Entregar la **especificación artística consolidada v1.0** para reemplazar las tablas de [04](04-arte.md):
-
-- [ ] Un solo documento que una el manual v0.2 (#14), el anexo de pixel art (#10) y el acta de #19.
-- [ ] Estándares: resoluciones, tamaños por tipo de recurso, pivotes, paletas, tipografías, nombres de archivo, formato de entrega y prueba en Godot.
-- [ ] Corregir INC-03 e INC-04; proponer cómo resolver INC-05 (dos bestiarios) e INC-11 (fondos isométricos).
-- [ ] ART-ENM-01: añadir la bandeja y las rayas, y aplicar al confinado el ajuste que no cierra su pasado (INC-02).
-- [ ] Estado y alcance de ART-UI-01.
-- [ ] Marcar qué está `APR`, `PRP` o `RSV`.
-
-Entrega en rama propia con PR en borrador, sin modificar la candidata.
+| Encargo | Estado |
+|---|---|
+| Especificación v1.0 ([#24](https://github.com/popperbin/seriusgamemanisha/issues/24)), el Confinado, interfaz y retratos | Entregado y aprobado ([#28](https://github.com/popperbin/seriusgamemanisha/pull/28), [#29](https://github.com/popperbin/seriusgamemanisha/pull/29), [#30](https://github.com/popperbin/seriusgamemanisha/pull/30)) |
+| INT-02: candidata v0.2 integrada ([#31](https://github.com/popperbin/seriusgamemanisha/issues/31)) | **Prioridad actual** |
+| Coherencia visual del capítulo 2 y escena de muestra ([#34](https://github.com/popperbin/seriusgamemanisha/issues/34)) | Después de INT-02 |
 
 ### Antigravity
 
-El contexto y la primera entrega pedida están en [05](05-audio.md#primera-entrega-pedida).
+AUD-01 entregada ([#27](https://github.com/popperbin/seriusgamemanisha/pull/27)). En curso: [AUD-02](https://github.com/popperbin/seriusgamemanisha/issues/32). Contexto narrativo en [05](05-audio.md#primera-entrega-pedida).
 
 ### Chanty y Nicolain
 

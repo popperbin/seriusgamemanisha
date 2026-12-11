@@ -29,7 +29,7 @@ Estado de estas reglas: `PRV` ([JUE-03 a JUE-08](08-decisiones.md#juego)).
 
 ## Narrativa dentro del juego
 
-Todo es omitible. La radio parpadea con un contador y se abre cuando el jugador quiere. Nunca aparece nada durante un minijuego. Rutas y eventos: [ruta de revelaciones](https://github.com/popperbin/seriusgamemanisha/blob/2c661b4/docs/nar-01/02-ruta.md).
+Todo es omitible. La radio parpadea con un contador y se abre cuando el jugador quiere. Nunca aparece nada durante un minijuego. Rutas y eventos: [ruta de revelaciones](https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-01/02-ruta.md).
 
 ## Espacio
 
@@ -56,6 +56,8 @@ El resumen educativo de final de partida que pide diseno.md §4 está sin verifi
 
 Sus preguntas abiertas están en [10](10-equipo.md#chanty-y-nicolain).
 
-## Capítulo 2 (no implementado)
+## Capítulo 2 (prototipo de texto, no implementado)
 
-Reutiliza mapa y minijuegos y añade «entregar un objeto», una decisión final y sus consecuencias. Depende de DEC-20, DEC-21 y DEC-22. [Escena por escena](https://github.com/popperbin/seriusgamemanisha/blob/2c661b4/docs/nar-02/08-capitulo-2.md).
+«El agua primero»: tres actos, cinco encuentros con salida sin combate y una decisión final con consecuencias. Reutiliza mapa, rompecabezas, parejas y dados; **no pide ningún minijuego nuevo**. Se puede jugar en texto desde [#33](https://github.com/popperbin/seriusgamemanisha/pull/33).
+
+[Estructura y encuentros](https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-03/01-estructura.md) · [Mecánicas que faltan](https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-03/06-recursos.md)

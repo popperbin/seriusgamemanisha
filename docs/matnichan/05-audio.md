@@ -2,7 +2,7 @@
 
 Responsable: **Antigravity** (autoridad operativa). Aprueba: Mateo.
 
-Todavía no existe una identidad sonora. Esta página da el contexto para crearla; lo que dice sobre cómo debe sonar es punto de partida (`PRP`), salvo las reglas marcadas.
+**Estado:** AUD-01 entregada ([#27](https://github.com/popperbin/seriusgamemanisha/pull/27)). Mateo aprobó el contraste SIA/UTOPIA y los sonidos de Sintonía y Contención ([acta](08-decisiones.md#acta-de-revisión-audiovisual-10-dic-2026)). El tema principal sigue sin elegir y se conservan todas las variantes. Sigue [AUD-02](https://github.com/popperbin/seriusgamemanisha/issues/32). Abajo, el contexto narrativo.
 
 ## El mundo en un minuto
 
@@ -39,7 +39,7 @@ Tono: misterio, melancolía, humor negro burocrático, una esperanza pequeña. R
 | Refugio 07 contesta | Esperanza sin certezas | Lo contrario de un final triunfal |
 | Capítulo 2: la central enciende | Alegría que se corta | Al reconectar suena la melodía de SIA y atrae a la jauría: la firma tiene que servir también como timbre de comida |
 
-Detalle por evento: [ruta de revelaciones](https://github.com/popperbin/seriusgamemanisha/blob/2c661b4/docs/nar-01/02-ruta.md). Textos: [mensajes.json](https://github.com/popperbin/seriusgamemanisha/blob/2c661b4/data/narrativa/mensajes.json).
+Detalle por evento: [ruta de revelaciones](https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-01/02-ruta.md). Textos: [mensajes.json](https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/data/narrativa/mensajes.json).
 
 ## Lugares
 
@@ -80,8 +80,8 @@ La candidata no tiene música ni ambiente.
 
 ## Primera entrega pedida
 
-1. Una página de identidad sonora: concepto, referencias de estudio y qué evitar.
-2. Tres bocetos cortos: firma de SIA, la llamada de la intro y ambiente de Contención.
-3. Procedencia y licencia de cada archivo.
+Entregada en [#27](https://github.com/popperbin/seriusgamemanisha/pull/27). La siguiente es [AUD-02](https://github.com/popperbin/seriusgamemanisha/issues/32): uso de cada variante según el momento y sincronía con las animaciones.
 
-Mateo aprueba la muestra antes de producir el resto. Entrega en rama propia con PR en borrador, sin tocar la candidata.
+## Capítulo 2
+
+No hay que esperarlo para probar el capítulo. Sonidos que pedirá: la firma de SIA como timbre de la jauría, un timbre lejano, la turbina, el quinto cable y un motivo por personaje ([lista](https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-03/06-recursos.md#sonido--antigravity)).

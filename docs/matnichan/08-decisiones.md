@@ -37,16 +37,19 @@ Manda sobre el estado de cualquier decisión. [Códigos de estado](README.md#est
 | DEC-14 | No mostrar «año 12» en el juego | `PRP` | [DEC][dec] | — |
 | DEC-15 | Frecuencias de cada emisor | `APR` |[Sintonía][codec] · [Acta 10-dic](#acta-de-dirección-10-dic-2026) | 📄 |
 | DEC-16 | El Ingeniero estudió en el **Instituto SIA de Competencias** | `APR` | [#17](https://github.com/popperbin/seriusgamemanisha/issues/17#issuecomment-7599341576) | 📄 |
-| DEC-17 | Los supervivientes tienen rostro, uno por facción | `APR` |[DEC][dec] · [Acta 10-dic](#acta-de-dirección-10-dic-2026) | ⬜ |
+| DEC-17 | Los supervivientes tienen rostro, uno por facción | `APR` |[DEC][dec] · [Acta 10-dic](#acta-de-dirección-10-dic-2026) | 📄 |
 | DEC-18 | El arco del Ingeniero entra en la primera actualización | `PRP` | [DEC][dec] | ⬜ |
 | DEC-19 | El jefe de Contención es **el confinado**; nunca se confirma qué era | `APR` | [#21](https://github.com/popperbin/seriusgamemanisha/issues/21#issuecomment-7600023675) | 📄 |
 | NAR-D12 | Lecturas «espécimen» y «guardián» del jefe | `DES` | DEC-19 | — |
-| DEC-20 | Cuatro familias y ocho criaturas del bestiario narrativo como canon; bestiario visual de Astra como reserva | `APR` |[Bestiario][best] · [Acta 10-dic](#acta-de-dirección-10-dic-2026) | ⬜ |
-| DEC-21 | Encuentros sin combate desde el capítulo 2 | `APR` |[DEC][dec] · [Acta 10-dic](#acta-de-dirección-10-dic-2026) | ⬜ |
-| DEC-22 | Cuatro personajes secundarios y sus nombres | `APR` |[Personajes][pers] · [Acta 10-dic](#acta-de-dirección-10-dic-2026) | ⬜ |
+| DEC-20 | Cuatro familias y ocho criaturas del bestiario narrativo como canon; bestiario visual de Astra como reserva | `APR` |[Bestiario][best] · [Acta 10-dic](#acta-de-dirección-10-dic-2026) | 📄 |
+| DEC-21 | Encuentros sin combate desde el capítulo 2 | `APR` |[DEC][dec] · [Acta 10-dic](#acta-de-dirección-10-dic-2026) | 📄 |
+| DEC-22 | Cuatro personajes secundarios y sus nombres | `APR` |[Personajes][pers] · [Acta 10-dic](#acta-de-dirección-10-dic-2026) | 📄 |
 | DEC-23 | Nombres de los asentamientos | `PRP` | [Mundo][mundo] | ⬜ |
 | DEC-24 | Segundo capítulo: **«El agua primero»** | `APR` | [Biblia][biblia] | 📄 |
-| NAR-D13 | Escenas y diálogos del capítulo 2 | `PRP` | [Capítulo 2][cap2] | ⬜ |
+| NAR-D13 | Escenas y diálogos del capítulo 2 | `PRP` | [NAR-03][cap2] · [#33](https://github.com/popperbin/seriusgamemanisha/pull/33) | 📄 |
+| NAR-D15 | Arcos y relaciones de los cuatro personajes | `PRP` | [Personajes del cap. 2](https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-03/02-personajes.md) | 📄 |
+| NAR-D16 | Relación con cada facción en cuatro niveles y su efecto en el mapa | `PRP` | [Facciones](https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-03/03-facciones.md) | 📄 |
+| NAR-D17 | Evolución de instalaciones, pueblos y regiones hasta el capítulo 4 | `PRP` | [Lo que viene](https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-03/05-continuidad.md) | 📄 |
 | NAR-D14 | «Quien contesta» y «Frecuencia 24.0», guardadas para después | `RSV` | [Continuidad][cont2] | — |
 | DEC-25 | El capítulo 2 tiene un **quinto cable** al subsuelo; no se revela qué hay | `APR` | [Capítulo 2][cap2] | 📄 |
 
@@ -83,6 +86,11 @@ Manda sobre el estado de cualquier decisión. [Códigos de estado](README.md#est
 | ART-D14 | Doce figuras de ART-ENM-01 como biblioteca visual de reserva, sin incorporación automática al canon | `RSV` |[#22](https://github.com/popperbin/seriusgamemanisha/pull/22) · [Acta 10-dic](#acta-de-dirección-10-dic-2026) | 📄 |
 | ART-D15 | Paletas ampliadas, tipografías y wordmark del manual | `PRP` | [Manual][manual] §2–3 | ⬜ |
 | ART-D16 | Pantalla de Sintonía sin el dibujo grande del aparato | `PRP` | [#19](https://github.com/popperbin/seriusgamemanisha/pull/19#issuecomment-7599621818) | ⬜ |
+| ART-D17 | Diseño de interfaces y los cuatro retratos | `APR` | [#29](https://github.com/popperbin/seriusgamemanisha/pull/29) · [Acta audiovisual](#acta-de-revisión-audiovisual-10-dic-2026) | 📄 |
+| ART-D18 | Especificación artística v1.0 | `APR` | [#30](https://github.com/popperbin/seriusgamemanisha/pull/30) · [Acta audiovisual](#acta-de-revisión-audiovisual-10-dic-2026) | 📄 |
+| AUD-D01 | Contraste sonoro SIA/UTOPIA y sonidos de Sintonía y Contención | `APR` | [#27](https://github.com/popperbin/seriusgamemanisha/pull/27) · [Acta audiovisual](#acta-de-revisión-audiovisual-10-dic-2026) | 📄 |
+| AUD-D02 | Conservar todas las variantes de AUD-01 y variar su uso | `APR` | [Acta audiovisual](#acta-de-revisión-audiovisual-10-dic-2026) | 📄 |
+| AUD-D03 | Tema principal definitivo | `PRP` | [#27](https://github.com/popperbin/seriusgamemanisha/pull/27) | ⬜ |
 
 ## Juego
 
@@ -153,17 +161,17 @@ Mateo aprobó expresamente las cinco entregas siguientes el 10 de diciembre de 2
 **Alcance:** la aprobación visual cubre la implementación entregada, incluidas las fuentes y paletas usadas en la muestra; no implica aprobar un wordmark futuro ni retirar el aparato de Sintonía (ART-D16), que no forma parte de la muestra. Las pruebas combinadas, derechos de terceros y publicación permanecen pendientes. INT-02 integrará selectivamente PRINCIPAL de Chanty, arte y audio sin fusionar ramas ni cambiar la candidata académica 8522b19.
 
 [acta]: https://github.com/popperbin/seriusgamemanisha/pull/19#issuecomment-7599923678
-[dec]: https://github.com/popperbin/seriusgamemanisha/blob/2c661b4/docs/nar-01/09-decisiones.md
-[biblia]: https://github.com/popperbin/seriusgamemanisha/blob/2c661b4/docs/nar-01/01-biblia.md
-[codec]: https://github.com/popperbin/seriusgamemanisha/blob/2c661b4/docs/nar-01/03-codec.md
-[facc]: https://github.com/popperbin/seriusgamemanisha/blob/2c661b4/docs/nar-01/04-facciones.md
-[mvp]: https://github.com/popperbin/seriusgamemanisha/blob/2c661b4/docs/nar-01/06-mvp.md
-[mundo]: https://github.com/popperbin/seriusgamemanisha/blob/2c661b4/docs/nar-02/01-mundo.md
-[best]: https://github.com/popperbin/seriusgamemanisha/blob/2c661b4/docs/nar-02/02-bestiario.md
-[cont]: https://github.com/popperbin/seriusgamemanisha/blob/2c661b4/docs/nar-02/03-contencion.md
-[pers]: https://github.com/popperbin/seriusgamemanisha/blob/2c661b4/docs/nar-02/04-personajes.md
-[cont2]: https://github.com/popperbin/seriusgamemanisha/blob/2c661b4/docs/nar-02/06-continuidad.md
-[cap2]: https://github.com/popperbin/seriusgamemanisha/blob/2c661b4/docs/nar-02/08-capitulo-2.md
+[dec]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-01/09-decisiones.md
+[biblia]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-01/01-biblia.md
+[codec]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-01/03-codec.md
+[facc]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-01/04-facciones.md
+[mvp]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-01/06-mvp.md
+[mundo]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-02/01-mundo.md
+[best]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-02/02-bestiario.md
+[cont]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-02/03-contencion.md
+[pers]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-02/04-personajes.md
+[cont2]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-02/06-continuidad.md
+[cap2]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-03/README.md
 [manual]: https://github.com/popperbin/seriusgamemanisha/blob/893d1b0/docs/direccion-artistica.md
 [anim]: https://github.com/popperbin/seriusgamemanisha/blob/7a702bb/docs/referencias-visuales/art-char-01/animaciones/README.md
 [entrega]: https://github.com/popperbin/seriusgamemanisha/blob/8522b19/docs/entrega-11dic.md
