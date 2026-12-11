@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/parejas/carta.gd" id="1"]
 [ext_resource type="FontFile" path="res://assets/parejas/tipografia/BarlowCondensed-SemiBold.ttf" id="2"]
-[ext_resource type="Texture2D" path="res://assets/parejas/caja.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/art_rev_01/equipo/caja.png" id="3"]
 [ext_resource type="Shader" path="res://scenes/levels/almacen/acierto_diagonal.gdshader" id="4"]
 
 [sub_resource type="RectangleShape2D" id="RectanguloCarta"]

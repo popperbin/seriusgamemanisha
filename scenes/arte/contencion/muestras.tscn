@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/arte/contencion/encuentro.tscn" id="encuentro"]
+[ext_resource type="Script" path="res://scenes/arte/contencion/muestras.gd" id="muestras"]
+
+[node name="Muestras" type="Node"]
+script = ExtResource("muestras")
+
+[node name="Encuentro" parent="." instance=ExtResource("encuentro")]
+
+[node name="Revision" type="CanvasLayer" parent="."]
+layer = 30
+
+[node name="Lienzo" type="Control" parent="Revision"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Barra" type="HBoxContainer" parent="Revision/Lienzo"]
+offset_left = 210.0
+offset_top = 6.0
+offset_bottom = 50.0
+theme_override_constants/separation = 12

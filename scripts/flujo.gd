@@ -141,9 +141,20 @@ func menu() -> void:
 	boton("Cómo jugar", ayuda)
 	boton("Archivo de personajes", directorio)
 	boton("Sonido y créditos", sonido)
+	boton("Muestras de Contención", muestras_contencion)
 	boton("Salir", get_tree().quit)
 	caja = exterior_caja
 	ilustracion(preload("res://assets/narrativa/codec/aparato-1.png"), 190, bloque)
+
+func muestras_contencion() -> void:
+	limpiar()
+	pantalla = "muestras"
+	var revision := preload("res://scenes/arte/contencion/muestras.tscn").instantiate()
+	add_child(revision)
+	revision.salir.connect(func():
+		revision.queue_free()
+		menu()
+	, CONNECT_ONE_SHOT)
 
 func ayuda() -> void:
 	abrir("ayuda", "Cómo jugar")
@@ -195,13 +206,19 @@ func exterior() -> void:
 	else:
 		boton("Restablecer estación", epilogo)
 	var aviso := boton("Radio · %d sin leer" % (recibidos - leidos.size()), radio)
-	aviso.icon = preload("res://assets/parejas/radio.png")
+	aviso.icon = preload("res://assets/art_rev_01/muestras/radio.png")
 	aviso.add_theme_constant_override("icon_max_width", 28)
 	if recibidos > leidos.size():
+		aviso.icon = preload("res://assets/art_rev_01/muestras/radio_pendiente.png")
 		var pulso := aviso.create_tween().set_loops()
 		pulso.tween_property(aviso, "modulate", Color("#efc27a"), 0.9)
 		pulso.tween_property(aviso, "modulate", Color.WHITE, 0.9)
-	boton("Mochila", ver_mochila)
+	var bolsa := boton("Mochila", ver_mochila)
+	bolsa.add_theme_constant_override("icon_max_width", 28)
+	bolsa.icon = preload("res://assets/art_rev_01/muestras/inventario_normal.png")
+	bolsa.focus_entered.connect(func(): bolsa.icon = preload("res://assets/art_rev_01/muestras/inventario_enfocado.png"))
+	bolsa.focus_exited.connect(func(): bolsa.icon = preload("res://assets/art_rev_01/muestras/inventario_normal.png"))
+	bolsa.button_down.connect(func(): bolsa.icon = preload("res://assets/art_rev_01/muestras/inventario_activo.png"))
 	boton("Menú principal", menu)
 
 func ver_mochila() -> void:
@@ -226,7 +243,7 @@ func ver_mochila() -> void:
 		var nombre := Label.new()
 		nombre.text = objeto.nombre
 		fila.add_child(nombre)
-	etiqueta("Iconos de Game-icons.net · Delapouite, Lorc y rihlsul · CC BY 3.0 · Adaptados a PNG").theme_type_variation = &"Lectura"
+	
 	boton("Volver al exterior", exterior).grab_focus()
 
 func ilustracion(textura: Texture2D, alto: int, padre: Control) -> TextureRect:
@@ -455,7 +472,5 @@ func sonido() -> void:
 	boton("Escuchar SIA · 88.0", audio.muestra_institucion.bind("sia"))
 	boton("Escuchar UTOPIA · 24.0", audio.muestra_institucion.bind("utopia"))
 	etiqueta("Audio original de Antigravity. Los tres arreglos del tema son variantes de producción.")
-	etiqueta("Iconos adaptados a PNG · Game-icons.net · CC BY 3.0")
-	etiqueta("Delapouite · First aid kit, Water bottle, Canned fish, Pocket radio, Wooden crate. Lorc · Syringe. rihlsul · Chocolate bar.")
-	boton("Licencia CC BY 3.0", OS.shell_open.bind("https://creativecommons.org/licenses/by/3.0/"))
+	etiqueta("Cartógrafo A · ART-CHAR-01. Equipo de campo · Astra.")
 	boton("Volver al menú", menu).grab_focus()

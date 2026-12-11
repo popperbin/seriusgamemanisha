@@ -1,0 +1,148 @@
+archivo_base,ancho,alto,clasificacion,uso
+assets/art_char_01/cartografo/acciones.png,144,560,Entrega · regenerar,assets/art_char_01/cartografo/acciones.tres
+assets/art_enm_02/confinado.png,224,594,Entrega · regenerar,assets/art_enm_02/confinado.tres
+assets/art_prod_01/compuerta_03.png,256,62,Entrega · conservar,scripts/flujo.gd
+assets/art_prod_01/contencion.png,320,180,Entrega · conservar,scenes/arte/contencion/actores.gd | scripts/flujo.gd
+assets/art_prod_01/laboratorio.png,320,180,Entrega · conservar,scripts/flujo.gd
+assets/art_ui_01/aurelio.png,64,64,Entrega · conservar,scripts/flujo.gd
+assets/art_ui_01/ivan.png,64,64,Entrega · conservar,scripts/flujo.gd
+assets/art_ui_01/remedios.png,64,64,Entrega · conservar,scripts/flujo.gd
+assets/art_ui_01/tuerca.png,64,64,Entrega · conservar,scripts/flujo.gd
+assets/fondos/sala_contencion.png,1280,720,Entrega · conservar,scenes/levels/contencion/dados.tscn
+assets/fondos/sala_laboratorio.png,1280,720,Entrega · conservar,scenes/levels/rompecabezas/rompecabezas.tscn
+assets/mapa_exterior/pieza_1_arriba_izquierda.png,1344,756,Entrega · conservar,scenes/core/mapa_completo.tscn
+assets/mapa_exterior/pieza_2_arriba_derecha.png,1344,756,Entrega · conservar,scenes/core/mapa_completo.tscn
+assets/mapa_exterior/pieza_3_abajo_izquierda.png,1344,756,Entrega · conservar,scenes/core/mapa_completo.tscn
+assets/mapa_exterior/pieza_4_abajo_derecha.png,1344,756,Entrega · conservar,scenes/core/mapa_completo.tscn
+assets/narrativa/codec/aparato-1.png,271,510,Entrega · conservar,scripts/flujo.gd
+assets/narrativa/codec/aparato-2.png,390,510,Reserva · uso jugable no identificado,
+assets/narrativa/codec/aparato-3.png,359,510,Reserva · uso jugable no identificado,
+assets/narrativa/documentos/expediente.png,160,141,Reserva · uso jugable no identificado,
+assets/narrativa/documentos/formulario-014.png,420,216,Reserva · uso jugable no identificado,
+assets/narrativa/facciones/aislados-marca.png,100,100,Reserva · uso jugable no identificado,
+assets/narrativa/facciones/aislados-marca.svg,,,Reserva · uso jugable no identificado,
+assets/narrativa/facciones/aislados.png,384,1024,Reserva · uso jugable no identificado,
+assets/narrativa/facciones/custodios-marca.png,100,100,Reserva · uso jugable no identificado,
+assets/narrativa/facciones/custodios-marca.svg,,,Reserva · uso jugable no identificado,
+assets/narrativa/facciones/custodios.png,384,1024,Reserva · uso jugable no identificado,
+assets/narrativa/facciones/recuperadores-marca.png,100,100,Reserva · uso jugable no identificado,
+assets/narrativa/facciones/recuperadores-marca.svg,,,Reserva · uso jugable no identificado,
+assets/narrativa/facciones/recuperadores.png,384,1024,Reserva · uso jugable no identificado,
+assets/narrativa/facciones/restauradores-marca.png,100,100,Reserva · uso jugable no identificado,
+assets/narrativa/facciones/restauradores-marca.svg,,,Reserva · uso jugable no identificado,
+assets/narrativa/facciones/restauradores.png,384,1024,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/sia-enlace-claro.svg,,,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/sia-enlace-firma.png,370,100,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/sia-enlace-firma.svg,,,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/sia-enlace-oscuro.svg,,,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/sia-enlace.png,100,100,Entrega · conservar,scripts/flujo.gd
+assets/narrativa/instituciones/sia-enlace.svg,,,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/sia-plan.png,520,200,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/sia-plan.svg,,,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/sia-premium.png,520,200,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/sia-premium.svg,,,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/sia-servicio-claro.svg,,,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/sia-servicio-firma.png,370,100,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/sia-servicio-firma.svg,,,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/sia-servicio-oscuro.svg,,,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/sia-servicio.png,100,100,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/sia-servicio.svg,,,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/utopia-cuota-claro.svg,,,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/utopia-cuota-firma.png,370,100,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/utopia-cuota-firma.svg,,,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/utopia-cuota-oscuro.svg,,,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/utopia-cuota.png,100,100,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/utopia-cuota.svg,,,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/utopia-turno-claro.svg,,,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/utopia-turno-firma.png,370,100,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/utopia-turno-firma.svg,,,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/utopia-turno-oscuro.svg,,,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/utopia-turno-papel.png,520,200,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/utopia-turno-papel.svg,,,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/utopia-turno.png,100,100,Reserva · uso jugable no identificado,
+assets/narrativa/instituciones/utopia-turno.svg,,,Reserva · uso jugable no identificado,
+assets/narrativa/objetos/agua-01.png,141,160,Reserva · uso jugable no identificado,
+assets/narrativa/objetos/botiquin.png,160,143,Reserva · uso jugable no identificado,
+assets/narrativa/objetos/credencial.png,159,160,Reserva · uso jugable no identificado,
+assets/narrativa/objetos/placa-lab.png,420,216,Reserva · uso jugable no identificado,
+assets/narrativa/objetos/racion-24.png,160,115,Reserva · uso jugable no identificado,
+assets/narrativa/objetos/terminal.png,160,136,Reserva · uso jugable no identificado,
+assets/narrativa/personajes/frente-32.png,32,32,Reserva · uso jugable no identificado,
+assets/narrativa/personajes/frente-64.png,64,64,Entrega · conservar,scripts/flujo.gd
+assets/narrativa/personajes/frente-96.png,96,96,Reserva · uso jugable no identificado,
+assets/narrativa/personajes/perfil-32.png,32,32,Reserva · uso jugable no identificado,
+assets/narrativa/personajes/perfil-64.png,64,64,Reserva · uso jugable no identificado,
+assets/narrativa/personajes/perfil-96.png,96,96,Reserva · uso jugable no identificado,
+assets/narrativa/personajes/tres-cuartos-32.png,32,32,Reserva · uso jugable no identificado,
+assets/narrativa/personajes/tres-cuartos-64.png,64,64,Reserva · uso jugable no identificado,
+assets/narrativa/personajes/tres-cuartos-96.png,96,96,Reserva · uso jugable no identificado,
+assets/narrativa/propaganda/p02-48.png,48,64,Reserva · uso jugable no identificado,
+assets/narrativa/propaganda/p02.png,288,384,Reserva · uso jugable no identificado,
+assets/narrativa/propaganda/p08-48.png,48,64,Reserva · uso jugable no identificado,
+assets/narrativa/propaganda/p08.png,288,384,Entrega · conservar,scripts/flujo.gd
+assets/narrativa/propaganda/p09-48.png,48,64,Reserva · uso jugable no identificado,
+assets/narrativa/propaganda/p09.png,288,384,Reserva · uso jugable no identificado,
+assets/narrativa/propaganda/p10-48.png,48,64,Reserva · uso jugable no identificado,
+assets/narrativa/propaganda/p10.png,288,384,Reserva · uso jugable no identificado,
+assets/narrativa/propaganda/p20-48.png,48,64,Reserva · uso jugable no identificado,
+assets/narrativa/propaganda/p20.png,288,384,Reserva · uso jugable no identificado,
+assets/narrativa/propaganda/salida.png,420,216,Reserva · uso jugable no identificado,
+assets/parejas/agua.png,256,256,Entrega · regenerar,scenes/levels/almacen/cartas.tscn | scripts/parejas/tablero.gd
+assets/parejas/almacen_3_4.png,1280,720,Entrega · conservar,scenes/levels/almacen/cartas.tscn
+assets/parejas/barras.png,256,256,Entrega · regenerar,scenes/levels/almacen/cartas.tscn | scripts/parejas/tablero.gd
+assets/parejas/botiquin.png,256,256,Entrega · regenerar,scenes/levels/almacen/cartas.tscn | scripts/parejas/tablero.gd
+assets/parejas/caja.png,256,256,Entrega · regenerar,scenes/levels/almacen/carta.tscn | scenes/levels/almacen/cartas.tscn
+assets/parejas/inyeccion.png,256,256,Entrega · regenerar,scenes/levels/almacen/cartas.tscn | scripts/parejas/tablero.gd
+assets/parejas/racion.png,256,256,Entrega · regenerar,scenes/levels/almacen/cartas.tscn | scripts/parejas/tablero.gd
+assets/parejas/radio.png,256,256,Entrega · regenerar,scenes/levels/almacen/cartas.tscn | scripts/flujo.gd | scripts/parejas/tablero.gd
+assets/parejas/tipografia/BarlowCondensed-SemiBold.ttf,,,Entrega · conservar,assets/art_ui_01/campo.tres | scenes/levels/almacen/carta.tscn | scenes/levels/almacen/cartas.tscn | scenes/levels/contencion/dados.tscn | scenes/levels/rompecabezas/rompecabezas.tscn
+assets/parejas/tipografia/IBMPlexMono-Medium.ttf,,,Entrega · conservar,assets/art_ui_01/campo.tres | scenes/levels/almacen/cartas.tscn | scenes/levels/contencion/dados.tscn | scenes/levels/rompecabezas/rompecabezas.tscn
+assets/rompecabezas/credencial.png,960,480,Entrega · conservar,scenes/levels/rompecabezas/rompecabezas.tscn
+docs/evidencias-integracion/almacen.png,1280,720,Reutilizable · evidencia o referencia,
+docs/evidencias-integracion/contencion.png,1280,720,Reutilizable · evidencia o referencia,
+docs/evidencias-integracion/entrega/acceso.png,1280,720,Reutilizable · evidencia o referencia,
+docs/evidencias-integracion/entrega/accesos.jpg,1344,756,Reutilizable · evidencia o referencia,
+docs/evidencias-integracion/entrega/almacen.png,1280,720,Reutilizable · evidencia o referencia,
+docs/evidencias-integracion/entrega/contencion.png,1280,720,Reutilizable · evidencia o referencia,
+docs/evidencias-integracion/entrega/dano.png,1280,720,Reutilizable · evidencia o referencia,
+docs/evidencias-integracion/entrega/derrota.png,1280,720,Reutilizable · evidencia o referencia,
+docs/evidencias-integracion/entrega/escala-antes.png,1280,720,Reutilizable · evidencia o referencia,
+docs/evidencias-integracion/entrega/escala-despues.png,1280,720,Reutilizable · evidencia o referencia,
+docs/evidencias-integracion/entrega/exterior.png,1280,720,Reutilizable · evidencia o referencia,
+docs/evidencias-integracion/entrega/intro.png,1280,720,Reutilizable · evidencia o referencia,
+docs/evidencias-integracion/entrega/laboratorio.png,1280,720,Reutilizable · evidencia o referencia,
+docs/evidencias-integracion/entrega/menu.png,1280,720,Reutilizable · evidencia o referencia,
+docs/evidencias-integracion/entrega/mochila.png,1280,720,Reutilizable · evidencia o referencia,
+docs/evidencias-integracion/entrega/radio.png,1280,720,Reutilizable · evidencia o referencia,
+docs/evidencias-integracion/entrega/victoria.png,1280,720,Reutilizable · evidencia o referencia,
+docs/evidencias-integracion/entrega/web-exterior.png,1264,725,Reutilizable · evidencia o referencia,
+docs/evidencias-integracion/entrega/web-intro.png,1264,725,Reutilizable · evidencia o referencia,
+docs/evidencias-integracion/entrega/web-menu.png,1264,725,Reutilizable · evidencia o referencia,
+docs/evidencias-integracion/laboratorio.png,1280,720,Reutilizable · evidencia o referencia,
+docs/evidencias-integracion/menu-web.png,1264,725,Reutilizable · evidencia o referencia,
+docs/int-02/capturas/acceso.png,1280,720,Reutilizable · evidencia o referencia,
+docs/int-02/capturas/almacen.png,1280,720,Reutilizable · evidencia o referencia,
+docs/int-02/capturas/contencion.png,1280,720,Reutilizable · evidencia o referencia,
+docs/int-02/capturas/dano.png,1280,720,Reutilizable · evidencia o referencia,
+docs/int-02/capturas/derrota.png,1280,720,Reutilizable · evidencia o referencia,
+docs/int-02/capturas/directorio.png,1280,720,Reutilizable · evidencia o referencia,
+docs/int-02/capturas/encuentro.png,1280,720,Reutilizable · evidencia o referencia,
+docs/int-02/capturas/exterior.png,1280,720,Reutilizable · evidencia o referencia,
+docs/int-02/capturas/ingeniero.png,1280,720,Reutilizable · evidencia o referencia,
+docs/int-02/capturas/intro.png,1280,720,Reutilizable · evidencia o referencia,
+docs/int-02/capturas/laboratorio.png,1280,720,Reutilizable · evidencia o referencia,
+docs/int-02/capturas/menu.png,1280,720,Reutilizable · evidencia o referencia,
+docs/int-02/capturas/mochila.png,1280,720,Reutilizable · evidencia o referencia,
+docs/int-02/capturas/radio.png,1280,720,Reutilizable · evidencia o referencia,
+docs/int-02/capturas/refugio.png,1280,720,Reutilizable · evidencia o referencia,
+docs/int-02/capturas/victoria.png,1280,720,Reutilizable · evidencia o referencia,
+docs/int-02/capturas/web-exterior.png,1264,725,Reutilizable · evidencia o referencia,
+docs/int-02/capturas/windows-menu.png,1280,720,Reutilizable · evidencia o referencia,
+docs/matnichan/referencia-v1.png,1280,820,Reutilizable · evidencia o referencia,
+icon.svg,,,Entrega · conservar,project.godot
+scenes/levels/almacen/acierto_diagonal.gdshader,,,Entrega · conservar,scenes/levels/almacen/carta.tscn | scenes/levels/rompecabezas/rompecabezas.tscn
+scenes/levels/almacen/ambiente_almacen.gdshader,,,Entrega · conservar,scenes/levels/almacen/cartas.tscn
+scenes/levels/almacen/fondo.gdshader,,,Reserva · uso jugable no identificado,
+scenes/levels/contencion/ambiente_contencion.gdshader,,,Entrega · conservar,scenes/levels/contencion/dados.tscn
+scenes/levels/contencion/impacto_contencion.gdshader,,,Entrega · conservar,scenes/levels/contencion/dados.tscn
+scenes/levels/rompecabezas/ambiente_laboratorio.gdshader,,,Entrega · conservar,scenes/levels/rompecabezas/rompecabezas.tscn
