@@ -1,6 +1,7 @@
 extends Node2D
 
 signal acceso(id: String)
+signal pisada(evento: StringName, cuadro: int)
 
 @onready var cartografo: AnimatedSprite2D = $Pantalla/Mundo/Avatar/Cartografo
 var rumbo := "sur"
@@ -19,6 +20,10 @@ func _physics_process(_delta: float) -> void:
 
 
 func _ready() -> void:
+	cartografo.frame_changed.connect(func():
+		if is_visible_in_tree() and str(cartografo.animation).begins_with("caminar_") and cartografo.frame in [0,3]:
+			pisada.emit(&"paso",cartografo.frame)
+	)
 	ajustar_pantalla()
 	get_viewport().size_changed.connect(ajustar_pantalla)
 
