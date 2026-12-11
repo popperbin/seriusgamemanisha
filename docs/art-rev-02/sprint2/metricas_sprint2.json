@@ -1,0 +1,435 @@
+{
+  "mochila": {
+    "id_funcional": "mochila",
+    "ruta": "docs/art-rev-02/sprint2/nativo/mochila_32x32.png",
+    "dimensiones": "32x32",
+    "pivote": "(16, 16)",
+    "colores": 13,
+    "paleta_hex": [
+      "#2f2523",
+      "#302624",
+      "#513027",
+      "#643528",
+      "#663e24",
+      "#98653e",
+      "#a98351",
+      "#b29872",
+      "#ba6c30",
+      "#c7a16a",
+      "#ceb88e",
+      "#d2ab69",
+      "#e0ae3e"
+    ],
+    "alfa": [
+      0,
+      255
+    ],
+    "fugas_chroma": 0,
+    "referencia": "a_cartografo.png (PR #12)",
+    "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
+    "sha256": "6fd493aeb7ede7f0f91671e1b100283056441a722762bf3833c43ea463a655fc"
+  },
+  "radio": {
+    "id_funcional": "radio",
+    "ruta": "docs/art-rev-02/sprint2/nativo/radio_32x32.png",
+    "dimensiones": "32x32",
+    "pivote": "(16, 16)",
+    "colores": 15,
+    "paleta_hex": [
+      "#251f28",
+      "#32271f",
+      "#34251e",
+      "#36281f",
+      "#604429",
+      "#686745",
+      "#689254",
+      "#6a7256",
+      "#805630",
+      "#825b30",
+      "#a68449",
+      "#c49248",
+      "#e03428",
+      "#e0bb77",
+      "#ebdab2"
+    ],
+    "alfa": [
+      0,
+      255
+    ],
+    "fugas_chroma": 0,
+    "referencia": "aparatos.png · Medidor de campo (PR #19)",
+    "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
+    "sha256": "50ca99ef7eb345bce5b7dc79a1b5183072dffdefcac5e28392dd2d383bf7348e"
+  },
+  "botiquin": {
+    "id_funcional": "botiquin",
+    "ruta": "docs/art-rev-02/sprint2/nativo/botiquin_32x32.png",
+    "dimensiones": "32x32",
+    "pivote": "(16, 16)",
+    "colores": 10,
+    "paleta_hex": [
+      "#46312c",
+      "#4c5434",
+      "#646e48",
+      "#8c4c2a",
+      "#987144",
+      "#c0703e",
+      "#dabb8d",
+      "#e7ca9e",
+      "#ece0c0",
+      "#f0d8b0"
+    ],
+    "alfa": [
+      0,
+      255
+    ],
+    "fugas_chroma": 0,
+    "referencia": "objetos.png · Botiquín (PR #19)",
+    "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
+    "sha256": "62a1e9768b294f73bdcd1fdff20ab6b28fb796c1d8f70c6d824d85466c517d14"
+  },
+  "agua": {
+    "id_funcional": "agua",
+    "ruta": "docs/art-rev-02/sprint2/nativo/agua_32x32.png",
+    "dimensiones": "32x32",
+    "pivote": "(16, 16)",
+    "colores": 12,
+    "paleta_hex": [
+      "#231d24",
+      "#3b272a",
+      "#3c4f60",
+      "#413a44",
+      "#485f76",
+      "#555762",
+      "#5c8098",
+      "#6c8595",
+      "#716b6b",
+      "#9aaaae",
+      "#c0703c",
+      "#e2e8e4"
+    ],
+    "alfa": [
+      0,
+      255
+    ],
+    "fugas_chroma": 0,
+    "referencia": "objetos.png · AGUA-01 (PR #19)",
+    "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
+    "sha256": "bf98bc8b8cabfedfaf45544615679266a63799125e0f7dd69c47b2cf91173c75"
+  },
+  "barras": {
+    "id_funcional": "barras",
+    "ruta": "docs/art-rev-02/sprint2/nativo/barras_32x32.png",
+    "dimensiones": "32x32",
+    "pivote": "(16, 16)",
+    "colores": 11,
+    "paleta_hex": [
+      "#5f2b29",
+      "#6f3d2c",
+      "#764826",
+      "#8a552e",
+      "#996439",
+      "#ab7747",
+      "#bd8f5b",
+      "#c69c62",
+      "#cb9e64",
+      "#dab27c",
+      "#e4c892"
+    ],
+    "alfa": [
+      0,
+      255
+    ],
+    "fugas_chroma": 0,
+    "referencia": "tablero.gd · barras energéticas",
+    "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
+    "sha256": "c999e54ee5aceac9d167e0fa29539242e01d81e003192d358a85e934b935f541"
+  },
+  "racion": {
+    "id_funcional": "racion",
+    "ruta": "docs/art-rev-02/sprint2/nativo/racion_32x32.png",
+    "dimensiones": "32x32",
+    "pivote": "(16, 16)",
+    "colores": 12,
+    "paleta_hex": [
+      "#231d24",
+      "#4d3531",
+      "#635137",
+      "#687248",
+      "#6f6b4a",
+      "#948d64",
+      "#96734d",
+      "#b07c48",
+      "#bf9a6c",
+      "#cbb285",
+      "#d6cba5",
+      "#e2daba"
+    ],
+    "alfa": [
+      0,
+      255
+    ],
+    "fugas_chroma": 0,
+    "referencia": "objetos.png · Ración 24 (PR #19)",
+    "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
+    "sha256": "f71835fae50e77449567ad8b83247334286ba0db0022b91910d604758d3133c6"
+  },
+  "inyeccion": {
+    "id_funcional": "inyeccion",
+    "ruta": "docs/art-rev-02/sprint2/nativo/inyeccion_32x32.png",
+    "dimensiones": "32x32",
+    "pivote": "(16, 16)",
+    "colores": 12,
+    "paleta_hex": [
+      "#231d24",
+      "#432216",
+      "#463026",
+      "#734338",
+      "#77543c",
+      "#876a4e",
+      "#b77237",
+      "#bf9e69",
+      "#c49c4a",
+      "#d5c9b0",
+      "#dae6e8",
+      "#de8622"
+    ],
+    "alfa": [
+      0,
+      255
+    ],
+    "fugas_chroma": 0,
+    "referencia": "tablero.gd · inyección",
+    "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
+    "sha256": "0a5b4fdee9d06df9b11ce97cf9824e87bc2c3727fd2e8a95e11c569f50b52c24"
+  },
+  "caja": {
+    "id_funcional": "caja",
+    "ruta": "docs/art-rev-02/sprint2/nativo/caja_32x32.png",
+    "dimensiones": "32x32",
+    "pivote": "(16, 16)",
+    "colores": 11,
+    "paleta_hex": [
+      "#372d29",
+      "#4e3228",
+      "#524840",
+      "#65614f",
+      "#687648",
+      "#724b34",
+      "#827c59",
+      "#885f3b",
+      "#8a5c36",
+      "#ae9f81",
+      "#c4963e"
+    ],
+    "alfa": [
+      0,
+      255
+    ],
+    "fugas_chroma": 0,
+    "referencia": "cartas.tscn · caja de suministros",
+    "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
+    "sha256": "890d28ce3f92001dd94a4bb9a652208035691fd06c0a2f99f6bfb6d9ae38eca1"
+  },
+  "tarjeta_bunker_final": {
+    "id_funcional": "tarjeta_bunker_final",
+    "ruta": "docs/art-rev-02/sprint2/nativo/tarjeta_bunker_final_32x32.png",
+    "dimensiones": "32x32",
+    "pivote": "(16, 16)",
+    "colores": 12,
+    "paleta_hex": [
+      "#231d24",
+      "#687648",
+      "#6c3e38",
+      "#867146",
+      "#908b58",
+      "#ba9455",
+      "#d0a648",
+      "#dac18e",
+      "#e5d5ad",
+      "#eae0c2",
+      "#ebddba",
+      "#ede2c4"
+    ],
+    "alfa": [
+      0,
+      255
+    ],
+    "fugas_chroma": 0,
+    "referencia": "objetos.png · credencial / rompecabezas.gd",
+    "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
+    "sha256": "58808b78be31ece6ea51d3ade16eb35dfb67dbc37a014b9e2f25cf85020cbed2"
+  },
+  "placa_lab": {
+    "id_funcional": "placa_lab",
+    "ruta": "docs/art-rev-02/sprint2/nativo/placa_lab_32x32.png",
+    "dimensiones": "32x32",
+    "pivote": "(16, 16)",
+    "colores": 12,
+    "paleta_hex": [
+      "#231d24",
+      "#492f4f",
+      "#5d5864",
+      "#7f8991",
+      "#849096",
+      "#919695",
+      "#99a5ab",
+      "#afafa2",
+      "#afb9bf",
+      "#c0cace",
+      "#c2c8ca",
+      "#d69c34"
+    ],
+    "alfa": [
+      0,
+      255
+    ],
+    "fugas_chroma": 0,
+    "referencia": "assets/narrativa/objetos/placa-lab.png",
+    "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
+    "sha256": "e647629a572d653468c575dc7848e06880f6cad0c87e0fc1f73d7b7811034609"
+  },
+  "terminal": {
+    "id_funcional": "terminal",
+    "ruta": "docs/art-rev-02/sprint2/nativo/terminal_32x32.png",
+    "dimensiones": "32x32",
+    "pivote": "(16, 16)",
+    "colores": 12,
+    "paleta_hex": [
+      "#231d24",
+      "#402e2a",
+      "#4e844a",
+      "#544b38",
+      "#5e6f41",
+      "#707a4c",
+      "#9a8560",
+      "#baa97e",
+      "#dcca9f",
+      "#e1d1a6",
+      "#e8e0c2",
+      "#f0e4c4"
+    ],
+    "alfa": [
+      0,
+      255
+    ],
+    "fugas_chroma": 0,
+    "referencia": "objetos.png · terminal (PR #19)",
+    "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
+    "sha256": "11fb17d1af6c1b10ec6025b800947f7fd1bc6ffa6f509e4810b048fe21c9c400"
+  },
+  "folio_guardia": {
+    "id_funcional": "folio_guardia",
+    "ruta": "docs/art-rev-02/sprint2/nativo/folio_guardia_32x32.png",
+    "dimensiones": "32x32",
+    "pivote": "(16, 16)",
+    "colores": 12,
+    "paleta_hex": [
+      "#231d24",
+      "#3e2f23",
+      "#5c5643",
+      "#5d3b38",
+      "#6c9c62",
+      "#705f40",
+      "#70764c",
+      "#736d52",
+      "#8b7a4f",
+      "#959569",
+      "#d5c9a6",
+      "#e8debc"
+    ],
+    "alfa": [
+      0,
+      255
+    ],
+    "fugas_chroma": 0,
+    "referencia": "aparatos.png · OBJ-07 Folio de guardia",
+    "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
+    "sha256": "81ae5efd40508e807173c9cbc90accc78d7e9d85640fe8344ac66c1014bb9cc5"
+  },
+  "receptor_manivela": {
+    "id_funcional": "receptor_manivela",
+    "ruta": "docs/art-rev-02/sprint2/nativo/receptor_manivela_32x32.png",
+    "dimensiones": "32x32",
+    "pivote": "(16, 16)",
+    "colores": 12,
+    "paleta_hex": [
+      "#231d24",
+      "#272124",
+      "#2b2a29",
+      "#3a2028",
+      "#3c4042",
+      "#3e3333",
+      "#594e42",
+      "#5e6c70",
+      "#6a6256",
+      "#948b78",
+      "#c4702e",
+      "#e2d6b2"
+    ],
+    "alfa": [
+      0,
+      255
+    ],
+    "fugas_chroma": 0,
+    "referencia": "aparatos.png · OBJ-08 Receptor de manivela",
+    "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
+    "sha256": "a71758e16f577e15bd350edc916e7bd40e03e5f8c76c00b6431cc961f5090435"
+  },
+  "llave_estacion": {
+    "id_funcional": "llave_estacion",
+    "ruta": "docs/art-rev-02/sprint2/nativo/llave_estacion_32x32.png",
+    "dimensiones": "32x32",
+    "pivote": "(16, 16)",
+    "colores": 11,
+    "paleta_hex": [
+      "#231d24",
+      "#4b2839",
+      "#5e5049",
+      "#603c4d",
+      "#72614d",
+      "#909898",
+      "#95744c",
+      "#a48451",
+      "#c1a36d",
+      "#cea244",
+      "#eed072"
+    ],
+    "alfa": [
+      0,
+      255
+    ],
+    "fugas_chroma": 0,
+    "referencia": "estado.gd · llave de la estación",
+    "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
+    "sha256": "8676c626f6ab1ccd4ceba02921f9e4dde84f09208face3dcd919f99c0fb99695"
+  },
+  "mochila_abierta": {
+    "id_funcional": "mochila_abierta",
+    "ruta": "docs/art-rev-02/sprint2/nativo/mochila_abierta_32x32.png",
+    "dimensiones": "32x32",
+    "pivote": "(16, 16)",
+    "colores": 11,
+    "paleta_hex": [
+      "#452719",
+      "#61302f",
+      "#6e462e",
+      "#724a2c",
+      "#7e5835",
+      "#8a6a46",
+      "#a07642",
+      "#b29a72",
+      "#b79762",
+      "#c49048",
+      "#cbad78"
+    ],
+    "alfa": [
+      0,
+      255
+    ],
+    "fugas_chroma": 0,
+    "referencia": "ART-REV-01 · estado mochila abierta",
+    "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
+    "sha256": "9828ca1fd4c81bae70f6ed2af0b9550d6eb553d51ab95fc7186e3c8904a8d903"
+  }
+}

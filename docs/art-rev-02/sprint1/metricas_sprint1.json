@@ -1,0 +1,123 @@
+{
+  "cartografo_sur": {
+    "id_funcional": "cartografo_reposo_sur",
+    "ruta": "docs/art-rev-02/sprint1/nativo/cartografo_lucca_sur_24x40.png",
+    "dimensiones": "24x40",
+    "pivote": "(12, 40)",
+    "colores": 14,
+    "paleta_hex": [
+      "#251d24",
+      "#3c4454",
+      "#525c38",
+      "#5c3a24",
+      "#74804c",
+      "#8a562e",
+      "#8ea8b2",
+      "#b89e74",
+      "#c27238",
+      "#cc8a62",
+      "#e8e8d8",
+      "#eab242",
+      "#f2be8e",
+      "#f6d676"
+    ],
+    "alfa": [
+      0,
+      255
+    ],
+    "fugas_chroma": 0,
+    "referencia": "a_cartografo.png (PR #12)",
+    "estado": "MAESTRO SPRINT 1 · PENDIENTE APROBACIÓN MATEO",
+    "sha256": "8ef7010349606f26b4b75f68859a4d2a7a881e998cd041c8255940f86f605241"
+  },
+  "cartografo_este": {
+    "id_funcional": "cartografo_reposo_este",
+    "ruta": "docs/art-rev-02/sprint1/nativo/cartografo_lucca_este_24x40.png",
+    "dimensiones": "24x40",
+    "pivote": "(12, 40)",
+    "colores": 14,
+    "paleta_hex": [
+      "#251d24",
+      "#3c4454",
+      "#525c38",
+      "#5c3a24",
+      "#74804c",
+      "#8a562e",
+      "#8ea8b2",
+      "#b89e74",
+      "#c27238",
+      "#cc8a62",
+      "#e8e8d8",
+      "#eab242",
+      "#f2be8e",
+      "#f6d676"
+    ],
+    "alfa": [
+      0,
+      255
+    ],
+    "fugas_chroma": 0,
+    "referencia": "a_cartografo.png (PR #12)",
+    "estado": "MAESTRO SPRINT 1 · PENDIENTE APROBACIÓN MATEO",
+    "sha256": "280c079124c64706fb26a9ac284dc3f138e8fea3d1b6e9a04c7e8aa91b0020dc"
+  },
+  "cartografo_norte": {
+    "id_funcional": "cartografo_reposo_norte",
+    "ruta": "docs/art-rev-02/sprint1/nativo/cartografo_lucca_norte_24x40.png",
+    "dimensiones": "24x40",
+    "pivote": "(12, 40)",
+    "colores": 13,
+    "paleta_hex": [
+      "#251d24",
+      "#3c4454",
+      "#525c38",
+      "#5c3a24",
+      "#74804c",
+      "#8a562e",
+      "#8ea8b2",
+      "#b89e74",
+      "#c27238",
+      "#cc8a62",
+      "#eab242",
+      "#f2be8e",
+      "#f6d676"
+    ],
+    "alfa": [
+      0,
+      255
+    ],
+    "fugas_chroma": 0,
+    "referencia": "a_cartografo.png (PR #12)",
+    "estado": "MAESTRO SPRINT 1 · PENDIENTE APROBACIÓN MATEO",
+    "sha256": "a9a5250444b7d99f04c0d0d652b5a62d958c498942900d1c85f973ba5dac85f7"
+  },
+  "confinado_maestro": {
+    "id_funcional": "confinado_reposo",
+    "ruta": "docs/art-rev-02/sprint1/nativo/confinado_maestro_56x66.png",
+    "dimensiones": "56x66",
+    "pivote": "(28, 66)",
+    "colores": 12,
+    "paleta_hex": [
+      "#231b1c",
+      "#4a382e",
+      "#605e4a",
+      "#807e62",
+      "#847256",
+      "#985c2a",
+      "#a89472",
+      "#c2b29e",
+      "#c6863a",
+      "#e0a656",
+      "#ead6a8",
+      "#f4ce2a"
+    ],
+    "alfa": [
+      0,
+      255
+    ],
+    "fugas_chroma": 0,
+    "referencia": "0d93324/docs/referencias-visuales/art-enm-01/confinado.png",
+    "estado": "MAESTRO SPRINT 1 · PENDIENTE APROBACIÓN MATEO",
+    "sha256": "d3ea45c4b40b3f190aba310a93b2876ea787fc0727e1929f5dc08505c7ea38a1"
+  }
+}
