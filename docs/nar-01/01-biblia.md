@@ -40,6 +40,7 @@ La humanidad construyó una IA para resolver todos sus problemas y olvidó cómo
 | Emblemas de SIA («Enlace») y UTOPIA («Cuota») y bases visuales de las facciones | Mateo, 10-dic, DEC-07, 08 y 10 |
 | Los supervivientes tienen rostro, uno por facción; los cuatro personajes secundarios y sus nombres | Mateo, 10-dic, DEC-17 y 22 |
 | Las ocho criaturas del bestiario narrativo son canon; desde el capítulo 2 hay encuentros sin combate | Mateo, 10-dic, DEC-20 y 21 |
+| En el capítulo 2 el certificado se puede conservar, el peaje está en la ruta principal, UTOPIA habla dos veces y el quinto cable se puede escuchar sin revelar qué hay | Mateo, 10-dic, revisión de NAR-03 |
 
 ### Provisional (usable, esperando visto bueno)
 

@@ -27,20 +27,20 @@ Dura unos 10 minutos. Es texto y botones: sirve para juzgar historia, decisiones
 
 | Aprobado por Mateo | Propuesto aquí, por revisar |
 |---|---|
-| El agua primero (DEC-24) y el quinto cable (DEC-25) | Todas las escenas y diálogos |
+| El agua primero (DEC-24) y el quinto cable (DEC-25) | El resto de escenas y diálogos |
 | Encuentros sin combate (DEC-21) | Las salidas concretas de cada encuentro y sus costos |
 | Los cuatro personajes y sus rostros (DEC-22, DEC-17) | Sus arcos y relaciones |
 | Las ocho criaturas (DEC-20) | Cómo aparecen en este capítulo |
-| | La progresión de las facciones y los capítulos 3 y 4 |
+| Los [cuatro cambios de la revisión](#aprobado-en-la-revisión-mateo-10-dic) | La progresión de las facciones y los capítulos 3 y 4 |
 
-## Para tu revisión
+## Aprobado en la revisión (Mateo, 10-dic)
 
-Juega una vez y responde lo que no te guste. Estos cuatro puntos cambian el esquema anterior o rozan un misterio:
-
-1. **El certificado ya no se entrega a la fuerza.** En el esquema había una sola salida en la puerta; ahora hay tres y puedes conservarlo.
-2. **El peaje entra en la ruta principal**, como tercer encuentro.
+1. **El certificado se puede conservar:** la puerta de la central tiene tres salidas.
+2. **El peaje está en la ruta principal**, como tercer encuentro.
 3. **UTOPIA habla dos veces:** al elegir turnos («Nadie encendió ese altavoz») y en la última escena.
 4. **El quinto cable se puede escuchar.** La aguja sube de noche. El Ingeniero piensa en una bomba, una estufa o un reloj. No se dice más.
+
+Sigue por revisar lo demás: juega una vez y di qué no te gusta.
 
 ## Editar
 
