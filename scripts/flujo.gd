@@ -35,7 +35,10 @@ var leidos: Array[int] = []
 var recibidos := 0
 var pantalla := ""
 
+var audio := preload("res://scripts/audio_partida.gd").new()
+
 func _ready() -> void:
+	add_child(audio)
 	biblioteca = JSON.parse_string(FileAccess.get_file_as_string("res://data/narrativa/mensajes.json"))
 	for mensaje in biblioteca.mensajes:
 		transmisiones[mensaje.id] = mensaje
@@ -55,6 +58,7 @@ func limpiar() -> void:
 func abrir(id: String, titulo: String, fondo := "") -> void:
 	limpiar()
 	pantalla = id
+	audio.contexto(id)
 	var base := ColorRect.new()
 	base.color = Color("#182322")
 	base.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -115,7 +119,7 @@ func menu() -> void:
 	abrir("menu", "MATNICHAN", "contencion")
 	var titulo := caja.get_child(0) as Label
 	titulo.add_theme_font_size_override("font_size", 66)
-	etiqueta("ÚLTIMA SEÑAL").theme_type_variation = &"Lectura"
+	etiqueta("ÚLTIMA SEÑAL   /   v0.2").theme_type_variation = &"Lectura"
 	var bloque := HBoxContainer.new()
 	bloque.add_theme_constant_override("separation", 24)
 	caja.add_child(bloque)
@@ -128,6 +132,7 @@ func menu() -> void:
 	boton("Jugar", iniciar).grab_focus()
 	boton("Cómo jugar", ayuda)
 	boton("Archivo de personajes", directorio)
+	boton("Sonido y créditos", sonido)
 	boton("Salir", get_tree().quit)
 	caja = exterior_caja
 	ilustracion(preload("res://assets/narrativa/codec/aparato-1.png"), 190, bloque)
@@ -158,10 +163,12 @@ func exterior() -> void:
 	if not mapa:
 		mapa = load(MAPA).instantiate()
 		add_child(mapa)
+		mapa.pisada.connect(audio.marca_actor)
 		if mapa.has_signal("acceso"):
 			mapa.connect("acceso", acceso)
 	limpiar()
 	pantalla = "exterior"
+	audio.contexto("exterior")
 	mapa.activar_exterior(true)
 	crear_panel($Interfaz, "Registro de campo", 246)
 	encabezado_actor()
@@ -269,6 +276,7 @@ func escuchar(id: String, indice: int) -> void:
 	var linea: Dictionary = mensaje.lineas[indice]
 	var emisor: Dictionary = biblioteca.emisores[linea.quien]
 	abrir("final" if id == "E01" else "mensaje", "Sintonía   /   " + str(mensaje.titulo))
+	audio.emisor(linea.quien)
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 20)
 	caja.add_child(fila)
@@ -341,6 +349,11 @@ func jugar(id: String) -> void:
 	pantalla = "desafio"
 	juego.connect("terminado", resultado.bind(id))
 	add_child(juego)
+	audio.contexto(id)
+	for efecto in juego.find_children("*","AudioStreamPlayer",true,false):
+		efecto.bus = &"Efectos"
+	if id == "contencion":
+		juego.get_node("Interfaz/EscenaActores").marca_audio.connect(audio.marca_actor)
 
 func resultado(valor: String, id: String) -> void:
 	if pantalla != "desafio" or not juego:
@@ -400,6 +413,7 @@ func antelacion_visual(anterior: CanvasLayer) -> void:
 	if pantalla not in ["resultado", "derrota"]:
 		anterior.queue_free()
 		return
+	audio.contexto("contencion")
 	despedida = anterior
 	despedida.layer = $Interfaz.layer + 1
 	panel.hide()
@@ -407,8 +421,28 @@ func antelacion_visual(anterior: CanvasLayer) -> void:
 	actores.cierre_visual.connect(func():
 		if despedida == anterior:
 			despedida = null
+			audio.contexto(pantalla)
 			panel.show()
 			var volver := caja.find_children("*", "Button", false, false)
 			if not volver.is_empty(): volver.back().grab_focus()
 		anterior.queue_free()
 	, CONNECT_ONE_SHOT)
+
+func sonido() -> void:
+	abrir("sonido", "Sonido y créditos")
+	var elegir := OptionButton.new()
+	for titulo in ["P1 · Cámara", "P2 · Analógico", "P3 · Síntesis"]:
+		elegir.add_item(titulo)
+	elegir.select(audio.variante)
+	elegir.item_selected.connect(func(i: int):
+		audio.variante = i
+		audio.contexto("sonido")
+	)
+	caja.add_child(elegir)
+	boton("Escuchar SIA · 88.0", audio.muestra_institucion.bind("sia"))
+	boton("Escuchar UTOPIA · 24.0", audio.muestra_institucion.bind("utopia"))
+	etiqueta("Audio original de Antigravity. Los tres arreglos del tema son variantes de producción.")
+	etiqueta("Iconos adaptados a PNG · Game-icons.net · CC BY 3.0")
+	etiqueta("Delapouite · First aid kit, Water bottle, Canned fish, Pocket radio, Wooden crate. Lorc · Syringe. rihlsul · Chocolate bar.")
+	boton("Licencia CC BY 3.0", OS.shell_open.bind("https://creativecommons.org/licenses/by/3.0/"))
+	boton("Volver al menú", menu).grab_focus()

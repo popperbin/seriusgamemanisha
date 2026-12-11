@@ -1,0 +1,18 @@
+[gd_resource type="AudioBusLayout" format=3]
+
+[resource]
+bus/0/name = &"Master"
+bus/0/volume_db = 0.0
+bus/0/send = &""
+bus/1/name = &"Musica"
+bus/1/volume_db = -10.0
+bus/1/send = &"Master"
+bus/2/name = &"Ambiente"
+bus/2/volume_db = -12.0
+bus/2/send = &"Master"
+bus/3/name = &"Radio"
+bus/3/volume_db = -7.0
+bus/3/send = &"Master"
+bus/4/name = &"Efectos"
+bus/4/volume_db = -3.0
+bus/4/send = &"Master"

@@ -15,7 +15,7 @@ func probar() -> void:
 	await create_timer(0.1).timeout
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
-		root.get_texture().get_image().save_png("res://docs/art-enm-02/encuentro.png")
+		root.get_texture().get_image().save_png("res://docs/int-02/capturas/encuentro.png")
 	combate._resolver_turno(2, 2, false)
 	await create_timer(0.35).timeout
 	combate._resolver_turno(1, 4, true)

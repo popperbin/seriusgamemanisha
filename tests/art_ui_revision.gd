@@ -7,7 +7,7 @@ func foto(nombre: String) -> void:
 	for i in 3: await process_frame
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
-		root.get_texture().get_image().save_png("res://docs/art-ui-01/capturas/"+nombre+".png")
+		root.get_texture().get_image().save_png("res://docs/int-02/capturas/"+nombre+".png")
 
 func revisar() -> void:
 	var flujo = load("res://scenes/core/flujo.tscn").instantiate()
