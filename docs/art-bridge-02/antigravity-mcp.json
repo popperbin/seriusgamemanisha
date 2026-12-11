@@ -1,0 +1,21 @@
+{
+  "_nota": "Ejemplo sin secretos. Sustituir el host; el token va en el almacén de secretos del cliente o en ART_BRIDGE_TOKEN local. Confirmar los nombres de clave en la primera conexión.",
+  "antigravity_mcp_config": {
+    "mcpServers": {
+      "matnichan-art-bridge": {
+        "serverUrl": "https://ART_BRIDGE_HOST:8765/mcp",
+        "headers": {"Authorization": "Bearer ${ART_BRIDGE_TOKEN}"}
+      }
+    }
+  },
+  "gemini_cli_settings": {
+    "mcpServers": {
+      "matnichan-art-bridge": {
+        "httpUrl": "https://ART_BRIDGE_HOST:8765/mcp",
+        "headers": {"Authorization": "Bearer ${ART_BRIDGE_TOKEN}"},
+        "timeout": 60000
+      }
+    }
+  },
+  "local": {"url": "http://127.0.0.1:8765/mcp", "sin_autenticacion": "solo escucha en 127.0.0.1"}
+}

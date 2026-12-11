@@ -1,0 +1,160 @@
+{
+  "job": "949b19439d1f49b480efa0933df6a828",
+  "maestro_sha256": "d3ea45c4b40b3f190aba310a93b2876ea787fc0727e1929f5dc08505c7ea38a1",
+  "tolerancias_sha256": "ae7d08978f6f3b2041a230e07feaf6d3b5583fa838bd99cb6a51afc6a5dde684",
+  "aprobacion": "pending_mateo",
+  "candidatos": [
+    {
+      "etiqueta": "ab01_preparacion",
+      "pose": "confinado_preparacion_01",
+      "revision": 1,
+      "veredicto": "rechazado_a",
+      "source_sha256": "4fcf59a8e88a00e0e711eacd9cfa6e36a50587d73c8ecd271b6625884cefbb78",
+      "sprite_sha256": "7b36c868583e493509627084b59ea44e84d01fe2ff85748f89534095b9b3459c",
+      "defectos_a": [
+        {
+          "codigo": "densidad_distinta",
+          "severidad": "aviso",
+          "detalle": "El original dibuja 1.352× el detalle del maestro; la reducción entera perderá o engrosará píxeles"
+        },
+        {
+          "codigo": "halo_croma",
+          "severidad": "aviso",
+          "detalle": "11% del contorno mezcla magenta"
+        },
+        {
+          "codigo": "escala_corporal",
+          "severidad": "bloqueante",
+          "detalle": "Manómetro 1.20× el del maestro"
+        }
+      ],
+      "procesamiento": {
+        "escala_entera": 8,
+        "registro": [
+          0,
+          14
+        ],
+        "pie_trasero_destino": 43.224489795918366,
+        "operaciones": [
+          "fondo",
+          "rejilla",
+          "alfa_binario",
+          "cuantizacion_12",
+          "pivote",
+          "escala_entera"
+        ],
+        "escala_origen": "reposo de la hoja [120, 137, 555, 585] (8.11×)"
+      },
+      "defectos_c": [
+        {
+          "codigo": "escala_corporal",
+          "severidad": "bloqueante",
+          "detalle": "Manómetro 1.20× el del maestro"
+        }
+      ],
+      "aprobacion": "pendiente_mateo",
+      "original": "docs/art-bridge-01/piloto/original.png",
+      "recorte": [
+        840,
+        162,
+        1280,
+        585
+      ],
+      "escala_entera": 8
+    },
+    {
+      "etiqueta": "ab01_contacto",
+      "pose": "confinado_ataque_contacto_01",
+      "revision": 1,
+      "veredicto": "rechazado_a",
+      "source_sha256": "4fcf59a8e88a00e0e711eacd9cfa6e36a50587d73c8ecd271b6625884cefbb78",
+      "sprite_sha256": null,
+      "defectos_a": [
+        {
+          "codigo": "densidad_distinta",
+          "severidad": "aviso",
+          "detalle": "El original dibuja 1.352× el detalle del maestro; la reducción entera perderá o engrosará píxeles"
+        },
+        {
+          "codigo": "halo_croma",
+          "severidad": "aviso",
+          "detalle": "14% del contorno mezcla magenta"
+        },
+        {
+          "codigo": "excede_celda",
+          "severidad": "bloqueante",
+          "detalle": "A escala común mide 75.8×53.8 y la celda es 56×66; no se reduce el personaje para encajarlo"
+        }
+      ],
+      "procesamiento": {
+        "error": "excede_celda: 76×54 a escala 8; no se reduce el personaje para encajarlo"
+      },
+      "defectos_c": [],
+      "aprobacion": "pendiente_mateo",
+      "original": "docs/art-bridge-01/piloto/original.png",
+      "recorte": [
+        1452,
+        152,
+        2063,
+        585
+      ],
+      "escala_entera": 8
+    },
+    {
+      "etiqueta": "artrev02_test1b",
+      "pose": "confinado_ataque_contacto_01",
+      "revision": 2,
+      "veredicto": "rechazado_a",
+      "source_sha256": "a3cbb6329e071a7fcf71d33836ed5c5ffeb7525a8ae782935b002bcf1dc5a47e",
+      "sprite_sha256": null,
+      "defectos_a": [
+        {
+          "codigo": "densidad_indeterminada",
+          "severidad": "aviso",
+          "detalle": "No se distingue la rejilla del dibujo (posible compresión JPEG)"
+        },
+        {
+          "codigo": "halo_croma",
+          "severidad": "aviso",
+          "detalle": "29% del contorno mezcla magenta"
+        },
+        {
+          "codigo": "excede_celda",
+          "severidad": "bloqueante",
+          "detalle": "A escala común mide 62.4×55.2 y la celda es 56×66; no se reduce el personaje para encajarlo"
+        }
+      ],
+      "procesamiento": {
+        "error": "excede_celda: 62×55 a escala 16; no se reduce el personaje para encajarlo"
+      },
+      "defectos_c": [],
+      "aprobacion": "pendiente_mateo",
+      "original": "docs/art-rev-02/pruebas-fase1/test_1b_confinado_edicion_ataque_raw.jpg",
+      "recorte": null,
+      "escala_entera": 16
+    }
+  ],
+  "estado_trabajo": {
+    "status": "awaiting_upload",
+    "version": 5,
+    "poses": [
+      "confinado_ataque_contacto_01",
+      "confinado_preparacion_01"
+    ],
+    "fotogramas": {
+      "confinado_ataque_contacto_01": {
+        "revision": 2,
+        "veredicto": "rechazado_a"
+      },
+      "confinado_preparacion_01": {
+        "revision": 1,
+        "veredicto": "rechazado_a"
+      }
+    }
+  },
+  "auditoria": {
+    "ok": true,
+    "entradas": 5,
+    "ultimo": "7c88365d20cda4d7aeea48418268bfbcd16a790e8cfb58cee202afedcb84a626"
+  }
+}
