@@ -37,7 +37,7 @@ func ejecutar() -> void:
 	assert(camara.enabled and mapa.visible)
 	var avisos: Array[Node] = f.caja.find_children("*", "Button", false, false)
 	var aviso := avisos[0] as Button
-	assert(aviso.text == "Radio · 0 sin leer" and aviso.icon == preload("res://assets/parejas/radio.png"))
+	assert(aviso.text == "Radio · 0 sin leer" and aviso.icon == preload("res://assets/art_rev_01/equipo/radio.png"))
 	var energia_visible := false
 	for linea: Label in f.caja.find_children("*", "Label", false, false):
 		energia_visible = energia_visible or linea.text.begins_with("Energía")

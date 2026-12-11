@@ -195,13 +195,19 @@ func exterior() -> void:
 	else:
 		boton("Restablecer estación", epilogo)
 	var aviso := boton("Radio · %d sin leer" % (recibidos - leidos.size()), radio)
-	aviso.icon = preload("res://assets/parejas/radio.png")
+	aviso.icon = preload("res://assets/art_rev_01/equipo/radio.png")
 	aviso.add_theme_constant_override("icon_max_width", 28)
 	if recibidos > leidos.size():
+		aviso.icon = preload("res://assets/art_rev_01/equipo/radio_pendiente.png")
 		var pulso := aviso.create_tween().set_loops()
 		pulso.tween_property(aviso, "modulate", Color("#efc27a"), 0.9)
 		pulso.tween_property(aviso, "modulate", Color.WHITE, 0.9)
-	boton("Mochila", ver_mochila)
+	var bolsa := boton("Mochila", ver_mochila)
+	bolsa.add_theme_constant_override("icon_max_width", 28)
+	bolsa.icon = preload("res://assets/art_rev_01/equipo/inventario_normal.png")
+	bolsa.focus_entered.connect(func(): bolsa.icon = preload("res://assets/art_rev_01/equipo/inventario_enfocado.png"))
+	bolsa.focus_exited.connect(func(): bolsa.icon = preload("res://assets/art_rev_01/equipo/inventario_normal.png"))
+	bolsa.button_down.connect(func(): bolsa.icon = preload("res://assets/art_rev_01/equipo/inventario_activo.png"))
 	boton("Menú principal", menu)
 
 func ver_mochila() -> void:
@@ -226,7 +232,7 @@ func ver_mochila() -> void:
 		var nombre := Label.new()
 		nombre.text = objeto.nombre
 		fila.add_child(nombre)
-	etiqueta("Iconos de Game-icons.net · Delapouite, Lorc y rihlsul · CC BY 3.0 · Adaptados a PNG").theme_type_variation = &"Lectura"
+	
 	boton("Volver al exterior", exterior).grab_focus()
 
 func ilustracion(textura: Texture2D, alto: int, padre: Control) -> TextureRect:
