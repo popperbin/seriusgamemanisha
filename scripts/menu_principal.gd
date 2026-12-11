@@ -10,7 +10,6 @@ signal partida_solicitada(partida: Node)
 @onready var _cortina: ColorRect = $Cortina
 @onready var _video: VideoStreamPlayer = $VideoFondo
 
-var _cargando_partida := false
 
 
 func _ready() -> void:
@@ -21,9 +20,6 @@ func _ready() -> void:
 		await RenderingServer.frame_post_draw
 	if not _jugar.disabled:
 		_reproducir_video()
-	await get_tree().create_timer(0.20).timeout
-	if not _jugar.disabled:
-		_solicitar_partida()
 
 
 func _iniciar_partida(probar_dados := false) -> void:
@@ -38,21 +34,18 @@ func _iniciar_partida(probar_dados := false) -> void:
 	boton.text = "CARGANDO…"
 	_video.paused = true
 
-	var error := _solicitar_partida()
-	if error != OK:
-		_restablecer_menu(boton, texto, error_string(error))
-		return
-	while ResourceLoader.load_threaded_get_status(ruta_partida) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-		await get_tree().process_frame
-	var escena := ResourceLoader.load_threaded_get(ruta_partida) as PackedScene
-	_cargando_partida = false
-	if escena == null:
-		_restablecer_menu(boton, texto, "No se pudo cargar la escena.")
-		return
-
 	var fundido := create_tween()
 	fundido.tween_property(_cortina, "modulate:a", 1.0, 0.22)
 	await fundido.finished
+	await get_tree().process_frame
+
+	# INT-04: carga síncrona tras la cortina. La precarga en hilo de 037e0f1
+	# quedaba en THREAD_LOAD_IN_PROGRESS de forma intermitente (Godot 4.7.2,
+	# preloads encadenados de la radio); bajo la cortina no se percibe la espera.
+	var escena := load(ruta_partida) as PackedScene
+	if escena == null:
+		_restablecer_menu(boton, texto, "No se pudo cargar la escena.")
+		return
 
 	var partida := escena.instantiate()
 	partida.probar_dados = probar_dados
@@ -60,18 +53,10 @@ func _iniciar_partida(probar_dados := false) -> void:
 		partida_solicitada.emit(partida)
 		return
 
-	error = get_tree().change_scene_to_node(partida)
+	var error := get_tree().change_scene_to_node(partida)
 	if error != OK:
 		partida.free()
 		_restablecer_menu(boton, texto, error_string(error))
-
-
-func _solicitar_partida() -> Error:
-	if _cargando_partida:
-		return OK
-	var error := ResourceLoader.load_threaded_request(ruta_partida, "PackedScene")
-	_cargando_partida = error == OK
-	return error
 
 
 func _reproducir_video() -> void:
@@ -93,4 +78,4 @@ func _restablecer_menu(boton: Button, texto: String, motivo: String) -> void:
 
 
 func _cerrar_juego() -> void:
-	get_tree().quit()
+	MusicaFondo.salir()

@@ -38,7 +38,7 @@ var probar_dados := false
 @onready var _acceso: AccesoBunquer = $AccesoBunquer
 @onready var _radio: RadioHUD = $RadioHUD
 
-var _supervivencia := Supervivencia.new()
+var _supervivencia: Supervivencia
 var _cercano: Bunquer
 var _bunquer_activo: Bunquer
 var _destino_desgaste: Bunquer
@@ -46,6 +46,10 @@ var _avisar_reintento := false
 
 
 func _ready() -> void:
+	# INT-04: cada partida parte de un estado limpio en el autoload `Expedicion`.
+	_supervivencia = Expedicion.reiniciar()
+	_player.pisada.connect(MusicaFondo.marca)
+	_radio.epilogo_terminado.connect(_mostrar_final.bind(true), CONNECT_ONE_SHOT)
 	_minijuegos.cerrado.connect(_volver_al_mapa)
 	_minijuegos.partida_terminada.connect(_mostrar_final, CONNECT_ONE_SHOT)
 	_radio.lectura_cambiada.connect(_al_cambiar_lectura)
@@ -61,7 +65,7 @@ func _ready() -> void:
 		set_physics_process(false)
 	else:
 		_radio.habilitar(true)
-		MusicaFondo.reproducir(MusicaFondo.Pista.EXTERIOR)
+		MusicaFondo.contexto("exterior")
 		if probar_dados and OS.is_debug_build():
 			_preparar_prueba_dados.call_deferred()
 		else:
@@ -162,14 +166,17 @@ func _abrir_bunquer(destino: Bunquer) -> void:
 func _transmitir_senal() -> void:
 	_detener_exploracion()
 	_acceso.indicar_transmision()
+	Expedicion.senal_transmitida = true
 	await get_tree().create_timer(0.8, false).timeout
-	_mostrar_final(true)
+	_acceso.ocultar(true)
+	_hud.hide()
+	_radio.reproducir_epilogo()
 
 
 func _detener_exploracion() -> void:
 	_mochila_hud.cerrar()
 	_radio.habilitar(false)
-	_player.velocity = Vector2.ZERO
+	_player.detener()
 	_player.set_physics_process(false)
 	set_physics_process(false)
 
@@ -241,6 +248,8 @@ func _actualizar_objetivo() -> void:
 
 func _volver_al_mapa(resultado := "") -> void:
 	if resultado == "victoria":
+		if _bunquer_activo != null and _bunquer_activo != _estacion:
+			Expedicion.completar(String(_bunquer_activo.name).to_lower())
 		if _bunquer_activo == _almacen:
 			_supervivencia.salir_del_almacen()
 			_iniciar_tramo_supervivencia()
@@ -252,6 +261,7 @@ func _volver_al_mapa(resultado := "") -> void:
 		if _bunquer_activo != null:
 			_radio.recibir(_bunquer_activo)
 	elif resultado == "derrota" and _bunquer_activo == _contencion:
+		Expedicion.derrotas_contencion += 1
 		_avisar_reintento = true
 	_bunquer_activo = null
 	MusicaFondo.reanudar_exterior()
@@ -264,7 +274,7 @@ func _volver_al_mapa(resultado := "") -> void:
 
 func _al_cambiar_lectura(leyendo: bool) -> void:
 	if is_physics_processing():
-		_player.velocity = Vector2.ZERO
+		_player.detener()
 		_player.set_physics_process(not leyendo)
 
 

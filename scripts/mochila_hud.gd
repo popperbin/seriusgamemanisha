@@ -3,17 +3,21 @@ extends Control
 const Mochila := preload("res://scripts/mochila.gd")
 const Supervivencia := preload("res://scripts/supervivencia.gd")
 const FICHA := preload("res://scenes/ui/ficha_mochila.tscn")
-const MOCHILA_NORMAL := preload("res://assets/art_rev_01/equipo/inventario_normal.png")
-const MOCHILA_ENFOCADA := preload("res://assets/art_rev_01/equipo/inventario_enfocado.png")
-const MOCHILA_ABIERTA := preload("res://assets/art_rev_01/equipo/inventario_activo.png")
-const ICONO_GENERICO := preload("res://assets/parejas/caja.png")
+# INT-04: iconografía aprobada de ART-REV-02 (Mateo, 11-dic-2026). Botón a 1×
+# (32×32 nativo) y fichas a 2× (64×64), siempre con muestreo NEAREST.
+const MOCHILA_NORMAL := preload("res://assets/art_rev_02/inventario/32/mochila.png")
+const MOCHILA_ENFOCADA := preload("res://assets/art_rev_02/inventario/32/mochila.png")
+const MOCHILA_ABIERTA := preload("res://assets/art_rev_02/inventario/32/mochila_abierta.png")
+const ICONO_GENERICO := preload("res://assets/art_rev_02/inventario/64/caja.png")
 const ICONOS := {
-	&"agua": preload("res://assets/art_rev_01/equipo/agua.png"),
-	&"barras": preload("res://assets/art_rev_01/equipo/barras.png"),
-	&"botiquin": preload("res://assets/art_rev_01/equipo/botiquin.png"),
-	&"inyeccion": preload("res://assets/art_rev_01/equipo/inyeccion.png"),
-	&"racion": preload("res://assets/art_rev_01/equipo/racion.png"),
-	&"radio": preload("res://assets/art_rev_02/equipo/radio.png"),
+	&"agua": preload("res://assets/art_rev_02/inventario/64/agua.png"),
+	&"barras": preload("res://assets/art_rev_02/inventario/64/barras.png"),
+	&"botiquin": preload("res://assets/art_rev_02/inventario/64/botiquin.png"),
+	&"inyeccion": preload("res://assets/art_rev_02/inventario/64/inyeccion.png"),
+	&"racion": preload("res://assets/art_rev_02/inventario/64/racion.png"),
+	&"radio": preload("res://assets/art_rev_02/inventario/64/radio.png"),
+	&"tarjeta_bunker_final": preload("res://assets/art_rev_02/inventario/64/tarjeta_bunker_final.png"),
+	&"senal_sia": preload("res://assets/art_rev_02/inventario/64/radio.png"),
 }
 const ACCIONES := {
 	&"agua": "Beber",

@@ -100,7 +100,7 @@ func _ready() -> void:
 	_ajustar_interfaz()
 	_crear_cartas()
 	_iniciar_partida()
-	MusicaFondo.reproducir(MusicaFondo.Pista.BUNQUER)
+	MusicaFondo.instalacion("almacen")
 	_distinguir_prueba_local.call_deferred()
 
 
@@ -189,7 +189,7 @@ func _elegir(carta: Carta) -> void:
 		primera.mostrar(Carta.Estado.DISTINTA)
 		carta.mostrar(Carta.Estado.DISTINTA)
 		_estado("No coinciden. Recuerda sus posiciones.", COLOR_ERROR)
-		_reproducir_sonido(SONIDO_ERROR, 7.0)
+		_reproducir_sonido(SONIDO_ERROR, 3.0)
 		_espera.start()
 		return
 
@@ -251,7 +251,7 @@ func _finalizar(resultado: String) -> void:
 		"victoria":
 			_estado("¡Almacén completo! Recuperaste agua, comida y el registro.", COLOR_ACIERTO)
 			_estado_inventario.text = "Todos los objetos recuperados"
-			_reproducir_sonido(SONIDO_VICTORIA, 7.0)
+			_reproducir_sonido(SONIDO_VICTORIA, 3.0)
 		"derrota":
 			_estado("Agotaste los intentos del almacén.", COLOR_ERROR)
 		"abandono":

@@ -54,7 +54,7 @@ func _ready() -> void:
 	_luz_credencial.texture = imagen_credencial
 	_preparar_piezas()
 	_iniciar_partida()
-	MusicaFondo.reproducir(MusicaFondo.Pista.BUNQUER)
+	MusicaFondo.instalacion("laboratorio")
 	_configurar_prueba_local.call_deferred()
 
 

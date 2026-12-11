@@ -1,62 +1,73 @@
 extends Node
 
-const ORDEN := ["almacen", "laboratorio", "contencion"]
-const TARJETA := &"tarjeta_bunker_final"
-const COSTE := {"agua": -10, "comida": -8, "energia": -10}
-const PREMIOS := {
-	"almacen": {"agua": 25, "comida": 20},
-	"laboratorio": {"salud": 25},
-	"contencion": {"energia": 25},
-}
+## Estado persistente de la expedición (autoload `Expedicion`).
+##
+## INT-04 unifica la persistencia de INT-02 (cf9ffb7) con la supervivencia de
+## Nicolain (037e0f1): un solo modelo por partida, creado de nuevo en cada
+## `reiniciar()`. Jugabilidad, radio, mochila y pruebas leen este estado; no
+## existe un segundo sistema de barras.
 
-var barras: Dictionary
+signal reiniciado
+signal transmision_recibida(id: String)
+signal transmision_leida(id: String)
+
+const Supervivencia := preload("res://scripts/supervivencia.gd")
+const ORDEN := ["almacen", "laboratorio", "contencion"]
+
+var supervivencia: Supervivencia
 var completados: Array[String] = []
-var bunker_actual := ""
-var tarjeta := false
-var llave := false
+var recibidas: Array[String] = []
+var leidas: Array[String] = []
+var derrotas_contencion := 0
+var senal_transmitida := false
+var partida := 0
+
 
 func _ready() -> void:
 	reiniciar()
 
-func reiniciar() -> void:
-	barras = {"agua": 60, "comida": 60, "salud": 60, "energia": 60}
+
+func reiniciar() -> Supervivencia:
+	supervivencia = Supervivencia.new()
 	completados.clear()
-	bunker_actual = ""
-	tarjeta = false
-	llave = false
+	recibidas.clear()
+	leidas.clear()
+	derrotas_contencion = 0
+	senal_transmitida = false
+	partida += 1
+	reiniciado.emit()
+	return supervivencia
+
 
 func siguiente() -> String:
-	return ORDEN[completados.size()] if completados.size() < ORDEN.size() else ""
+	for id in ORDEN:
+		if id not in completados:
+			return id
+	return ""
 
-func entrar(id: String) -> bool:
-	if id.is_empty() or id != siguiente() or bunker_actual != "" or derrota():
+
+func completar(id: String) -> void:
+	if id in ORDEN and id not in completados:
+		completados.append(id)
+
+
+func recibir(id: String) -> bool:
+	if id.is_empty() or id in recibidas:
 		return false
-	if id == "contencion" and not tarjeta:
-		return false
-	bunker_actual = id
-	_aplicar(COSTE)
+	recibidas.append(id)
+	transmision_recibida.emit(id)
 	return true
 
-func resolver(resultado: String, recompensa: StringName = &"", energia_gastada := 0) -> bool:
-	if bunker_actual == "" or resultado not in ["victoria", "derrota", "abandono"]:
-		return false
-	if resultado == "victoria" and bunker_actual == "laboratorio" and recompensa != TARJETA:
-		return false
-	if bunker_actual == "contencion":
-		_aplicar({"energia": -clampi(energia_gastada, 0, barras.energia)})
-	if resultado == "victoria":
-		_aplicar(PREMIOS[bunker_actual])
-		completados.append(bunker_actual)
-		tarjeta = tarjeta or recompensa == TARJETA
-		llave = llave or bunker_actual == "contencion"
-	elif resultado == "derrota":
-		_aplicar({"salud": -15})
-	bunker_actual = ""
-	return true
 
-func derrota() -> bool:
-	return barras.salud == 0
+func marcar_leida(id: String) -> void:
+	if id in recibidas and id not in leidas:
+		leidas.append(id)
+		transmision_leida.emit(id)
 
-func _aplicar(cambios: Dictionary) -> void:
-	for barra in cambios:
-		barras[barra] = clampi(barras[barra] + cambios[barra], 0, 100)
+
+func sin_leer() -> Array[String]:
+	var pendientes: Array[String] = []
+	for id in recibidas:
+		if id not in leidas:
+			pendientes.append(id)
+	return pendientes

@@ -19,7 +19,7 @@ corner_radius_bottom_left = 4
 corner_radius_bottom_right = 4
 
 [node name="FichaMochila" type="PanelContainer"]
-custom_minimum_size = Vector2(118, 94)
+custom_minimum_size = Vector2(118, 112)
 theme_override_styles/panel = SubResource("Casilla")
 
 [node name="Contenido" type="VBoxContainer" parent="."]
@@ -29,7 +29,7 @@ theme_override_constants/separation = 1
 
 [node name="Icono" type="TextureRect" parent="Contenido"]
 texture_filter = 1
-custom_minimum_size = Vector2(43, 43)
+custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
