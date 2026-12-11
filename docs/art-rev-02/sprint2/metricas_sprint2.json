@@ -27,7 +27,12 @@
     "fugas_chroma": 0,
     "referencia": "a_cartografo.png (PR #12)",
     "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
-    "sha256": "6fd493aeb7ede7f0f91671e1b100283056441a722762bf3833c43ea463a655fc"
+    "sha256": "6fd493aeb7ede7f0f91671e1b100283056441a722762bf3833c43ea463a655fc",
+    "ruta_ui64": "docs/art-rev-02/sprint2/ui64/mochila_64x64.png",
+    "original_generado": "docs/art-rev-02/originales/mochila_raw.jpg",
+    "prompt": "Convert isolated expedition backpack from a_cartografo.png into chunky 16-bit SNES pixel art (28x30 grid, #FF00FF).",
+    "escala": "1x nativo (32x32) | 2x UI/inventario/cartas (64x64)",
+    "comparativa": "docs/art-rev-02/sprint2/comparativas/03_sprint2_comparativa_concepto_y_silueta.png"
   },
   "radio": {
     "id_funcional": "radio",
@@ -59,7 +64,12 @@
     "fugas_chroma": 0,
     "referencia": "aparatos.png · Medidor de campo (PR #19)",
     "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
-    "sha256": "50ca99ef7eb345bce5b7dc79a1b5183072dffdefcac5e28392dd2d383bf7348e"
+    "sha256": "50ca99ef7eb345bce5b7dc79a1b5183072dffdefcac5e28392dd2d383bf7348e",
+    "ruta_ui64": "docs/art-rev-02/sprint2/ui64/radio_64x64.png",
+    "original_generado": "docs/art-rev-02/originales/radio_medidor_raw.jpg",
+    "prompt": "Convert retro-industrial field radio meter (COM-03 Medidor de campo / senales) from aparatos.png into chunky 32x32 SNES pixel art (#FF00FF).",
+    "escala": "1x nativo (32x32) | 2x UI/inventario/cartas (64x64)",
+    "comparativa": "docs/art-rev-02/sprint2/comparativas/03_sprint2_comparativa_concepto_y_silueta.png"
   },
   "botiquin": {
     "id_funcional": "botiquin",
@@ -86,7 +96,12 @@
     "fugas_chroma": 0,
     "referencia": "objetos.png · Botiquín (PR #19)",
     "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
-    "sha256": "62a1e9768b294f73bdcd1fdff20ab6b28fb796c1d8f70c6d824d85466c517d14"
+    "sha256": "62a1e9768b294f73bdcd1fdff20ab6b28fb796c1d8f70c6d824d85466c517d14",
+    "ruta_ui64": "docs/art-rev-02/sprint2/ui64/botiquin_64x64.png",
+    "original_generado": "docs/art-rev-02/originales/botiquin_raw.jpg",
+    "prompt": "Convert weathered cream/olive/copper medical kit from objetos.png into chunky 32x32 SNES pixel art (#FF00FF).",
+    "escala": "1x nativo (32x32) | 2x UI/inventario/cartas (64x64)",
+    "comparativa": "docs/art-rev-02/sprint2/comparativas/03_sprint2_comparativa_concepto_y_silueta.png"
   },
   "agua": {
     "id_funcional": "agua",
@@ -115,7 +130,12 @@
     "fugas_chroma": 0,
     "referencia": "objetos.png · AGUA-01 (PR #19)",
     "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
-    "sha256": "bf98bc8b8cabfedfaf45544615679266a63799125e0f7dd69c47b2cf91173c75"
+    "sha256": "bf98bc8b8cabfedfaf45544615679266a63799125e0f7dd69c47b2cf91173c75",
+    "ruta_ui64": "docs/art-rev-02/sprint2/ui64/agua_64x64.png",
+    "original_generado": "docs/art-rev-02/sprint2/originales/loteA_suministros_v1_raw.jpg",
+    "prompt": "2x2 SNES pixel art grid (Lote A, top-left): weathered blue steel water canteen AGUA-01 with copper cap and pale drop emblem (#FF00FF).",
+    "escala": "1x nativo (32x32) | 2x UI/inventario/cartas (64x64)",
+    "comparativa": "docs/art-rev-02/sprint2/comparativas/03_sprint2_comparativa_concepto_y_silueta.png"
   },
   "barras": {
     "id_funcional": "barras",
@@ -143,7 +163,12 @@
     "fugas_chroma": 0,
     "referencia": "tablero.gd · barras energéticas",
     "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
-    "sha256": "c999e54ee5aceac9d167e0fa29539242e01d81e003192d358a85e934b935f541"
+    "sha256": "c999e54ee5aceac9d167e0fa29539242e01d81e003192d358a85e934b935f541",
+    "ruta_ui64": "docs/art-rev-02/sprint2/ui64/barras_64x64.png",
+    "original_generado": "docs/art-rev-02/sprint2/originales/loteA_suministros_v2_raw.jpg",
+    "prompt": "2x2 SNES pixel art grid (Lote A, top-right): two wrapped expedition energy bars in brown-ochre kraft paper (#FF00FF).",
+    "escala": "1x nativo (32x32) | 2x UI/inventario/cartas (64x64)",
+    "comparativa": "docs/art-rev-02/sprint2/comparativas/03_sprint2_comparativa_concepto_y_silueta.png"
   },
   "racion": {
     "id_funcional": "racion",
@@ -172,7 +197,12 @@
     "fugas_chroma": 0,
     "referencia": "objetos.png · Ración 24 (PR #19)",
     "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
-    "sha256": "f71835fae50e77449567ad8b83247334286ba0db0022b91910d604758d3133c6"
+    "sha256": "f71835fae50e77449567ad8b83247334286ba0db0022b91910d604758d3133c6",
+    "ruta_ui64": "docs/art-rev-02/sprint2/ui64/racion_64x64.png",
+    "original_generado": "docs/art-rev-02/sprint2/originales/loteA_suministros_v2_raw.jpg",
+    "prompt": "2x2 SNES pixel art grid (Lote A, bottom-left): olive-and-cream ration tin '24' with brown paper band (#FF00FF).",
+    "escala": "1x nativo (32x32) | 2x UI/inventario/cartas (64x64)",
+    "comparativa": "docs/art-rev-02/sprint2/comparativas/03_sprint2_comparativa_concepto_y_silueta.png"
   },
   "inyeccion": {
     "id_funcional": "inyeccion",
@@ -201,7 +231,12 @@
     "fugas_chroma": 0,
     "referencia": "tablero.gd · inyección",
     "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
-    "sha256": "0a5b4fdee9d06df9b11ce97cf9824e87bc2c3727fd2e8a95e11c569f50b52c24"
+    "sha256": "0a5b4fdee9d06df9b11ce97cf9824e87bc2c3727fd2e8a95e11c569f50b52c24",
+    "ruta_ui64": "docs/art-rev-02/sprint2/ui64/inyeccion_64x64.png",
+    "original_generado": "docs/art-rev-02/sprint2/originales/loteA_suministros_v1_raw.jpg",
+    "prompt": "2x2 SNES pixel art grid (Lote A, bottom-right): glass field medicine syringe in brass fittings with amber serum (#FF00FF).",
+    "escala": "1x nativo (32x32) | 2x UI/inventario/cartas (64x64)",
+    "comparativa": "docs/art-rev-02/sprint2/comparativas/03_sprint2_comparativa_concepto_y_silueta.png"
   },
   "caja": {
     "id_funcional": "caja",
@@ -229,7 +264,12 @@
     "fugas_chroma": 0,
     "referencia": "cartas.tscn · caja de suministros",
     "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
-    "sha256": "890d28ce3f92001dd94a4bb9a652208035691fd06c0a2f99f6bfb6d9ae38eca1"
+    "sha256": "890d28ce3f92001dd94a4bb9a652208035691fd06c0a2f99f6bfb6d9ae38eca1",
+    "ruta_ui64": "docs/art-rev-02/sprint2/ui64/caja_64x64.png",
+    "original_generado": "docs/art-rev-02/sprint2/originales/loteB_progresion_v1_raw.jpg",
+    "prompt": "2x2 SNES pixel art grid (Lote B, top-left): industrial wooden-and-steel supply crate with olive stripe and brass corners (#FF00FF).",
+    "escala": "1x nativo (32x32) | 2x UI/inventario/cartas (64x64)",
+    "comparativa": "docs/art-rev-02/sprint2/comparativas/03_sprint2_comparativa_concepto_y_silueta.png"
   },
   "tarjeta_bunker_final": {
     "id_funcional": "tarjeta_bunker_final",
@@ -258,7 +298,12 @@
     "fugas_chroma": 0,
     "referencia": "objetos.png · credencial / rompecabezas.gd",
     "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
-    "sha256": "58808b78be31ece6ea51d3ade16eb35dfb67dbc37a014b9e2f25cf85020cbed2"
+    "sha256": "58808b78be31ece6ea51d3ade16eb35dfb67dbc37a014b9e2f25cf85020cbed2",
+    "ruta_ui64": "docs/art-rev-02/sprint2/ui64/tarjeta_bunker_final_64x64.png",
+    "original_generado": "docs/art-rev-02/sprint2/originales/loteB_progresion_v1_raw.jpg",
+    "prompt": "2x2 SNES pixel art grid (Lote B, top-right): brass-and-ivory punched metal access keycard with olive stripe (#FF00FF).",
+    "escala": "1x nativo (32x32) | 2x UI/inventario/cartas (64x64)",
+    "comparativa": "docs/art-rev-02/sprint2/comparativas/03_sprint2_comparativa_concepto_y_silueta.png"
   },
   "placa_lab": {
     "id_funcional": "placa_lab",
@@ -287,7 +332,12 @@
     "fugas_chroma": 0,
     "referencia": "assets/narrativa/objetos/placa-lab.png",
     "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
-    "sha256": "e647629a572d653468c575dc7848e06880f6cad0c87e0fc1f73d7b7811034609"
+    "sha256": "e647629a572d653468c575dc7848e06880f6cad0c87e0fc1f73d7b7811034609",
+    "ruta_ui64": "docs/art-rev-02/sprint2/ui64/placa_lab_64x64.png",
+    "original_generado": "docs/art-rev-02/sprint2/originales/loteB_progresion_v2_raw.jpg",
+    "prompt": "2x2 SNES pixel art grid (Lote B, bottom-left): industrial steel lab ID badge plate with amber hazard corner and brass rivet (#FF00FF).",
+    "escala": "1x nativo (32x32) | 2x UI/inventario/cartas (64x64)",
+    "comparativa": "docs/art-rev-02/sprint2/comparativas/03_sprint2_comparativa_concepto_y_silueta.png"
   },
   "terminal": {
     "id_funcional": "terminal",
@@ -316,7 +366,12 @@
     "fugas_chroma": 0,
     "referencia": "objetos.png · terminal (PR #19)",
     "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
-    "sha256": "11fb17d1af6c1b10ec6025b800947f7fd1bc6ffa6f509e4810b048fe21c9c400"
+    "sha256": "11fb17d1af6c1b10ec6025b800947f7fd1bc6ffa6f509e4810b048fe21c9c400",
+    "ruta_ui64": "docs/art-rev-02/sprint2/ui64/terminal_64x64.png",
+    "original_generado": "docs/art-rev-02/sprint2/originales/loteB_progresion_v1_raw.jpg",
+    "prompt": "2x2 SNES pixel art grid (Lote B, bottom-right): compact cream-and-olive analog field terminal with brass dial, green CRT and paper tape (#FF00FF).",
+    "escala": "1x nativo (32x32) | 2x UI/inventario/cartas (64x64)",
+    "comparativa": "docs/art-rev-02/sprint2/comparativas/03_sprint2_comparativa_concepto_y_silueta.png"
   },
   "folio_guardia": {
     "id_funcional": "folio_guardia",
@@ -345,7 +400,12 @@
     "fugas_chroma": 0,
     "referencia": "aparatos.png · OBJ-07 Folio de guardia",
     "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
-    "sha256": "81ae5efd40508e807173c9cbc90accc78d7e9d85640fe8344ac66c1014bb9cc5"
+    "sha256": "81ae5efd40508e807173c9cbc90accc78d7e9d85640fe8344ac66c1014bb9cc5",
+    "ruta_ui64": "docs/art-rev-02/sprint2/ui64/folio_guardia_64x64.png",
+    "original_generado": "docs/art-rev-02/sprint2/originales/loteC_narrativa_v1_raw.jpg",
+    "prompt": "2x2 SNES pixel art grid (Lote C, top-left): open olive-and-brass guard folio (OBJ-07) with paper tabs, speaker and green screen (#FF00FF).",
+    "escala": "1x nativo (32x32) | 2x UI/inventario/cartas (64x64)",
+    "comparativa": "docs/art-rev-02/sprint2/comparativas/03_sprint2_comparativa_concepto_y_silueta.png"
   },
   "receptor_manivela": {
     "id_funcional": "receptor_manivela",
@@ -374,7 +434,12 @@
     "fugas_chroma": 0,
     "referencia": "aparatos.png · OBJ-08 Receptor de manivela",
     "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
-    "sha256": "a71758e16f577e15bd350edc916e7bd40e03e5f8c76c00b6431cc961f5090435"
+    "sha256": "a71758e16f577e15bd350edc916e7bd40e03e5f8c76c00b6431cc961f5090435",
+    "ruta_ui64": "docs/art-rev-02/sprint2/ui64/receptor_manivela_64x64.png",
+    "original_generado": "docs/art-rev-02/sprint2/originales/loteC_narrativa_v1_raw.jpg",
+    "prompt": "2x2 SNES pixel art grid (Lote C, top-right): dark-steel hand-crank radio receiver (OBJ-08) with copper coil and wooden crank (#FF00FF).",
+    "escala": "1x nativo (32x32) | 2x UI/inventario/cartas (64x64)",
+    "comparativa": "docs/art-rev-02/sprint2/comparativas/03_sprint2_comparativa_concepto_y_silueta.png"
   },
   "llave_estacion": {
     "id_funcional": "llave_estacion",
@@ -402,7 +467,12 @@
     "fugas_chroma": 0,
     "referencia": "estado.gd · llave de la estación",
     "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
-    "sha256": "8676c626f6ab1ccd4ceba02921f9e4dde84f09208face3dcd919f99c0fb99695"
+    "sha256": "8676c626f6ab1ccd4ceba02921f9e4dde84f09208face3dcd919f99c0fb99695",
+    "ruta_ui64": "docs/art-rev-02/sprint2/ui64/llave_estacion_64x64.png",
+    "original_generado": "docs/art-rev-02/sprint2/originales/loteC_narrativa_v1_raw.jpg",
+    "prompt": "2x2 SNES pixel art grid (Lote C, bottom-left): heavy industrial brass-and-steel station master key with three-node bow (#FF00FF).",
+    "escala": "1x nativo (32x32) | 2x UI/inventario/cartas (64x64)",
+    "comparativa": "docs/art-rev-02/sprint2/comparativas/03_sprint2_comparativa_concepto_y_silueta.png"
   },
   "mochila_abierta": {
     "id_funcional": "mochila_abierta",
@@ -430,6 +500,11 @@
     "fugas_chroma": 0,
     "referencia": "ART-REV-01 · estado mochila abierta",
     "estado": "LISTO PARA PRUEBAS · PENDIENTE APROBACIÓN MATEO",
-    "sha256": "9828ca1fd4c81bae70f6ed2af0b9550d6eb553d51ab95fc7186e3c8904a8d903"
+    "sha256": "9828ca1fd4c81bae70f6ed2af0b9550d6eb553d51ab95fc7186e3c8904a8d903",
+    "ruta_ui64": "docs/art-rev-02/sprint2/ui64/mochila_abierta_64x64.png",
+    "original_generado": "docs/art-rev-02/sprint2/originales/loteC_narrativa_v1_raw.jpg",
+    "prompt": "2x2 SNES pixel art grid (Lote C, bottom-right): tan canvas expedition backpack with top flap lifted open and rolled bedroll (#FF00FF).",
+    "escala": "1x nativo (32x32) | 2x UI/inventario/cartas (64x64)",
+    "comparativa": "docs/art-rev-02/sprint2/comparativas/03_sprint2_comparativa_concepto_y_silueta.png"
   }
 }
