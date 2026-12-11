@@ -1,0 +1,26 @@
+name: art-bridge
+on:
+  push:
+    branches: ["infra/**"]
+    paths: ["tools/art_bridge/**", "docs/art-bridge-02/**", "docs/art-rev-02/sprint1/**", ".github/workflows/art-bridge.yml"]
+  pull_request:
+    paths: ["tools/art_bridge/**", "docs/art-bridge-02/**", "docs/art-rev-02/sprint1/**", ".github/workflows/art-bridge.yml"]
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r tools/art_bridge/requirements-dev.txt
+      - working-directory: tools/art_bridge
+        run: pytest -q
+      - name: Piloto reproducible
+        working-directory: tools/art_bridge
+        run: |
+          python pilot.py
+          git diff --stat -- ../../docs/art-bridge-02/piloto/informe.json
