@@ -104,11 +104,19 @@ func mostrar_gesto(accion: StringName) -> void:
 	actor.scale = Vector2(2, 2)
 	actor.position = Vector2(24, 80)
 	actor.play(accion)
+	if accion == &"radio":
+		audio.marca_actor(accion, 0)
+	elif accion == &"interaccion":
+		actor.frame_changed.connect(func():
+			if actor.frame == 2: audio.marca_actor(accion, 2)
+		)
 
-func boton(texto: String, accion: Callable) -> Button:
+func boton(texto: String, accion: Callable, sonido_ui := &"confirmar") -> Button:
 	var b := Button.new()
 	b.text = texto
 	caja.add_child(b)
+	b.focus_entered.connect(audio.reproducir_ui.bind(&"foco"))
+	b.pressed.connect(audio.reproducir_ui.bind(sonido_ui))
 	b.pressed.connect(accion)
 	return b
 
@@ -309,6 +317,7 @@ func acceso(id: String) -> void:
 		return
 	var fondo := id if id != "almacen" else ""
 	abrir("entrada", NOMBRES[id], fondo)
+	audio.reproducir_ambiente("contencion" if id == "contencion" else id)
 	if id == "almacen":
 		ilustracion(preload("res://assets/narrativa/propaganda/p08.png"), 112, caja)
 	mostrar_gesto("interaccion")
@@ -381,7 +390,7 @@ func resultado(valor: String, id: String) -> void:
 		etiqueta({"almacen": "+25 agua y +20 comida. Ruta al laboratorio abierta.", "laboratorio": "+25 salud. Tarjeta del último búnker recuperada.", "contencion": "+25 energía. Llave de la estación recuperada."}[id])
 		var documento := etiqueta(DOCUMENTOS[estado.ORDEN.find(id)])
 		documento.hide()
-		boton("Leer registro", documento.show)
+		boton("Leer registro", documento.show, &"documento")
 	else:
 		if valor == "derrota":
 			mostrar_gesto("dano")
@@ -439,6 +448,10 @@ func sonido() -> void:
 		audio.contexto("sonido")
 	)
 	caja.add_child(elegir)
+	var muestras := HBoxContainer.new()
+	caja.add_child(muestras)
+	for direccion in ["a", "b", "c"]:
+		boton("Dirección " + direccion.to_upper(), audio.reproducir_musica.bind("dir_" + direccion)).reparent(muestras)
 	boton("Escuchar SIA · 88.0", audio.muestra_institucion.bind("sia"))
 	boton("Escuchar UTOPIA · 24.0", audio.muestra_institucion.bind("utopia"))
 	etiqueta("Audio original de Antigravity. Los tres arreglos del tema son variantes de producción.")

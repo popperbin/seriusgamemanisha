@@ -67,10 +67,10 @@ func iniciar() -> void:
 	for i in 3:
 		f.audio.variante = i
 		f.audio.contexto("menu")
-		assert(f.audio.canales.Musica.stream.resource_path.ends_with(f.audio.TEMAS[i]+".ogg"))
+		assert(f.audio._musica_actual_id == f.audio.TEMAS[i])
 	for institucion in ["sia","utopia"]:
 		f.audio.muestra_institucion(institucion)
-		assert(f.audio.canales.Ambiente.playing and f.audio.canales.Radio.playing)
+		assert(f.audio._ambiente_actual_id == institucion+"_espera" and f.audio._sintonia_player.playing)
 	f.iniciar()
 	f.exterior()
 	cuerpo = f.mapa.get_node("CharacterBody2D")
@@ -81,6 +81,7 @@ func iniciar() -> void:
 			quit(1)
 			return
 		f.jugar(id)
+		assert(f.audio._musica_actual_id == ("contencion_combate" if id == "contencion" else id))
 		var juego = f.juego
 		match id:
 			"almacen":
@@ -107,9 +108,9 @@ func iniciar() -> void:
 			f.exterior()
 			f.radio()
 			f.leer(0)
-			assert(f.audio.canales.Radio.stream.resource_path.ends_with("sia_firma_son02.ogg"))
+			assert(f.audio._sintonia_player.stream.resource_path.ends_with("sia_firma_son02.ogg"))
 			f.exterior()
-		assert(not f.audio.canales.Radio.playing)
+		assert(not f.audio._sintonia_player.playing)
 	assert(f.estado.llave and pasos > 0 and &"contacto" in marcas and &"aro_suelo" in marcas)
 	# Chocar contra el edificio desde la puerta. El cuerpo debe detenerse.
 	Input.action_press("ui_up")

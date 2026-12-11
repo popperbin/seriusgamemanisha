@@ -18,7 +18,7 @@ Las cinco decisiones fueron aprobadas sin observaciones adicionales. Véase el [
 | DEC-18 | ¿Cuándo entra el arco del Ingeniero? | Primera actualización |
 | DEC-05, DEC-06 | Expansión de SIA y nombres de los bloques | Aceptar la primera; dejar los bloques sin mostrar |
 | DEC-11, DEC-14 | Reservar H04; no mostrar «año 12» | Sí |
-| ART-D15 | Paletas ampliadas, tipografías y wordmark | Revisar las aplicaciones y propuestas de la [especificación v1.0](04-arte.md) |
+| ART-D15 | Paletas ampliadas, tipografías y wordmark | Esperar la especificación de Astra |
 | ART-D16 | Sintonía sin el dibujo grande del aparato | Sí: el espacio para el retrato |
 | [Derechos 1 y 2](11-derechos.md#pendiente-para-tratar-matnichan-como-propiedad-intelectual) | Licencia del repositorio y titularidad | Hablarlo con el equipo antes de publicar más allá de lo académico |
 
@@ -38,7 +38,7 @@ Las cinco decisiones fueron aprobadas sin observaciones adicionales. Véase el [
 
 | Quién | Qué |
 |---|---|
-| Astra | Presentadas para revisión la [especificación v1.0](04-arte.md), la [interfaz](https://github.com/popperbin/seriusgamemanisha/pull/29) y la [producción del Confinado](https://github.com/popperbin/seriusgamemanisha/pull/28) |
+| Astra | Especificación artística v1.0; ART-UI-01; ART-ENM-02 (producción del Confinado) |
 | Claude | Consolidar canon y preparar capítulo 2 para revisión de escenas y diálogos |
 | Antigravity | Identidad sonora y tres bocetos |
 | Sol | Inventario de recursos y derechos |

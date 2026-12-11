@@ -1,60 +1,64 @@
-extends Node
+extends "res://assets/audio/aud_02/orquestador_aud02.gd"
 
-## AUD-02 puede suscribirse aquí. Los productores de eventos conservan el reloj.
 signal marca(evento: StringName, cuadro: int)
-const BASE := "res://assets/audio/aud_01/ogg/"
-const TEMAS := ["tema_principal_p1_camara","tema_principal_p2_analogico","tema_principal_p3_sintesis"]
-const DIRECCIONES := ["dir_A_jrpg_acustico","dir_B_retrofuturismo_industrial","dir_C_ambiental_melancolico"]
+
+const TEMAS := ["menu_p1", "menu_p2", "menu_p3"]
+const FIRMAS := {
+	"sia": "sia_880", "retransmision_sia": "sia_880", "modulo_local": "sia_884",
+	"utopia": "utopia_240", "emergencia": "emergencia_555",
+	"desconocido": "desconocida", "refugio_07": "refugio_07",
+}
 var variante := 0
-var canales := {}
+var anterior := ""
 
 func _ready() -> void:
-	for bus in ["Musica","Ambiente","Radio"]:
-		var canal := AudioStreamPlayer.new()
-		canal.bus = bus
-		add_child(canal)
-		canales[bus] = canal
-
-func reproducir(bus: String, id: String, reiniciar := false) -> void:
-	var canal: AudioStreamPlayer = canales[bus]
-	if id.is_empty():
-		canal.stop()
-		return
-	var pista := load(BASE + id + ".ogg") as AudioStream
-	if canal.stream != pista or not canal.playing or reiniciar:
-		canal.stream = pista
-		canal.play()
+	super()
+	conectar_audio_partida(self)
 
 func contexto(pantalla: String) -> void:
-	reproducir("Radio","")
-	var musica := ""
-	var ambiente := ""
+	_sintonia_player.stop()
+	if pantalla != anterior:
+		cancelar_combate()
 	match pantalla:
-		"menu","sonido": musica = TEMAS[variante]
-		"exterior","mochila": musica = DIRECCIONES[0]
-		"almacen": musica = DIRECCIONES[2]
-		"laboratorio": musica = DIRECCIONES[1]
-		"contencion": ambiente = "contencion_ambiente_boceto"
-		"intro": reproducir("Radio","intro_llamada_boceto")
+		"menu", "sonido", "ayuda":
+			reproducir_musica(TEMAS[variante])
+			detener_ambiente()
 		"radio":
-			ambiente = "sia_espera_bucle"
-			reproducir("Radio","sintonia_barrido_son03")
-		"victoria": musica = TEMAS[variante]
-	reproducir("Musica",musica)
-	reproducir("Ambiente",ambiente)
-	marca.emit(StringName(pantalla),0)
+			detener_musica()
+			reproducir_ambiente("sia_espera")
+			reproducir_sintonia(&"barrido")
+		"contencion":
+			cambiar_contexto("contencion_combate")
+			if anterior == "entrada":
+				reproducir_sfx(&"entrada_bunker")
+		"final":
+			cambiar_contexto("epilogo_silencio")
+		"archivo":
+			cambiar_contexto("personajes")
+		"mochila":
+			cambiar_contexto("mochila")
+			reproducir_ui(&"mochila_abrir")
+		"intro", "almacen", "laboratorio", "exterior", "derrota", "victoria":
+			cambiar_contexto(pantalla, 0.5, anterior in ["entrada", "resultado"])
+			if anterior == "mochila":
+				reproducir_ui(&"mochila_cerrar")
+		_:
+			detener_musica()
+			detener_ambiente()
+	anterior = pantalla
+	if pantalla in ["exterior", "contencion", "almacen", "laboratorio"]:
+		marca.emit(StringName(pantalla), 0)
 
 func emisor(id: String) -> void:
-	match id:
-		"sia": reproducir("Radio","sia_firma_son02",true)
-		"modulo_local": reproducir("Radio","sia_modulo_degradado",true)
-		"utopia": reproducir("Radio","utopia_firma",true)
-		"desconocido","refugio_07": reproducir("Radio","sintonia_barrido_son03",true)
+	if id == "refugio_07":
+		cambiar_contexto("refugio_07")
+	if FIRMAS.has(id):
+		reproducir_sintonia(FIRMAS[id])
 
 func muestra_institucion(id: String) -> void:
-	reproducir("Musica","")
-	reproducir("Ambiente",id+"_espera_bucle")
+	detener_musica()
+	reproducir_ambiente(id + "_espera")
 	emisor(id)
 
 func marca_actor(evento: StringName, cuadro: int) -> void:
-	marca.emit(evento,cuadro)
+	marca.emit(evento, cuadro)
