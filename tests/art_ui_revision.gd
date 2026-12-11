@@ -29,4 +29,9 @@ func revisar() -> void:
 	await create_timer(1.2).timeout
 	ok = ok and flujo.pantalla == "resultado" and flujo.panel.visible and not is_instance_valid(flujo.despedida)
 	print("ART-UI-01 ", "OK" if ok else "FALLO")
+	flujo.queue_free()
+	flujo = null
+	var liberar_hasta := Time.get_ticks_msec() + 1600
+	while Time.get_ticks_msec() < liberar_hasta:
+		await process_frame
 	quit(0 if ok else 1)

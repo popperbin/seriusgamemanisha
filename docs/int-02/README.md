@@ -1,6 +1,6 @@
 # MATNICHAN · candidata audiovisual v0.2
 
-**Versión exportada:** `9850f025c6478335e8fe45e626164f1e1b6909f1`. Abrir el ejecutable Windows o servir por HTTP la carpeta Web y abrir `index.html`. F5 en Godot 4.7.2 carga la misma partida desde `scenes/core/flujo.tscn`. Las exportaciones locales están en `MATNICHAN-entregas/INT-02-v0.2-9850f02`, junto a su [manifiesto SHA-256](SHA256SUMS.txt). Se verificaron la lectura y el CRC de cada archivo de los dos ZIP.
+**Versión exportada:** `99e52de`. Abrir el ejecutable Windows o servir por HTTP la carpeta Web y abrir `index.html`. F5 en Godot 4.7.2 carga la misma partida desde `scenes/core/flujo.tscn`. Las exportaciones locales están en `MATNICHAN-entregas/INT-02-v0.2-99e52de`, junto a su [manifiesto SHA-256](SHA256SUMS.txt). Se verificaron la lectura y el CRC de cada archivo de los dos ZIP.
 
 ![Exterior jugable con la carta de Chanty](capturas/web-exterior.png)
 
@@ -26,18 +26,20 @@ En el menú, **Jugar** abre la llamada. En el exterior, las flechas o la cruceta
 | #30 `3b543d5` · `60c53e4` | La [especificación v1.0](../matnichan/04-arte.md) es el estándar oficial de esta candidata. Cartógrafo 24×40, Confinado 56×66 y exterior de Chanty. |
 | INT-02 `e070d80` | Mezclador, buses y eventos. El menú y la mochila identifican los iconos de Game-icons.net, sus autores, la adaptación a PNG y CC BY 3.0. Desde el menú se puede abrir la licencia. [Fuentes individuales](../../assets/parejas/CREDITOS.md) |
 
+El acta audiovisual de DIR-01 en `71d331e` aporta las decisiones, el catálogo y los pendientes de esta entrega.
+
 ## Contrato con Antigravity · AUD-02
 
-El [controlador de audio](../../scripts/audio_partida.gd) mantiene un reproductor por bus de música, ambiente y radio. Al cambiar de contexto, detiene las pistas salientes y conserva el bucle cuando sigue correspondiendo. Los sonidos del minijuego usan el bus Efectos. El sonido de tirada y el de resultado siguen teniendo un único emisor en Nicolain.
+El [controlador de partida](../../scripts/audio_partida.gd) utiliza el orquestador de Antigravity del [PR #36](https://github.com/popperbin/seriusgamemanisha/pull/36), revisión `bc44c12`. La biblioteca conserva 51 OGG y sus 51 maestros WAV. La partida comparte los buses Música, Ambiente, Radio y Efectos con los emisores de Nicolain.
 
-| Contexto | AUD-01 en la candidata |
+| Contexto | Reproducción en la partida |
 |---|---|
-| Menú y victoria | Tres arreglos P1/P2/P3 seleccionables en **Sonido y créditos**. P1 es el valor inicial de la sesión. La selección no altera el canon. |
-| Exterior y mochila / almacén / laboratorio | Dirección A acústica / C ambiental / B industrial. Estas asignaciones de mezcla quedan disponibles para ajuste en AUD-02. |
-| Introducción y Contención | Llamada de entrada y ambiente del recinto, respectivamente. |
-| Sintonía | Barrido al abrir el registro. Espera SIA en el registro, firma SIA en R01, módulo degradado en R03. El menú permite escuchar firma y espera de UTOPIA sin añadir una intervención narrativa. |
+| Menú y créditos | Selector P1/P2/P3 y escucha de A/B/C. P1 inicia la sesión. Mateo conserva la decisión del tema oficial. |
+| Exterior e instalaciones | Música y ambientes de exploración, Almacén y Laboratorio. La entrada a Contención da paso al combate del Confinado. |
+| Cartógrafo e interfaces | Pasos, manipulación del medidor, gestos de interacción, foco de botones, confirmación, documentos y mochila. |
+| Sintonía y final | Barrido, firmas de emisores, epílogo, respuesta del Refugio 07 y música de victoria o derrota. |
 
-**Entrada para AUD-02.** El nodo `flujo.audio` emite `marca(evento, cuadro)`. Para pasos, observar `paso` en los cuadros 0 y 3 de la marcha, separados por 375 ms. Para el jefe, escuchar las marcas de la escena de actores: `contacto` en el cuadro 1 del ataque (+65 ms), `aro_suelo` en el cuadro 3 de caída (+360 ms). Reiniciar o retirar cancela la secuencia anterior. El nuevo turno mata el tween de la reacción pendiente. Al desmontar el encuentro se desmontan sus conexiones. Los acentos nuevos de Antigravity se conectan a estas marcas. [Coordinación AUD-02](https://github.com/popperbin/seriusgamemanisha/issues/32)
+**Entrada para AUD-02.** El nodo `flujo.audio` emite `marca(evento, cuadro)`. Para pasos, observar `paso` en los cuadros 0 y 3 de la marcha, separados por 375 ms. Para el jefe, escuchar las marcas de la escena de actores: `contacto` en el cuadro 1 del ataque (+65 ms), `aro_suelo` en el cuadro 3 de caída (+360 ms). Reiniciar o retirar cancela la secuencia anterior. El nuevo turno mata el tween de la reacción pendiente. Al desmontar el encuentro se desmontan sus conexiones. El orquestador de Antigravity reproduce los acentos al recibir estas marcas. [Coordinación AUD-02](https://github.com/popperbin/seriusgamemanisha/issues/32)
 
 ## Evidencia y reproducción
 
@@ -47,7 +49,7 @@ El [controlador de audio](../../scripts/audio_partida.gd) mantiene un reproducto
 | Prueba P0 | Menú, inventario real de seis objetos, tarjeta, energía, radio, tres resultados del combate, llave y reinicio. |
 | Regresión de arte y UI | Nueve estados, marcas de contacto y aro, impulso y retirada. Retratos, cierre visual y Refugio 07 sin rostro. |
 | Recorrido de integración | Movimiento con acciones de entrada, tres puertas activadas con E, colisión frontal, 158 apoyos en el recorrido de prueba, Sintonía, epílogo y reinicio. El mismo ensayo llegó al final leyendo los recursos empaquetados de ambas exportaciones con el motor de escritorio. |
-| Windows y navegador | El ejecutable x64 dibujó el menú a 1280×720. Chrome cargó el ZIP Web servido en loopback y recorrió menú, introducción y exterior con minimapa. |
+| Windows y navegador | El ejecutable x64 de `99e52de` dibujó el menú a 1280×720. El servidor local entregó la nueva versión Web por HTTP y se validó su PCK hasta el epílogo. La captura de Chrome corresponde al ensayo de menú, introducción y exterior de `9850f02`, anterior a AUD-02. |
 | Prueba humana | Pendiente registrar duración, resultado y observaciones sobre los accesos y el balance sonoro. Chanty y Nicolain conservan la validación de sus frentes. |
 
 [Menú del ejecutable](capturas/windows-menu.png) · [Mochila](capturas/mochila.png) · [Radio](capturas/radio.png) · [Combate](capturas/contencion.png) · [Final](capturas/victoria.png) · [Registro del recorrido](recorrido.txt)
