@@ -1,4 +1,4 @@
-# Documentación técnica · v0.2 (`99e52de`)
+# Documentación técnica · v0.2 (`cf9ffb7`)
 
 Rutas relativas a la raíz del proyecto en ese commit.
 
@@ -44,7 +44,7 @@ flowchart TD
 | `scripts/` | Lógica: flujo, estado, mapa, minimapa, mochila, audio, y una carpeta por minijuego |
 | `assets/` | Arte, audio (`aud_01/`, `aud_02/`), tipografías y créditos |
 | `data/narrativa/` | `mensajes.json`: textos de la radio |
-| `tests/` | Cuatro pruebas automatizadas |
+| `tests/` | Cinco pruebas automatizadas |
 | `tools/` | Generadores de arte y audio |
 | `docs/` | Documentación (no se exporta) |
 
@@ -80,18 +80,17 @@ flowchart TD
 | Audio | 51 pistas OGG Vorbis, 44,1 kHz; maestros WAV fuera de la importación |
 | Licencias | [06-creditos.md](06-creditos.md) |
 
-**Revisión de resolución (en integración, [PR #37](https://github.com/popperbin/seriusgamemanisha/pull/37)):** Cartógrafo a 48×80 y objetos a 64×64. Es un cambio del estándar de producción sobre los mismos diseños aprobados.
 
 ## Ejecutar en local
 
 Desde el código (hace falta Godot 4.7.2):
 
 ```powershell
-git clone --branch integracion/int-02 https://github.com/popperbin/seriusgamemanisha.git
+git clone --branch integracion/int02-chanty https://github.com/popperbin/seriusgamemanisha.git
 ```
 
 ```powershell
-cd seriusgamemanisha; git checkout 99e52de
+cd seriusgamemanisha; git checkout cf9ffb7
 ```
 
 Abrir `project.godot` con Godot y pulsar **F5**.
@@ -108,6 +107,12 @@ godot --headless --fixed-fps 60 res://tests/p0_integracion.tscn
 
 ```powershell
 godot --headless --fixed-fps 60 --script res://tests/int02_recorrido.gd
+```
+
+La prueba de audio necesita una salida de sonido real:
+
+```powershell
+godot --audio-driver WASAPI --script res://tests/audio_partida.gd
 ```
 
 ## Exportar
@@ -132,22 +137,33 @@ y abrir <http://127.0.0.1:8000>.
 
 ## Publicar en Vercel
 
-**Publicada el 10-dic-2026 en <https://matnichan.vercel.app>**, con autorización de Mateo.
+### Lo que está publicado hoy
 
-| | |
+<https://matnichan.vercel.app> sirve la versión **anterior** (`99e52de`), publicada el 10-dic con autorización de Mateo: rama [`deploy/web-v0.2`](https://github.com/popperbin/seriusgamemanisha/tree/deploy/web-v0.2) (commit `ffa1616`), despliegue `dpl_DZhApcCWQgFPoK5RrqXWaqLSfD9J`.
+
+### Actualización preparada, sin publicar
+
+La rama [`deploy/web-cf9ffb7`](https://github.com/popperbin/seriusgamemanisha/tree/deploy/web-cf9ffb7) (commit `d126b0f`) contiene los nueve archivos de `MATNICHAN-Web-cf9ffb7.zip`, byte a byte, más un `vercel.json` sin compilación y con el despliegue automático desactivado. No se fusiona con nada.
+
+| Archivo | SHA-256 |
 |---|---|
-| Qué se publicó | Los archivos de `MATNICHAN-v0.2-Web.zip`, sin recompilar |
-| Cómo | Rama aislada [`deploy/web-v0.2`](https://github.com/popperbin/seriusgamemanisha/tree/deploy/web-v0.2) (commit `ffa1616`), desplegada a producción del proyecto `matnichan`. No se fusiona con nada |
-| Comprobación | `index.html`, `index.js`, `index.pck` e `index.wasm` servidos son idénticos a los del ZIP; en Chrome carga menú, introducción y exterior sin errores en consola |
-| Despliegue | `dpl_DZhApcCWQgFPoK5RrqXWaqLSfD9J` |
+| `index.html` | `790f0e281d8bc2c35f43c8119262a0717840063579e28da67e742cf1e2a79666` |
+| `index.js` | `33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba` |
+| `index.pck` | `a448ab14b19cc5e5487103ab6fc90810c6bb17feda7c8e7f6cdc5a9eccc9388f` |
+| `index.wasm` | `fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0` |
 
-**Hasta después de la exposición, no subir cambios a `main`:** el proyecto está conectado a GitHub y un cambio allí podría reemplazar la página por una sin el juego. Si pasa, en Vercel → *Deployments* se vuelve a promover el despliegue de arriba.
+**Para publicar hacen falta las dos cosas:** el resultado de la auditoría de Sol y la autorización de dirección. Después:
 
-Para publicar otra versión: exportar la web, reemplazar los archivos en `deploy/web-v0.2` y desplegar ese commit a producción. La publicación automática desde `main` ([PR #18](https://github.com/popperbin/seriusgamemanisha/pull/18)) sigue pendiente y se basa en la v0.1.
+1. Desplegar el commit `d126b0f` a producción del proyecto `matnichan`.
+2. Comprobar que las cuatro huellas de arriba coinciden con los archivos servidos.
+3. Abrir la página, entrar a jugar y revisar la consola.
+
+**Respaldo:** el despliegue anterior queda guardado. Para volver a él, en Vercel → *Deployments* se promueve `dpl_DZhApcCWQgFPoK5RrqXWaqLSfD9J`.
+
+**Hasta después de la exposición, no subir cambios a `main`:** el proyecto está conectado a GitHub y un cambio allí podría reemplazar la página por una sin el juego. La publicación automática desde `main` ([PR #18](https://github.com/popperbin/seriusgamemanisha/pull/18)) sigue pendiente y se basa en la v0.1.
 
 ## Deuda técnica conocida
 
 - Los textos de intro, documentos y avisos están escritos en `flujo.gd`; solo la radio se lee de `mensajes.json`.
 - El proyecto aún se llama `seriusgamemanisha` en `project.godot`.
 - Sin guardado de partida.
-- El epílogo muestra `<null>` como frecuencia del Ingeniero.

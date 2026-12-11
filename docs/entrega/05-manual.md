@@ -2,11 +2,11 @@
 
 ## Instalar y abrir
 
-**Windows:** descomprimir `MATNICHAN-v0.2-Windows.zip` y abrir `MATNICHAN-v0.2.exe`. No necesita instalación. Si Windows avisa de que el programa es de un editor desconocido, es porque no está firmado digitalmente.
+**Windows:** descomprimir `MATNICHAN-Windows-cf9ffb7.zip` y abrir `MATNICHAN.exe`. No necesita instalación. Si Windows avisa de que el programa es de un editor desconocido, es porque no está firmado digitalmente.
 
 **En línea:** abrir <https://matnichan.vercel.app> en un computador con teclado. No requiere instalar ni crear cuenta.
 
-**Navegador sin Internet:** descomprimir `MATNICHAN-v0.2-Web.zip`, abrir una terminal en esa carpeta, ejecutar `python -m http.server 8000 --bind 127.0.0.1` y entrar a <http://127.0.0.1:8000>. Hacer clic en el juego para que reciba el teclado y se active el sonido.
+**Navegador sin Internet:** descomprimir `MATNICHAN-Web-cf9ffb7.zip`, abrir una terminal en esa carpeta, ejecutar `python -m http.server 8000 --bind 127.0.0.1` y entrar a <http://127.0.0.1:8000>. Hacer clic en el juego para que reciba el teclado y se active el sonido.
 
 ## Controles
 

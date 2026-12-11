@@ -25,7 +25,7 @@ Las mismas notas están dentro de la [presentación](MATNICHAN-presentacion.pptx
 
 ## Demostración en vivo (5 minutos)
 
-**Antes:** abrir `MATNICHAN-v0.2.exe`, comprobar el volumen, dejarlo en el menú. Haber jugado una partida completa ese mismo día.
+**Antes:** abrir `MATNICHAN.exe` (versión final `cf9ffb7`), comprobar el volumen, dejarlo en el menú. Haber jugado una partida completa ese mismo día.
 
 | Min | Hacer | Decir |
 |---|---|---|
@@ -42,11 +42,10 @@ Atajos si se va el tiempo:
 - No terminar el rompecabezas: pasar a las diapositivas y narrar el resto. No hay botón para saltarlo.
 - Perder el combate no termina la partida; se puede reintentar.
 - No abrir «Archivo de personajes» (son de otra historia).
-- Si se llega al epílogo, la pantalla del Ingeniero muestra `<null>`: pulsar siguiente sin detenerse.
 
 ## Plan sin Internet
 
-El juego **no necesita Internet**. Con Internet también se puede jugar en <https://matnichan.vercel.app>.
+El juego **no necesita Internet**. Con Internet también se puede jugar en <https://matnichan.vercel.app>; mientras no se actualice, allí está la versión anterior, que muestra un texto de más en el epílogo. Para la demostración, usar el ejecutable.
 
 1. **Principal:** el ejecutable de Windows, copiado en el computador y en una memoria USB.
 2. **Si Windows lo bloquea:** la versión web en local. En la carpeta descomprimida: `python -m http.server 8000 --bind 127.0.0.1` y abrir `http://127.0.0.1:8000`. Requiere Python instalado.
@@ -55,7 +54,7 @@ El juego **no necesita Internet**. Con Internet también se puede jugar en <http
 ## Lista antes de salir
 
 - [ ] Presentación abierta una vez en el computador que se usará
-- [ ] `MATNICHAN-v0.2-Windows.zip` descomprimido y probado, en disco y en USB
+- [ ] `MATNICHAN-Windows-cf9ffb7.zip` descomprimido y probado, en disco y en USB
 - [ ] Una partida completa jugada y cronometrada
 - [ ] Cargador, adaptador de video y audio
 - [ ] [Preguntas probables](09-preguntas.md) leídas por los tres

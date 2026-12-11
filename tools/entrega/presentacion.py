@@ -17,7 +17,7 @@ from lxml import etree
 RAIZ = Path(__file__).resolve().parents[2]
 CAPTURAS = RAIZ / "docs/entrega/evidencias"
 SALIDA = RAIZ / "docs/entrega/MATNICHAN-presentacion.pptx"
-VERSION = "99e52de"
+VERSION = "cf9ffb7"
 
 FONDO, TEXTO, PANEL, TENUE = T.BACKGROUND_1, T.TEXT_1, T.BACKGROUND_2, T.TEXT_2
 AMBAR, VERDE, OXIDO = T.ACCENT_1, T.ACCENT_2, T.ACCENT_3
@@ -258,7 +258,7 @@ texto(d, 7.55, 6.0, 5.2, 0.7, "Una región montañosa latinoamericana ficticia: 
 # 7 · Personajes y arte
 d = diapositiva("Personajes y dirección artística",
                 "CHANTY · 30 s. Mostrar al Ingeniero, el Confinado y el mapa. «Pixel art en vista tres cuartos.» "
-                "Los interiores son provisionales; hay una mejora de resolución en revisión que no está en esta versión.")
+                "Los interiores son provisionales.")
 panel(d, 0.6, 1.55, 3.4, 4.3)
 imagen(d, sprite("assets/art_char_01/cartografo/acciones.png", 24, 40, 12), 1.35, 1.8, "Sprite del Ingeniero", h=3.2)
 texto(d, 0.6, 5.15, 3.4, 0.6, "El Ingeniero · protagonista", 18, centro=True)
@@ -352,11 +352,11 @@ d = diapositiva("Pruebas y resultados",
                 "NICOLAIN · 30 s. «Pruebas automatizadas y recorridos sobre los ejecutables. Lo que falta: probarlo con usuarios.»")
 tabla(d, 0.6, 1.6, [8.2, 3.9], [
     ["Prueba", "Resultado"],
-    ["Cuatro pruebas automatizadas del proyecto", "Superadas"],
+    ["Cinco pruebas automatizadas del proyecto", "Superadas"],
     ["Recorrido completo sobre los datos de Windows y Web", "Llega al final en ambos"],
     ["Recorrido con ventana: victoria, derrota y reinicio", "Sin cierres inesperados"],
     ["Versión web en navegador (local), hasta el exterior", "Sin errores en consola"],
-    ["Defecto visual en una pantalla del epílogo", "Identificado"],
+    ["Defecto visual detectado en el epílogo", "Corregido"],
     ["Prueba con jugadores", "Pendiente"]], 18, 0.6)
 texto(d, 0.6, 6.2, 12.1, 0.7, "Sabemos que el juego funciona. Todavía no sabemos cuánto enseña.", 26, AMBAR, centro=True, medio=True)
 

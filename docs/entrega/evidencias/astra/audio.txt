@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Bus Musica · pico PCM 0.42344111204147
+Bus Ambiente · pico PCM 0.29594233632088
+Bus Efectos · pico PCM 0.83801418542862
+Bus Radio · pico PCM 0.77627259492874
+Bus Master · pico PCM 0.26043692231178
+Audio de partida OK

@@ -1,5 +1,5 @@
 extends SceneTree
-# Recorre la v0.2 (99e52de) y guarda una captura de cada pantalla. Copiar a la raíz de ese commit y ejecutar con ventana:
+# Recorre la v0.2 (cf9ffb7) y guarda una captura de cada pantalla. Copiar a la raíz de ese commit y ejecutar con ventana:
 # godot --script res://capturar.gd -- <carpeta-de-destino>
 
 var f

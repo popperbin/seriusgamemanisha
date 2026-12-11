@@ -68,6 +68,7 @@ Desarrollo iterativo con prototipos y un producto mínimo viable. Cada tarea se 
 | 10-dic, mañana | Prototipos | Pruebas de arte; minijuegos de parejas y rompecabezas |
 | 10-dic, tarde | MVP (v0.1) | Mapa exterior, tres desafíos y final integrados |
 | 10-dic, noche | v0.2 | Arte del protagonista y del enemigo, interfaz, radio, audio y créditos |
+| 10-dic, cierre | Versión final | Corrección del epílogo e integración final del recorrido de Chanty |
 
 Herramientas: Godot 4.7.2, GDScript, Git y GitHub, y agentes de inteligencia artificial para arte, audio, código y documentación, bajo dirección y aprobación humana.
 
@@ -77,13 +78,13 @@ Arquitectura: un controlador central cambia de pantalla, un estado global es el 
 
 | Prueba | Resultado |
 |---|---|
-| Cuatro pruebas automatizadas del proyecto | Superadas |
+| Cinco pruebas automatizadas del proyecto, incluida una de audio | Superadas |
 | Recorrido completo sobre los paquetes de Windows y Web | Llega al final en ambos |
 | Recorrido con ventana real, victoria y derrota | 24 capturas; sin cierres inesperados |
-| Versión web publicada, en navegador | Menú, introducción y exterior sin errores en consola |
+| Paquete web final en un navegador (en local) | Menú, introducción y exterior sin errores en consola |
 | Prueba con jugadores humanos | **No realizada** |
 
-Error detectado: en el epílogo aparece el texto `<null>` junto al nombre del Ingeniero.
+Un defecto visible en el epílogo, un dato vacío junto al nombre del Ingeniero, se detectó en las pruebas y se corrigió en la versión final.
 
 ## 9. Equipo y herramientas
 

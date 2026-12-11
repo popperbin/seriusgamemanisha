@@ -1,6 +1,6 @@
-# Evidencias de pruebas · v0.2 (`99e52de`)
+# Evidencias de pruebas · v0.2 (`cf9ffb7`)
 
-Ejecutadas el 10 de diciembre de 2026 en Windows 11, Godot 4.7.2, sobre una copia limpia del commit.
+Ejecutadas el 10 de diciembre de 2026 en Windows 11, Godot 4.7.2, sobre una copia limpia de la candidata final. Astra las ejecutó por separado antes de entregarla ([PR #40](https://github.com/popperbin/seriusgamemanisha/pull/40)).
 
 ## Pruebas automatizadas
 
@@ -8,9 +8,10 @@ Ejecutadas el 10 de diciembre de 2026 en Windows 11, Godot 4.7.2, sobre una copi
 |---|---|---|---|
 | Importación sin caché | El proyecto abre desde cero | ✅ salida 0 | — |
 | `tests/p0_integracion.tscn` | Mochila, tarjeta, energía, radio, tres resultados del combate, reinicio | ✅ `P0 OK` | [p0.txt](evidencias/p0.txt) |
-| `tests/int02_recorrido.gd` | Camina a las tres puertas, completa los desafíos, colisión, epílogo, reinicio | ✅ `INT-02 OK` | [recorrido.txt](evidencias/recorrido.txt) |
+| `tests/int02_recorrido.gd` | Camina en diagonal y hasta las tres puertas, completa los desafíos, colisión, epílogo, reinicio | ✅ `INT-02 OK` | [recorrido.txt](evidencias/recorrido.txt) |
 | `tests/arte_confinado.gd` | Animaciones del combate | ✅ `ART-ENM-02 OK` | [arte_confinado.txt](evidencias/arte_confinado.txt) |
 | `tests/art_ui_revision.gd` | Interfaz | ✅ `ART-UI-01 OK` | [art_ui_revision.txt](evidencias/art_ui_revision.txt) |
+| `tests/audio_partida.gd` | Hay señal de sonido en los cinco canales de mezcla | ✅ `Audio de partida OK` | [audio.txt](evidencias/audio.txt) |
 | Recorrido sobre el paquete Web (`index.pck`) | Lo exportado llega al final | ✅ | [paquete-web.txt](evidencias/paquete-web.txt) |
 | Recorrido sobre el ejecutable de Windows | Lo exportado llega al final | ✅ | [paquete-windows.txt](evidencias/paquete-windows.txt) |
 
@@ -33,13 +34,25 @@ Comprobado en ese recorrido: la victoria termina con agua 55, comida 56, salud 8
 
 ## Navegador
 
-Paquete Web servido en `127.0.0.1`: menú → introducción → exterior, sin errores en consola. Repetido en Chrome sobre <https://matnichan.vercel.app> con el mismo resultado; los archivos servidos son idénticos a los del ZIP. No se jugó hasta el final dentro del navegador.
+Paquete Web final servido en `127.0.0.1`: menú → introducción → exterior, sin errores en consola. No se jugó hasta el final dentro del navegador. La [web pública](04-tecnica.md#publicar-en-vercel) todavía sirve la versión anterior.
+
+## Evidencias entregadas por Astra
+
+| Evidencia | Archivo |
+|---|---|
+| Epílogo antes y después de la corrección | [antes](evidencias/astra/epilogo-antes.png) · [después](evidencias/astra/epilogo-despues.png) |
+| Recorrido sobre sus paquetes | [Web](evidencias/astra/recorrido-Web.txt) · [Windows](evidencias/astra/recorrido-Windows.txt) |
+| Pruebas del proyecto | [P0](evidencias/astra/p0.txt) · [arte](evidencias/astra/arte.txt) · [interfaz](evidencias/astra/ui.txt) · [audio](evidencias/astra/audio.txt) |
+| Web en Chrome | [captura del exterior](evidencias/astra/exterior-web.png) |
+| Comparación con la entrega de Chanty | [chanty-final.md](https://github.com/popperbin/seriusgamemanisha/blob/cf9ffb7/docs/int-02/chanty-final.md) |
+
+El aviso `Failed to read the root certificate store` de esos registros es del equipo donde se ejecutaron y no afecta la partida.
 
 ## Defectos encontrados
 
 | # | Defecto | Dónde | Gravedad | Estado |
 |---|---|---|---|---|
-| D1 | Se muestra `<null>` como frecuencia del Ingeniero en el [epílogo](evidencias/17-epilogo-grabacion.png) | `scripts/flujo.gd`, `escuchar()` | Visible, no bloquea | Reportado a Astra |
+| D1 | Se mostraba `<null>` como frecuencia del Ingeniero en el [epílogo](evidencias/17-epilogo-grabacion.png) | `scripts/flujo.gd`, `escuchar()` | Visible, no bloqueaba | ✅ Corregido en `a850101`, incluido en `cf9ffb7` |
 | D2 | Agua, comida y energía en 0 no tienen consecuencia | `scripts/estado.gd` | Diseño | Conocido |
 
 ## Prueba humana

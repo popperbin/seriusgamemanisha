@@ -1,4 +1,4 @@
-# Auditoría de continuidad narrativa · v0.2 (`99e52de`)
+# Auditoría de continuidad narrativa · v0.2 (`cf9ffb7`)
 
 Método: lectura de todos los textos de `scripts/flujo.gd`, `data/narrativa/mensajes.json` y las escenas de los desafíos, y recorrido completo con [capturas](07-pruebas.md). No se cambió ningún texto.
 
@@ -21,7 +21,7 @@ Método: lectura de todos los textos de `scripts/flujo.gd`, `data/narrativa/mens
 | # | Observación | Gravedad | Propuesta | Quién |
 |---|---|---|---|---|
 | 1 | Ningún texto en pantalla conecta la llamada con las tres instalaciones | Baja | Decirlo en voz alta al demostrar. Después: una línea tras la introducción | Mateo / Astra |
-| 2 | En el epílogo se ve `<null>` donde iría la frecuencia del Ingeniero (`flujo.gd`, función `escuchar`) | **Alta para la demostración** | Mostrar la frecuencia solo si existe | Astra |
+| 2 | En el epílogo se veía `<null>` donde iría la frecuencia del Ingeniero | ✅ Resuelta en `cf9ffb7` | La frecuencia se muestra solo si existe | Astra |
 | 3 | «Archivo de personajes» presenta a Remedios, Aurelio, Tuerca e Iván, que no aparecen en esta historia | Baja | Presentarlos como habitantes del mundo; no abrirlo en la demostración | — |
 | 4 | Al perder el combate se lee «Te quedaste sin vida», pero la partida sigue (solo resta 15 de salud) | Baja | Después de la entrega: distinguir puntos de vida del combate y salud | Nicolain |
 | 5 | La biblioteca tiene dos reacciones del ingeniero (V01, V02) que el juego no muestra | Ninguna | Queda para después | — |

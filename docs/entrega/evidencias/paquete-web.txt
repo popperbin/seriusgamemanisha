@@ -1,6 +1,6 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
-Puerta almacen · (1408.541, 219.8086) · entrada
-Puerta laboratorio · (-1453.769, 762.2607) · entrada
-Puerta contencion · (-1168.769, -547.7318) · entrada
-INT-02 OK · final · 158 apoyos · marcas [&"exterior", &"almacen", &"radio", &"laboratorio", &"contencion", &"impulso", &"preparacion", &"ataque", &"contacto", &"reposo", &"defensa", &"dano", &"derrota", &"aro_suelo"]
+Puerta almacen · (1408.545, 219.8121) · entrada
+Puerta laboratorio · (-1453.766, 762.2593) · entrada
+Puerta contencion · (-1168.766, -547.7336) · entrada
+INT-02 OK · final · 156 apoyos · marcas [&"exterior", &"almacen", &"radio", &"laboratorio", &"contencion", &"impulso", &"preparacion", &"ataque", &"contacto", &"reposo", &"defensa", &"dano", &"derrota", &"aro_suelo"]

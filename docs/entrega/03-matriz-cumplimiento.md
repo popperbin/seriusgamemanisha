@@ -8,7 +8,7 @@ Tomada de una foto del tablero de clase que entregó Mateo el 10-dic. Sobre la l
 
 | Criterio | Peso | Estado | Con qué se responde / qué falta |
 |---|---|---|---|
-| Funcionalidad | 30 % | ⚠️ | Los tres desafíos, victoria, derrota y reinicio pasan las [pruebas](07-pruebas.md). Falta una partida humana completa; queda el texto `<null>` en el epílogo |
+| Funcionalidad | 30 % | ⚠️ | Los tres desafíos, victoria, derrota y reinicio pasan las [pruebas](07-pruebas.md) en la candidata final. Falta una partida humana completa |
 | Arte y Sonido | 15 % | ✅ | Pixel art, interfaz de radio y audio original ([créditos](06-creditos.md)) |
 | Propósito pedagógico | 10 % | ⚠️ | Decisiones con recursos y consejos de emergencia; no hay resumen de aprendizaje al final |
 | Exposición | 20 % | ⚠️ | [Guion](08-exposicion.md) y [presentación](MATNICHAN-presentacion.pptx) listos; falta ensayar |
@@ -82,7 +82,7 @@ Lo obligatorio es lo de la rúbrica de arriba. «Imprescindible» es la recomend
 |---|---|---|
 | No hay APK | Puede contar como entregable faltante | Preguntar al docente si es obligatorio |
 | La página publicada se reemplaza por accidente | El enlace entregado deja de mostrar el juego | No subir cambios a `main`; abrir el enlace antes de exponer ([cómo recuperarlo](04-tecnica.md#publicar-en-vercel)) |
-| En el epílogo aparece el texto `<null>` junto a «Ingeniero» | Se ve un error en el momento final | Reportado a Astra; mientras tanto, no detenerse en esa pantalla |
+| La web pública todavía muestra la versión anterior | El enlace enviado no coincide con la candidata final (en el epílogo se ve `<null>`) | Publicar la [actualización preparada](04-tecnica.md#publicar-en-vercel) tras la auditoría de Sol y la autorización |
 | Sin partida humana completa | Un problema de dificultad o de manejo puede aparecer en vivo | Jugar una vez entera antes de exponer y anotar el tiempo |
 | El rompecabezas no tiene límite de tiempo ni pista automática | Puede alargar la demostración | Quien demuestre debe practicarlo |
 | La rama pública `PRINCIPAL` contiene sprites de Pokémon y un video de terceros | Pregunta incómoda sobre derechos | El juego no los usa; conviene que Chanty los retire |

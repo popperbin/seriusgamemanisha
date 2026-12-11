@@ -1,10 +1,12 @@
 # Paquete de entrega · MATNICHAN: Última Señal
 
-Entrega académica del **11 de diciembre de 2026**. Describe el juego **v0.2, commit `99e52de`** ([ficha de versión](00-version.md)).
+Entrega académica del **11 de diciembre de 2026**. Describe el juego **v0.2, commit `cf9ffb7`** ([ficha de versión](00-version.md)).
 
 ## Antes de entregar
 
-- [ ] **Preguntar al docente si el APK es obligatorio** ([rúbrica y envío por correo](03-matriz-cumplimiento.md#rúbrica-del-docente)).
+- [ ] **Auditoría independiente de Sol** sobre la candidata final ([guía](12-auditoria.md))
+- [ ] **Autorizar la actualización de la web**: hoy todavía muestra la versión anterior ([preparada](04-tecnica.md#publicar-en-vercel))
+- [ ] **Preguntar al docente si el APK es obligatorio** ([rúbrica y envío por correo](03-matriz-cumplimiento.md#rúbrica-del-docente))
 - [ ] Añadir nombres completos y códigos del equipo en el informe y la portada
 - [ ] Confirmar el [público objetivo y los objetivos](02-gdd.md#4-público-objetivo)
 - [ ] Abrir <https://matnichan.vercel.app> poco antes de exponer

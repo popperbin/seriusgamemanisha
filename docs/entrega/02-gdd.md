@@ -1,6 +1,6 @@
 # MATNICHAN: Última Señal · Documento de diseño del juego (GDD)
 
-Versión del documento: cierre académico, diciembre de 2026 · Describe el juego **v0.2 (`99e52de`)**.
+Versión del documento: cierre académico, diciembre de 2026 · Describe el juego **v0.2 (`cf9ffb7`)**.
 
 **Estados:** ✅ Implementado (se puede probar en la v0.2) · 🔧 En integración (hecho en una rama, no incluido) · 💡 Propuesta futura.
 
@@ -157,13 +157,13 @@ El juego deja sin respuesta, a propósito, quién ordenó el aislamiento, qué e
 
 Retrofuturismo industrial con arquitectura de hormigón, en una región montañosa latinoamericana ficticia. Pixel art en vista 3/4 para personajes e interiores; el exterior son cuatro fondos de Chanty generados con IA.
 
-| Recurso | v0.2 ✅ | Revisión de resolución 🔧 (sin aprobar) |
-|---|---|---|
-| Cartógrafo | 24×40 píxeles por cuadro | 48×80, mismo concepto aprobado |
-| El Confinado | 56×66 | 112×132 propuesto, sin dibujar |
-| Mochila, radio y objetos | Iconos de Game-icons.net | Ilustraciones propias de 64×64 |
+| Recurso | En la v0.2 ✅ |
+|---|---|
+| Cartógrafo | 24×40 píxeles por cuadro |
+| El Confinado | 56×66 |
+| Mochila, radio y objetos | Iconos de Game-icons.net |
 
-La revisión **aumenta la densidad de píxeles del estándar; no reemplaza los diseños aprobados**. Paleta base: carbón `#252A25`, oliva `#646E48`, arena `#BBA982`, óxido `#956449`, verde SIA `#A1BF82`. Tipografías: Barlow Condensed e IBM Plex Mono. Los fondos interiores son provisionales. [Especificación completa](https://github.com/popperbin/seriusgamemanisha/blob/99e52de/docs/matnichan/04-arte.md).
+Paleta base: carbón `#252A25`, oliva `#646E48`, arena `#BBA982`, óxido `#956449`, verde SIA `#A1BF82`. Tipografías: Barlow Condensed e IBM Plex Mono. Los fondos interiores son provisionales. [Especificación completa](https://github.com/popperbin/seriusgamemanisha/blob/cf9ffb7/docs/matnichan/04-arte.md).
 
 ## 11. Dirección sonora ✅
 
