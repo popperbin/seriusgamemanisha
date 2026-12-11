@@ -24,18 +24,25 @@ func _ready() -> void:
 
 
 func recibir(bunquer: Bunquer) -> void:
-	_registrar(StringName(bunquer.codigo), bunquer.titulo, bunquer.senal_emisor, bunquer.senal_mensaje, bunquer.senal_pista)
+	_registrar(StringName(bunquer.codigo), bunquer.titulo, bunquer.senal_emisor, bunquer.senal_mensaje, bunquer.senal_pista, bunquer.senal_voz)
 
 
-func recibir_inicio(mensaje: String, pista: String) -> void:
-	_registrar(SENAL_INICIAL, "Emergencia", "Estación central SIA", mensaje, pista)
+func recibir_inicio(mensaje: String, pista: String, voz: AudioStream) -> void:
+	_registrar(SENAL_INICIAL, "Emergencia", "Estación central SIA", mensaje, pista, voz)
 
 
-func _registrar(id: StringName, sector: String, emisor: String, mensaje: String, pista: String) -> void:
+func _registrar(id: StringName, sector: String, emisor: String, mensaje: String, pista: String, voz: AudioStream) -> void:
 	if mensaje.is_empty() or _recibidas.has(id):
 		return
 	_recibidas[id] = true
-	_pendientes.append({"id": id, "sector": sector, "emisor": emisor, "mensaje": mensaje, "pista": pista})
+	_pendientes.append({
+		"id": id,
+		"sector": sector,
+		"emisor": emisor,
+		"mensaje": mensaje,
+		"pista": pista,
+		"voz": voz,
+	})
 	_actualizar_boton()
 
 
@@ -73,6 +80,7 @@ func _abrir_senal() -> void:
 	aviso.emisor = transmision["emisor"]
 	aviso.mensaje = transmision["mensaje"]
 	aviso.pista = transmision["pista"]
+	aviso.voz = transmision["voz"]
 	aviso.layer = maxi(aviso.layer, layer + 1)
 	aviso.continuado.connect(_cerrar_senal, CONNECT_DEFERRED | CONNECT_ONE_SHOT)
 	_aviso = aviso

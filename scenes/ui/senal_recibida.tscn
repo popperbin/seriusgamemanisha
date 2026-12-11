@@ -71,6 +71,8 @@ Button/styles/focus = SubResource("Foco")
 layer = 15
 script = ExtResource("1")
 
+[node name="VozRadio" type="AudioStreamPlayer" parent="."]
+
 [node name="Sombra" type="ColorRect" parent="."]
 anchors_preset = 15
 anchor_right = 1.0

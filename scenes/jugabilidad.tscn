@@ -16,6 +16,9 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/supervivencia_hud.tscn" id="14"]
 [ext_resource type="PackedScene" path="res://scenes/ui/radio_hud.tscn" id="15"]
 [ext_resource type="Texture2D" path="res://assets/mapa_exterior/panoramico/mapa.png" id="16_mapa"]
+[ext_resource type="AudioStream" path="res://assets/audio/radio/r01_almacen.ogg" id="17_voz_almacen"]
+[ext_resource type="AudioStream" path="res://assets/audio/radio/r02_laboratorio.ogg" id="18_voz_laboratorio"]
+[ext_resource type="AudioStream" path="res://assets/audio/radio/r03_contencion.ogg" id="19_voz_contencion"]
 
 [sub_resource type="AtlasTexture" id="VistaEstacion"]
 atlas = ExtResource("16_mapa")
@@ -63,6 +66,7 @@ minijuego = ExtResource("2")
 senal_emisor = "Archivo de SIA"
 senal_mensaje = "Su solicitud de alimentos ha sido aprobada. La entrega se realizará cuando se restablezca el servicio de entregas."
 senal_pista = "El registro del Almacén indica que se siguieron enviando provisiones bajo tierra tras la evacuación oficial."
+senal_voz = ExtResource("17_voz_almacen")
 
 [node name="Laboratorio" parent="Bunqueres" index="1" unique_id=1696054105 instance=ExtResource("8")]
 position = Vector2(872, 628)
@@ -74,6 +78,7 @@ minijuego = ExtResource("3")
 senal_emisor = "Frecuencia desconocida"
 senal_mensaje = "¿Estación central? Si alguien sigue ahí… no esperen otra autorización. [Interferencia]."
 senal_pista = "Según el informe del Laboratorio, las estaciones seguían operativas cuando una orden de aislamiento cortó la comunicación."
+senal_voz = ExtResource("18_voz_laboratorio")
 
 [node name="Contencion" parent="Bunqueres" index="2" unique_id=1163529301 instance=ExtResource("8")]
 position = Vector2(-723, -226)
@@ -86,6 +91,7 @@ requiere_tarjeta = true
 senal_emisor = "Módulo local de seguridad"
 senal_mensaje = "La seguridad de los ocupantes constituye nuestra prioridad. Para abandonar la instalación, solicite permiso en la terminal de salida."
 senal_pista = "La señal de SIA está lista. Llévala a la estación del noreste y transmítela desde su terminal."
+senal_voz = ExtResource("19_voz_contencion")
 
 [node name="EstacionSIA" parent="Bunqueres" index="3" instance=ExtResource("8")]
 position = Vector2(820, -124)

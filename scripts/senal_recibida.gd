@@ -8,10 +8,12 @@ var sector: String
 var emisor: String
 var mensaje: String
 var pista: String
+var voz: AudioStream
 
 @onready var _continuar: Button = %Continuar
 @onready var _mensaje: Label = %Mensaje
 @onready var _pista: Label = %Pista
+@onready var _voz: AudioStreamPlayer = $VozRadio
 
 var _escritura: Tween
 
@@ -26,8 +28,13 @@ func _ready() -> void:
 	_continuar.pressed.connect(_confirmar)
 	_continuar.grab_focus()
 
+	var duracion_mensaje := mensaje.length() / CARACTERES_POR_SEGUNDO
+	if voz != null:
+		_voz.stream = voz
+		_voz.play()
+		duracion_mensaje = voz.get_length()
 	_escritura = create_tween()
-	_escritura.tween_property(_mensaje, "visible_characters", mensaje.length(), mensaje.length() / CARACTERES_POR_SEGUNDO)
+	_escritura.tween_property(_mensaje, "visible_characters", mensaje.length(), duracion_mensaje)
 	if _pista.visible:
 		_escritura.tween_interval(0.18)
 		_escritura.tween_property(_pista, "visible_characters", pista.length(), pista.length() / CARACTERES_POR_SEGUNDO)
@@ -54,5 +61,6 @@ func _confirmar() -> void:
 		_completar_texto()
 		return
 	_continuar.disabled = true
+	_voz.stop()
 	continuado.emit()
 	queue_free()

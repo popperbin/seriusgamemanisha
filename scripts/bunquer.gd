@@ -18,6 +18,7 @@ const LUZ_MARCA := [Vector2(0, -16), Vector2(5, -11), Vector2(0, -6), Vector2(-5
 @export var senal_emisor: String
 @export_multiline var senal_mensaje: String
 @export_multiline var senal_pista: String
+@export var senal_voz: AudioStream
 
 @onready var _etiqueta: Label = $Placa/Etiqueta
 
