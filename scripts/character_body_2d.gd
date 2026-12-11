@@ -8,7 +8,7 @@ var _rumbo := "sur"
 
 
 func _physics_process(_delta: float) -> void:
-	var direccion := Input.get_vector(&"ui_left", &"ui_right", &"ui_up", &"ui_down")
+	var direccion := Input.get_vector(&"mover_izquierda", &"mover_derecha", &"mover_arriba", &"mover_abajo")
 	direccion.y *= 0.75
 	velocity = direccion.normalized() * velocidad
 	move_and_slide()

@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" path="res://scripts/juego.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/core/menu_principal.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/prologo.tscn" id="3"]
 
 [node name="Juego" type="Node"]
 script = ExtResource("1")
 escena_menu = ExtResource("2")
+escena_prologo = ExtResource("3")
 ruta_jugabilidad = "res://scenes/jugabilidad.tscn"
 
 [node name="Menu" type="Node" parent="."]

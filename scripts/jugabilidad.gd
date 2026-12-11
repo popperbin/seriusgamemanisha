@@ -66,7 +66,7 @@ func _ready() -> void:
 		if probar_dados and OS.is_debug_build():
 			_preparar_prueba_dados.call_deferred()
 		else:
-			var primer_paso := "Primer objetivo · %s\nMuévete con las flechas y sigue la ruta del minimapa para recuperar suministros. Pulsa Intro al llegar a la entrada." % _almacen.titulo
+			var primer_paso := "Primer objetivo · %s\nMuévete con WASD o las flechas y sigue la ruta del minimapa para recuperar suministros. Pulsa Intro al llegar a la entrada." % _almacen.titulo
 			_radio.recibir_inicio(MENSAJE_INICIAL, primer_paso, VOZ_INICIAL)
 
 

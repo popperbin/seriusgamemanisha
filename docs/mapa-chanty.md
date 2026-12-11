@@ -4,7 +4,7 @@ El exterior usa el panorámico de `SUPER MAPA.rar`, ajustado al área de juego d
 
 ## Cómo probarlo
 
-Abre el proyecto en Godot 4.7.2, espera a que se importen las texturas y pulsa F5. Elige **Jugar** en el menú principal. Acércate a un búnker con las flechas para ver su terminal de acceso. Usa **Abrir compuerta** o pulsa Enter. Puedes probar el mapa por separado abriendo [mapa_completo.tscn](../scenes/core/mapa_completo.tscn) y pulsando F6.
+Abre el proyecto en Godot 4.7.2, espera a que se importen las texturas y pulsa F5. Elige **Jugar** en el menú principal. Acércate a un búnker con WASD o las flechas para ver su terminal de acceso. Usa **Abrir compuerta** o pulsa Enter. Puedes probar el mapa por separado abriendo [mapa_completo.tscn](../scenes/core/mapa_completo.tscn) y pulsando F6.
 
 La escena principal es [juego.tscn](../scenes/core/juego.tscn). `Menu` carga el menú al iniciar, `Jugabilidad` aloja la partida al pulsar **Jugar** y `Cinematicas` queda disponible para agregar cinemáticas. Al terminar la partida, **Volver al menú** abre el menú dentro de `Juego`.
 

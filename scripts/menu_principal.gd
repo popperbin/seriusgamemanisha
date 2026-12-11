@@ -1,6 +1,6 @@
 extends Control
 
-signal partida_solicitada(partida: Node)
+signal partida_solicitada(escena: PackedScene, probar_dados: bool)
 
 @export_file("*.tscn") var ruta_partida := "res://scenes/jugabilidad.tscn"
 
@@ -54,12 +54,12 @@ func _iniciar_partida(probar_dados := false) -> void:
 	fundido.tween_property(_cortina, "modulate:a", 1.0, 0.22)
 	await fundido.finished
 
-	var partida := escena.instantiate()
-	partida.probar_dados = probar_dados
 	if partida_solicitada.has_connections():
-		partida_solicitada.emit(partida)
+		partida_solicitada.emit(escena, probar_dados)
 		return
 
+	var partida := escena.instantiate()
+	partida.probar_dados = probar_dados
 	error = get_tree().change_scene_to_node(partida)
 	if error != OK:
 		partida.free()

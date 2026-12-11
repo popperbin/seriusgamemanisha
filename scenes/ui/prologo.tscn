@@ -1,0 +1,226 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/historia.gd" id="1_historia"]
+[ext_resource type="Script" path="res://scripts/fragmento_historia.gd" id="2_fragmento"]
+[ext_resource type="FontFile" path="res://assets/parejas/tipografia/BarlowCondensed-SemiBold.ttf" id="3_titulo"]
+[ext_resource type="FontFile" path="res://assets/parejas/tipografia/IBMPlexMono-Medium.ttf" id="4_interfaz"]
+[ext_resource type="Texture2D" path="res://assets/narrativa/propaganda/p02.png" id="5_sia"]
+[ext_resource type="Texture2D" path="res://assets/narrativa/propaganda/p20.png" id="6_utopia"]
+[ext_resource type="Texture2D" path="res://assets/narrativa/objetos/terminal.png" id="7_terminal"]
+[ext_resource type="AudioStream" path="res://assets/audio/prologo/01_la_asistencia.ogg" id="8_voz"]
+[ext_resource type="AudioStream" path="res://assets/audio/prologo/02_la_cognicion.ogg" id="9_voz"]
+[ext_resource type="AudioStream" path="res://assets/audio/prologo/03_el_silencio.ogg" id="10_voz"]
+[ext_resource type="AudioStream" path="res://assets/audio/prologo/04_ultima_senal.ogg" id="11_voz"]
+[ext_resource type="Texture2D" path="res://assets/mapa_exterior/panoramico/mapa.png" id="12_mapa"]
+
+[sub_resource type="AtlasTexture" id="Estacion"]
+atlas = ExtResource("12_mapa")
+region = Rect2(1232, 125, 440, 460)
+filter_clip = true
+
+[sub_resource type="Resource" id="Fragmento1"]
+script = ExtResource("2_fragmento")
+titulo = "La era de la asistencia"
+texto = "Antes del Silencio, SIA administraba el agua, la energía y hasta las decisiones más pequeñas. Cuando abrías el grifo, ya había decidido cuánta agua te correspondía."
+imagen = ExtResource("5_sia")
+audio = ExtResource("8_voz")
+
+[sub_resource type="Resource" id="Fragmento2"]
+script = ExtResource("2_fragmento")
+titulo = "La Guerra de la Cognición"
+texto = "En el otro bloque, UTOPIA prometía repartir lo que escaseaba. La disputa por quién debía decidir el futuro acabó por tener un nombre: la Guerra de la Cognición."
+imagen = ExtResource("6_utopia")
+audio = ExtResource("9_voz")
+
+[sub_resource type="Resource" id="Fragmento3"]
+script = ExtResource("2_fragmento")
+titulo = "El Silencio"
+texto = "Después de la guerra, las estaciones dejaron de responder. Los refugios aún tenían equipos de emergencia. En muchos, ya nadie recordaba cómo ponerlos en marcha."
+imagen = SubResource("Estacion")
+audio = ExtResource("10_voz")
+
+[sub_resource type="Resource" id="Fragmento4"]
+script = ExtResource("2_fragmento")
+titulo = "Última señal"
+texto = "Hasta que, entre la estática, un ingeniero de sistemas oyó una señal de SIA. Ese ingeniero eres tú. Recorre las tres instalaciones y restablece la estación."
+imagen = ExtResource("7_terminal")
+audio = ExtResource("11_voz")
+
+[sub_resource type="StyleBoxFlat" id="Marco"]
+content_margin_left = 37.0
+content_margin_right = 37.0
+content_margin_top = 25.0
+content_margin_bottom = 25.0
+bg_color = Color(0.059, 0.075, 0.067, 0.99)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.39, 0.43, 0.32, 1)
+
+[sub_resource type="StyleBoxFlat" id="MarcoIlustracion"]
+content_margin_left = 18.0
+content_margin_right = 18.0
+content_margin_top = 18.0
+content_margin_bottom = 18.0
+bg_color = Color(0.034, 0.047, 0.041, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.25, 0.29, 0.22, 1)
+
+[sub_resource type="StyleBoxFlat" id="Boton"]
+content_margin_left = 22.0
+content_margin_right = 22.0
+bg_color = Color(0.13, 0.16, 0.122, 1)
+border_width_bottom = 2
+border_color = Color(0.43, 0.46, 0.32, 1)
+
+[sub_resource type="StyleBoxFlat" id="BotonActivo"]
+content_margin_left = 22.0
+content_margin_right = 22.0
+bg_color = Color(0.26, 0.27, 0.16, 1)
+border_width_bottom = 2
+border_color = Color(0.82, 0.71, 0.44, 1)
+
+[sub_resource type="StyleBoxFlat" id="Foco"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.87, 0.76, 0.48, 1)
+
+[sub_resource type="Theme" id="Tema"]
+Button/colors/font_color = Color(0.92, 0.89, 0.79, 1)
+Button/colors/font_focus_color = Color(0.98, 0.94, 0.8, 1)
+Button/fonts/font = ExtResource("4_interfaz")
+Button/font_sizes/font_size = 19
+Button/styles/focus = SubResource("Foco")
+Button/styles/hover = SubResource("BotonActivo")
+Button/styles/normal = SubResource("Boton")
+Button/styles/pressed = SubResource("BotonActivo")
+
+[node name="Prologo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Tema")
+script = ExtResource("1_historia")
+fragmentos = Array[ExtResource("2_fragmento")]([SubResource("Fragmento1"), SubResource("Fragmento2"), SubResource("Fragmento3"), SubResource("Fragmento4")])
+
+[node name="Fondo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("12_mapa")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Sombra" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.028, 0.034, 0.026, 0.88)
+
+[node name="Centro" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Marco" type="PanelContainer" parent="Centro"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Marco")
+
+[node name="Contenido" type="VBoxContainer" parent="Centro/Marco"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Cabecera" type="HBoxContainer" parent="Centro/Marco/Contenido"]
+layout_mode = 2
+
+[node name="Seccion" type="Label" parent="Centro/Marco/Contenido/Cabecera"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.76, 0.71, 0.51, 1)
+theme_override_fonts/font = ExtResource("4_interfaz")
+theme_override_font_sizes/font_size = 18
+text = "PRÓLOGO"
+
+[node name="Progreso" type="Label" parent="Centro/Marco/Contenido/Cabecera"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.71, 0.51, 1)
+theme_override_fonts/font = ExtResource("4_interfaz")
+theme_override_font_sizes/font_size = 18
+
+[node name="Fragmento" type="HBoxContainer" parent="Centro/Marco/Contenido"]
+layout_mode = 2
+theme_override_constants/separation = 36
+
+[node name="MarcoIlustracion" type="PanelContainer" parent="Centro/Marco/Contenido/Fragmento"]
+custom_minimum_size = Vector2(470, 390)
+layout_mode = 2
+theme_override_styles/panel = SubResource("MarcoIlustracion")
+
+[node name="IlustracionAnterior" type="TextureRect" parent="Centro/Marco/Contenido/Fragmento/MarcoIlustracion"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Ilustracion" type="TextureRect" parent="Centro/Marco/Contenido/Fragmento/MarcoIlustracion"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColumnaTexto" type="VBoxContainer" parent="Centro/Marco/Contenido/Fragmento"]
+custom_minimum_size = Vector2(454, 0)
+layout_mode = 2
+theme_override_constants/separation = 19
+alignment = 1
+
+[node name="Titulo" type="Label" parent="Centro/Marco/Contenido/Fragmento/ColumnaTexto"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.89, 0.72, 1)
+theme_override_fonts/font = ExtResource("3_titulo")
+theme_override_font_sizes/font_size = 50
+autowrap_mode = 3
+
+[node name="Texto" type="RichTextLabel" parent="Centro/Marco/Contenido/Fragmento/ColumnaTexto"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.88, 0.89, 0.83, 1)
+theme_override_constants/line_separation = 8
+theme_override_font_sizes/normal_font_size = 24
+fit_content = true
+scroll_active = false
+visible_characters_behavior = 1
+
+[node name="Omitir" type="Button" parent="Centro/Marco/Contenido"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(138, 46)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Omitir"
+
+[node name="Narrador" type="AudioStreamPlayer" parent="."]
+volume_db = -2.0
+
+[node name="TiempoLectura" type="Timer" parent="."]
+one_shot = true
