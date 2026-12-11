@@ -124,5 +124,7 @@ func iniciar() -> void:
 	assert(f.estado.completados.is_empty() and f.leidos.is_empty())
 	f.queue_free()
 	f = null
-	await create_timer(1.6).timeout
+	var liberar_hasta := Time.get_ticks_msec() + 1600
+	while Time.get_ticks_msec() < liberar_hasta:
+		await process_frame
 	quit()
