@@ -1,0 +1,18 @@
+﻿[p0]
+P0 OK: mochila, tarjeta, tres resultados reales de dados, energia, camara, radio y reinicio.
+[ruta]
+Puerta almacen · (1408.541, 219.8086) · entrada
+Puerta laboratorio · (-1453.769, 762.2607) · entrada
+Puerta contencion · (-1168.769, -547.7318) · entrada
+INT-02 OK · final · 158 apoyos · marcas [&"exterior", &"almacen", &"radio", &"laboratorio", &"contencion", &"impulso", &"preparacion", &"ataque", &"contacto", &"reposo", &"defensa", &"dano", &"derrota", &"aro_suelo"]
+[enm]
+ART-ENM-02 OK [&"defensa", &"reposo", &"impulso", &"preparacion", &"ataque", &"contacto", &"reposo", &"dano", &"reposo", &"dano", &"derrota", &"aro_suelo", &"reposo", &"preparacion", &"ataque", &"contacto", &"victoria", &"reposo", &"retirada"]
+[ui]
+ART-UI-01 OK
+[audio]
+Bus Musica · pico PCM 0.42344111204147
+Bus Ambiente · pico PCM 0.29594233632088
+Bus Efectos · pico PCM 0.83801418542862
+Bus Radio · pico PCM 0.77627259492874
+Bus Master · pico PCM 0.26043692231178
+Audio de partida OK

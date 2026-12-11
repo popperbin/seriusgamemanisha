@@ -296,11 +296,15 @@ func escuchar(id: String, indice: int) -> void:
 		soporte.add_theme_stylebox_override("panel", papel)
 		fila.add_child(soporte)
 		ilustracion(RETRATOS[linea.quien], 128, soporte)
-	var canal := etiqueta("%s     /     %s     ·     %s" % [emisor.nombre_visible, emisor.frecuencia, str(mensaje.tipo).to_upper()])
+	var frecuencia: String = emisor.frecuencia if emisor.frecuencia is String else ""
+	var origen: String = emisor.nombre_visible
+	if not frecuencia.is_empty():
+		origen += "     /     " + frecuencia
+	var canal := etiqueta("%s     ·     %s" % [origen, str(mensaje.tipo).to_upper()])
 	canal.theme_type_variation = &"Lectura"
 	var dial := DIAL.new()
 	dial.custom_minimum_size.y = 24
-	dial.frecuencia = str(emisor.frecuencia)
+	dial.frecuencia = frecuencia
 	caja.add_child(dial)
 	etiqueta(linea.texto)
 	mostrar_gesto("radio")
