@@ -5,9 +5,9 @@
 | Actor | INT-02 | Rejilla propuesta | Pivote de suelo | Comprobación |
 |---|---|---|---|---|
 | Cartógrafo A | 24×40 | 48×80 | (24,80) | 62 fotogramas en 14 clips, en la partida y en la escena de reproducción |
-| El Confinado | 56×66 | 112×132 | (56,132) | Medir cara, mandíbula, manómetro, apertura de abrazadera y borde del cabestrillo sobre las dos referencias de dirección |
+| El Confinado | 56×66 | 192×132, incluye margen de movimiento | (96,132) | 31 fotogramas en nueve clips, comparados con el sprite inferior de la lámina 0d93324 |
 
-La altura relativa de las celdas es 1,65. El exterior conserva sus cuatro cuadrantes, su cámara, el minimapa y la posición física del cuerpo. En combate, el Cartógrafo usa escala local 0,5 dentro del contenedor ×4. Su tamaño máximo en pantalla sigue siendo 96×160. Para el Confinado se propone el mismo factor, con tamaño máximo de 224×264. En el exterior, donde el actor puede ocupar menos píxeles que su nueva celda, comprobar primero la silueta de la mochila, la antena y la separación de las botas.
+La altura relativa de las celdas es 1,65. El exterior conserva sus cuatro cuadrantes, su cámara, el minimapa y la posición física del cuerpo. En combate, el Cartógrafo usa escala local 0,5 dentro del contenedor ×4. Su tamaño máximo en pantalla sigue siendo 96×160. El Confinado usa el mismo factor. El reposo dibuja 206×230 en pantalla y la mano alcanza una silueta de 300 píxeles de ancho en el contacto. En el exterior, donde el actor puede ocupar menos píxeles que su nueva celda, comprobar primero la silueta de la mochila, la antena y la separación de las botas.
 
 Los bordes usan alfa binario. El latón y el esmalte reciben un toque de luz pequeño, la lona conserva bloques de sombra anchos y el cuero separa las costuras del borde exterior. Revisar los cuatro rumbos sobre los fondos reales con muestreo por vecino más próximo. Cada pieza entrega fuente de dibujo, lámina transparente, fotogramas, recurso SpriteFrames, pivote y tiempos. Conservar en el recurso los nombres de clips, orden de cuadros y velocidades que consumen los eventos del juego.
 
@@ -25,7 +25,7 @@ Los bordes usan alfa binario. El latón y el esmalte reciben un toque de luz peq
 | victoria | 3 | 120 |
 | retirada | 4 | 100 |
 
-El contacto llega en el cuadro 1 de ataque (+65 ms) y el aro toca el suelo en el cuadro 3 de derrota (+360 ms). El encuentro escucha `turno_resuelto` y `terminado`. Para aprobar el nuevo jefe, reproducir esos cuadros con AUD-02 y cotejar la lectura de la cara y las cuatro piezas de equipamiento con ambas referencias de dirección. La talla definitiva del jefe depende de esta comparación.
+El contacto llega en el cuadro 1 de ataque (+65 ms) y el aro toca el suelo en el cuadro 3 de derrota (+360 ms). El encuentro escucha `turno_resuelto` y `terminado`. Para aprobar el nuevo jefe, reproducir esos cuadros con AUD-02 y cotejar la lectura de la cara y las cuatro piezas de equipamiento con ambas referencias de dirección. La [comparativa de producción](../art-rev-01/comparativa-confinado.png) y la [grabación del combate](../art-rev-01/contencion-integral.mp4) acompañan la decisión de dirección.
 
 ## Equipo y entorno
 

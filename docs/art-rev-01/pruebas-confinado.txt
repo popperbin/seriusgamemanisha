@@ -1,0 +1,19 @@
+﻿[confinado-p0]
+P0 OK: mochila, tarjeta, tres resultados reales de dados, energia, camara, radio y reinicio.
+[boss-Windows-revision_confinado]
+ART-REV-01 OK · { &"exterior": 0, &"contencion": 0, &"defensa": 0, &"reposo": 0, &"impulso": 0, &"preparacion": 0, &"ataque": 0, &"contacto": 1, &"dano": 0, &"derrota": 0, &"aro_suelo": 3, &"victoria": 0, &"retirada": 0 }
+[boss-Web-revision_confinado]
+ART-REV-01 OK · { &"exterior": 0, &"contencion": 0, &"defensa": 0, &"reposo": 0, &"impulso": 0, &"preparacion": 0, &"ataque": 0, &"contacto": 1, &"dano": 0, &"derrota": 0, &"aro_suelo": 3, &"victoria": 0, &"retirada": 0 }
+[boss-Windows-int02_recorrido]
+Puerta almacen · (1408.541, 219.8086) · entrada
+Puerta laboratorio · (-1453.769, 762.2607) · entrada
+Puerta contencion · (-1168.769, -547.7318) · entrada
+INT-02 OK · final · 158 apoyos · marcas [&"exterior", &"almacen", &"radio", &"laboratorio", &"contencion", &"impulso", &"preparacion", &"ataque", &"contacto", &"reposo", &"defensa", &"dano", &"derrota", &"aro_suelo"]
+[boss-Web-int02_recorrido]
+Puerta almacen · (1408.541, 219.8086) · entrada
+Puerta laboratorio · (-1453.769, 762.2607) · entrada
+Puerta contencion · (-1168.769, -547.7318) · entrada
+INT-02 OK · final · 158 apoyos · marcas [&"exterior", &"almacen", &"radio", &"laboratorio", &"contencion", &"impulso", &"preparacion", &"ataque", &"contacto", &"reposo", &"defensa", &"dano", &"derrota", &"aro_suelo"]
+[confinado-demo]
+ART-REV-01 OK · { &"exterior": 0, &"contencion": 0, &"defensa": 0, &"reposo": 0, &"impulso": 0, &"preparacion": 0, &"ataque": 0, &"contacto": 1, &"dano": 0, &"derrota": 0, &"aro_suelo": 3, &"victoria": 0, &"retirada": 0 }
+694 frames at 60 FPS (movie length: 00:00:11:34), recorded in 00:00:13 (84% of real-time speed).
