@@ -18,6 +18,12 @@ func recorrer() -> void:
 	for i in 10: await process_frame
 	var mini: Control = f.mapa.get_node("Minimapa")
 	assert(not f.panel.get_global_rect().intersects(mini.get_global_rect()))
+	for tamano in [Vector2i(960,540), Vector2i(1024,768), Vector2i(1280,720)]:
+		root.size = tamano
+		for i in 3: await process_frame
+		assert(root.get_visible_rect().encloses(f.panel.get_global_rect()))
+		assert(root.get_visible_rect().encloses(mini.get_global_rect()))
+		assert(not f.panel.get_global_rect().intersects(mini.get_global_rect()))
 	assert(root.gui_get_focus_owner() is Button)
 	await tecla(KEY_F2)
 	assert(f.pantalla == "mochila" and f.mochila.obtener_objetos().size() == 6)
@@ -31,6 +37,10 @@ func recorrer() -> void:
 	assert(f.pantalla == "exterior")
 	await tecla(KEY_F3)
 	assert(f.juego.get_node("%TiradaNormal").has_focus())
+	await tecla(KEY_TAB)
+	assert(f.juego.get_node("%TiradaImpulsada").has_focus())
+	await tecla(KEY_TAB)
+	assert(f.juego.get_node("%Salir").has_focus())
 	await tecla(KEY_F4)
 	assert(f.pantalla == "radio")
 	await tecla(KEY_ENTER)
