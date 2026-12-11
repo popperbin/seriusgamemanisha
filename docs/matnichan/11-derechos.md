@@ -1,5 +1,7 @@
 # Procedencia, licencias y derechos
 
+> **Aviso:** la v0.2 ya muestra los créditos dentro del juego. Los créditos vigentes están en [`docs/entrega/06-creditos.md`](../entrega/06-creditos.md).
+
 Índice de lo que dicen los archivos de créditos del repositorio al 10-dic. **No es una revisión legal**: las licencias no se volvieron a comprobar en las páginas de origen para este documento.
 
 ## Fuentes de créditos

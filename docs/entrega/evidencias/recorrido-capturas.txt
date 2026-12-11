@@ -1,0 +1,25 @@
+01-menu · pantalla=menu · agua=60 comida=60 salud=60 energia=60
+02-como-jugar · pantalla=ayuda · agua=60 comida=60 salud=60 energia=60
+03-sonido-creditos · pantalla=sonido · agua=60 comida=60 salud=60 energia=60
+04-intro · pantalla=intro · agua=60 comida=60 salud=60 energia=60
+05-exterior · pantalla=exterior · agua=60 comida=60 salud=60 energia=60
+entrada-almacen · pantalla=entrada · agua=60 comida=60 salud=60 energia=60
+06-almacen · pantalla=desafio · agua=50 comida=52 salud=60 energia=50
+07-resultado-almacen · pantalla=resultado · agua=75 comida=72 salud=60 energia=50
+08-mochila · pantalla=mochila · agua=75 comida=72 salud=60 energia=50
+09-exterior-radio · pantalla=exterior · agua=75 comida=72 salud=60 energia=50
+10-radio · pantalla=radio · agua=75 comida=72 salud=60 energia=50
+11-transmision · pantalla=mensaje · agua=75 comida=72 salud=60 energia=50
+entrada-laboratorio · pantalla=entrada · agua=75 comida=72 salud=60 energia=50
+12-laboratorio · pantalla=desafio · agua=65 comida=64 salud=60 energia=40
+13-resultado-laboratorio · pantalla=resultado · agua=65 comida=64 salud=85 energia=40
+entrada-contencion · pantalla=entrada · agua=65 comida=64 salud=85 energia=40
+14-contencion · pantalla=desafio · agua=55 comida=56 salud=85 energia=30
+15-resultado-contencion · pantalla=resultado · agua=55 comida=56 salud=85 energia=50
+16-exterior-final · pantalla=exterior · agua=55 comida=56 salud=85 energia=50
+17-epilogo-grabacion · pantalla=final · agua=55 comida=56 salud=85 energia=50
+18-refugio-07 · pantalla=final · agua=55 comida=56 salud=85 energia=50
+19-victoria · pantalla=victoria · agua=55 comida=56 salud=85 energia=50
+derrotas hasta agotar la salud: 4
+20-derrota · pantalla=derrota · agua=20 comida=28 salud=0 energia=20
+21-reinicio · pantalla=exterior · agua=60 comida=60 salud=60 energia=60

@@ -1,0 +1,61 @@
+# Guion de exposición y demostración · v0.2
+
+Duración prevista: **12 minutos** (7 de diapositivas, 5 de demostración) más preguntas. El docente no ha fijado un tiempo conocido: si es menor, saltar las diapositivas 7, 9 y 10.
+
+Las mismas notas están dentro de la [presentación](MATNICHAN-presentacion.pptx), en el panel de notas de cada diapositiva. El reparto de voces es una propuesta.
+
+## Exposición
+
+| # | Diapositiva | Quién | Tiempo | Qué decir |
+|---|---|---|---|---|
+| 1 | Portada | Mateo | 20 s | «Somos Mateo, Nicolain y Chanty. Esto es MATNICHAN: Última Señal, un videojuego serio sobre decidir cuando los recursos no alcanzan.» |
+| 2 | Problema y justificación | Mateo | 40 s | «En una emergencia se decide con poco y con información dudosa, y casi nunca se ha practicado. Un juego deja equivocarse sin consecuencias.» |
+| 3 | Objetivos | Mateo | 30 s | Leer el general. «De los específicos, cada uno corresponde a una parte del juego.» |
+| 4 | Propuesta educativa | Mateo | 40 s | Recorrer la tabla. «El público que proponemos son jóvenes y adultos desde 14 años, en un aula.» |
+| 5 | Concepto | Chanty | 30 s | «Exploras, entras a tres instalaciones, resuelves un desafío en cada una y cuidas cuatro recursos.» |
+| 6 | Narrativa | Mateo | 40 s | «Una máquina sigue pidiendo ayuda años después. Descubrir que era una grabación es el final; que alguien conteste, la esperanza.» No contar quién contesta. |
+| 7 | Personajes y arte | Chanty | 30 s | Mostrar al Ingeniero, el Confinado y el mapa. «Pixel art en vista tres cuartos.» |
+| 8 | Mecánicas | Nicolain | 60 s | Parejas, rompecabezas, dados. «Gastar energía sube la probabilidad de ganar de 50 a 81 %. Esa es la decisión.» |
+| 9 | Arquitectura | Nicolain | 30 s | «Cada desafío es una escena que avisa su resultado con una señal. Solo un script toca los recursos.» |
+| 10 | Proceso | Chanty | 30 s | «Prototipo, producto mínimo y una segunda versión con audio y arte. Cada tarea en su rama.» |
+| 11 | Demostración | Nicolain | 5 min | Pasar al juego. |
+| 12 | Pruebas | Nicolain | 30 s | «Pruebas automatizadas y recorridos sobre los ejecutables. Lo que falta: probarlo con usuarios.» |
+| 13 | Equipo e IA | Mateo | 40 s | Decir qué hizo cada uno y **declarar el uso de IA sin que lo pregunten**. |
+| 14 | Conclusiones | Mateo | 30 s | «Tenemos un juego completo. El siguiente paso es saber si enseña.» |
+
+## Demostración en vivo (5 minutos)
+
+**Antes:** abrir `MATNICHAN-v0.2.exe`, comprobar el volumen, dejarlo en el menú. Haber jugado una partida completa ese mismo día.
+
+| Min | Hacer | Decir |
+|---|---|---|
+| 0:00 | **Jugar**. Dejar sonar la llamada unos segundos y pulsar «Omitir transmisión y explorar» | «Esta voz es el motivo del viaje.» |
+| 0:30 | Caminar con las flechas hasta el **Almacén** (este-sureste). **E** | «Entrar cuesta agua, comida y energía.» |
+| 1:00 | Formar dos o tres parejas, leer en voz alta un consejo y terminar | «Aquí está el contenido educativo.» |
+| 2:00 | Resultado → **Leer registro**. Volver. Abrir **Mochila** y **Radio** | «La historia es opcional. SIA sigue aprobando pedidos que nadie puede entregar.» |
+| 2:30 | **Laboratorio** (suroeste). Mover unas piezas | «Resolver por pasos. Da la tarjeta del último búnker.» |
+| 3:30 | **Contención** (noroeste). Tirar sin impulso, luego **Impulsar** | «¿Vale la pena gastar energía?» |
+| 4:30 | Pase lo que pase, volver a las diapositivas con la captura del final | «Al final se descubre que era una grabación.» |
+
+Atajos si se va el tiempo:
+
+- No terminar el rompecabezas: pasar a las diapositivas y narrar el resto. No hay botón para saltarlo.
+- Perder el combate no termina la partida; se puede reintentar.
+- No abrir «Archivo de personajes» (son de otra historia).
+- Si se llega al epílogo, la pantalla del Ingeniero muestra `<null>`: pulsar siguiente sin detenerse.
+
+## Plan sin Internet
+
+El juego **no necesita Internet**.
+
+1. **Principal:** el ejecutable de Windows, copiado en el computador y en una memoria USB.
+2. **Si Windows lo bloquea:** la versión web en local. En la carpeta descomprimida: `python -m http.server 8000 --bind 127.0.0.1` y abrir `http://127.0.0.1:8000`. Requiere Python instalado.
+3. **Si nada abre:** las [capturas](07-pruebas.md#recorrido-visual-con-ventana-real) están incluidas en la presentación (diapositiva 11). Conviene grabar antes un video corto de una partida.
+
+## Lista antes de salir
+
+- [ ] Presentación abierta una vez en el computador que se usará
+- [ ] `MATNICHAN-v0.2-Windows.zip` descomprimido y probado, en disco y en USB
+- [ ] Una partida completa jugada y cronometrada
+- [ ] Cargador, adaptador de video y audio
+- [ ] [Preguntas probables](09-preguntas.md) leídas por los tres

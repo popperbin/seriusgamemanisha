@@ -1,5 +1,7 @@
 # MATNICHAN · Documentación maestra
 
+> **Entrega académica del 11-dic:** el paquete vigente, que describe el juego v0.2 (`99e52de`), está en [`docs/entrega`](../entrega/README.md).
+
 **v1.1 en borrador** · DIR-01 · corte: 10 de diciembre de 2026 · Consolida: Claude · Aprueba: Mateo.
 
 MATNICHAN es el videojuego *Última Señal* y el universo que puede crecer a partir de él. Esta carpeta dice **qué está decidido, dónde vive cada cosa y qué falta**. No repite los documentos que ya existen: los enlaza.
