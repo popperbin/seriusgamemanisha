@@ -54,7 +54,8 @@ func iniciar() -> void:
 	for bus in ["Musica","Ambiente","Radio","Efectos"]:
 		assert(AudioServer.get_bus_index(bus) >= 0)
 	var limite := create_timer(240)
-	limite.timeout.connect(func(): quit(1))
+	var agotado := func(): quit(1)
+	limite.timeout.connect(agotado)
 	f = load("res://scenes/core/flujo.tscn").instantiate()
 	root.add_child(f)
 	current_scene = f
@@ -87,7 +88,7 @@ func iniciar() -> void:
 					for carta in juego._cartas:
 						if carta.suministro == tipo: carta.foco_teclado.pressed.emit()
 			"laboratorio":
-				var prueba = preload("res://tests/p0_integracion.gd").new()
+				var prueba = load(get_script().resource_path.get_base_dir().path_join("p0_integracion.gd")).new()
 				for indice in prueba.solucion_deslizante(juego._orden):
 					juego._casillas[indice].pressed.emit()
 				prueba.free()
@@ -122,6 +123,7 @@ func iniciar() -> void:
 	print("INT-02 OK · final · ",pasos," apoyos · marcas ",marcas)
 	f.iniciar()
 	assert(f.estado.completados.is_empty() and f.leidos.is_empty())
+	limite.timeout.disconnect(agotado)
 	f.queue_free()
 	f = null
 	var liberar_hasta := Time.get_ticks_msec() + 1600
