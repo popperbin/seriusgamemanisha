@@ -2,6 +2,12 @@
 
 Mateo puede responder «sí a las recomendaciones, menos…». Cada respuesta se anota en [08](08-decisiones.md).
 
+## Mateo · INT-04 (11-dic-2026)
+
+1. **Regla del segundo intento en Contención.** El juego conserva la de Nicolain: tras la primera derrota se vuelve con salud 1 y el botiquín es opcional; la segunda derrota termina la partida. v0.2 restaba salud por derrota hasta agotarla. Decidir cuál queda ([detalle](../int-04/README.md#regla-del-segundo-intento-pendiente-de-decisión-de-mateo)).
+2. **Aprobar la candidata** y su preview de Vercel antes de promoverla a <https://matnichan.vercel.app>.
+3. **Vídeo del menú (MoeWalls):** excluido de los paquetes hasta que se acredite su licencia.
+
 ## Mateo · aprobaciones resueltas el 10-dic-2026
 
 Las cinco decisiones fueron aprobadas sin observaciones adicionales. Véase el [acta de dirección](08-decisiones.md#acta-de-dirección-10-dic-2026). Quedan pendientes las entregas y validaciones, no estas aprobaciones.

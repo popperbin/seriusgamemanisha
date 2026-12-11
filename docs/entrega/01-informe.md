@@ -76,6 +76,8 @@ Arquitectura: un controlador central cambia de pantalla, un estado global es el 
 
 ## 8. Pruebas y resultados
 
+> **INT-04 (11-dic-2026):** la versión final integra el juego jugable de Nicolain con la línea académica. Un recorrido automatizado de 67 comprobaciones (del menú al epílogo, derrota, botiquín y reinicio) pasa en Godot y en Chromium; se generan paquetes Web y Windows con SHA-256. Ver [pruebas](07-pruebas.md) y [informe INT-04](../int-04/README.md).
+
 | Prueba | Resultado |
 |---|---|
 | Cinco pruebas automatizadas del proyecto, incluida una de audio | Superadas |

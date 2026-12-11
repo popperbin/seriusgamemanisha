@@ -2,6 +2,8 @@
 
 Todos los documentos de esta carpeta describen **una sola versión del juego**. Si cambia, se actualiza esta ficha primero.
 
+> **Actualización INT-04 (11-dic-2026).** La candidata pasa a ser la **integración definitiva**: el juego jugable de Nicolain (`main`, `037e0f1`) con la línea académica (`cf9ffb7`, PR #41–#45 y este cierre, PR #38). Rama `mateo2/gallant-bardeen-tk6bci`; el SHA exacto, los paquetes Web y Windows, sus SHA-256 y la preview de Vercel figuran en la PR consolidada. Informe completo: [docs/int-04](../int-04/README.md). Mientras Mateo no apruebe la candidata, <https://matnichan.vercel.app> sigue sirviendo v0.2 y las tablas de abajo describen la entrega anterior.
+
 | | Versión | Estado |
 |---|---|---|
 | **Candidata final académica** | **v0.2 · commit `cf9ffb7`** ([PR #40](https://github.com/popperbin/seriusgamemanisha/pull/40))<br>`cf9ffb7954b79f7d210706a568ee09da5a3c292a` | Adoptada por dirección. Borrador, sin fusionar. Probada el 10-dic ([evidencias](07-pruebas.md)). **Auditoría independiente de Sol: pendiente** |

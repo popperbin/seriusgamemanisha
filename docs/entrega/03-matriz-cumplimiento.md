@@ -8,7 +8,7 @@ Tomada de una foto del tablero de clase que entregó Mateo el 10-dic. Sobre la l
 
 | Criterio | Peso | Estado | Con qué se responde / qué falta |
 |---|---|---|---|
-| Funcionalidad | 30 % | ⚠️ | Los tres desafíos, victoria, derrota y reinicio pasan las [pruebas](07-pruebas.md) en la candidata final. Falta una partida humana completa |
+| Funcionalidad | 30 % | ⚠️ | INT-04: juego de Nicolain con capítulo 1, radio, epílogo y supervivencia; 67 comprobaciones del recorrido completo pasan en Godot y en Chromium ([pruebas](07-pruebas.md)). Falta una partida humana completa |
 | Arte y Sonido | 15 % | ✅ | Pixel art, interfaz de radio y audio original ([créditos](06-creditos.md)) |
 | Propósito pedagógico | 10 % | ⚠️ | Decisiones con recursos y consejos de emergencia; no hay resumen de aprendizaje al final |
 | Exposición | 20 % | ⚠️ | [Guion](08-exposicion.md) y [presentación](MATNICHAN-presentacion.pptx) listos; falta ensayar |
@@ -21,7 +21,7 @@ Tomada de una foto del tablero de clase que entregó Mateo el 10-dic. Sobre la l
 |---|---|---|
 | Enlace de GitHub | ✅ | [00-version.md](00-version.md) |
 | Enlace de Vercel | ✅ | <https://matnichan.vercel.app> |
-| APK («pendiente» en el tablero) | ❌ | No existe. El juego se maneja con teclado: haría falta añadir controles táctiles y configurar la exportación a Android |
+| APK («pendiente» en el tablero) | ❌ | No existe y no se entrega en INT-04. El juego se maneja con teclado: haría falta añadir controles táctiles, plantilla Android, SDK y firma. Se entregan Web y Windows |
 | Portada, objetivo, temática, bibliografía | ✅ | En el documento de Google |
 | Bocetos | ✅ | Material real del proceso, hecho con IA y código; no hay dibujos en Paint |
 | Capturas: menú, historia, juego, ganaste, perdiste, reintento, menú de inicio | ✅ | Ganaste y Perdiste solo tienen «Reiniciar»; «Menú principal» está en el mapa |

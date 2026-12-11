@@ -17,7 +17,11 @@ from lxml import etree
 RAIZ = Path(__file__).resolve().parents[2]
 CAPTURAS = RAIZ / "docs/entrega/evidencias"
 SALIDA = RAIZ / "docs/entrega/MATNICHAN-presentacion.pptx"
-VERSION = "cf9ffb7"
+VERSION = "INT-04"
+# Capturas reales del recorrido INT-04; las que no existen se toman de la evidencia de v0.2.
+CAPTURAS_INT04 = RAIZ / "docs/int-04/capturas"
+EQUIVALENCIAS = {"01-menu": "menu", "05-exterior": "exterior", "06-almacen": "almacen",
+                 "11-transmision": "sintonia-r01", "14-contencion": "contencion", "18-refugio-07": "epilogo"}
 
 FONDO, TEXTO, PANEL, TENUE = T.BACKGROUND_1, T.TEXT_1, T.BACKGROUND_2, T.TEXT_2
 AMBAR, VERDE, OXIDO = T.ACCENT_1, T.ACCENT_2, T.ACCENT_3
@@ -137,12 +141,13 @@ def imagen(d, fuente, x, y, descripcion, w=None, h=None):
 
 
 def captura(nombre, caja=None):
-    foto = Image.open(CAPTURAS / f"{nombre}.png")
+    nueva = CAPTURAS_INT04 / f"{EQUIVALENCIAS.get(nombre, nombre)}.png"
+    foto = Image.open(nueva if nueva.exists() else CAPTURAS / f"{nombre}.png")
     return foto.crop(caja) if caja else foto
 
 
 def del_juego(ruta):
-    datos = subprocess.run(["git", "show", f"{VERSION}:{ruta}"], cwd=RAIZ, capture_output=True, check=True).stdout
+    datos = subprocess.run(["git", "show", f"HEAD:{ruta}"], cwd=RAIZ, capture_output=True, check=True).stdout
     return Image.open(io.BytesIO(datos)).convert("RGBA")
 
 
@@ -238,7 +243,7 @@ for i, paso in enumerate(["Explora el mapa", "Paga el coste y entra", "Resuelve 
     numero(d, 0.65, 1.75 + i * 0.85, i + 1)
     texto(d, 1.4, 1.75 + i * 0.85, 3.5, 0.5, paso, 21, medio=True)
 texto(d, 0.65, 6.2, 4.3, 0.8, ["Aventura 2D · un jugador", "Windows y navegador · Godot 4.7.2"], 16, TENUE)
-imagen(d, captura("05-exterior"), 5.1, 1.6, "Exterior del juego con las barras de recursos y el minimapa", w=7.65)
+imagen(d, captura("05-exterior"), 5.1, 1.6, "Exterior con supervivencia, mochila, radio y minimapa", w=7.65)
 
 # 6 · Narrativa
 d = diapositiva("Narrativa y ambientación",
@@ -279,7 +284,7 @@ texto(d, 7.8, 6.25, 4.95, 0.6, "Retrofuturismo industrial · pixel art en vista 
 d = diapositiva("Mecánicas y experiencia",
                 "NICOLAIN · 60 s. Parejas, rompecabezas, dados. «Gastar energía sube la probabilidad de ganar de 50 a 81 %. Esa es la decisión.»")
 for i, (nombre, titulo, cuerpo) in enumerate([
-        ("06-almacen", "Almacén · parejas", "6 parejas en 18 intentos. Cada una entrega un suministro y un consejo de emergencia."),
+        ("06-almacen", "Almacén · parejas", "Seis parejas. Cada una entrega un suministro y un consejo de emergencia."),
         ("12-laboratorio", "Laboratorio · rompecabezas", "Piezas deslizantes. Siempre tiene solución. Entrega la tarjeta del último búnker."),
         ("14-contencion", "Contención · dados", "El dado mayor quita 1 de 3 puntos de vida. Se puede gastar energía para sumar 1.")]):
     x = 0.6 + i * 4.1
@@ -306,19 +311,19 @@ def linea(d, x1, y1, x2, y2):
 
 # 9 · Arquitectura
 d = diapositiva("Arquitectura tecnológica",
-                "NICOLAIN · 30 s. «Cada desafío es una escena que avisa su resultado con una señal. Solo un script toca los recursos.»")
+                "NICOLAIN · 30 s. «Cada desafío es una escena que avisa su resultado con una señal. La partida coordina supervivencia, mochila y radio.»")
 linea(d, 6.66, 2.65, 6.66, 3.2)
 linea(d, 3.9, 3.75, 4.75, 3.75)
 linea(d, 8.55, 3.75, 9.4, 3.75)
 for x in (2.45, 6.66, 10.87):
     linea(d, 6.66, 4.35, x, 5.0)
-caja(d, 4.75, 1.5, 3.8, 1.15, "Estado (autoload)", "Recursos y progreso. Es el único que los cambia")
-caja(d, 4.75, 3.2, 3.8, 1.15, "flujo.gd", "Controla pantallas, radio, mochila y audio")
+caja(d, 4.75, 1.5, 3.8, 1.15, "Expedicion (autoload)", "Progreso, transmisiones y reinicio limpio")
+caja(d, 4.75, 3.2, 3.8, 1.15, "jugabilidad.gd", "Exterior, supervivencia, mochila, radio y final")
 caja(d, 0.6, 3.2, 3.3, 1.15, "Mapa exterior", "Emite acceso(id) en cada puerta")
 caja(d, 9.4, 3.2, 3.3, 1.15, "mensajes.json", "Textos de la radio, separados del código")
-caja(d, 0.6, 5.0, 3.7, 1.15, "Almacén", "Emite terminado(resultado)")
-caja(d, 4.82, 5.0, 3.7, 1.15, "Laboratorio", "Emite terminado(resultado)")
-caja(d, 9.02, 5.0, 3.7, 1.15, "Contención", "Emite terminado(resultado)")
+caja(d, 0.6, 5.0, 3.7, 1.15, "Almacén", "Emite su resultado")
+caja(d, 4.82, 5.0, 3.7, 1.15, "Laboratorio", "Emite su resultado")
+caja(d, 9.02, 5.0, 3.7, 1.15, "Contención", "Emite su resultado")
 texto(d, 0.6, 6.5, 12.1, 0.5, "Godot 4.7.2 · GDScript · renderizador Compatibility · exporta a Windows y Web", 16, TENUE, centro=True)
 
 # 10 · Proceso

@@ -1,4 +1,4 @@
-# Guion de exposición y demostración · v0.2
+# Guion de exposición y demostración · INT-04
 
 Duración prevista: **12 minutos** (7 de diapositivas, 5 de demostración) más preguntas. El docente no ha fijado un tiempo conocido: si es menor, saltar las diapositivas 7, 9 y 10.
 
@@ -23,25 +23,25 @@ Las mismas notas están dentro de la [presentación](MATNICHAN-presentacion.pptx
 | 13 | Equipo e IA | Mateo | 40 s | Decir qué hizo cada uno y **declarar el uso de IA sin que lo pregunten**. |
 | 14 | Conclusiones | Mateo | 30 s | «Tenemos un juego completo. El siguiente paso es saber si enseña.» |
 
-## Demostración en vivo (5 minutos)
+## Demostración en vivo (5 minutos) · INT-04
 
-**Antes:** abrir `MATNICHAN.exe` (versión final `cf9ffb7`), comprobar el volumen, dejarlo en el menú. Haber jugado una partida completa ese mismo día.
+**Antes:** abrir `MATNICHAN.exe` de la candidata INT-04 (SHA de la PR), comprobar el volumen, dejarlo en el menú. Haber jugado una partida completa ese mismo día.
 
 | Min | Hacer | Decir |
 |---|---|---|
-| 0:00 | **Jugar**. Dejar sonar la llamada unos segundos y pulsar «Omitir transmisión y explorar» | «Esta voz es el motivo del viaje.» |
-| 0:30 | Caminar con las flechas hasta el **Almacén** (este-sureste). **E** | «Entrar cuesta agua, comida y energía.» |
-| 1:00 | Formar dos o tres parejas, leer en voz alta un consejo y terminar | «Aquí está el contenido educativo.» |
-| 2:00 | Resultado → **Leer registro**. Volver. Abrir **Mochila** y **Radio** | «La historia es opcional. SIA sigue aprobando pedidos que nadie puede entregar.» |
-| 2:30 | **Laboratorio** (suroeste). Mover unas piezas | «Resolver por pasos. Da la tarjeta del último búnker.» |
-| 3:30 | **Contención** (noroeste). Tirar sin impulso, luego **Impulsar** | «¿Vale la pena gastar energía?» |
-| 4:30 | Pase lo que pase, volver a las diapositivas con la captura del final | «Al final se descubre que era una grabación.» |
+| 0:00 | **Jugar**. Leer la primera transmisión (R00) en la Sintonía | «Esta voz es el motivo del viaje.» |
+| 0:30 | Seguir el minimapa hasta el **Almacén**. **Intro** | «El minimapa siempre marca el siguiente destino.» |
+| 1:00 | Formar dos o tres parejas, leer un consejo y terminar | «Aquí está el contenido educativo.» |
+| 2:00 | Al salir baja el hambre: abrir **Mochila** y comer. Abrir **Radio** y leer D01 | «Supervivencia y archivo: cada objeto tiene un uso.» |
+| 2:45 | **Laboratorio**: mover unas piezas | «Resolver por pasos. Da la tarjeta de Contención.» |
+| 3:30 | **Contención**: beber agua, aplicar inyección, entrar, **Tirar dados** e **Impulsar** | «Hay que prepararse antes de entrar.» |
+| 4:30 | Volver a las diapositivas con las capturas del epílogo y del final | «Al transmitir se descubre que era una grabación: responde Refugio 07.» |
 
 Atajos si se va el tiempo:
 
-- No terminar el rompecabezas: pasar a las diapositivas y narrar el resto. No hay botón para saltarlo.
-- Perder el combate no termina la partida; se puede reintentar.
-- No abrir «Archivo de personajes» (son de otra historia).
+- No terminar el rompecabezas: pasar a las diapositivas y narrar el resto.
+- La primera derrota en Contención no termina la partida; la segunda sí (regla en revisión).
+- Capturas de respaldo: [docs/int-04/capturas](../int-04/capturas).
 
 ## Plan sin Internet
 

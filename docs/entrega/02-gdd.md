@@ -72,9 +72,10 @@ Tono: misterio, melancolía, humor negro burocrático y una esperanza pequeña.
 ### 7.1 Exploración ✅
 
 - El ingeniero camina libremente por un mapa de cuatro piezas, con cámara que lo sigue y minimapa.
-- Controles: flechas para caminar, **E** o **Intro** frente a una puerta.
+- Controles: flechas para caminar, **Intro** frente a una puerta.
 - Las instalaciones se completan en orden: Almacén → Laboratorio → Contención.
-- 🔧 Colisiones por zonas del terreno (rama de Nicolain). Hoy bloquean los edificios principales y el borde.
+- ✅ Colisiones y accesos de Nicolain integrados en INT-04; el minimapa marca el siguiente destino.
+- ✅ INT-04: supervivencia de Nicolain (salud, hambre, sed, infección) sustituye a los recursos de v0.2 descritos en 7.2; ver [manual](05-manual.md#supervivencia).
 
 ### 7.2 Gestión de recursos ✅
 
@@ -171,7 +172,7 @@ Producción original de Antigravity: 51 pistas (música por lugar, ambientes, ef
 
 ## 12. Arquitectura técnica ✅
 
-Un controlador central (`flujo.gd`) cambia de pantalla; un estado global (`Estado`) es el único que modifica los recursos; cada desafío es una escena independiente que avisa su resultado con la señal `terminado`. Detalle en [04](04-tecnica.md).
+INT-04: el menú (`juego.tscn`) abre la partida (`jugabilidad.gd`), que coordina exterior, supervivencia, mochila, minimapa, desafíos (`minijuegos.gd`), radio y final. El progreso y las transmisiones viven en el autoload `Expedicion`; el audio, en `MusicaFondo`. Detalle en [04](04-tecnica.md).
 
 ## 13. Alcance futuro 💡
 

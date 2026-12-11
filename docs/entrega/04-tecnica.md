@@ -1,3 +1,44 @@
+# Documentación técnica · INT-04 (integración definitiva)
+
+Describe la rama de integración INT-04 (SHA en la PR consolidada). La descripción de v0.2 (`cf9ffb7`) se conserva más abajo como histórico. Informe completo: [docs/int-04](../int-04/README.md).
+
+## Base
+
+| | |
+|---|---|
+| Motor | Godot 4.7.2, renderizador GL Compatibility |
+| Lenguaje | GDScript |
+| Resolución | 1280×720, `canvas_items`/`expand`; NEAREST y escala entera en los actores |
+| Escena inicial | `res://scenes/core/juego.tscn` (menú → `scenes/jugabilidad.tscn`) |
+| Autoloads | `Expedicion` → `scripts/estado.gd` (progreso, transmisiones, reinicio) · `MusicaFondo` → `scripts/musica_fondo.gd` (orquestador AUD-02) |
+| Audio | 5 buses: Master (limitador −0,5 dB), Música, Ambiente, Radio, Efectos |
+| Exportaciones | `export_presets.cfg`: **Web** (sin hilos) y **Windows** x86_64 con datos incrustados. Excluye docs, pruebas, herramientas y el vídeo MoeWalls |
+| CI | `.github/workflows/cloud-ci.yml` → `tools/cloud/build.sh`, `browser.py`, arranque en Windows |
+| Vercel | `vercel.json` → `bash tools/web/build.sh` (instala Godot con huellas, prueba y exporta a `build/web`) |
+
+## Arquitectura
+
+```mermaid
+flowchart TD
+    J[juego.tscn<br/>menú] --> P[jugabilidad.gd<br/>exterior, accesos, HUD]
+    P --> X[(Expedicion<br/>progreso y transmisiones)]
+    P --> S[supervivencia.gd<br/>salud, hambre, sed, infección]
+    P --> K[mochila.gd + mochila_hud]
+    P --> Mi[minimapa]
+    P --> MJ[minijuegos.gd]
+    MJ --> A[Almacén · parejas]
+    MJ --> L[Laboratorio · rompecabezas]
+    MJ --> C[Contención · capa_dados]
+    P --> R[radio_hud.gd<br/>registro y Sintonía]
+    R --> N[(mensajes.json<br/>catalogo.gd)]
+    P --> F[final_partida]
+    P -- pisadas, contexto --> M[MusicaFondo]
+    C -- marcas de combate --> M
+    R -- cama y aviso --> M
+```
+
+# Histórico · v0.2 (`cf9ffb7`)
+
 # Documentación técnica · v0.2 (`cf9ffb7`)
 
 Rutas relativas a la raíz del proyecto en ese commit.

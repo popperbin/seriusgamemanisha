@@ -1,3 +1,20 @@
+# Evidencias de pruebas
+
+## INT-04 · integración definitiva (11-dic-2026)
+
+Godot 4.7.2 en Linux (contenedor) y CLOUD-01 en GitHub Actions (Ubuntu 24.04, Windows 2022, Chromium). Detalle y SHA: [docs/int-04](../int-04/README.md#7-pruebas-godot-472).
+
+| Prueba | Resultado |
+|---|---|
+| Importación limpia, 37 scripts con autoloads | ✅ `SCRIPTS OK 37` |
+| `tests/p0_integracion.tscn` | ✅ `P0 OK` |
+| `tests/art_ui_revision.gd` (15 iconos, maestros, UI-REV-02) | ✅ `ARTE-UI OK` |
+| `tests/arte_confinado.gd` | ✅ `ART-ENM-02 OK` |
+| `tests/int04_recorrido.tscn`: 67 comprobaciones, del menú al epílogo, derrota, botiquín, reinicio | ✅ `INT-04 OK` (nativo y en Chromium) |
+| Web con versión visible, Windows `.exe`, SHA-256 | ✅ |
+
+Capturas reales: [docs/int-04/capturas](../int-04/capturas).
+
 # Evidencias de pruebas · v0.2 (`cf9ffb7`)
 
 Ejecutadas el 10 de diciembre de 2026 en Windows 11, Godot 4.7.2, sobre una copia limpia de la candidata final. Astra las ejecutó por separado antes de entregarla ([PR #40](https://github.com/popperbin/seriusgamemanisha/pull/40)).

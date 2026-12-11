@@ -8,7 +8,6 @@ signal partida_solicitada(partida: Node)
 @onready var _probar_dados: Button = %ProbarDados
 @onready var _salir: Button = %Salir
 @onready var _cortina: ColorRect = $Cortina
-@onready var _video: VideoStreamPlayer = $VideoFondo
 
 
 
@@ -16,10 +15,6 @@ func _ready() -> void:
 	MusicaFondo.reproducir(MusicaFondo.Pista.MENU)
 	_probar_dados.visible = OS.is_debug_build()
 	_jugar.grab_focus()
-	if DisplayServer.get_name() != "headless":
-		await RenderingServer.frame_post_draw
-	if not _jugar.disabled:
-		_reproducir_video()
 
 
 func _iniciar_partida(probar_dados := false) -> void:
@@ -32,7 +27,6 @@ func _iniciar_partida(probar_dados := false) -> void:
 	_probar_dados.disabled = true
 	_salir.disabled = true
 	boton.text = "CARGANDO…"
-	_video.paused = true
 
 	var fundido := create_tween()
 	fundido.tween_property(_cortina, "modulate:a", 1.0, 0.22)
@@ -59,13 +53,6 @@ func _iniciar_partida(probar_dados := false) -> void:
 		_restablecer_menu(boton, texto, error_string(error))
 
 
-func _reproducir_video() -> void:
-	_video.paused = false
-	if not _video.is_playing():
-		_video.play()
-	_video.show()
-
-
 func _restablecer_menu(boton: Button, texto: String, motivo: String) -> void:
 	push_error("No se pudo abrir Jugabilidad. %s" % motivo)
 	_cortina.modulate.a = 0.0
@@ -73,7 +60,6 @@ func _restablecer_menu(boton: Button, texto: String, motivo: String) -> void:
 	_jugar.disabled = false
 	_probar_dados.disabled = false
 	_salir.disabled = false
-	_reproducir_video()
 	boton.grab_focus()
 
 
