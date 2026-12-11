@@ -10,7 +10,7 @@ Menú → intro por radio → exterior → entrar a una instalación → minijue
 
 ## Controles
 
-Flechas para caminar; **E** o Intro en un acceso; botones en los desafíos.
+WASD o flechas para caminar; **E** o Intro en un acceso; botones en los desafíos.
 
 ## Instalaciones
 

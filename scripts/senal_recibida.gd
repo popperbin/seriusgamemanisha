@@ -20,11 +20,14 @@ var pista: String
 ## Líneas de `mensajes.json` ({quien, texto}). Si está vacío se usa `emisor`/`mensaje`.
 var lineas: Array = []
 var texto_final := "Continuar"
+## Voz grabada de la transmisión (Nicolain); suena al abrirla y se corta al cerrarla.
+var voz: AudioStream
 
 @onready var _continuar: Button = %Continuar
 @onready var _mensaje: Label = %Mensaje
 @onready var _pista: Label = %Pista
 @onready var _emisor: Label = %Emisor
+@onready var _voz: AudioStreamPlayer = $VozRadio
 
 var _escritura: Tween
 var _indice := 0
@@ -41,6 +44,9 @@ func _ready() -> void:
 	_crear_instrumentos()
 	_continuar.pressed.connect(_confirmar)
 	_continuar.grab_focus()
+	if voz != null:
+		_voz.stream = voz
+		_voz.play()
 	_mostrar_linea(0)
 
 
@@ -139,5 +145,6 @@ func _confirmar() -> void:
 		_mostrar_linea(_indice + 1)
 		return
 	_continuar.disabled = true
+	_voz.stop()
 	continuado.emit()
 	queue_free()

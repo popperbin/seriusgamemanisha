@@ -32,6 +32,7 @@ La IA se usó de forma amplia: código, arte, audio y documentación. El equipo 
 | Cartógrafo, Confinado, retratos, interfaz, ilustraciones narrativas | IA generativa más edición y exportación por Astra, aprobados por Mateo |
 | Interiores y compuerta | Composición del equipo sobre piezas CC0 (provisionales) |
 | 51 pistas de audio | Síntesis original de Antigravity ([procedencia](https://github.com/popperbin/seriusgamemanisha/blob/cf9ffb7/docs/audio/AUD-02-procedencia.md)) |
+| Voces de radio (R00–R03, E01) y narración del prólogo | Nicolain, con síntesis de voz Piper (modelos Sharvard es_ES y Claude es_MX) y mezcla en FFmpeg ([fichas](../../assets/audio/CREDITOS.md)) |
 | Guion, universo y textos | Mateo (dirección) con apoyo de IA |
 | Código del juego | Nicolain, Chanty y agentes de IA |
 | Fondos del exterior | Chanty con IA; autorizados para MATNICHAN y la entrega académica |

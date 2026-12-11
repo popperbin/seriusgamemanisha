@@ -21,6 +21,8 @@ signal epilogo_terminado
 ## Pistas de objetivo de Nicolain asociadas a cada transmisión.
 var _pistas: Dictionary[String, String] = {}
 var _sectores: Dictionary[String, String] = {}
+## Voces grabadas de Nicolain por transmisión (R00 y las de cada búnker).
+var _voces: Dictionary[String, AudioStream] = {}
 var _aviso: CanvasLayer
 var _registro: CanvasLayer
 var _destello: Tween
@@ -38,14 +40,18 @@ func recibir(bunquer: Bunquer) -> void:
 		_sectores[id] = bunquer.titulo
 		if not Catalogo.es_documento(id):
 			_pistas[id] = bunquer.senal_pista
+			if bunquer.senal_voz != null and not _voces.has(id):
+				_voces[id] = bunquer.senal_voz
 		nuevas = Expedicion.recibir(id) or nuevas
 	if nuevas and _notificar and visible:
 		MusicaFondo.aviso_radio()
 	_actualizar_boton()
 
 
-func recibir_inicio(_mensaje: String, pista: String) -> void:
+func recibir_inicio(_mensaje: String, pista: String, voz: AudioStream = null) -> void:
 	_pistas[SENAL_INICIAL] = pista
+	if voz != null:
+		_voces[SENAL_INICIAL] = voz
 	_sectores[SENAL_INICIAL] = "Emergencia"
 	Expedicion.recibir(SENAL_INICIAL)
 	_actualizar_boton()
@@ -159,7 +165,7 @@ func leer(id: String) -> void:
 	Expedicion.marcar_leida(id)
 	if Catalogo.es_documento(id):
 		MusicaFondo.reproducir_ui(&"documento")
-	_aviso = _sintonia(mensaje, _sectores.get(id, ""), _pistas.get(id, ""))
+	_aviso = _sintonia(mensaje, _sectores.get(id, ""), _pistas.get(id, ""), _voces.get(id))
 	_aviso.continuado.connect(_al_terminar_lectura, CONNECT_DEFERRED | CONNECT_ONE_SHOT)
 
 
@@ -168,8 +174,9 @@ func _al_terminar_lectura() -> void:
 	abrir_registro()
 
 
-func _sintonia(mensaje: Dictionary, sector: String, pista: String) -> CanvasLayer:
+func _sintonia(mensaje: Dictionary, sector: String, pista: String, voz: AudioStream = null) -> CanvasLayer:
 	var aviso := SENAL_RECIBIDA.instantiate()
+	aviso.voz = voz
 	aviso.sector = (sector + "   ·   " if not sector.is_empty() else "") + str(mensaje.id)
 	aviso.lineas = mensaje.lineas
 	aviso.pista = pista

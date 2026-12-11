@@ -78,6 +78,17 @@ func _jugar() -> void:
 	var menu := juego.get_node("Menu").get_child(0)
 	menu._iniciar_partida()
 	var inicio := Time.get_ticks_msec()
+	# Prólogo narrado de Nicolain: debe aparecer antes de la partida y poder omitirse.
+	var cinematicas := juego.get_node("Cinematicas")
+	while cinematicas.get_child_count() == 0 and juego.get_node("Jugabilidad").get_child_count() == 0 and Time.get_ticks_msec() - inicio < 60000:
+		await get_tree().process_frame
+	var prologo := cinematicas.get_child(0) if cinematicas.get_child_count() else null
+	comprobar(prologo != null and prologo.name == "Prologo", "el prólogo narrado se muestra antes de la partida")
+	if prologo != null:
+		await segundos(1.5)
+		await foto("prologo")
+		comprobar(prologo.get_node("%Texto").text.length() > 0, "el prólogo tiene texto")
+		prologo.get_node("%Omitir").pressed.emit()
 	while juego.get_node("Jugabilidad").get_child_count() == 0 and Time.get_ticks_msec() - inicio < 60000:
 		await get_tree().process_frame
 	partida = juego.get_node("Jugabilidad").get_child(0) if juego.get_node("Jugabilidad").get_child_count() else null
@@ -126,6 +137,8 @@ func _leer_registro(id: String) -> void:
 	comprobar(lectura != null and lectura.lineas.size() > 0, "Sintonía abre %s" % id)
 	if lectura == null:
 		return
+	if radio._voces.has(id):
+		comprobar(lectura._voz.stream == radio._voces[id] and lectura._voz.playing, "%s reproduce la voz grabada de Nicolain" % id)
 	await foto("sintonia-" + id.to_lower())
 	for i in 2 * lectura.lineas.size():
 		if not is_instance_valid(lectura):
@@ -148,10 +161,10 @@ func _partida_victoriosa() -> void:
 	print("· Movimiento, orientación y pisadas")
 	var jugador := _jugador()
 	var origen := jugador.global_position
-	Input.action_press(&"ui_right")
+	Input.action_press(&"mover_derecha")
 	for i in 40:
 		await get_tree().physics_frame
-	Input.action_release(&"ui_right")
+	Input.action_release(&"mover_derecha")
 	await get_tree().physics_frame
 	comprobar(jugador.global_position.x > origen.x + 20, "el Cartógrafo avanza al este")
 	comprobar(str(jugador.get_node("Cartografo").animation) == "reposo_este", "conserva el rumbo este al detenerse")

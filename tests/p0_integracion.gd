@@ -51,7 +51,7 @@ func ejecutar() -> void:
 	print("· Rumbos del Cartógrafo")
 	var partida := await nueva_partida()
 	var actor: AnimatedSprite2D = partida.get_node("Player/Cartografo")
-	var rumbos := {"ui_up": "norte", "ui_down": "sur", "ui_left": "oeste", "ui_right": "este"}
+	var rumbos := {"mover_arriba": "norte", "mover_abajo": "sur", "mover_izquierda": "oeste", "mover_derecha": "este"}
 	for tecla: String in rumbos:
 		Input.action_press(tecla)
 		await cuadros(4)

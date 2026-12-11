@@ -17,6 +17,7 @@ const FinalPartida := preload("res://scenes/ui/final_partida.tscn")
 const SENAL_SIA := &"senal_sia"
 const ICONO_SENAL := preload("res://assets/art_rev_02/equipo/radio.png")
 const MENSAJE_INICIAL := "Aquí estación central SIA. Si alguien recibe este mensaje, todavía estamos a tiempo. Restablezcan la conexión. No dejen que esta sea nuestra última señal."
+const VOZ_INICIAL := preload("res://assets/audio/radio/r00_emergencia.ogg")
 const AVISO_BOTIQUIN := "Usa el botiquín de la mochila para recuperarte."
 const AVISO_ULTIMA_OPORTUNIDAD := "Esta es tu última oportunidad para derrotar al Confinado."
 
@@ -69,8 +70,8 @@ func _ready() -> void:
 		if probar_dados and OS.is_debug_build():
 			_preparar_prueba_dados.call_deferred()
 		else:
-			var primer_paso := "Primer objetivo · %s\nMuévete con las flechas y sigue la ruta del minimapa para recuperar suministros. Pulsa Intro al llegar a la entrada." % _almacen.titulo
-			_radio.recibir_inicio(MENSAJE_INICIAL, primer_paso)
+			var primer_paso := "Primer objetivo · %s\nMuévete con WASD o las flechas y sigue la ruta del minimapa para recuperar suministros. Pulsa Intro al llegar a la entrada." % _almacen.titulo
+			_radio.recibir_inicio(MENSAJE_INICIAL, primer_paso, VOZ_INICIAL)
 
 
 func _physics_process(_delta: float) -> void:

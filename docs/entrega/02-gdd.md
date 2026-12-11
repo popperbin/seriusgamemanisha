@@ -72,7 +72,7 @@ Tono: misterio, melancolía, humor negro burocrático y una esperanza pequeña.
 ### 7.1 Exploración ✅
 
 - El ingeniero camina libremente por un mapa de cuatro piezas, con cámara que lo sigue y minimapa.
-- Controles: flechas para caminar, **Intro** frente a una puerta.
+- Controles: **WASD** o flechas para caminar, **Intro** frente a una puerta. Prólogo narrado antes de la partida, omitible.
 - Las instalaciones se completan en orden: Almacén → Laboratorio → Contención.
 - ✅ Colisiones y accesos de Nicolain integrados en INT-04; el minimapa marca el siguiente destino.
 - ✅ INT-04: supervivencia de Nicolain (salud, hambre, sed, infección) sustituye a los recursos de v0.2 descritos en 7.2; ver [manual](05-manual.md#supervivencia).

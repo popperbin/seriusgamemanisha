@@ -14,15 +14,16 @@
 
 | Acción | Control |
 |---|---|
-| Caminar | Flechas del teclado |
+| Caminar | **WASD** o flechas del teclado (también cruceta o palanca de un mando) |
 | Entrar a una instalación | **Intro** frente a su puerta, o el botón «Abrir compuerta» |
 | Elegir botones, cartas, piezas y objetos | Clic, o **Tab**/flechas y **Intro** |
+| Saltar el prólogo narrado | Botón «Omitir» o **Esc** |
 | Abrir la mochila o la radio | Botones **Mochila** y **Radio** abajo a la izquierda |
 | Cerrar la radio o el registro | **Esc** o «Volver al mapa» |
 
 ## Objetivo
 
-La estación central SIA pide por radio que restablezcan la conexión. Recorre el Almacén, el Laboratorio y Contención, consigue la señal de SIA y llévala a la Estación SIA. Sigue el minimapa: marca el siguiente destino.
+Al pulsar Jugar, un prólogo narrado de cuatro fragmentos presenta el mundo; se puede omitir. La estación central SIA pide por radio que restablezcan la conexión. Recorre el Almacén, el Laboratorio y Contención, consigue la señal de SIA y llévala a la Estación SIA. Sigue el minimapa: marca el siguiente destino.
 
 ![Exterior](../int-04/capturas/exterior.png)
 
