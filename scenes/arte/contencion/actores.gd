@@ -5,7 +5,7 @@ signal marca_audio(evento: StringName, cuadro: int)
 signal cierre_visual
 
 const JEFE := preload("res://assets/art_enm_02/confinado.tres")
-const HEROE := preload("res://assets/art_char_01/cartografo/cartografo.tscn")
+const HEROE := preload("res://assets/art_rev_01/cartografo/cartografo.tscn")
 const SUELO := preload("res://assets/art_prod_01/contencion.png")
 var jefe := AnimatedSprite2D.new()
 var heroe: AnimatedSprite2D = HEROE.instantiate()

@@ -1,0 +1,14 @@
+﻿[p0b]
+P0 OK: mochila, tarjeta, tres resultados reales de dados, energia, camara, radio y reinicio.
+[packwin]
+Puerta almacen · (1408.541, 219.8086) · entrada
+Puerta laboratorio · (-1453.769, 762.2607) · entrada
+Puerta contencion · (-1168.769, -547.7318) · entrada
+INT-02 OK · final · 158 apoyos · marcas [&"exterior", &"almacen", &"radio", &"laboratorio", &"contencion", &"impulso", &"preparacion", &"ataque", &"contacto", &"reposo", &"defensa", &"dano", &"derrota", &"aro_suelo"]
+[packweb]
+Puerta almacen · (1408.541, 219.8086) · entrada
+Puerta laboratorio · (-1453.769, 762.2607) · entrada
+Puerta contencion · (-1168.769, -547.7318) · entrada
+INT-02 OK · final · 158 apoyos · marcas [&"exterior", &"almacen", &"radio", &"laboratorio", &"contencion", &"impulso", &"preparacion", &"ataque", &"contacto", &"reposo", &"defensa", &"dano", &"derrota", &"aro_suelo"]
+[webvisual]
+Diferencia media RGB del men� [0.006299913194444445, 0.049654947916666664, 0.083662109375]

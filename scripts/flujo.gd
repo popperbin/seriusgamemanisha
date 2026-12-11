@@ -1,6 +1,6 @@
 extends Node
 
-const CARTOGRAFO := preload("res://assets/art_char_01/cartografo/cartografo.tscn")
+const CARTOGRAFO := preload("res://assets/art_rev_01/cartografo/cartografo.tscn")
 const CARTAS := preload("res://scenes/levels/almacen/cartas.tscn")
 const PUZZLE := preload("res://scenes/levels/rompecabezas/rompecabezas.tscn")
 const DADOS := preload("res://scenes/arte/contencion/encuentro.tscn")
@@ -101,7 +101,7 @@ func mostrar_gesto(accion: StringName) -> void:
 	caja.add_child(espacio)
 	var actor: AnimatedSprite2D = CARTOGRAFO.instantiate()
 	espacio.add_child(actor)
-	actor.scale = Vector2(2, 2)
+	actor.scale = Vector2.ONE
 	actor.position = Vector2(24, 80)
 	actor.play(accion)
 	if accion == &"radio":
@@ -461,7 +461,5 @@ func sonido() -> void:
 	boton("Escuchar SIA · 88.0", audio.muestra_institucion.bind("sia"))
 	boton("Escuchar UTOPIA · 24.0", audio.muestra_institucion.bind("utopia"))
 	etiqueta("Audio original de Antigravity. Los tres arreglos del tema son variantes de producción.")
-	etiqueta("Iconos adaptados a PNG · Game-icons.net · CC BY 3.0")
-	etiqueta("Delapouite · First aid kit, Water bottle, Canned fish, Pocket radio, Wooden crate. Lorc · Syringe. rihlsul · Chocolate bar.")
-	boton("Licencia CC BY 3.0", OS.shell_open.bind("https://creativecommons.org/licenses/by/3.0/"))
+	etiqueta("Equipo de campo y Cartógrafo · Astra con ImageGen, ART-REV-01.")
 	boton("Volver al menú", menu).grab_focus()

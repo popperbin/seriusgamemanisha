@@ -8,7 +8,7 @@
 
 [ext_resource type="Script" path="res://scripts/mapa.gd" id="mapa"]
 
-[ext_resource type="PackedScene" path="res://assets/art_char_01/cartografo/cartografo.tscn" id="cartografo"]
+[ext_resource type="PackedScene" path="res://assets/art_rev_01/cartografo/cartografo.tscn" id="cartografo"]
 
 [ext_resource type="Script" path="res://scripts/minimapa.gd" id="mini"]
 
@@ -91,7 +91,7 @@ update_scale = false
 [node name="Avatar" type="Node2D" parent="Pantalla/Mundo"]
 
 [node name="Cartografo" parent="Pantalla/Mundo/Avatar" instance=ExtResource("cartografo")]
-scale = Vector2(2, 2)
+scale = Vector2(1, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1904440979]
 shape = SubResource("RectangleShape2D_uj04i")

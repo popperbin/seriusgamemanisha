@@ -1,0 +1,337 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art_rev_01/cartografo/acciones.png" id="hoja"]
+
+[sub_resource type="AtlasTexture" id="reposo_sur_0"]
+atlas = ExtResource("hoja")
+region = Rect2(0, 0, 48, 80)
+
+[sub_resource type="AtlasTexture" id="reposo_sur_1"]
+atlas = ExtResource("hoja")
+region = Rect2(48, 0, 48, 80)
+
+[sub_resource type="AtlasTexture" id="caminar_sur_0"]
+atlas = ExtResource("hoja")
+region = Rect2(0, 80, 48, 80)
+
+[sub_resource type="AtlasTexture" id="caminar_sur_1"]
+atlas = ExtResource("hoja")
+region = Rect2(48, 80, 48, 80)
+
+[sub_resource type="AtlasTexture" id="caminar_sur_2"]
+atlas = ExtResource("hoja")
+region = Rect2(96, 80, 48, 80)
+
+[sub_resource type="AtlasTexture" id="caminar_sur_3"]
+atlas = ExtResource("hoja")
+region = Rect2(144, 80, 48, 80)
+
+[sub_resource type="AtlasTexture" id="caminar_sur_4"]
+atlas = ExtResource("hoja")
+region = Rect2(192, 80, 48, 80)
+
+[sub_resource type="AtlasTexture" id="caminar_sur_5"]
+atlas = ExtResource("hoja")
+region = Rect2(240, 80, 48, 80)
+
+[sub_resource type="AtlasTexture" id="reposo_norte_0"]
+atlas = ExtResource("hoja")
+region = Rect2(0, 160, 48, 80)
+
+[sub_resource type="AtlasTexture" id="reposo_norte_1"]
+atlas = ExtResource("hoja")
+region = Rect2(48, 160, 48, 80)
+
+[sub_resource type="AtlasTexture" id="caminar_norte_0"]
+atlas = ExtResource("hoja")
+region = Rect2(0, 240, 48, 80)
+
+[sub_resource type="AtlasTexture" id="caminar_norte_1"]
+atlas = ExtResource("hoja")
+region = Rect2(48, 240, 48, 80)
+
+[sub_resource type="AtlasTexture" id="caminar_norte_2"]
+atlas = ExtResource("hoja")
+region = Rect2(96, 240, 48, 80)
+
+[sub_resource type="AtlasTexture" id="caminar_norte_3"]
+atlas = ExtResource("hoja")
+region = Rect2(144, 240, 48, 80)
+
+[sub_resource type="AtlasTexture" id="caminar_norte_4"]
+atlas = ExtResource("hoja")
+region = Rect2(192, 240, 48, 80)
+
+[sub_resource type="AtlasTexture" id="caminar_norte_5"]
+atlas = ExtResource("hoja")
+region = Rect2(240, 240, 48, 80)
+
+[sub_resource type="AtlasTexture" id="reposo_este_0"]
+atlas = ExtResource("hoja")
+region = Rect2(0, 320, 48, 80)
+
+[sub_resource type="AtlasTexture" id="reposo_este_1"]
+atlas = ExtResource("hoja")
+region = Rect2(48, 320, 48, 80)
+
+[sub_resource type="AtlasTexture" id="caminar_este_0"]
+atlas = ExtResource("hoja")
+region = Rect2(0, 400, 48, 80)
+
+[sub_resource type="AtlasTexture" id="caminar_este_1"]
+atlas = ExtResource("hoja")
+region = Rect2(48, 400, 48, 80)
+
+[sub_resource type="AtlasTexture" id="caminar_este_2"]
+atlas = ExtResource("hoja")
+region = Rect2(96, 400, 48, 80)
+
+[sub_resource type="AtlasTexture" id="caminar_este_3"]
+atlas = ExtResource("hoja")
+region = Rect2(144, 400, 48, 80)
+
+[sub_resource type="AtlasTexture" id="caminar_este_4"]
+atlas = ExtResource("hoja")
+region = Rect2(192, 400, 48, 80)
+
+[sub_resource type="AtlasTexture" id="caminar_este_5"]
+atlas = ExtResource("hoja")
+region = Rect2(240, 400, 48, 80)
+
+[sub_resource type="AtlasTexture" id="reposo_oeste_0"]
+atlas = ExtResource("hoja")
+region = Rect2(0, 480, 48, 80)
+
+[sub_resource type="AtlasTexture" id="reposo_oeste_1"]
+atlas = ExtResource("hoja")
+region = Rect2(48, 480, 48, 80)
+
+[sub_resource type="AtlasTexture" id="caminar_oeste_0"]
+atlas = ExtResource("hoja")
+region = Rect2(0, 560, 48, 80)
+
+[sub_resource type="AtlasTexture" id="caminar_oeste_1"]
+atlas = ExtResource("hoja")
+region = Rect2(48, 560, 48, 80)
+
+[sub_resource type="AtlasTexture" id="caminar_oeste_2"]
+atlas = ExtResource("hoja")
+region = Rect2(96, 560, 48, 80)
+
+[sub_resource type="AtlasTexture" id="caminar_oeste_3"]
+atlas = ExtResource("hoja")
+region = Rect2(144, 560, 48, 80)
+
+[sub_resource type="AtlasTexture" id="caminar_oeste_4"]
+atlas = ExtResource("hoja")
+region = Rect2(192, 560, 48, 80)
+
+[sub_resource type="AtlasTexture" id="caminar_oeste_5"]
+atlas = ExtResource("hoja")
+region = Rect2(240, 560, 48, 80)
+
+[sub_resource type="AtlasTexture" id="radio_0"]
+atlas = ExtResource("hoja")
+region = Rect2(0, 640, 48, 80)
+
+[sub_resource type="AtlasTexture" id="radio_1"]
+atlas = ExtResource("hoja")
+region = Rect2(48, 640, 48, 80)
+
+[sub_resource type="AtlasTexture" id="radio_2"]
+atlas = ExtResource("hoja")
+region = Rect2(96, 640, 48, 80)
+
+[sub_resource type="AtlasTexture" id="radio_3"]
+atlas = ExtResource("hoja")
+region = Rect2(144, 640, 48, 80)
+
+[sub_resource type="AtlasTexture" id="radio_4"]
+atlas = ExtResource("hoja")
+region = Rect2(192, 640, 48, 80)
+
+[sub_resource type="AtlasTexture" id="interaccion_0"]
+atlas = ExtResource("hoja")
+region = Rect2(0, 720, 48, 80)
+
+[sub_resource type="AtlasTexture" id="interaccion_1"]
+atlas = ExtResource("hoja")
+region = Rect2(48, 720, 48, 80)
+
+[sub_resource type="AtlasTexture" id="interaccion_2"]
+atlas = ExtResource("hoja")
+region = Rect2(96, 720, 48, 80)
+
+[sub_resource type="AtlasTexture" id="interaccion_3"]
+atlas = ExtResource("hoja")
+region = Rect2(144, 720, 48, 80)
+
+[sub_resource type="AtlasTexture" id="interaccion_4"]
+atlas = ExtResource("hoja")
+region = Rect2(192, 720, 48, 80)
+
+[sub_resource type="AtlasTexture" id="sorpresa_0"]
+atlas = ExtResource("hoja")
+region = Rect2(0, 800, 48, 80)
+
+[sub_resource type="AtlasTexture" id="sorpresa_1"]
+atlas = ExtResource("hoja")
+region = Rect2(48, 800, 48, 80)
+
+[sub_resource type="AtlasTexture" id="sorpresa_2"]
+atlas = ExtResource("hoja")
+region = Rect2(96, 800, 48, 80)
+
+[sub_resource type="AtlasTexture" id="sorpresa_3"]
+atlas = ExtResource("hoja")
+region = Rect2(144, 800, 48, 80)
+
+[sub_resource type="AtlasTexture" id="sorpresa_4"]
+atlas = ExtResource("hoja")
+region = Rect2(192, 800, 48, 80)
+
+[sub_resource type="AtlasTexture" id="victoria_0"]
+atlas = ExtResource("hoja")
+region = Rect2(0, 880, 48, 80)
+
+[sub_resource type="AtlasTexture" id="victoria_1"]
+atlas = ExtResource("hoja")
+region = Rect2(48, 880, 48, 80)
+
+[sub_resource type="AtlasTexture" id="victoria_2"]
+atlas = ExtResource("hoja")
+region = Rect2(96, 880, 48, 80)
+
+[sub_resource type="AtlasTexture" id="victoria_3"]
+atlas = ExtResource("hoja")
+region = Rect2(144, 880, 48, 80)
+
+[sub_resource type="AtlasTexture" id="victoria_4"]
+atlas = ExtResource("hoja")
+region = Rect2(192, 880, 48, 80)
+
+[sub_resource type="AtlasTexture" id="victoria_5"]
+atlas = ExtResource("hoja")
+region = Rect2(240, 880, 48, 80)
+
+[sub_resource type="AtlasTexture" id="dano_0"]
+atlas = ExtResource("hoja")
+region = Rect2(0, 960, 48, 80)
+
+[sub_resource type="AtlasTexture" id="dano_1"]
+atlas = ExtResource("hoja")
+region = Rect2(48, 960, 48, 80)
+
+[sub_resource type="AtlasTexture" id="dano_2"]
+atlas = ExtResource("hoja")
+region = Rect2(96, 960, 48, 80)
+
+[sub_resource type="AtlasTexture" id="dano_3"]
+atlas = ExtResource("hoja")
+region = Rect2(144, 960, 48, 80)
+
+[sub_resource type="AtlasTexture" id="derrota_0"]
+atlas = ExtResource("hoja")
+region = Rect2(0, 1040, 48, 80)
+
+[sub_resource type="AtlasTexture" id="derrota_1"]
+atlas = ExtResource("hoja")
+region = Rect2(48, 1040, 48, 80)
+
+[sub_resource type="AtlasTexture" id="derrota_2"]
+atlas = ExtResource("hoja")
+region = Rect2(96, 1040, 48, 80)
+
+[sub_resource type="AtlasTexture" id="derrota_3"]
+atlas = ExtResource("hoja")
+region = Rect2(144, 1040, 48, 80)
+
+[sub_resource type="AtlasTexture" id="derrota_4"]
+atlas = ExtResource("hoja")
+region = Rect2(192, 1040, 48, 80)
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("reposo_sur_0")}, {"duration": 1.0, "texture": SubResource("reposo_sur_1")}],
+"loop": true,
+"name": &"reposo_sur",
+"speed": 1.5
+},
+{
+"frames": [{"duration": 1.0, "texture": SubResource("caminar_sur_0")}, {"duration": 1.0, "texture": SubResource("caminar_sur_1")}, {"duration": 1.0, "texture": SubResource("caminar_sur_2")}, {"duration": 1.0, "texture": SubResource("caminar_sur_3")}, {"duration": 1.0, "texture": SubResource("caminar_sur_4")}, {"duration": 1.0, "texture": SubResource("caminar_sur_5")}],
+"loop": true,
+"name": &"caminar_sur",
+"speed": 8.0
+},
+{
+"frames": [{"duration": 1.0, "texture": SubResource("reposo_norte_0")}, {"duration": 1.0, "texture": SubResource("reposo_norte_1")}],
+"loop": true,
+"name": &"reposo_norte",
+"speed": 1.5
+},
+{
+"frames": [{"duration": 1.0, "texture": SubResource("caminar_norte_0")}, {"duration": 1.0, "texture": SubResource("caminar_norte_1")}, {"duration": 1.0, "texture": SubResource("caminar_norte_2")}, {"duration": 1.0, "texture": SubResource("caminar_norte_3")}, {"duration": 1.0, "texture": SubResource("caminar_norte_4")}, {"duration": 1.0, "texture": SubResource("caminar_norte_5")}],
+"loop": true,
+"name": &"caminar_norte",
+"speed": 8.0
+},
+{
+"frames": [{"duration": 1.0, "texture": SubResource("reposo_este_0")}, {"duration": 1.0, "texture": SubResource("reposo_este_1")}],
+"loop": true,
+"name": &"reposo_este",
+"speed": 1.5
+},
+{
+"frames": [{"duration": 1.0, "texture": SubResource("caminar_este_0")}, {"duration": 1.0, "texture": SubResource("caminar_este_1")}, {"duration": 1.0, "texture": SubResource("caminar_este_2")}, {"duration": 1.0, "texture": SubResource("caminar_este_3")}, {"duration": 1.0, "texture": SubResource("caminar_este_4")}, {"duration": 1.0, "texture": SubResource("caminar_este_5")}],
+"loop": true,
+"name": &"caminar_este",
+"speed": 8.0
+},
+{
+"frames": [{"duration": 1.0, "texture": SubResource("reposo_oeste_0")}, {"duration": 1.0, "texture": SubResource("reposo_oeste_1")}],
+"loop": true,
+"name": &"reposo_oeste",
+"speed": 1.5
+},
+{
+"frames": [{"duration": 1.0, "texture": SubResource("caminar_oeste_0")}, {"duration": 1.0, "texture": SubResource("caminar_oeste_1")}, {"duration": 1.0, "texture": SubResource("caminar_oeste_2")}, {"duration": 1.0, "texture": SubResource("caminar_oeste_3")}, {"duration": 1.0, "texture": SubResource("caminar_oeste_4")}, {"duration": 1.0, "texture": SubResource("caminar_oeste_5")}],
+"loop": true,
+"name": &"caminar_oeste",
+"speed": 8.0
+},
+{
+"frames": [{"duration": 1.0, "texture": SubResource("radio_0")}, {"duration": 1.0, "texture": SubResource("radio_1")}, {"duration": 1.0, "texture": SubResource("radio_2")}, {"duration": 1.0, "texture": SubResource("radio_3")}, {"duration": 1.0, "texture": SubResource("radio_4")}],
+"loop": false,
+"name": &"radio",
+"speed": 5.0
+},
+{
+"frames": [{"duration": 1.0, "texture": SubResource("interaccion_0")}, {"duration": 1.0, "texture": SubResource("interaccion_1")}, {"duration": 1.0, "texture": SubResource("interaccion_2")}, {"duration": 1.0, "texture": SubResource("interaccion_3")}, {"duration": 1.0, "texture": SubResource("interaccion_4")}],
+"loop": false,
+"name": &"interaccion",
+"speed": 7.0
+},
+{
+"frames": [{"duration": 1.0, "texture": SubResource("sorpresa_0")}, {"duration": 1.0, "texture": SubResource("sorpresa_1")}, {"duration": 1.0, "texture": SubResource("sorpresa_2")}, {"duration": 1.0, "texture": SubResource("sorpresa_3")}, {"duration": 1.0, "texture": SubResource("sorpresa_4")}],
+"loop": false,
+"name": &"sorpresa",
+"speed": 7.0
+},
+{
+"frames": [{"duration": 1.0, "texture": SubResource("victoria_0")}, {"duration": 1.0, "texture": SubResource("victoria_1")}, {"duration": 1.0, "texture": SubResource("victoria_2")}, {"duration": 1.0, "texture": SubResource("victoria_3")}, {"duration": 1.0, "texture": SubResource("victoria_4")}, {"duration": 1.0, "texture": SubResource("victoria_5")}],
+"loop": false,
+"name": &"victoria",
+"speed": 6.0
+},
+{
+"frames": [{"duration": 1.0, "texture": SubResource("dano_0")}, {"duration": 1.0, "texture": SubResource("dano_1")}, {"duration": 1.0, "texture": SubResource("dano_2")}, {"duration": 1.0, "texture": SubResource("dano_3")}],
+"loop": false,
+"name": &"dano",
+"speed": 7.0
+},
+{
+"frames": [{"duration": 1.0, "texture": SubResource("derrota_0")}, {"duration": 1.0, "texture": SubResource("derrota_1")}, {"duration": 1.0, "texture": SubResource("derrota_2")}, {"duration": 1.0, "texture": SubResource("derrota_3")}, {"duration": 1.0, "texture": SubResource("derrota_4")}],
+"loop": false,
+"name": &"derrota",
+"speed": 5.0
+}]
