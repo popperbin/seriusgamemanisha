@@ -1,0 +1,275 @@
+{
+  "listos_para_pruebas": [
+    {
+      "ruta": "docs/art-rev-02/muestras/nativo/cartografo_reposo_sur_24x40.png",
+      "recurso": "Personaje · Cartógrafo A (reposo Sur)",
+      "dimensiones": "24x40",
+      "pivote": "(12, 40)",
+      "colores": 14,
+      "alfa": "binario {0,255}",
+      "estado": "APROBADO POR MATEO (11-dic-2026)",
+      "notas": "Sprite nativo 24×40 · ×2 exterior / ×4 interior · NEAREST · alfa binario",
+      "sha256": "7e06f5e1e24032e4f8f1199040ce2f216453dc19025a664f1253feb1faf7298a"
+    },
+    {
+      "ruta": "docs/art-rev-02/muestras/nativo/cartografo_reposo_este_24x40.png",
+      "recurso": "Personaje · Cartógrafo A (reposo Este)",
+      "dimensiones": "24x40",
+      "pivote": "(12, 40)",
+      "colores": 17,
+      "alfa": "binario {0,255}",
+      "estado": "APROBADO POR MATEO (11-dic-2026)",
+      "notas": "Sprite nativo 24×40 · combate Contención ×4 · NEAREST · alfa binario",
+      "sha256": "0457b63dc92c2068f90373b8d04bf9908db5aaab28935df0cd21bbdd389d6c43"
+    },
+    {
+      "ruta": "docs/art-rev-02/muestras/nativo/confinado_reposo_56x66.png",
+      "recurso": "Jefe · El Confinado (reposo combate)",
+      "dimensiones": "56x66",
+      "pivote": "(28, 66)",
+      "colores": 19,
+      "alfa": "binario {0,255}",
+      "estado": "APROBADO POR MATEO (11-dic-2026)",
+      "notas": "Sprite nativo 56×66 · fiel a 0d93324 · ×4 combate · NEAREST · alfa binario",
+      "sha256": "7a22d685d2d82676bf2dd995fa43e2d0a31fe30b39dd0c1c3024abe5b183bc27"
+    },
+    {
+      "ruta": "docs/art-rev-02/pruebas-fase1/test_1b_confinado_ataque_56x66.png",
+      "recurso": "Jefe · El Confinado (pose ataque · prueba Fase 1)",
+      "dimensiones": "56x66",
+      "pivote": "(28, 66)",
+      "colores": 19,
+      "alfa": "binario {0,255}",
+      "estado": "PRUEBA FASE 1 (Sprint 3 en producción)",
+      "notas": "Prueba verificable de edición consistente a 56×66 (misma escala 55 px)",
+      "sha256": "99fc6fa53f0341381180e84cfc14bfdf0224c3538344f189bc0d050137275171"
+    },
+    {
+      "ruta": "docs/art-rev-02/muestras/nativo/mochila_32x32.png",
+      "recurso": "Equipo · Mochila de expedición (nativo)",
+      "dimensiones": "32x32",
+      "pivote": "(16, 16)",
+      "colores": 13,
+      "alfa": "binario {0,255}",
+      "estado": "APROBADO POR MATEO (11-dic-2026)",
+      "notas": "Icono nativo 32×32 · NEAREST · alfa binario · 13 colores",
+      "sha256": "6fd493aeb7ede7f0f91671e1b100283056441a722762bf3833c43ea463a655fc"
+    },
+    {
+      "ruta": "docs/art-rev-02/muestras/ui64/mochila_64x64.png",
+      "recurso": "Equipo · Mochila de expedición (UI ×2)",
+      "dimensiones": "64x64",
+      "pivote": "(32, 32)",
+      "colores": 13,
+      "alfa": "binario {0,255}",
+      "estado": "APROBADO POR MATEO (11-dic-2026)",
+      "notas": "Exportación entera ×2 a 64×64 para HUD/inventario · NEAREST",
+      "sha256": "239f7c22f4566c44109fa9b1a6a1185bd6a16a296e123cb2f0e90993704576f9"
+    },
+    {
+      "ruta": "docs/art-rev-02/muestras/nativo/radio_32x32.png",
+      "recurso": "Equipo · Radio / Medidor de campo (nativo)",
+      "dimensiones": "32x32",
+      "pivote": "(16, 16)",
+      "colores": 15,
+      "alfa": "binario {0,255}",
+      "estado": "APROBADO POR MATEO (11-dic-2026)",
+      "notas": "Icono nativo 32×32 · NEAREST · alfa binario · 15 colores",
+      "sha256": "50ca99ef7eb345bce5b7dc79a1b5183072dffdefcac5e28392dd2d383bf7348e"
+    },
+    {
+      "ruta": "docs/art-rev-02/muestras/ui64/radio_64x64.png",
+      "recurso": "Equipo · Radio / Medidor de campo (UI ×2)",
+      "dimensiones": "64x64",
+      "pivote": "(32, 32)",
+      "colores": 15,
+      "alfa": "binario {0,255}",
+      "estado": "APROBADO POR MATEO (11-dic-2026)",
+      "notas": "Exportación entera ×2 a 64×64 para cartas/inventario/HUD · NEAREST",
+      "sha256": "35407670888c389ea97d46f6988928ac4b3902798e4e3ab4a8667371adbbae8f"
+    },
+    {
+      "ruta": "docs/art-rev-02/muestras/nativo/botiquin_32x32.png",
+      "recurso": "Equipo · Botiquín de campo (nativo)",
+      "dimensiones": "32x32",
+      "pivote": "(16, 16)",
+      "colores": 10,
+      "alfa": "binario {0,255}",
+      "estado": "APROBADO POR MATEO (11-dic-2026)",
+      "notas": "Icono nativo 32×32 · NEAREST · alfa binario · 10 colores",
+      "sha256": "62a1e9768b294f73bdcd1fdff20ab6b28fb796c1d8f70c6d824d85466c517d14"
+    },
+    {
+      "ruta": "docs/art-rev-02/muestras/ui64/botiquin_64x64.png",
+      "recurso": "Equipo · Botiquín de campo (UI ×2)",
+      "dimensiones": "64x64",
+      "pivote": "(32, 32)",
+      "colores": 10,
+      "alfa": "binario {0,255}",
+      "estado": "APROBADO POR MATEO (11-dic-2026)",
+      "notas": "Exportación entera ×2 a 64×64 para cartas/inventario · NEAREST",
+      "sha256": "c29a3abb2276cfa4f00a14ee3b5691a0dbf4918bba7d45be8a674b6a2341dbea"
+    }
+  ],
+  "originales_y_comparativas": [
+    {
+      "ruta": "docs/art-rev-02/originales/botiquin_raw.jpg",
+      "tipo": "Original generativo sin editar (procedencia)",
+      "dimensiones": "1024x1024",
+      "estado": "PROCEDENCIA / REFERENCIA",
+      "sha256": "d29d87d55a5884d2e5d0c9ad3e4738675acaefd0ee79f8adadd5f6313018e092"
+    },
+    {
+      "ruta": "docs/art-rev-02/originales/cartografo_reposo_este_raw.jpg",
+      "tipo": "Original generativo sin editar (procedencia)",
+      "dimensiones": "864x1152",
+      "estado": "PROCEDENCIA / REFERENCIA",
+      "sha256": "b4bfc298625e8a822c5c3b5d5550becc7d14fc8f3dfdae6a91620a1a7a254667"
+    },
+    {
+      "ruta": "docs/art-rev-02/originales/cartografo_reposo_sur_raw.jpg",
+      "tipo": "Original generativo sin editar (procedencia)",
+      "dimensiones": "864x1152",
+      "estado": "PROCEDENCIA / REFERENCIA",
+      "sha256": "e870d5ab456ba79a50442f44fe058b122c36bf422bb248372b3e49e21fba9e9f"
+    },
+    {
+      "ruta": "docs/art-rev-02/originales/confinado_reposo_raw.jpg",
+      "tipo": "Original generativo sin editar (procedencia)",
+      "dimensiones": "1024x1024",
+      "estado": "PROCEDENCIA / REFERENCIA",
+      "sha256": "17f4b86d690f4d8ebc9f42981827a595928e45fd1b8ef51b97d13d5a9da96ac4"
+    },
+    {
+      "ruta": "docs/art-rev-02/originales/mochila_raw.jpg",
+      "tipo": "Original generativo sin editar (procedencia)",
+      "dimensiones": "1024x1024",
+      "estado": "PROCEDENCIA / REFERENCIA",
+      "sha256": "893b4cb2dfbad723d621c91809c66b95d8f55642505cad96e699f242a7df7e54"
+    },
+    {
+      "ruta": "docs/art-rev-02/originales/radio_medidor_raw.jpg",
+      "tipo": "Original generativo sin editar (procedencia)",
+      "dimensiones": "1024x1024",
+      "estado": "PROCEDENCIA / REFERENCIA",
+      "sha256": "bf4eec32715f158397951a4c16b2c2034ed98ec66706ef699099cf3a8d18a596"
+    },
+    {
+      "ruta": "docs/art-rev-02/pruebas-fase1/test_1b_confinado_edicion_ataque_raw.jpg",
+      "tipo": "Prueba generativa Fase 1 (procedencia)",
+      "dimensiones": "1024x1024",
+      "estado": "PROCEDENCIA / REFERENCIA",
+      "sha256": "a3cbb6329e071a7fcf71d33836ed5c5ffeb7525a8ae782935b002bcf1dc5a47e"
+    },
+    {
+      "ruta": "docs/art-rev-02/pruebas-fase1/test_1c_confinado_tira3_raw.jpg",
+      "tipo": "Prueba generativa Fase 1 (procedencia)",
+      "dimensiones": "1344x756",
+      "estado": "PROCEDENCIA / REFERENCIA",
+      "sha256": "dd510036d847df2a539c2b840df190eb8fde8a5a8ed1378927fca90ed95f5a03"
+    },
+    {
+      "ruta": "docs/art-rev-02/comparativas/01_fase1_capacidades.png",
+      "tipo": "Lámina comparativa para revisión",
+      "dimensiones": "1320x560",
+      "estado": "PROCEDENCIA / REFERENCIA",
+      "sha256": "e550f7092506b1219da43ef555d64ec5136b18efe5ee0760cb8f9b3688b0b191"
+    },
+    {
+      "ruta": "docs/art-rev-02/comparativas/02_maestros_personajes.png",
+      "tipo": "Lámina comparativa para revisión",
+      "dimensiones": "1340x825",
+      "estado": "PROCEDENCIA / REFERENCIA",
+      "sha256": "d3f3d48103703d86203ce899b30725d549b75a4a74add4b1e7ae70ace5394892"
+    },
+    {
+      "ruta": "docs/art-rev-02/comparativas/03_maestros_equipo.png",
+      "tipo": "Lámina comparativa para revisión",
+      "dimensiones": "1340x620",
+      "estado": "PROCEDENCIA / REFERENCIA",
+      "sha256": "130e1af1c51e668dbbf6ad61d85772a7618cd7557f8bf3a97cfc65511ec888ef"
+    },
+    {
+      "ruta": "docs/art-rev-02/comparativas/04_escala_combate_contencion.png",
+      "tipo": "Lámina comparativa para revisión",
+      "dimensiones": "1340x470",
+      "estado": "PROCEDENCIA / REFERENCIA",
+      "sha256": "a78231e6db87fe2d9bcf3ff7d44d0ac4b7b32b82c9898a361048ca1f9c856af8"
+    },
+    {
+      "ruta": "docs/art-rev-02/comparativas/05_contencion_1280x720_x4.png",
+      "tipo": "Lámina comparativa para revisión",
+      "dimensiones": "1280x720",
+      "estado": "PROCEDENCIA / REFERENCIA",
+      "sha256": "eeb4f4b6fbd80bf343481cab03541b4574d98e0fd4bb5744f96b948bd78c3a73"
+    },
+    {
+      "ruta": "docs/art-rev-02/referencias/ref_botiquin_objetos.png",
+      "tipo": "Recorte de referencia aprobada",
+      "dimensiones": "500x450",
+      "estado": "PROCEDENCIA / REFERENCIA",
+      "sha256": "160535b779b15b8134cdc53b10609e3a19046bc04092843fa20c8c712ce0ffcd"
+    },
+    {
+      "ruta": "docs/art-rev-02/referencias/ref_cartografo_a_frente.png",
+      "tipo": "Recorte de referencia aprobada",
+      "dimensiones": "390x1020",
+      "estado": "PROCEDENCIA / REFERENCIA",
+      "sha256": "f690a3c260abab479093a1675af3f4eebfac49aaf3d6e6e7c2dbb42815b84693"
+    },
+    {
+      "ruta": "docs/art-rev-02/referencias/ref_cartografo_a_perfil.png",
+      "tipo": "Recorte de referencia aprobada",
+      "dimensiones": "330x1020",
+      "estado": "PROCEDENCIA / REFERENCIA",
+      "sha256": "6cc907d67e1c397fcf7edb436b925235c83ea76e2491604fc89a26a85652b1ff"
+    },
+    {
+      "ruta": "docs/art-rev-02/referencias/ref_confinado_0d93324_combate.png",
+      "tipo": "Recorte de referencia aprobada",
+      "dimensiones": "250x240",
+      "estado": "PROCEDENCIA / REFERENCIA",
+      "sha256": "ca2bc4199ab051652eb19ae4e86684b72cc65e71429ae08c3a74ae233e7a867d"
+    },
+    {
+      "ruta": "docs/art-rev-02/referencias/ref_mochila_cartografo_a.png",
+      "tipo": "Recorte de referencia aprobada",
+      "dimensiones": "240x320",
+      "estado": "PROCEDENCIA / REFERENCIA",
+      "sha256": "51e29c7e1216e5f008f001c45085c36a35031b7d50191256111a638eab76208c"
+    },
+    {
+      "ruta": "docs/art-rev-02/referencias/ref_radio_medidor_campo.png",
+      "tipo": "Recorte de referencia aprobada",
+      "dimensiones": "480x710",
+      "estado": "PROCEDENCIA / REFERENCIA",
+      "sha256": "3a921eae67f4087b3f4dc3af0a75e54914ac8e9a1b4dcfae1579478e995f9836"
+    }
+  ],
+  "pendientes_fase3": [
+    {
+      "recurso": "Cartógrafo A · poses y animaciones completas (reposo 4 rumbos, caminar 4×6, radio, interacción, sorpresa, victoria, daño, derrota)",
+      "rejilla_prevista": "24x40",
+      "pivote": "(12, 40)",
+      "estado": "MAESTRO APROBADO — LISTO PARA SPRINT 3 (62 fotogramas)"
+    },
+    {
+      "recurso": "El Confinado · 31 fotogramas de 9 movimientos (reposo 4, preparacion 3, ataque 4, dano 3, defensa 3, impulso 3, derrota 4, victoria 3, retirada 4)",
+      "rejilla_prevista": "56x66",
+      "pivote": "(28, 66)",
+      "estado": "MAESTRO APROBADO — LISTO PARA SPRINT 3 (31 fotogramas)"
+    },
+    {
+      "recurso": "Suministros restantes de inventario/cartas (agua, barras, racion, inyeccion, caja) + estados UI de mochila/radio",
+      "rejilla_prevista": "32x32 nativo / 64x64 UI",
+      "pivote": "(16, 16) / (32, 32)",
+      "estado": "COMPLETADO EN SPRINT 2 Y APROBADO POR MATEO (15 iconos)"
+    },
+    {
+      "recurso": "VFX pixel art cuantizados (chispas contacto, pulso impulso SIA, bloqueo defensa, vapor manómetro, polvo pisadas)",
+      "rejilla_prevista": "rejilla entera 320x180",
+      "pivote": "centrado por efecto",
+      "estado": "PENDIENTE DE PRODUCCIÓN / INTEGRACIÓN ASTRA (AV-REV-01)"
+    }
+  ]
+}
