@@ -1,5 +1,7 @@
 # Diseño técnico
 
+> **Aviso:** esta página describe la candidata anterior (`9341d79`). La documentación técnica vigente es [`docs/entrega/04-tecnica.md`](../entrega/04-tecnica.md).
+
 Responsables: Chanty y Nicolain. Describe la candidata `9341d79` ([PR #15](https://github.com/popperbin/seriusgamemanisha/pull/15)). Rutas relativas a la raíz de esa rama.
 
 ## Base

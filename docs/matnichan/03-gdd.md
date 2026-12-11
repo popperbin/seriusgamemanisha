@@ -1,5 +1,7 @@
 # Diseño del juego (GDD)
 
+> **Aviso:** esta página describe la candidata anterior (`9341d79`). El GDD vigente para la entrega es [`docs/entrega/02-gdd.md`](../entrega/02-gdd.md).
+
 Responsables: Nicolain (minijuegos y balance) y Chanty (mapa y estructura). El documento original es [diseno.md](../diseno.md); su §3 (isométrico) y parte de §6–7 quedaron atrás. Esta página describe **lo que hace la candidata `9341d79`**.
 
 ## Bucle
