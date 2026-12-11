@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "registrado": "2026-12-11, antes de programar la validación (encargo ART-BRIDGE-02, ajuste 3 de Mateo)",
+  "estado": "propuesta_registrada; Mateo puede endurecerla o relajarla editando este archivo, que el código lee sin copias",
+  "actor": "confinado_maestro",
+  "maestro": {
+    "ruta": "docs/art-rev-02/sprint1/nativo/confinado_maestro_56x66.png",
+    "sha256": "d3ea45c4b40b3f190aba310a93b2876ea787fc0727e1929f5dc08505c7ea38a1"
+  },
+  "referencia_dir02": {
+    "commit": "0d93324c3d01640555eb096677f68a9e34812a04",
+    "ruta": "docs/referencias-visuales/art-enm-01/estudio-confinado.png",
+    "sha256": "3a12f63d4c30326bbb30f857628f9979bc73d4051be4c3e13a48ae04152a63ac",
+    "uso": "comparación obligatoria: altura, silueta, anclas y orientación; usa su propia paleta DIR-02, por lo que el color se compara solo contra el maestro"
+  },
+  "celda": {"ancho": 56, "alto": 66, "pivote": [28, 66], "fila_base": 65},
+  "escala": {
+    "entera": true,
+    "seleccion": "s = entero más cercano a alto_reposo_original / alto_maestro, medido en la pose de reposo de la MISMA hoja o, si no la hay, por el diámetro del manómetro",
+    "desvio_max_escala_entera": 0.04,
+    "reduccion_global_para_encajar": "prohibida: si una pose a escala común sale de la celda, se rechaza"
+  },
+  "altura_vs_maestro": {
+    "alto_maestro_px": 55,
+    "reposo": [0.96, 1.04],
+    "preparacion": [0.85, 1.02],
+    "ataque_contacto": [0.85, 1.04]
+  },
+  "altura_vs_dir02": {"alto_dir02_px": 66, "rango": [0.75, 1.0]},
+  "escala_corporal_manometro": {"ancho_maestro_px": "medido en el maestro", "rango": [0.85, 1.15], "max_diferencia_entre_fotogramas_px": 1},
+  "pies": {
+    "zona_filas": 6,
+    "pie_trasero_desplazamiento_max_px": 2,
+    "pie_delantero_desplazamiento_max_px": 3,
+    "pie_delantero_paso_declarado_max_px": 8,
+    "nota": "mirando a la izquierda, el pie trasero es el de la derecha y fija el registro"
+  },
+  "paleta": {
+    "autorizados": 12,
+    "fuera_de_paleta_max": 0,
+    "tintes_usados_min": 10,
+    "nota": "exactamente los 12 tintes del maestro forman el conjunto autorizado; un fotograma puede no usar alguno muy escaso (#e0a656 ocupa 1 px en el maestro)"
+  },
+  "alfa": {"valores": [0, 255]},
+  "masa_vs_maestro": [0.8, 1.25],
+  "silueta_iou_reposo_min": 0.8,
+  "anclas": {
+    "manometro_marfil": {"colores": ["#ead6a8", "#c2b29e"], "rango_masa": [0.6, 1.5]},
+    "lona_ocre": {"colores": ["#c6863a", "#e0a656"], "rango_masa": [0.6, 1.5]},
+    "cobre_aro": {"colores": ["#985c2a"], "rango_masa": [0.5, 1.6]},
+    "ojo": {"colores": ["#f4ce2a"], "px": [1, 6]},
+    "orientacion": "izquierda: el ojo queda a la izquierda del centro de masa"
+  },
+  "original": {
+    "deriva_cromatica_dist_rgb": 40,
+    "deriva_cromatica_fraccion_max": 0.15,
+    "halo_chroma_fraccion_max": 0.1,
+    "densidad_detalle_aviso": [0.8, 1.25],
+    "nota": "la etapa A mide el original sin modificarlo; densidad y halo son avisos registrados, el resto bloquea"
+  }
+}
