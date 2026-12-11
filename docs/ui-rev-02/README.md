@@ -51,3 +51,17 @@ godot --resolution 1280x720 --fixed-fps 60 --audio-driver Dummy --script revisio
 ```
 
 La última orden requiere pantalla gráfica y escribe las 16 capturas. La prueba específica ejerce Tab, Intro, Esc y los cuatro atajos, verifica el foco, la consulta de objetos, la lectura de radio y la separación geométrica del minimapa. El recorrido INT-02 verifica accesos, minijuegos, marcas audiovisuales, epílogo y reinicio. P0 verifica victoria, derrota y abandono de Contención. Las tres pruebas funcionales pasaron. P0 emitió avisos de recursos durante el cierre del motor. La accesibilidad comprobada cubre teclado, foco y encuadre a 1280 × 720.
+
+## Fase 2 · Revisión de DIR-02
+
+El minimapa utiliza el mismo terreno y las mismas coordenadas a 1,55×. Cada recurso tiene cifra, pista con borde y relleno de 14 px; el indicador pasa a ámbar al 25 % y a coral al 10 %. Los títulos usan crema y el foco conserva su contorno ámbar. Las reglas del encuentro se leen a 22 px y Tab recorre tirada, impulso y retirada. La ventana utiliza el escalado del viewport de la base. La prueba recorre 960×540, 1024×768 y 1280×720.
+
+| Vista | Base | Revisión |
+|---|---|---|
+| Menú | [Antes](capturas/menu.png) | [Acción principal](capturas/menu-despues.png) |
+| Epílogo | [Antes](capturas/epilogo.png) | [Emisor y acciones](capturas/epilogo-despues.png) |
+| Victoria | [Antes](capturas/victoria.png) | [Contacto restablecido](capturas/victoria-despues.png) |
+| Derrota | [Antes](capturas/derrota.png) | [Fin de expedición](capturas/derrota-despues.png) |
+| Inventario | [Vacío](capturas/mochila-vacia.png) | [Seis suministros](capturas/mochila-despues.png) |
+
+Los pares anteriores de exterior, Contención, radio y Sintonía muestran el refinamiento de fase 2. Para revisar el arte, el inspector del escaparate permite asignar texturas por ID de suministro, reemplazos por textura de radio y un recurso SpriteFrames con acciones del actor. Los valores vacíos usan los recursos de la base. La presentación conserva los eventos del gesto original. La posición de los combatientes y las nuevas marcas de audio requieren revisión conjunta con Nicolain y Antigravity.

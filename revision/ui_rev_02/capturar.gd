@@ -24,6 +24,24 @@ func recorrer() -> void:
 			if modo == "radio":
 				f.leer(0)
 				await foto("sintonia"+("-despues" if propuesta else "-antes"))
+			if modo == "exterior" and propuesta:
+				f.ver_mochila()
+				await foto("mochila-vacia")
+				f.menu()
+				await foto("menu-despues")
+				f.iniciar()
+				f.estado.llave = true
+				f.epilogo()
+				await foto("epilogo-despues")
+				f.victoria()
+				await foto("victoria-despues")
+				f.iniciar()
+				f.exterior()
+				f.acceso("almacen")
+				f.jugar("almacen")
+				f.estado.barras.salud = 15
+				f.resultado("derrota","almacen")
+				await foto("derrota-despues")
 			f.queue_free()
 			await process_frame
 	var flujo = load("res://scenes/core/flujo.tscn").instantiate()
