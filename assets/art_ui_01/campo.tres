@@ -1,0 +1,60 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://assets/parejas/tipografia/BarlowCondensed-SemiBold.ttf" id="barlow"]
+[ext_resource type="FontFile" path="res://assets/parejas/tipografia/IBMPlexMono-Medium.ttf" id="mono"]
+
+[sub_resource type="StyleBoxFlat" id="placa"]
+bg_color = Color(0.105,0.145,0.14,0.97)
+border_width_top = 3
+border_color = Color(0.74,0.57,0.34,1)
+content_margin_left = 20
+content_margin_right = 20
+content_margin_top = 16
+content_margin_bottom = 16
+
+[sub_resource type="StyleBoxFlat" id="tecla"]
+bg_color = Color(0.18,0.24,0.23,1)
+border_width_left = 3
+border_color = Color(0.48,0.55,0.46,1)
+content_margin_left = 14
+content_margin_right = 14
+content_margin_top = 6
+content_margin_bottom = 6
+
+[sub_resource type="StyleBoxFlat" id="activa"]
+bg_color = Color(0.29,0.34,0.27,1)
+border_width_left = 4
+border_color = Color(0.98,0.78,0.44,1)
+content_margin_left = 14
+content_margin_right = 14
+content_margin_top = 6
+content_margin_bottom = 6
+
+[sub_resource type="StyleBoxFlat" id="foco"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98,0.78,0.44,1)
+
+[sub_resource type="StyleBoxFlat" id="carga"]
+bg_color = Color(0.67,0.76,0.56,1)
+[sub_resource type="StyleBoxFlat" id="vacia"]
+bg_color = Color(0.10,0.12,0.11,1)
+
+[resource]
+default_font = ExtResource("barlow")
+default_font_size = 23
+PanelContainer/styles/panel = SubResource("placa")
+Button/styles/normal = SubResource("tecla")
+Button/styles/hover = SubResource("activa")
+Button/styles/pressed = SubResource("activa")
+Button/styles/focus = SubResource("foco")
+Label/colors/font_color = Color(0.92,0.90,0.82,1)
+Button/colors/font_color = Color(0.94,0.91,0.80,1)
+ProgressBar/styles/fill = SubResource("carga")
+ProgressBar/styles/background = SubResource("vacia")
+Lectura/base_type = &"Label"
+Lectura/fonts/font = ExtResource("mono")
+Lectura/font_sizes/font_size = 15

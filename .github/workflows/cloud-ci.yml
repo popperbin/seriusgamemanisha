@@ -1,0 +1,123 @@
+name: MATNICHAN · CLOUD-01
+on:
+  push:
+    branches: [develop, 'integracion/**', 'arte/**', 'infra/**', 'mateo2/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cloud-01-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      sha: ${{ steps.revision.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - id: revision
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Godot y plantillas oficiales
+        run: |
+          export GODOT_CI_BIN="$RUNNER_TEMP/godot-bin"
+          bash tools/cloud/install.sh
+          echo "$GODOT_CI_BIN" >> "$GITHUB_PATH"
+      - name: Importar, probar y exportar
+        run: bash tools/cloud/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paquetes-${{ steps.revision.outputs.sha }}
+          path: build/packages/
+          if-no-files-found: error
+      - name: Chromium y Playwright
+        run: |
+          python3 -m venv "$RUNNER_TEMP/browser"
+          source "$RUNNER_TEMP/browser/bin/activate"
+          pip install playwright==1.58.0 Pillow==12.1.1
+          playwright install --with-deps chromium
+          bash tools/cloud/web-recorrido.sh > build/logs/import-web-test.log 2>&1
+          set -o pipefail
+          python tools/cloud/browser.py 2>&1 | tee build/logs/browser-results.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pruebas-${{ steps.revision.outputs.sha }}
+          path: build/logs/
+          if-no-files-found: warn
+
+  windows:
+    needs: build
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: paquetes-${{ needs.build.outputs.sha }}
+      - name: Ejecutar el binario Windows x64
+        shell: pwsh
+        env:
+          REVISION: ${{ needs.build.outputs.sha }}
+        run: |
+          $zip = "MATNICHAN-windows-$env:REVISION.zip"
+          $line = (Get-Content SHA256SUMS | Where-Object { $_.EndsWith("  $zip") })
+          if (!$line -or (Get-FileHash $zip).Hash -ne $line.Split(' ')[0]) { throw "SHA-256 incorrecto" }
+          Expand-Archive $zip -DestinationPath game
+          $p = Start-Process game/MATNICHAN.exe -ArgumentList '--headless','--verbose','--quit-after','120','--log-file',"$pwd/windows.log" -PassThru
+          if (!$p.WaitForExit(60000)) { $p.Kill(); throw "Tiempo agotado" }
+          if ($p.ExitCode -ne 0) { throw "Falló el ejecutable: $($p.ExitCode)" }
+          $log = Get-Content windows.log -Raw
+          if (!$log.Contains('scenes/core/juego') -or $log -match 'SCRIPT ERROR|Parse Error|Failed loading resource') { throw "No se pudo verificar la escena principal" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-${{ needs.build.outputs.sha }}
+          path: windows.log
+
+  preview:
+    needs: [build, windows]
+    if: github.event_name == 'push' && vars.MATNICHAN_PREVIEW == 'enabled'
+    runs-on: ubuntu-24.04
+    environment:
+      name: desarrollo-preview
+      url: ${{ steps.publish.outputs.url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: paquetes-${{ needs.build.outputs.sha }}
+      - name: Validar paquete
+        env:
+          SHA: ${{ needs.build.outputs.sha }}
+        run: |
+          sha256sum -c SHA256SUMS
+          mkdir -p .vercel/output/static
+          unzip -q "MATNICHAN-web-$SHA.zip" -d .vercel/output/static
+          test "$(cat .vercel/output/static/commit.txt)" = "$SHA"
+          printf '{"version":3}\n' > .vercel/output/config.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Preview del proyecto de desarrollo
+        id: publish
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+          SHA: ${{ needs.build.outputs.sha }}
+        run: |
+          set -eu
+          : "${VERCEL_TOKEN:?}" "${VERCEL_ORG_ID:?}" "${VERCEL_PROJECT_ID:?}"
+          project=$(curl -fsS -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v9/projects/$VERCEL_PROJECT_ID?teamId=$VERCEL_ORG_ID")
+          jq -e --arg id "$VERCEL_PROJECT_ID" --arg org "$VERCEL_ORG_ID" '.id==$id and .accountId==$org and .name=="matnichan-desarrollo"' <<< "$project"
+          jq -n --arg id "$VERCEL_PROJECT_ID" --arg org "$VERCEL_ORG_ID" '{projectId:$id,orgId:$org}' > .vercel/project.json
+          url=$(npx --yes vercel@69.0.0 deploy --prebuilt --target=preview --yes --token "$VERCEL_TOKEN" --meta "commit=$SHA")
+          [[ "$url" =~ ^https://[a-zA-Z0-9-]+\.vercel\.app$ ]]
+          npx --yes vercel@69.0.0 inspect "$url" --wait --token "$VERCEL_TOKEN"
+          npx --yes vercel@69.0.0 curl /commit.txt --deployment "$url" --token "$VERCEL_TOKEN" > "$RUNNER_TEMP/deployed-sha"
+          test "$(cat "$RUNNER_TEMP/deployed-sha")" = "$SHA"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Preview de $SHA · $url" >> "$GITHUB_STEP_SUMMARY"

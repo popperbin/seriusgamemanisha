@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://c3l13h7g1ufq"]
+
+[ext_resource type="Script" uid="uid://c0ams0ikhhbjt" path="res://SUPER MAPA/SCRIPTS/mapa.gd" id="1_mi7uw"]
+[ext_resource type="Shader" uid="uid://du6jorn4c5143" path="res://SUPER MAPA/SHADERS/mapa.gdshader" id="1_r83jo"]
+[ext_resource type="Texture2D" uid="uid://b13ntd0m5svi3" path="res://SUPER MAPA/Base industrial en el desierto en miniatura.png" id="2_8avbn"]
+[ext_resource type="PackedScene" uid="uid://cd4vrhnet2ulh" path="res://SUPER MAPA/SCENAS/player_test.tscn" id="3_8avbn"]
+[ext_resource type="Texture2D" uid="uid://5vjadv2fkach" path="res://SUPER MAPA/CAPAS/CAPAS BUNQUERS/mascara_puntos_calor_bunkers.png" id="3_i808c"]
+[ext_resource type="Texture2D" uid="uid://bu06bkokvehn4" path="res://SUPER MAPA/CAPAS/CAPAS BUNQUERS/mascara_bunkers_luces_calor.png" id="4_41jnj"]
+[ext_resource type="Texture2D" uid="uid://duv4m0mayv076" path="res://SUPER MAPA/CAPAS/CAPAS EFECTOS MAPA/Mascara-MAPA-FINAL.png" id="5_i808c"]
+[ext_resource type="Texture2D" uid="uid://wtfn3w0wfom8" path="res://SUPER MAPA/EFFECTOS/Nube de humo gris suave.png" id="6_wqkkr"]
+[ext_resource type="PackedScene" uid="uid://bae87mvguq7xt" path="res://SUPER MAPA/SCENAS/maquina_vigilante.tscn" id="9_41jnj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wqkkr"]
+shader = ExtResource("1_r83jo")
+shader_parameter/mask_texture = ExtResource("5_i808c")
+shader_parameter/mask_luces = ExtResource("4_41jnj")
+shader_parameter/mask_calor = ExtResource("3_i808c")
+shader_parameter/efecto_arena = true
+shader_parameter/efecto_luces = true
+shader_parameter/efecto_calor = true
+shader_parameter/intensity = 0.0010000000475
+shader_parameter/speed = 1.0
+shader_parameter/frequency = 35.0
+shader_parameter/color_luz = Color(1, 0.55, 0.12, 1)
+shader_parameter/intensidad_luz = 3.0
+shader_parameter/velocidad_luz = 5.0
+shader_parameter/color_calor = Color(1, 0.2, 0.02, 1)
+shader_parameter/intensidad_calor = 0.3350000159125
+
+[sub_resource type="Curve" id="Curve_i808c"]
+_data = [Vector2(0, 0.99999994), 0.0, 0.0, 0, 0, Vector2(0.9950167, 0.007874012), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_krf8x"]
+curve = SubResource("Curve_i808c")
+
+[sub_resource type="Gradient" id="Gradient_krf8x"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ajtct"]
+gradient = SubResource("Gradient_krf8x")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ostoq"]
+particle_flag_disable_z = true
+velocity_pivot = Vector3(0, -1, 0)
+direction = Vector3(1, -1, 0)
+spread = 12.0
+initial_velocity_min = 8.0
+initial_velocity_max = 15.0
+gravity = Vector3(4, -2, 0)
+scale_min = 0.0
+scale_max = 0.049999997
+color = Color(0.48027045, 0.47386464, 0.47386464, 1)
+color_initial_ramp = SubResource("GradientTexture1D_ajtct")
+alpha_curve = SubResource("CurveTexture_krf8x")
+
+[node name="Mapa" type="Area2D" unique_id=1613898271]
+position = Vector2(-40, -368)
+script = ExtResource("1_mi7uw")
+metadata/_edit_group_ = true
+metadata/_edit_vertical_guides_ = [-656.0]
+
+[node name="Mapa_Panoramico" type="Sprite2D" parent="." unique_id=1408137435]
+material = SubResource("ShaderMaterial_wqkkr")
+texture = ExtResource("2_8avbn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1773544987]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=18736233]
+
+[node name="PlayerTEST" parent="." unique_id=1393964914 instance=ExtResource("3_8avbn")]
+visible = false
+
+[node name="Effects_ambientales" type="Node2D" parent="." unique_id=1789210227]
+
+[node name="GPUParticles2D_Fabrica_01" type="GPUParticles2D" parent="Effects_ambientales" unique_id=449921731]
+position = Vector2(24, 120)
+amount = 163
+texture = ExtResource("6_wqkkr")
+lifetime = 15.0
+process_material = SubResource("ParticleProcessMaterial_ostoq")
+
+[node name="GPUParticles2D_Fabrica_03" type="GPUParticles2D" parent="Effects_ambientales" unique_id=1903328427]
+position = Vector2(85, 144)
+amount = 163
+texture = ExtResource("6_wqkkr")
+lifetime = 15.0
+process_material = SubResource("ParticleProcessMaterial_ostoq")
+
+[node name="GPUParticles2D_Fabrica_02" type="GPUParticles2D" parent="Effects_ambientales" unique_id=603588705]
+
+[node name="GPUParticles2D_Arena_01" type="GPUParticles2D" parent="Effects_ambientales" unique_id=279357865]
+
+[node name="GPUParticles2D_Arena_02" type="GPUParticles2D" parent="Effects_ambientales" unique_id=1672704292]
+
+[node name="MaquinaVigilante" parent="." unique_id=1817137933 instance=ExtResource("9_41jnj")]
+position = Vector2(608, 312)

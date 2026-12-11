@@ -16,6 +16,7 @@ const COLOR_DERROTA := Color("#f5a594")
 @onready var _relato: Label = %Relato
 @onready var _transmision: Label = %Transmision
 @onready var _volver: Button = %Volver
+@onready var _voz_radio: AudioStreamPlayer = $VozRadio
 
 
 func _ready() -> void:
@@ -29,6 +30,7 @@ func _ready() -> void:
 		_titulo.text = "Señal restablecida"
 		_relato.text = "Llevaste la señal a la Estación SIA y reactivaste su transmisor. Al otro lado de la estática, alguien responde."
 		_transmision.text = "«Aquí Refugio 07. Te escuchamos»."
+		_voz_radio.play()
 	else:
 		_estado.text = "PARTIDA PERDIDA"
 		_titulo.text = "La estación quedó en silencio"
@@ -41,6 +43,7 @@ func _volver_al_menu() -> void:
 	if _volver.disabled:
 		return
 	_volver.disabled = true
+	_voz_radio.stop()
 	if menu_solicitado.has_connections():
 		menu_solicitado.emit()
 		return

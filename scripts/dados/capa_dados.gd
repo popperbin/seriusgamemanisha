@@ -65,7 +65,7 @@ func _ready() -> void:
 	_ajustar_particulas()
 	_tirada_impulsada.text = "Impulsar (+%d · −%d energía)" % [BONO_IMPULSO, COSTE_IMPULSO]
 	_iniciar_combate()
-	MusicaFondo.reproducir(MusicaFondo.Pista.BUNQUER)
+	MusicaFondo.instalacion("contencion")
 	_distinguir_prueba_local.call_deferred()
 
 
@@ -128,6 +128,9 @@ func _tirar(usar_energia: bool) -> void:
 	_actor_jugador.preparar_tirada()
 	_actor_enemigo.preparar_tirada(usar_energia)
 	_sonido_tirada.play()
+	if usar_energia:
+		MusicaFondo.marca(&"impulso", 0)
+	MusicaFondo.marca(&"preparacion", 0)
 	_animacion_tirada = create_tween()
 	_animacion_tirada.tween_method(_animar_dados, 0.0, 1.0, DURACION_TIRADA)
 	_animacion_tirada.tween_callback(_resolver_turno.bind(jugador, enemigo, usar_energia))
@@ -187,6 +190,7 @@ func _resolver_turno(dado_jugador: int, dado_enemigo: int, usar_energia: bool) -
 		_sonido_resultado.volume_db = _volumen_resultado_db - (9.0 if resultado_turno == "derrota" else 0.0)
 		_sonido_resultado.play()
 		_resaltar_impacto(dano_jugador > 0, resultado_turno == "victoria")
+	_marcar_audio_turno(dano_jugador, dano_enemigo, resultado_turno)
 	turno_resuelto.emit(dado_jugador, dado_enemigo, impulso, dano_jugador, dano_enemigo)
 	if not resultado_turno.is_empty():
 		terminado.emit(resultado_turno)
@@ -200,6 +204,7 @@ func _abandonar() -> void:
 		return
 	_resultado = "abandono"
 	_detener_efectos()
+	MusicaFondo.marca(&"retirada", 0)
 	_actor_jugador.reiniciar()
 	_reiniciar.disabled = true
 	_mostrar_estado("Te retiras de Contención.", COLOR_NEUTRO)
@@ -208,6 +213,21 @@ func _abandonar() -> void:
 	if _reiniciar.visible:
 		_reiniciar.grab_focus()
 	terminado.emit(_resultado)
+
+
+## Marcas AUD-02 alineadas con la resolución del turno (AV-REV-01 #3): el golpe
+## del orquestador suena en el mismo cuadro que el impacto de Nicolain.
+func _marcar_audio_turno(dano_jugador: int, dano_enemigo: int, resultado_turno: String) -> void:
+	if dano_jugador > 0:
+		MusicaFondo.marca(&"contacto", 1)
+	elif dano_enemigo > 0:
+		MusicaFondo.marca(&"dano", 0)
+	else:
+		MusicaFondo.marca(&"defensa", 0)
+	if resultado_turno == "victoria":
+		get_tree().create_timer(0.36, false).timeout.connect(MusicaFondo.marca.bind(&"aro_suelo", 3))
+	elif resultado_turno == "derrota":
+		get_tree().create_timer(0.36, false).timeout.connect(MusicaFondo.marca.bind(&"victoria", 0))
 
 
 func _ajustar_particulas() -> void:

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cd4vrhnet2ulh"]
+
+[ext_resource type="Script" uid="uid://bpsvoh702crsc" path="res://SUPER MAPA/SCRIPTS/player_test.gd" id="1_4v4bh"]
+[ext_resource type="Texture2D" uid="uid://vrvpp8ik7imf" path="res://icon.svg" id="1_pil3q"]
+
+[node name="PlayerTEST" type="CharacterBody2D" unique_id=1393964914]
+script = ExtResource("1_4v4bh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=327021121]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1274798720]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=53516436]
+texture = ExtResource("1_pil3q")

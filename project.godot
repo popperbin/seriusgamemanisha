@@ -13,10 +13,12 @@ config_version=5
 config/name="seriusgamemanisha"
 run/main_scene="res://scenes/core/juego.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+config/version="0.4"
 config/icon="res://icon.svg"
 
 [autoload]
 
+Expedicion="*res://scripts/estado.gd"
 MusicaFondo="*res://scripts/musica_fondo.gd"
 
 [display]
@@ -27,6 +29,42 @@ window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
 [input]
+
+mover_izquierda={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":16,"physical_keycode":65)
+, Object(InputEventKey,"device":16,"keycode":4194319)
+, Object(InputEventJoypadButton,"device":-1,"button_index":13)
+, Object(InputEventJoypadMotion,"device":-1,"axis":0,"axis_value":-1.0)
+]
+}
+
+mover_derecha={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":16,"physical_keycode":68)
+, Object(InputEventKey,"device":16,"keycode":4194321)
+, Object(InputEventJoypadButton,"device":-1,"button_index":14)
+, Object(InputEventJoypadMotion,"device":-1,"axis":0,"axis_value":1.0)
+]
+}
+
+mover_arriba={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":16,"physical_keycode":87)
+, Object(InputEventKey,"device":16,"keycode":4194320)
+, Object(InputEventJoypadButton,"device":-1,"button_index":11)
+, Object(InputEventJoypadMotion,"device":-1,"axis":1,"axis_value":-1.0)
+]
+}
+
+mover_abajo={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":16,"physical_keycode":83)
+, Object(InputEventKey,"device":16,"keycode":4194322)
+, Object(InputEventJoypadButton,"device":-1,"button_index":12)
+, Object(InputEventJoypadMotion,"device":-1,"axis":1,"axis_value":1.0)
+]
+}
 
 entrar_bunquer={
 "deadzone": 0.5,

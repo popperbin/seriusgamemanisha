@@ -14,6 +14,14 @@ const MEDIDORES := [
 @onready var abrir_mochila: Button = %AbrirMochila
 
 var _barras: Array[ProgressBar] = []
+var _etiquetas: Array[Label] = []
+
+## UI-REV-02 (adeaaa9): cada medidor combina magnitud y cifra; el relleno pasa
+## a ámbar al 25 % y a coral al 10 % (estados normal, bajo y crítico).
+const UMBRAL_BAJO := 25.0
+const UMBRAL_CRITICO := 10.0
+const COLOR_BAJO := Color("#fac770")
+const COLOR_CRITICO := Color("#ff937f")
 
 
 func _ready() -> void:
@@ -24,7 +32,14 @@ func _ready() -> void:
 func actualizar(estado: Supervivencia, aviso: String, mostrar_mochila: bool) -> void:
 	var valores := [estado.salud, estado.hambre, estado.sed, estado.resistencia]
 	for indice in _barras.size():
-		_barras[indice].value = roundi(valores[indice])
+		var valor := roundi(valores[indice])
+		_barras[indice].value = valor
+		_etiquetas[indice].text = "%s   %d" % [MEDIDORES[indice][0], valor]
+		var relleno := _barras[indice].get_theme_stylebox(&"fill") as StyleBoxFlat
+		var nivel := "critico" if valor <= UMBRAL_CRITICO else ("bajo" if valor <= UMBRAL_BAJO else "normal")
+		relleno.bg_color = {"critico": COLOR_CRITICO, "bajo": COLOR_BAJO, "normal": MEDIDORES[indice][1]}[nivel]
+		_barras[indice].set_meta(&"nivel", nivel)
+		_barras[indice].accessibility_description = "%d de 100, nivel %s" % [valor, nivel]
 	if _aviso.text == aviso and abrir_mochila.visible == mostrar_mochila:
 		return
 	_aviso.text = aviso
@@ -42,6 +57,7 @@ func _agregar_medidor(titulo: String, color: Color, descripcion: String) -> void
 	etiqueta.text = titulo
 	etiqueta.add_theme_font_size_override(&"font_size", 15)
 	contenedor.add_child(etiqueta)
+	_etiquetas.append(etiqueta)
 
 	var barra := ProgressBar.new()
 	barra.custom_minimum_size.y = 16.0

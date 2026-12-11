@@ -191,3 +191,24 @@ polygon = PackedVector2Array(-270, 35, -215, -10, -151, -39, -99, -64, -51, -116
 [node name="Laboratorio" type="CollisionPolygon2D" parent="Bunqueres"]
 position = Vector2(1061, -258)
 polygon = PackedVector2Array(-283, -38, -186, -87, -93, -132, 3, -161, 68, -151, 129, -119, 203, -77, 283, -32, 283, 71, 209, 87, 151, 129, 87, 154, -13, 161, -106, 138, -199, 84, -280, 52)
+
+[node name="AjustesINT05" type="StaticBody2D" parent="."]
+metadata/_edit_group_ = true
+
+[node name="TrenDeCarga" type="CollisionPolygon2D" parent="AjustesINT05"]
+polygon = PackedVector2Array(-420, 705, -75, 592, -60, 632, -400, 748)
+
+[node name="SilosDeLaFabrica" type="CollisionPolygon2D" parent="AjustesINT05"]
+polygon = PackedVector2Array(-345, 395, -305, 378, -262, 388, -260, 420, -300, 435, -342, 420)
+
+[node name="VehiculosNoroeste" type="CollisionPolygon2D" parent="AjustesINT05"]
+polygon = PackedVector2Array(-1265, -175, -1170, -215, -1110, -170, -1105, -110, -1150, -55, -1225, -70, -1270, -120)
+
+[node name="BunquerPequenoEste" type="CollisionPolygon2D" parent="AjustesINT05"]
+polygon = PackedVector2Array(606, -50, 640, -60, 668, -45, 664, -18, 630, -12, 604, -24)
+
+[node name="CraterEste" type="CollisionPolygon2D" parent="AjustesINT05"]
+polygon = PackedVector2Array(712, -40, 735, -62, 770, -64, 795, -42, 790, -14, 755, -6, 720, -14)
+
+[node name="ChimeneaDeLaFabrica" type="CollisionPolygon2D" parent="AjustesINT05"]
+polygon = PackedVector2Array(-236, 362, -196, 362, -196, 390, -236, 390)

@@ -6,6 +6,7 @@ Serious game de aventura narrativa, misterio postapocalíptico y supervivencia e
 
 La identidad, el lore y la historia son prioritarios. La supervivencia es una mecánica que condiciona las decisiones del jugador, no el argumento del juego. Inspiración retrofuturista tipo Fallout, con universo y arte originales.
 
+- [Probar el MVP en Godot 4.7.2](docs/integracion-astra-13.md). Incluye la instalación local del mapa de Chanty y las pruebas del recorrido.
 - [Documento de diseño (GDD)](docs/diseno.md): identidad, propuesta de lore, dirección artística, búnkeres, mecánicas, alcance y decisiones pendientes.
 - [Biblia del universo](docs/lore.md): SIA, UTOPIA, Guerra de la Cognición, El Silencio, civilizaciones y protagonista.
 - [Guion y sistema narrativo](docs/narrativa.md): radio opcional, fragmentos y diálogos.

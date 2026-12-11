@@ -1,0 +1,2 @@
+5a0770fbd128706f9d0f59fa5a3bb7e74adf04148dc6daa681f3f4bbe4bbbb15  MATNICHAN-v0.2-Windows.zip
+c357602ea4a3eae324b77999972007aff26cdd02f00a571cef6cbbc4a16f039b  MATNICHAN-v0.2-Web.zip

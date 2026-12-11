@@ -276,7 +276,7 @@ animaciones = ExtResource("12")
 clip_reposo = &"reposo_este"
 clip_tirada = &"interaccion"
 clip_derrota = &"derrota"
-escala_sprite = 2.65
+escala_sprite = 3.0
 
 [node name="PVJugador" type="Label" parent="Interfaz/Margen/Contenido/Contrincantes/Jugador/Datos" unique_id=2005946219]
 unique_name_in_owner = true
@@ -323,9 +323,8 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 162)
 layout_mode = 2
 animaciones = ExtResource("11")
-escala_sprite = 2.25
+escala_sprite = 2.0
 lado_enemigo = true
-respiracion_en_reposo = true
 
 [node name="PVEnemigo" type="Label" parent="Interfaz/Margen/Contenido/Contrincantes/Enemigo/Datos" unique_id=1202067424]
 unique_name_in_owner = true

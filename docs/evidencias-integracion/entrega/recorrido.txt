@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+almacen activado con E en (-1006.671, -466.6657)
+laboratorio activado con E en (1078.337, 83.33334)
+contencion activado con E en (-975.0044, 483.3323)
+ui_down colisión (-975.0044, 745.9977)
+ui_left colisión (-1333.995, 745.9977)
+ui_up colisión (-1333.925, -745.9952)
+ui_right colisión (1333.995, -745.9952)
+Recorrido físico OK
