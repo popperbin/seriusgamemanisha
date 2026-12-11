@@ -605,22 +605,26 @@ def synth_industrial_hit(freq: float = 85.0, metallic: float = 0.45, vel: float 
 def synth_wind_texture(dur: float, center_hz: float = 380.0, mod_hz: float = 0.125, amp: float = 0.16, seed: int = 21) -> list[float]:
     """Viento de ladera húmeda / corriente de túnel con modulación periódica compatible con bucle."""
     n = int(round(dur * SR))
-    rng = random.Random(seed)
-    raw = [rng.uniform(-1.0, 1.0) for _ in range(n)]
-    # Envolvente de ruido periódica para bucle sin costuras mediante fundido cruzado circular
     fade_n = min(n // 4, int(1.5 * SR))
-    for i in range(fade_n):
-        a = i / fade_n
-        raw[i] = raw[i] * a + raw[n - fade_n + i] * (1.0 - a)
+    rng = random.Random(seed)
+    raw = [rng.uniform(-1.0, 1.0) for _ in range(n + fade_n)]
     bp = _biquad_bandpass(raw, center_hz, q=1.4)
     bp2 = _biquad_lowpass(raw, 130.0, q=0.7)
+    # Solapa la cola extra [n : n+fade_n] sobre [0 : fade_n] tras filtrar para continuidad exacta
+    mixed = [0.0] * n
+    for i in range(n):
+        mixed[i] = bp[i] * 0.75 + bp2[i] * 0.45
+    for i in range(fade_n):
+        a = i / fade_n
+        tail_val = bp[n + i] * 0.75 + bp2[n + i] * 0.45
+        mixed[i] = mixed[i] * a + tail_val * (1.0 - a)
     out = [0.0] * n
     cycles = max(1, int(round(dur * mod_hz)))
     exact_mod = cycles / dur
     for i in range(n):
         t = i / SR
         swirl = 0.65 + 0.35 * math.sin(TWO_PI * exact_mod * t)
-        out[i] = (bp[i] * 0.75 + bp2[i] * 0.45) * swirl * amp
+        out[i] = mixed[i] * swirl * amp
     return out
 
 
@@ -635,3 +639,86 @@ def synth_radio_static(dur: float, amp: float = 0.22, crackle: float = 0.008, se
         pop = rng.uniform(-1.0, 1.0) * 1.8 if rng.random() < crackle else 0.0
         out[i] = (bp[i] * 0.8 + pop * 0.2) * amp
     return _biquad_lowpass(out, 3600.0, q=0.7)
+
+
+def synth_water_drip(freq: float = 1150.0, vel: float = 0.4, seed: int = 55) -> list[float]:
+    """Gota de agua resonante en cueva/hormigón con barrido ascendente rápido."""
+    n = int(0.18 * SR)
+    tbl = _SIN_TBL
+    mask = TBL_SIZE - 1
+    ph = 0.0
+    out = [0.0] * n
+    for i in range(n):
+        t = i / SR
+        f_inst = freq * (1.0 + 0.55 * (1.0 - math.exp(-t * 42.0)))
+        ph += f_inst * TBL_SIZE / SR
+        env = min(1.0, i / (0.004 * SR)) * math.exp(-t * 28.0)
+        out[i] = tbl[int(ph) & mask] * env * vel * 0.45
+    return out
+
+
+def synth_paper_rustle(dur: float = 0.26, vel: float = 0.65, seed: int = 77) -> list[float]:
+    """Roce de papel de archivo / folio con envolvente en dos pliegues."""
+    n = int(dur * SR)
+    rng = random.Random(seed)
+    raw = [rng.uniform(-1.0, 1.0) for _ in range(n)]
+    bp1 = _biquad_bandpass(raw, 2400.0, q=1.2)
+    bp2 = _biquad_bandpass(raw, 4200.0, q=1.6)
+    out = [0.0] * n
+    for i in range(n):
+        u = i / max(1, n - 1)
+        env = math.sin(math.pi * u) ** 1.3 * (0.65 + 0.35 * math.sin(TWO_PI * 3.5 * u))
+        out[i] = (bp1[i] * 0.65 + bp2[i] * 0.35) * env * vel * 0.85
+    return out
+
+
+def synth_brass_ring_drop(base_freq: float = 540.0, vel: float = 0.78, seed: int = 88) -> list[float]:
+    """Impacto y rebote de aro/abrazadera metálica sobre hormigón (aro_suelo)."""
+    n = int(0.48 * SR)
+    rng = random.Random(seed)
+    modes = [(1.0, 1.0, 9.5), (1.58, 0.72, 12.0), (2.41, 0.48, 16.0), (3.19, 0.30, 21.0), (4.62, 0.16, 28.0)]
+    tbl = _SIN_TBL
+    mask = TBL_SIZE - 1
+    out = [0.0] * n
+    bounces = [(0.0, 1.0), (0.115, 0.44), (0.205, 0.19)]
+    for b_t, b_amp in bounces:
+        b_idx = int(b_t * SR)
+        phases = [0.0] * len(modes)
+        for i in range(b_idx, n):
+            t = (i - b_idx) / SR
+            acc = rng.uniform(-1.0, 1.0) * math.exp(-t * 140.0) * 0.35
+            for m_idx, (mult, amp, decay) in enumerate(modes):
+                phases[m_idx] += base_freq * mult * TBL_SIZE / SR
+                acc += tbl[int(phases[m_idx]) & mask] * amp * math.exp(-t * decay)
+            out[i] += acc * b_amp * vel * 0.42
+    return _biquad_lowpass(out, 4600.0, q=0.7)
+
+
+def synth_footstep(surface: str = "earth", variant: int = 0, vel: float = 0.65) -> list[float]:
+    """Pisada breve para sincronizar con el ciclo de marcha del Cartógrafo (0 / 375 ms)."""
+    n = int(0.16 * SR)
+    rng = random.Random(900 + variant * 37 + (0 if surface == "earth" else 100))
+    raw = [rng.uniform(-1.0, 1.0) for _ in range(n)]
+    if surface == "earth":
+        grit = _biquad_bandpass(raw, 1100.0 + variant * 140.0, q=1.1)
+        thud_f = 95.0 + variant * 8.0
+        decay_t = 34.0
+        decay_g = 24.0
+    else:
+        grit = _biquad_bandpass(raw, 1850.0 + variant * 190.0, q=1.6)
+        thud_f = 135.0 + variant * 10.0
+        decay_t = 44.0
+        decay_g = 38.0
+    tbl = _SIN_TBL
+    mask = TBL_SIZE - 1
+    ph = 0.0
+    out = [0.0] * n
+    for i in range(n):
+        t = i / SR
+        ph += thud_f * (1.0 + 0.8 * math.exp(-t * 60.0)) * TBL_SIZE / SR
+        thud = tbl[int(ph) & mask] * math.exp(-t * decay_t)
+        grain = grit[i] * math.exp(-t * decay_g) * (0.7 + 0.3 * math.sin(TWO_PI * 38.0 * t))
+        att = min(1.0, i / (0.004 * SR))
+        out[i] = (thud * 0.55 + grain * 0.65) * att * vel * 0.72
+    return _biquad_lowpass(out, 3200.0, q=0.7)
+

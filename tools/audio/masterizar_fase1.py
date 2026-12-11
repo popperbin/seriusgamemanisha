@@ -89,7 +89,7 @@ def run_ffmpeg_to_ogg(wav_path: str, ogg_path: str, channels: int, is_loop: bool
     ]
     if not is_loop and dur_s <= 1.5:
         fade_out_st = max(0.05, dur_s - 0.03)
-        cmd.extend(["-af", f"afade=t=in:st=0:d=0.004,afade=t=out:st={fade_out_st:.3f}:d=0.025"])
+        cmd.extend(["-af", f"afade=t=in:st=0:d=0.001,afade=t=out:st={fade_out_st:.3f}:d=0.025"])
     cmd.extend(["-c:a", "libvorbis", "-q:a", q, ogg_path])
     subprocess.run(cmd, check=True)
 
