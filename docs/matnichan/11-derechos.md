@@ -38,7 +38,7 @@ Referencias estudiadas y **no incluidas**: Chrono Trigger (incluida la hoja de L
 
 | # | Pendiente |
 |---|---|
-| 0 | **La rama pública `PRINCIPAL` contiene una hoja de sprites de Pokémon y un video descargado de una web de fondos** (INC-19). Son material de terceros sin permiso conocido. INT-04: el mismo vídeo (`assets/menu/post-apocalyptic-town-moewalls-com_1.ogv`) y `fondo_menu.jpg` llegaron al menú de `main` en `037e0f1`; según Mateo (11-dic) los generó Chanty con IA; el menú usa por decisión suya la pieza 3 del mapa de Chanty y ambos archivos quedan fuera de las exportaciones |
+| 0 | **La rama pública `PRINCIPAL` contiene una hoja de sprites de Pokémon y un video descargado de una web de fondos** (INC-19). Son material de terceros sin permiso conocido. INT-04: el mismo vídeo (`assets/menu/post-apocalyptic-town-moewalls-com_1.ogv`) y `fondo_menu.jpg` llegaron al menú de `main` en `037e0f1`; según Mateo (11-dic) los generó Chanty con IA; a petición de Chanty el menú vuelve a mostrarlos (INT-05); falta que indique la herramienta de IA |
 | 1 | El repositorio es público y **no tiene archivo de licencia** en ninguna rama: no está escrito qué pueden hacer terceros |
 | 2 | No hay acuerdo escrito sobre la titularidad entre quienes colaboran |
 | 3 | No se ha comprobado si los nombres MATNICHAN, SIA, UTOPIA, Sintonía, Ración 24, AGUA-01 o Vitalis chocan con marcas existentes |

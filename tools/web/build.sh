@@ -29,6 +29,7 @@ if [[ -z "${MATNICHAN_PROBADO:-}" ]]; then
   }
   prueba '' godot --headless --import
   prueba 'SCRIPTS OK' godot --headless --script tools/ci/validar_scripts.gd
+  prueba 'COLISIONES OK' godot --headless --script tests/colisiones_exterior.gd
   prueba 'P0 OK' godot --headless --fixed-fps 60 res://tests/p0_integracion.tscn
   prueba 'INT-04 OK' godot --headless --fixed-fps 60 res://tests/int04_recorrido.tscn
 fi

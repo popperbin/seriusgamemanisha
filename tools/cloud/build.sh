@@ -30,6 +30,7 @@ fi
 run compile 'SCRIPTS OK' godot --headless --script tools/ci/validar_scripts.gd
 run p0 'P0 OK' godot --headless --fixed-fps 60 res://tests/p0_integracion.tscn
 run ui 'ARTE-UI OK' godot --headless --script tests/art_ui_revision.gd
+run colisiones 'COLISIONES OK' godot --headless --script tests/colisiones_exterior.gd
 run combate 'ART-ENM-02 OK' godot --headless --script tests/arte_confinado.gd
 run recorrido 'INT-04 OK' godot --headless --fixed-fps 60 res://tests/int04_recorrido.tscn
 run web '' env MATNICHAN_PROBADO=1 bash tools/web/build.sh

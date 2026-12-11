@@ -73,9 +73,9 @@ Conflicto de diseño resuelto: en v0.2 (`cf9ffb7`) cada derrota restaba salud y 
 | Ciclos de caminar del Cartógrafo | Provisionales | Pendiente ART-CHAR |
 | Ataque del Confinado | Provisional | Pendiente |
 | Música y efectos AUD-01/02 (51 pistas) | Definitivos | Sin regenerar |
-| Vídeo del menú `post-apocalyptic-town-moewalls-com_1.ogv` | Fuera de los paquetes (no se usa) | Según Mateo, generado por Chanty con IA. Se prefirió la pieza del mapa como fondo. Pendiente: herramienta usada |
-| `assets/menu/fondo_menu.jpg` | Fuera de los paquetes (no se usa) | Según Mateo, generado por Chanty con IA |
-| Fondo del menú | Pieza 3 del mapa de Chanty, oscurecida | Procedencia propia autorizada |
+| Vídeo del menú `post-apocalyptic-town-moewalls-com_1.ogv` | Vuelve al menú en INT-05 a petición de Chanty | Según Mateo, generado por Chanty con IA. Se prefirió la pieza del mapa como fondo. Pendiente: herramienta usada |
+| `assets/menu/fondo_menu.jpg` | Vuelve al menú en INT-05 a petición de Chanty | Según Mateo, generado por Chanty con IA |
+| Fondo del menú | Vídeo e imagen de Chanty (INT-05) | Entre el 11-dic y INT-05 se usó la pieza 3 del mapa |
 
 ## 6. AV-REV-01 y DIR-02
 

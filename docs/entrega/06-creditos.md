@@ -56,7 +56,7 @@ Detalle por archivo: [parejas](https://github.com/popperbin/seriusgamemanisha/bl
 | # | Pendiente | Quién |
 |---|---|---|
 | 1 | La rama pública `PRINCIPAL` contiene una hoja de sprites de Pokémon y un video descargado de una web de fondos. **El juego entregado no los usa** | Chanty |
-| 1b | `main` (`037e0f1`) usaba en el menú el vídeo `post-apocalyptic-town-moewalls-com_1.ogv` y `fondo_menu.jpg`, generados por Chanty con IA según Mateo (falta la herramienta). Por decisión de Mateo el menú usa una pieza del mapa de Chanty; vídeo e imagen no se exportan | Chanty |
+| 1b | `main` (`037e0f1`) usaba en el menú el vídeo `post-apocalyptic-town-moewalls-com_1.ogv` y `fondo_menu.jpg`, generados por Chanty con IA según Mateo (falta la herramienta). A petición de Chanty el menú vuelve a usarlos (INT-05) | Chanty |
 | 2 | Herramienta y condiciones de uso de los cuatro fondos del exterior | Chanty |
 | 3 | El repositorio es público y no tiene archivo de licencia | Equipo |
 | 4 | No hay acuerdo escrito sobre la titularidad | Equipo |

@@ -4,7 +4,7 @@ Mateo puede responder «sí a las recomendaciones, menos…». Cada respuesta se
 
 ## Mateo · INT-04 (11-dic-2026) · resuelto
 
-Regla del segundo intento de Nicolain aprobada, candidata `acf81f0` aprobada y publicada, fondo del menú con la pieza del mapa de Chanty. Ver [acta](08-decisiones.md#acta-de-dirección-int-04--11-dic-2026). Queda: partida humana completa en la web publicada y que Chanty indique la herramienta de IA del vídeo y la imagen del menú anterior.
+Regla del segundo intento de Nicolain aprobada, candidata `acf81f0` aprobada y publicada, fondo del menú: vuelve el de Chanty a petición suya ([INT-05](../int-05/README.md)). Ver [acta](08-decisiones.md#acta-de-dirección-int-04--11-dic-2026). Partida de prueba de Mateo hecha. Queda: integrar el próximo commit de Nicolain (radio tipo códec) y que Chanty indique la herramienta de IA del vídeo y la imagen del menú anterior.
 
 ## Mateo · aprobaciones resueltas el 10-dic-2026
 

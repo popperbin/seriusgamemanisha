@@ -20,6 +20,7 @@ shader_parameter/mascara_luces = ExtResource("4_luces")
 shader_parameter/mascara_calor = ExtResource("5_calor")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uj04i"]
+size = Vector2(14, 8)
 
 [sub_resource type="StyleBoxFlat" id="MarcoMinimapa"]
 content_margin_left = 4.0
@@ -70,12 +71,14 @@ script = ExtResource("4_xhisd")
 velocidad = 180.0
 
 [node name="Cartografo" parent="Player" instance=ExtResource("6_cartografo")]
-scale = Vector2(2, 2)
+scale = Vector2(1.3333334, 1.3333334)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1904440979]
+position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_uj04i")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1684144013 node_paths=PackedStringArray("panoramica")]
+zoom = Vector2(1.5, 1.5)
 position_smoothing_enabled = true
 script = ExtResource("10_camara")
 panoramica = NodePath("../../Terreno/Panoramica")

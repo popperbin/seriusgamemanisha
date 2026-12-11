@@ -60,7 +60,9 @@ func ejecutar() -> void:
 		await cuadros(4)
 		comprobar(actor.animation == "reposo_" + rumbos[tecla], "reposo al " + rumbos[tecla])
 	comprobar(actor.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "Cartógrafo con muestreo NEAREST")
-	comprobar(partida.get_node("Player/Cartografo").scale.x == roundf(partida.get_node("Player/Cartografo").scale.x), "escala entera del Cartógrafo")
+	# INT-05: lo que debe ser entero es la escala en pantalla (sprite × zoom de la cámara).
+	var en_pantalla: float = partida.get_node("Player/Cartografo").scale.x * partida.get_node("Player/Camera2D").zoom.x
+	comprobar(is_equal_approx(en_pantalla, roundf(en_pantalla)), "Cartógrafo a escala entera en pantalla (%.2f)" % en_pantalla)
 
 	print("· Contención: abandono")
 	await preparar_contencion(partida)

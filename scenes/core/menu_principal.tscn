@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/menu_principal.gd" id="1"]
 [ext_resource type="FontFile" path="res://assets/menu/tipografia/BitcountGridDouble.ttf" id="2"]
-[ext_resource type="Texture2D" path="res://assets/mapa_exterior/pieza_3_abajo_izquierda.png" id="4"]
+[ext_resource type="VideoStream" path="res://assets/menu/post-apocalyptic-town-moewalls-com_1.ogv" id="3"]
+[ext_resource type="Texture2D" path="res://assets/menu/fondo_menu.jpg" id="4"]
 
 [sub_resource type="StyleBoxFlat" id="Panel"]
 content_margin_left = 32.0
@@ -87,13 +88,27 @@ texture = ExtResource("4")
 expand_mode = 1
 stretch_mode = 6
 
+[node name="VideoFondo" type="VideoStreamPlayer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stream = ExtResource("3")
+volume_db = -80.0
+expand = true
+loop = true
+
 [node name="Sombra" type="ColorRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-color = Color(0.06, 0.045, 0.035, 0.58)
+color = Color(0.06, 0.045, 0.035, 0.34)
 
 [node name="Centro" type="CenterContainer" parent="."]
 layout_mode = 1
