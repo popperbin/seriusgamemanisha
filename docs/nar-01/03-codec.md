@@ -1,6 +1,6 @@
 # Sintonía: el sistema de comunicaciones de MATNICHAN
 
-«Sintonía» es nombre provisional (DEC-02). Referencia explícita: el Codec de *Metal Gear Solid*. Se toma su función —una voz con cara y frecuencia, que se consulta aparte de la acción y da personalidad a cada interlocutor— y no su interfaz, personajes ni sonidos.
+«Sintonía» es el nombre aprobado (DEC-02). Referencia explícita: el Codec de *Metal Gear Solid*. Se toma su función —una voz con cara y frecuencia, que se consulta aparte de la acción y da personalidad a cada interlocutor— y no su interfaz, personajes ni sonidos.
 
 **Aparato elegido por Mateo:** el [Medidor de campo](https://github.com/popperbin/seriusgamemanisha/pull/19). El Folio de guardia y el Receptor de manivela no se descartan: quedan como objetos del juego (OBJ-07 y OBJ-08). Propuesta de uso, sin aprobar: el Folio para abrir expedientes y el Receptor como la radio de los supervivientes.
 
@@ -59,7 +59,7 @@ El campo `tipo` del mensaje decide el marco.
 | Desconocido | ruido (2–3 fotogramas) |
 | Refugio 07 | sin rostro: onda que se mueve con el texto |
 
-## Frecuencias (provisionales, DEC-15)
+## Frecuencias (aprobadas, DEC-15)
 
 88.0 SIA · 88.4 módulos locales · 24.0 UTOPIA · 55.5 emergencia · 07.0 Refugio 07 · `--.-` sin identificar.
 

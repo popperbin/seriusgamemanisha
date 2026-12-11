@@ -1,6 +1,6 @@
 # Bestiario narrativo
 
-**Todo es propuesta** (DEC-20). Ningún enemigo nuevo entra al juego con este documento.
+**Las ocho criaturas y sus cuatro familias son canon** (DEC-20, 10-dic). Ningún enemigo nuevo entra al juego con este documento.
 
 **Regla de la familia:** cada amenaza es la consecuencia de algo que alguien construyó, crió o abandonó. Entenderla siempre da una salida distinta a pelear.
 
