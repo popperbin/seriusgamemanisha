@@ -385,7 +385,7 @@ tarjeta(d, 6.83, 1.55, 5.9, 3.5, "Lo que sigue", [
     "Mostrar un resumen de aprendizaje al terminar",
     "Dar consecuencias al agua, la comida y la energía"], 19, True)
 texto(d, 0.6, 5.45, 12.1, 0.7, "«Aquí refugio 07. Te escuchamos.»", 30, VERDE, centro=True, medio=True)
-texto(d, 0.6, 6.35, 12.1, 0.4, "github.com/popperbin/seriusgamemanisha", 16, TENUE, centro=True)
+texto(d, 0.6, 6.35, 12.1, 0.4, "Jugar: matnichan.vercel.app   ·   Código: github.com/popperbin/seriusgamemanisha", 16, TENUE, centro=True)
 
 assert len(prs.slides) == 14
 datos = prs.core_properties

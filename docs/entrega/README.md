@@ -7,7 +7,7 @@ Entrega académica del **11 de diciembre de 2026**. Describe el juego **v0.2, co
 - [ ] **Cruzar con la rúbrica del docente.** No se encontró ninguna ([dónde se buscó](03-matriz-cumplimiento.md#dónde-se-buscó))
 - [ ] Añadir nombres completos y códigos del equipo en el informe y la portada
 - [ ] Confirmar el [público objetivo y los objetivos](02-gdd.md#4-público-objetivo)
-- [ ] Decidir si se [publica la versión web](04-tecnica.md#publicar-en-vercel); hoy no hay enlace público
+- [ ] Abrir <https://matnichan.vercel.app> poco antes de exponer
 - [ ] Jugar una partida completa y cronometrarla
 
 ## Para entregar
@@ -18,6 +18,7 @@ Entrega académica del **11 de diciembre de 2026**. Describe el juego **v0.2, co
 | Documento de diseño (GDD) | [Word](documentos/MATNICHAN-GDD.docx) · [PDF](documentos/MATNICHAN-GDD.pdf) · [texto](02-gdd.md) |
 | Presentación editable | [PowerPoint](MATNICHAN-presentacion.pptx) |
 | Manual de usuario | [Word](documentos/MATNICHAN-manual.docx) · [PDF](documentos/MATNICHAN-manual.pdf) |
+| **Jugar en línea** | <https://matnichan.vercel.app> |
 | Repositorio | <https://github.com/popperbin/seriusgamemanisha> |
 | Ejecutable Windows y paquete Web | [Referencia y huellas](00-version.md#dónde-está) |
 

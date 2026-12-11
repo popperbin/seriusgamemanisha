@@ -10,7 +10,7 @@ Objetivo: comprobar que el paquete dice la verdad sobre el juego `99e52de`.
 | 4 | Combate: 15/6/15 sin impulso y 21/5/10 con impulso (50 % y 81 %) | `python -c "from itertools import product as p; [print([sum((a+i>b)-(a+i<b)==s for a,b in p(range(1,7),repeat=2)) for s in (1,0,-1)]) for i in (0,1)]"` |
 | 5 | Autoría por persona | `git log --all --format="%h %an %s"` y los commits enlazados en [06](06-creditos.md) |
 | 6 | Existe el defecto `<null>` | [Captura](evidencias/17-epilogo-grabacion.png) y `escuchar()` en `scripts/flujo.gd` |
-| 7 | No hay versión web pública | Abrir <https://matnichan.vercel.app> |
+| 7 | La web pública es el paquete probado | Descargar `index.pck` de <https://matnichan.vercel.app/index.pck> y comparar su hash con el del ZIP |
 | 8 | No hay rúbrica | Revisar las fuentes de [03](03-matriz-cumplimiento.md#dónde-se-buscó) y las no revisadas |
 
 ## Lo que nadie ha verificado todavía

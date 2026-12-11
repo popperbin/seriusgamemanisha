@@ -132,14 +132,18 @@ y abrir <http://127.0.0.1:8000>.
 
 ## Publicar en Vercel
 
-**Estado: no publicado.** `matnichan.vercel.app` responde 404. Publicar requiere autorización de Mateo.
+**Publicada el 10-dic-2026 en <https://matnichan.vercel.app>**, con autorización de Mateo.
 
-| Camino | Pasos | Cuándo conviene |
-|---|---|---|
-| **A. Subir la web ya exportada** | Descomprimir `MATNICHAN-v0.2-Web.zip` y, dentro de esa carpeta, ejecutar `npx vercel deploy --prod` eligiendo el proyecto `matnichan` | Para la entrega: no requiere fusionar nada y publica exactamente la versión probada |
-| **B. Publicación automática desde `main`** | Fusionar [PR #18](https://github.com/popperbin/seriusgamemanisha/pull/18) y llevar el juego hasta `main` ([guía](https://github.com/popperbin/seriusgamemanisha/blob/ff4adf2/docs/despliegue.md)) | Después de la entrega. PR #18 se basa en la v0.1 y habría que cambiar su base para publicar la v0.2 |
+| | |
+|---|---|
+| Qué se publicó | Los archivos de `MATNICHAN-v0.2-Web.zip`, sin recompilar |
+| Cómo | Rama aislada [`deploy/web-v0.2`](https://github.com/popperbin/seriusgamemanisha/tree/deploy/web-v0.2) (commit `ffa1616`), desplegada a producción del proyecto `matnichan`. No se fusiona con nada |
+| Comprobación | `index.html`, `index.js`, `index.pck` e `index.wasm` servidos son idénticos a los del ZIP; en Chrome carga menú, introducción y exterior sin errores en consola |
+| Despliegue | `dpl_DZhApcCWQgFPoK5RrqXWaqLSfD9J` |
 
-Después de publicar: abrir la dirección en una ventana privada, jugar hasta el exterior y anotar el enlace en [00-version.md](00-version.md).
+**Hasta después de la exposición, no subir cambios a `main`:** el proyecto está conectado a GitHub y un cambio allí podría reemplazar la página por una sin el juego. Si pasa, en Vercel → *Deployments* se vuelve a promover el despliegue de arriba.
+
+Para publicar otra versión: exportar la web, reemplazar los archivos en `deploy/web-v0.2` y desplegar ese commit a producción. La publicación automática desde `main` ([PR #18](https://github.com/popperbin/seriusgamemanisha/pull/18)) sigue pendiente y se basa en la v0.1.
 
 ## Deuda técnica conocida
 

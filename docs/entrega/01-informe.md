@@ -80,7 +80,7 @@ Arquitectura: un controlador central cambia de pantalla, un estado global es el 
 | Cuatro pruebas automatizadas del proyecto | Superadas |
 | Recorrido completo sobre los paquetes de Windows y Web | Llega al final en ambos |
 | Recorrido con ventana real, victoria y derrota | 24 capturas; sin cierres inesperados |
-| Versión web en un navegador, servidor local | Menú, introducción y exterior sin errores en consola |
+| Versión web publicada, en navegador | Menú, introducción y exterior sin errores en consola |
 | Prueba con jugadores humanos | **No realizada** |
 
 Error detectado: en el epílogo aparece el texto `<null>` junto al nombre del Ingeniero.
@@ -97,7 +97,7 @@ Se usaron Claude (documentación, narrativa, arte inicial y despliegue), Astra (
 
 ## 10. Limitaciones
 
-No se ha medido el aprendizaje ni la duración con jugadores. Solo la salud en cero produce la derrota; los otros recursos en cero no tienen efecto. No hay resumen educativo al final ni guardado de partida. La versión web no está publicada en Internet.
+No se ha medido el aprendizaje ni la duración con jugadores. Solo la salud en cero produce la derrota; los otros recursos en cero no tienen efecto. No hay resumen educativo al final ni guardado de partida.
 
 ## 11. Conclusiones y trabajo futuro
 
@@ -109,5 +109,7 @@ Se construyó un producto mínimo viable completo que une narrativa, tres mecán
 - Djaouti, D., Alvarez, J., y Jessel, J.-P. (2011). Classifying serious games: The G/P/S model. En P. Felicia (Ed.), *Handbook of research on improving learning and motivation through educational games*. IGI Global.
 - Hunicke, R., LeBlanc, M., y Zubek, R. (2004). MDA: A formal approach to game design and game research. *AAAI Workshop on Challenges in Game AI*.
 - Michael, D., y Chen, S. (2006). *Serious games: Games that educate, train, and inform*. Thomson Course Technology.
+
+Jugar en línea: <https://matnichan.vercel.app>
 
 Repositorio: <https://github.com/popperbin/seriusgamemanisha>

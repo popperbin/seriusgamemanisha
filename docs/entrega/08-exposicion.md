@@ -46,7 +46,7 @@ Atajos si se va el tiempo:
 
 ## Plan sin Internet
 
-El juego **no necesita Internet**.
+El juego **no necesita Internet**. Con Internet también se puede jugar en <https://matnichan.vercel.app>.
 
 1. **Principal:** el ejecutable de Windows, copiado en el computador y en una memoria USB.
 2. **Si Windows lo bloquea:** la versión web en local. En la carpeta descomprimida: `python -m http.server 8000 --bind 127.0.0.1` y abrir `http://127.0.0.1:8000`. Requiere Python instalado.

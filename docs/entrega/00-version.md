@@ -14,7 +14,7 @@ Todos los documentos de esta carpeta describen **una sola versión del juego**. 
 | Qué | Dónde | Estado |
 |---|---|---|
 | Repositorio (público) | <https://github.com/popperbin/seriusgamemanisha> | Disponible. El juego está en la rama `integracion/int-02`, no en `main` |
-| Versión web en línea | <https://matnichan.vercel.app> | **No publicada: responde 404** (10-dic). Ver [cómo publicar](04-tecnica.md#publicar-en-vercel) |
+| **Jugar en línea** | <https://matnichan.vercel.app> | Publicada el 10-dic, sin necesidad de cuenta. Mismos archivos que el ZIP web ([detalle](04-tecnica.md#publicar-en-vercel)) |
 | Web para ejecutar en local | `MATNICHAN-v0.2-Web.zip` | En el equipo de Mateo, carpeta `MATNICHAN-entregas/INT-02-v0.2-99e52de` |
 | Ejecutable Windows | `MATNICHAN-v0.2-Windows.zip` | Misma carpeta |
 

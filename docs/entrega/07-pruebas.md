@@ -33,7 +33,7 @@ Comprobado en ese recorrido: la victoria termina con agua 55, comida 56, salud 8
 
 ## Navegador
 
-Paquete Web servido en `127.0.0.1` y abierto en un navegador: menú → introducción → exterior, sin errores en consola. No se jugó hasta el final dentro del navegador.
+Paquete Web servido en `127.0.0.1`: menú → introducción → exterior, sin errores en consola. Repetido en Chrome sobre <https://matnichan.vercel.app> con el mismo resultado; los archivos servidos son idénticos a los del ZIP. No se jugó hasta el final dentro del navegador.
 
 ## Defectos encontrados
 

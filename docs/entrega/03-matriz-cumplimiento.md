@@ -56,7 +56,7 @@ Sin instrucciones del docente no se puede afirmar cuál es obligatorio. «Impres
 | GDD | Imprescindible (está en el temario) | ✅ | [02-gdd.md](02-gdd.md) y Word/PDF |
 | Presentación | Imprescindible | ✅ | [MATNICHAN-presentacion.pptx](MATNICHAN-presentacion.pptx) |
 | Enlace al repositorio | Imprescindible | ✅ | [00-version.md](00-version.md) |
-| Enlace a la versión web | Muy probable: los 16 ejemplos de la Actividad #1 tienen uno | ❌ | **No publicada.** Requiere autorización |
+| Enlace a la versión web | Muy probable: los 16 ejemplos de la Actividad #1 tienen uno | ✅ | <https://matnichan.vercel.app> |
 | Guion de exposición y demostración | Complementario | ✅ | [08-exposicion.md](08-exposicion.md) |
 | Manual de usuario | Complementario | ✅ | [05-manual.md](05-manual.md) |
 | Documentación técnica | Complementario | ✅ | [04-tecnica.md](04-tecnica.md) |
@@ -70,7 +70,7 @@ Sin instrucciones del docente no se puede afirmar cuál es obligatorio. «Impres
 | Riesgo | Efecto | Qué hacer |
 |---|---|---|
 | Falta la rúbrica | Puede pedirse algo que no está | Confirmarla con el docente o un compañero antes de entregar |
-| No hay versión web pública | El docente no puede probarla desde un enlace | Publicar ([pasos](04-tecnica.md#publicar-en-vercel)) o entregar el ZIP de Windows |
+| La página publicada se reemplaza por accidente | El enlace entregado deja de mostrar el juego | No subir cambios a `main`; abrir el enlace antes de exponer ([cómo recuperarlo](04-tecnica.md#publicar-en-vercel)) |
 | En el epílogo aparece el texto `<null>` junto a «Ingeniero» | Se ve un error en el momento final | Reportado a Astra; mientras tanto, no detenerse en esa pantalla |
 | Sin partida humana completa | Un problema de dificultad o de manejo puede aparecer en vivo | Jugar una vez entera antes de exponer y anotar el tiempo |
 | El rompecabezas no tiene límite de tiempo ni pista automática | Puede alargar la demostración | Quien demuestre debe practicarlo |
