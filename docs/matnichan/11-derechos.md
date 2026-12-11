@@ -1,5 +1,7 @@
 # Procedencia, licencias y derechos
 
+> **Aviso:** la v0.2 ya muestra los créditos dentro del juego. Los créditos vigentes están en [`docs/entrega/06-creditos.md`](../entrega/06-creditos.md).
+
 Índice de lo que dicen los archivos de créditos del repositorio al 10-dic. **No es una revisión legal**: las licencias no se volvieron a comprobar en las páginas de origen para este documento.
 
 ## Fuentes de créditos
@@ -27,6 +29,7 @@
 | Mutante y dados | arzaaa, adhochero | CC0 | Ninguna |
 | Cuatro fondos del exterior | Chanty, con IA | Autorizados para MATNICHAN y la entrega académica | Herramienta y condiciones desconocidas; uso fuera de ese alcance sin confirmar (PRO-05) |
 | Cartógrafo, biblioteca narrativa, bestiario | ImageGen + trabajo de Astra | Generado para el proyecto | Revisar las condiciones de la herramienta antes de un uso comercial |
+| Música y sonidos de AUD-01 | Antigravity, síntesis propia | Ver [procedencia](https://github.com/popperbin/seriusgamemanisha/blob/2b5650c/docs/audio/AUD-01-procedencia.md) | Sin revisar en esta consolidación |
 | Arte COR-02/03, renders de Blender, credencial | Equipo | Propio | Autoría compartida sin acuerdo escrito |
 
 Referencias estudiadas y **no incluidas**: Chrono Trigger (incluida la hoja de Lucca), Metal Gear, Octopath Traveler, Fallout, Spriters Resource.
@@ -35,6 +38,7 @@ Referencias estudiadas y **no incluidas**: Chrono Trigger (incluida la hoja de L
 
 | # | Pendiente |
 |---|---|
+| 0 | **La rama pública `PRINCIPAL` contiene una hoja de sprites de Pokémon y un video descargado de una web de fondos** (INC-19). Son material de terceros sin permiso conocido |
 | 1 | El repositorio es público y **no tiene archivo de licencia** en ninguna rama: no está escrito qué pueden hacer terceros |
 | 2 | No hay acuerdo escrito sobre la titularidad entre quienes colaboran |
 | 3 | No se ha comprobado si los nombres MATNICHAN, SIA, UTOPIA, Sintonía, Ración 24, AGUA-01 o Vitalis chocan con marcas existentes |

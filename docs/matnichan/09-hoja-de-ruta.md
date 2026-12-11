@@ -16,21 +16,26 @@ Nada de esta consolidación hace falta para entregar.
 
 - Fusionar lo aprobado y cerrar PR reemplazados (INC-15).
 - Mateo responde [los pendientes](13-pendientes.md).
-- Astra entrega la especificación artística v1.0.
-- Inventario de recursos y derechos ([encargo a Sol](https://github.com/popperbin/seriusgamemanisha/blob/2c661b4/docs/nar-01/07-encargo-sol.md), sin entregar).
+- Fusionar la especificación artística v1.0 (aprobada, [#30](https://github.com/popperbin/seriusgamemanisha/pull/30)).
+- Inventario de recursos y derechos ([encargo a Sol](https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-01/07-encargo-sol.md), sin entregar).
 
 ## Hito 2 · Primera actualización de Última Señal
 
-- El juego lee `data/narrativa/` (TEC-03).
-- Pantalla Sintonía con el Medidor de campo.
-- Arco del Ingeniero, si se aprueba DEC-18.
-- El confinado dibujado en Contención (ART-ENM-01).
-- Interfaz común (ART-UI-01).
-- Identidad sonora y primeros sonidos.
+[INT-02](https://github.com/popperbin/seriusgamemanisha/issues/31) reúne en una candidata v0.2 aparte el mapa nuevo de Chanty, el confinado, la interfaz y el audio. [AUD-02](https://github.com/popperbin/seriusgamemanisha/issues/32) produce el sonido contextual.
+
+Después: el juego lee `data/narrativa/` (TEC-03) y el arco del Ingeniero, si se aprueba DEC-18.
 
 ## Hito 3 · «El agua primero»
 
-Depende de DEC-20, DEC-21 y DEC-22. Arte nuevo: central, tablero, Ordenanza, perros, cuatro retratos. Programación nueva: entregar un objeto, decisión final, consecuencias.
+| Paso | Quién | Estado |
+|---|---|---|
+| Capítulo escrito y jugable en texto ([#33](https://github.com/popperbin/seriusgamemanisha/pull/33)) | Claude | Entregado |
+| Jugarlo y corregir | Mateo | Pendiente |
+| Escena de muestra: los perros ([#34](https://github.com/popperbin/seriusgamemanisha/issues/34)) | Astra, después de INT-02 | Pendiente |
+| Elecciones, memoria y tablero de reparto en Godot | Nicolain | Tras la muestra |
+| Acceso del noreste | Chanty | Tras la muestra |
+
+Capítulos 3 y 4, propuestos: [lo que viene](https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-03/05-continuidad.md).
 
 ## Reservado
 

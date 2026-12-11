@@ -1,6 +1,8 @@
 # MATNICHAN · Documentación maestra
 
-**v1.0 en borrador** · DIR-01 · corte: 10 de diciembre de 2026 · Consolida: Claude · Aprueba: Mateo.
+> **Entrega académica del 11-dic:** el paquete vigente, que describe el juego v0.2 (`cf9ffb7`), está en [`docs/entrega`](../entrega/README.md).
+
+**v1.1 en borrador** · DIR-01 · corte: 10 de diciembre de 2026 · Consolida: Claude · Aprueba: Mateo.
 
 MATNICHAN es el videojuego *Última Señal* y el universo que puede crecer a partir de él. Esta carpeta dice **qué está decidido, dónde vive cada cosa y qué falta**. No repite los documentos que ya existen: los enlaza.
 
@@ -57,7 +59,12 @@ Casi nada está fusionado: `develop` solo tiene los documentos iniciales. Los en
 | Manual artístico | [#14](https://github.com/popperbin/seriusgamemanisha/pull/14) | `docs/rescate-direccion-artistica` | `893d1b0` | Borrador |
 | ART-NAR-01 biblioteca visual | [#19](https://github.com/popperbin/seriusgamemanisha/pull/19) | `arte/art-nar-01` | `9eabe16` | Borrador, con [acta de aprobación](https://github.com/popperbin/seriusgamemanisha/pull/19#issuecomment-7599923678) |
 | ART-ENM-01 bestiario visual | [#22](https://github.com/popperbin/seriusgamemanisha/pull/22) | `arte/art-enm-01` | `0d93324` | Borrador, en desarrollo |
-| ART-UI-01 interfaz | — | — | — | **Sin entrega publicada** |
+| ART-UI-01 interfaz y retratos | [#29](https://github.com/popperbin/seriusgamemanisha/pull/29) | `arte/art-ui-01` | `da8e2d9` | Aprobado, sin integrar |
+| NAR-03 capítulo 2 jugable | [#33](https://github.com/popperbin/seriusgamemanisha/pull/33) | `narrativa/nar-03` (incluye NAR-02) | `5c90ff4` | Para revisión de Mateo |
+| ART-ENM-02 el Confinado | [#28](https://github.com/popperbin/seriusgamemanisha/pull/28) | `arte/art-enm-02` | `0ec694d` | Aprobado, sin integrar |
+| Especificación artística v1.0 | [#30](https://github.com/popperbin/seriusgamemanisha/pull/30) | `arte/dir-01-v1` | `3b543d5` | Aprobada, sin fusionar |
+| AUD-01 identidad sonora | [#27](https://github.com/popperbin/seriusgamemanisha/pull/27) | `audio/aud-01` | `2b5650c` | Aprobada en parte; tema principal sin elegir |
+| Mapa nuevo de Chanty | — | `PRINCIPAL` (sin historial común) | `87b99af` | Se porta en [INT-02](https://github.com/popperbin/seriusgamemanisha/issues/31); ver [INC-19](12-inconsistencias.md) |
 | Mapa de Chanty | incluido en #15 | `chanty` | `e8441c8` | Aprobado como exterior |
 | Minijuegos de Nicolain | incluido en #15 | `nicolain` | `44a2330` | Integrados |
 | Dirección isométrica antigua | [#3](https://github.com/popperbin/seriusgamemanisha/pull/3), [#4](https://github.com/popperbin/seriusgamemanisha/pull/4) | — | — | Reemplazada por #14 |
@@ -69,3 +76,4 @@ Issues abiertos relacionados: [#6](https://github.com/popperbin/seriusgamemanish
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 1.0 borrador | 2026-12-10 | Primera consolidación |
+| 1.1 borrador | 2026-12-10 | Aprobaciones creativas y audiovisuales; NAR-03; entregas #27–#30 |
