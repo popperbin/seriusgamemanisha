@@ -39,7 +39,7 @@ Tono: misterio, melancolía, humor negro burocrático, una esperanza pequeña. R
 | Refugio 07 contesta | Esperanza sin certezas | Lo contrario de un final triunfal |
 | Capítulo 2: la central enciende | Alegría que se corta | Al reconectar suena la melodía de SIA y atrae a la jauría: la firma tiene que servir también como timbre de comida |
 
-Detalle por evento: [ruta de revelaciones](https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-01/02-ruta.md). Textos: [mensajes.json](https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/data/narrativa/mensajes.json).
+Detalle por evento: [ruta de revelaciones](https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-01/02-ruta.md). Textos: [mensajes.json](https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/data/narrativa/mensajes.json).
 
 ## Lugares
 
@@ -84,4 +84,4 @@ Entregada en [#27](https://github.com/popperbin/seriusgamemanisha/pull/27). La s
 
 ## Capítulo 2
 
-No hay que esperarlo para probar el capítulo. Sonidos que pedirá: la firma de SIA como timbre de la jauría, un timbre lejano, la turbina, el quinto cable y un motivo por personaje ([lista](https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-03/06-recursos.md#sonido--antigravity)).
+No hay que esperarlo para probar el capítulo. Sonidos que pedirá: la firma de SIA como timbre de la jauría, un timbre lejano, la turbina, el quinto cable y un motivo por personaje ([lista](https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-03/06-recursos.md#sonido--antigravity)).

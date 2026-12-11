@@ -69,5 +69,5 @@ Los lugares del capítulo 2 tienen ID `LUG` en `catalogo.json`; los anteriores, 
 
 Comunicaciones (`COM`), propaganda (`PRO`), secuencias (`SEC`), sonido (`SON`) y pistas ambientales (`AMB`): en [catalogo.json][cat].
 
-[cat]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/data/narrativa/catalogo.json
+[cat]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/data/narrativa/catalogo.json
 [arch]: https://github.com/popperbin/seriusgamemanisha/blob/9eabe16/docs/referencias-visuales/art-nar-01/archivos.json

@@ -17,7 +17,7 @@ Nada de esta consolidación hace falta para entregar.
 - Fusionar lo aprobado y cerrar PR reemplazados (INC-15).
 - Mateo responde [los pendientes](13-pendientes.md).
 - Fusionar la especificación artística v1.0 (aprobada, [#30](https://github.com/popperbin/seriusgamemanisha/pull/30)).
-- Inventario de recursos y derechos ([encargo a Sol](https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-01/07-encargo-sol.md), sin entregar).
+- Inventario de recursos y derechos ([encargo a Sol](https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-01/07-encargo-sol.md), sin entregar).
 
 ## Hito 2 · Primera actualización de Última Señal
 
@@ -35,7 +35,7 @@ Después: el juego lee `data/narrativa/` (TEC-03) y el arco del Ingeniero, si se
 | Elecciones, memoria y tablero de reparto en Godot | Nicolain | Tras la muestra |
 | Acceso del noreste | Chanty | Tras la muestra |
 
-Capítulos 3 y 4, propuestos: [lo que viene](https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-03/05-continuidad.md).
+Capítulos 3 y 4, propuestos: [lo que viene](https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-03/05-continuidad.md).
 
 ## Reservado
 

@@ -47,9 +47,13 @@ Manda sobre el estado de cualquier decisión. [Códigos de estado](README.md#est
 | DEC-23 | Nombres de los asentamientos | `PRP` | [Mundo][mundo] | ⬜ |
 | DEC-24 | Segundo capítulo: **«El agua primero»** | `APR` | [Biblia][biblia] | 📄 |
 | NAR-D13 | Escenas y diálogos del capítulo 2 | `PRP` | [NAR-03][cap2] · [#33](https://github.com/popperbin/seriusgamemanisha/pull/33) | 📄 |
-| NAR-D15 | Arcos y relaciones de los cuatro personajes | `PRP` | [Personajes del cap. 2](https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-03/02-personajes.md) | 📄 |
-| NAR-D16 | Relación con cada facción en cuatro niveles y su efecto en el mapa | `PRP` | [Facciones](https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-03/03-facciones.md) | 📄 |
-| NAR-D17 | Evolución de instalaciones, pueblos y regiones hasta el capítulo 4 | `PRP` | [Lo que viene](https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-03/05-continuidad.md) | 📄 |
+| NAR-D15 | Arcos y relaciones de los cuatro personajes | `PRP` | [Personajes del cap. 2](https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-03/02-personajes.md) | 📄 |
+| NAR-D16 | Relación con cada facción en cuatro niveles y su efecto en el mapa | `PRP` | [Facciones](https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-03/03-facciones.md) | 📄 |
+| NAR-D17 | Evolución de instalaciones, pueblos y regiones hasta el capítulo 4 | `PRP` | [Lo que viene](https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-03/05-continuidad.md) | 📄 |
+| NAR-D18 | Capítulo 2: el certificado se puede conservar; la puerta de la central tiene tres salidas | `APR` | [Revisión de NAR-03](https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-03/README.md#aprobado-en-la-revisión-mateo-10-dic) | 📄 |
+| NAR-D19 | Capítulo 2: el peaje está en la ruta principal | `APR` | [Revisión de NAR-03](https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-03/README.md#aprobado-en-la-revisión-mateo-10-dic) | 📄 |
+| NAR-D20 | Capítulo 2: UTOPIA habla dos veces, al elegir turnos y en la escena final | `APR` | [Revisión de NAR-03](https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-03/README.md#aprobado-en-la-revisión-mateo-10-dic) | 📄 |
+| NAR-D21 | Capítulo 2: el quinto cable se puede escuchar, sin revelar qué hay | `APR` | [Revisión de NAR-03](https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-03/README.md#aprobado-en-la-revisión-mateo-10-dic) | 📄 |
 | NAR-D14 | «Quien contesta» y «Frecuencia 24.0», guardadas para después | `RSV` | [Continuidad][cont2] | — |
 | DEC-25 | El capítulo 2 tiene un **quinto cable** al subsuelo; no se revela qué hay | `APR` | [Capítulo 2][cap2] | 📄 |
 
@@ -160,18 +164,22 @@ Mateo aprobó expresamente las cinco entregas siguientes el 10 de diciembre de 2
 
 **Alcance:** la aprobación visual cubre la implementación entregada, incluidas las fuentes y paletas usadas en la muestra; no implica aprobar un wordmark futuro ni retirar el aparato de Sintonía (ART-D16), que no forma parte de la muestra. Las pruebas combinadas, derechos de terceros y publicación permanecen pendientes. INT-02 integrará selectivamente PRINCIPAL de Chanty, arte y audio sin fusionar ramas ni cambiar la candidata académica 8522b19.
 
+## Acta de revisión del capítulo 2 · 10-dic-2026
+
+Mateo aprobó en la sesión de Claude, sin observaciones, los cuatro cambios presentados para revisión: NAR-D18, 19, 20 y 21. No incluye el resto del guion (NAR-D13), los arcos (NAR-D15), la progresión de facciones (NAR-D16) ni la continuidad (NAR-D17), que siguen propuestos.
+
 [acta]: https://github.com/popperbin/seriusgamemanisha/pull/19#issuecomment-7599923678
-[dec]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-01/09-decisiones.md
-[biblia]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-01/01-biblia.md
-[codec]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-01/03-codec.md
-[facc]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-01/04-facciones.md
-[mvp]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-01/06-mvp.md
-[mundo]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-02/01-mundo.md
-[best]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-02/02-bestiario.md
-[cont]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-02/03-contencion.md
-[pers]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-02/04-personajes.md
-[cont2]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-02/06-continuidad.md
-[cap2]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-03/README.md
+[dec]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-01/09-decisiones.md
+[biblia]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-01/01-biblia.md
+[codec]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-01/03-codec.md
+[facc]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-01/04-facciones.md
+[mvp]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-01/06-mvp.md
+[mundo]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-02/01-mundo.md
+[best]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-02/02-bestiario.md
+[cont]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-02/03-contencion.md
+[pers]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-02/04-personajes.md
+[cont2]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-02/06-continuidad.md
+[cap2]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-03/README.md
 [manual]: https://github.com/popperbin/seriusgamemanisha/blob/893d1b0/docs/direccion-artistica.md
 [anim]: https://github.com/popperbin/seriusgamemanisha/blob/7a702bb/docs/referencias-visuales/art-char-01/animaciones/README.md
 [entrega]: https://github.com/popperbin/seriusgamemanisha/blob/8522b19/docs/entrega-11dic.md

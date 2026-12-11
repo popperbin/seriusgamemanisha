@@ -46,18 +46,18 @@ Los misterios que nadie debe resolver: [RSV-01 a RSV-08](08-decisiones.md#mister
 
 En la rama `narrativa/nar-03`: `python tools/validar_narrativa.py`.
 
-[biblia]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-01/01-biblia.md
-[ruta]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-01/02-ruta.md
-[codec]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-01/03-codec.md
-[facc]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-01/04-facciones.md
-[arco]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-01/12-arco-ingeniero.md
-[mundo]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-02/01-mundo.md
-[best]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-02/02-bestiario.md
-[cont]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-02/03-contencion.md
-[pers]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-02/04-personajes.md
-[amb]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-02/05-ambiental.md
-[cap2]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-03/README.md
-[arcos]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-03/02-personajes.md
-[sigue]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/docs/nar-03/05-continuidad.md
-[c2]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/data/narrativa/capitulo2.json
-[msg]: https://github.com/popperbin/seriusgamemanisha/blob/36d4fd7/data/narrativa/mensajes.json
+[biblia]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-01/01-biblia.md
+[ruta]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-01/02-ruta.md
+[codec]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-01/03-codec.md
+[facc]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-01/04-facciones.md
+[arco]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-01/12-arco-ingeniero.md
+[mundo]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-02/01-mundo.md
+[best]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-02/02-bestiario.md
+[cont]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-02/03-contencion.md
+[pers]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-02/04-personajes.md
+[amb]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-02/05-ambiental.md
+[cap2]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-03/README.md
+[arcos]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-03/02-personajes.md
+[sigue]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/docs/nar-03/05-continuidad.md
+[c2]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/data/narrativa/capitulo2.json
+[msg]: https://github.com/popperbin/seriusgamemanisha/blob/5c90ff4/data/narrativa/mensajes.json

@@ -58,7 +58,7 @@ Casi nada está fusionado: `develop` solo tiene los documentos iniciales. Los en
 | ART-NAR-01 biblioteca visual | [#19](https://github.com/popperbin/seriusgamemanisha/pull/19) | `arte/art-nar-01` | `9eabe16` | Borrador, con [acta de aprobación](https://github.com/popperbin/seriusgamemanisha/pull/19#issuecomment-7599923678) |
 | ART-ENM-01 bestiario visual | [#22](https://github.com/popperbin/seriusgamemanisha/pull/22) | `arte/art-enm-01` | `0d93324` | Borrador, en desarrollo |
 | ART-UI-01 interfaz y retratos | [#29](https://github.com/popperbin/seriusgamemanisha/pull/29) | `arte/art-ui-01` | `da8e2d9` | Aprobado, sin integrar |
-| NAR-03 capítulo 2 jugable | [#33](https://github.com/popperbin/seriusgamemanisha/pull/33) | `narrativa/nar-03` (incluye NAR-02) | `36d4fd7` | Para revisión de Mateo |
+| NAR-03 capítulo 2 jugable | [#33](https://github.com/popperbin/seriusgamemanisha/pull/33) | `narrativa/nar-03` (incluye NAR-02) | `5c90ff4` | Para revisión de Mateo |
 | ART-ENM-02 el Confinado | [#28](https://github.com/popperbin/seriusgamemanisha/pull/28) | `arte/art-enm-02` | `0ec694d` | Aprobado, sin integrar |
 | Especificación artística v1.0 | [#30](https://github.com/popperbin/seriusgamemanisha/pull/30) | `arte/dir-01-v1` | `3b543d5` | Aprobada, sin fusionar |
 | AUD-01 identidad sonora | [#27](https://github.com/popperbin/seriusgamemanisha/pull/27) | `audio/aud-01` | `2b5650c` | Aprobada en parte; tema principal sin elegir |

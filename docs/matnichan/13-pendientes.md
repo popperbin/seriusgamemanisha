@@ -12,16 +12,14 @@ Cinco aprobaciones registradas en el [acta audiovisual](08-decisiones.md#acta-de
 
 ## Mateo · capítulo 2
 
-Se revisa jugándolo ([#33](https://github.com/popperbin/seriusgamemanisha/pull/33)). Cuatro puntos cambian el esquema o rozan un misterio:
+Los cuatro cambios puntuales están [aprobados](08-decisiones.md#acta-de-revisión-del-capítulo-2--10-dic-2026). Falta jugarlo completo y decidir:
 
-| # | Pregunta | Recomendación |
-|---|---|---|
-| 1 | ¿El certificado puede conservarse? (tres salidas en la puerta) | Sí |
-| 2 | ¿El peaje entra en la ruta principal? | Sí |
-| 3 | ¿UTOPIA habla dos veces? | Sí |
-| 4 | ¿Se puede escuchar el quinto cable sin saber qué es? | Sí |
-
-Con eso quedan por aprobar NAR-D13, 15, 16 y 17.
+| ID | Pregunta |
+|---|---|
+| NAR-D13 | ¿Valen el resto de escenas y diálogos? |
+| NAR-D15 | ¿Valen los arcos y relaciones de los cuatro personajes? |
+| NAR-D16 | ¿Vale la relación con las facciones en cuatro niveles? |
+| NAR-D17 | ¿Vale la continuidad hasta el capítulo 4? |
 
 ## Mateo · sin prisa
 
