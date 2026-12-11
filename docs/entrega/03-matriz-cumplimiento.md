@@ -1,19 +1,30 @@
 # Matriz de cumplimiento académico
 
-> **No se encontró rúbrica, enunciado, criterios de evaluación ni lista de entregables del docente.** Esta matriz usa solo lo que sí está respaldado y separa su origen. Si el docente publicó instrucciones en otra parte (aula virtual, chat del curso, correo institucional), hay que cruzarlas con esta tabla antes de entregar.
-
-## Dónde se buscó
-
-| Lugar | Resultado |
-|---|---|
-| Todas las ramas del repositorio | Solo documentos del equipo |
-| Carpeta del curso en el equipo de Mateo (3-dic) | Diapositivas «Diseño y Desarrollo de Videojuegos» (Universidad de Caldas, 42 págs.), documento «Actividad #1 · Análisis de Serious Game», recursos gráficos de ejemplo |
-| Descargas, Documentos, Gmail, Slack | Nada más del curso |
-| Google Drive, aula virtual, WhatsApp | **No se pudieron revisar** |
-
-Las diapositivas traen temario y conceptos de Godot, sin criterios de calificación. La Actividad #1 es una lista de 16 *serious games* con sus capturas y enlaces web; no trae instrucciones escritas.
-
 Estados: ✅ cumplido · ⚠️ parcial · ❌ pendiente · ➖ no es exigible
+
+## Rúbrica del docente
+
+Tomada de una foto del tablero de clase que entregó Mateo el 10-dic. Sobre la lista aparece un «40 %» cuyo alcance no está escrito.
+
+| Criterio | Peso | Estado | Con qué se responde / qué falta |
+|---|---|---|---|
+| Funcionalidad | 30 % | ⚠️ | Los tres desafíos, victoria, derrota y reinicio pasan las [pruebas](07-pruebas.md). Falta una partida humana completa; queda el texto `<null>` en el epílogo |
+| Arte y Sonido | 15 % | ✅ | Pixel art, interfaz de radio y audio original ([créditos](06-creditos.md)) |
+| Propósito pedagógico | 10 % | ⚠️ | Decisiones con recursos y consejos de emergencia; no hay resumen de aprendizaje al final |
+| Exposición | 20 % | ⚠️ | [Guion](08-exposicion.md) y [presentación](MATNICHAN-presentacion.pptx) listos; falta ensayar |
+| Innovación | 10 % | ✅ | Tres mecánicas en una sola historia; la llamada resulta ser una grabación |
+| Documentación | 15 % | ✅ | Documento de Google con la estructura del tablero (el enlace lo comparte el equipo) |
+
+### Qué hay que enviar por correo
+
+| Pedido en el tablero | Estado | Nota |
+|---|---|---|
+| Enlace de GitHub | ✅ | [00-version.md](00-version.md) |
+| Enlace de Vercel | ✅ | <https://matnichan.vercel.app> |
+| APK («pendiente» en el tablero) | ❌ | No existe. El juego se maneja con teclado: haría falta añadir controles táctiles y configurar la exportación a Android |
+| Portada, objetivo, temática, bibliografía | ✅ | En el documento de Google |
+| Bocetos | ✅ | Material real del proceso, hecho con IA y código; no hay dibujos en Paint |
+| Capturas: menú, historia, juego, ganaste, perdiste, reintento, menú de inicio | ✅ | Ganaste y Perdiste solo tienen «Reiniciar»; «Menú principal» está en el mapa |
 
 ## A. Contenidos del curso (respaldados por las diapositivas)
 
@@ -47,7 +58,7 @@ No los puso el docente; sirven para demostrar que se cumplió lo planeado.
 
 ## C. Paquete de entrega (pedido por la dirección del proyecto)
 
-Sin instrucciones del docente no se puede afirmar cuál es obligatorio. «Imprescindible» es la recomendación para poder presentar.
+Lo obligatorio es lo de la rúbrica de arriba. «Imprescindible» es la recomendación del equipo para poder presentar.
 
 | Entregable | Recomendación | Estado | Archivo |
 |---|---|---|---|
@@ -69,7 +80,7 @@ Sin instrucciones del docente no se puede afirmar cuál es obligatorio. «Impres
 
 | Riesgo | Efecto | Qué hacer |
 |---|---|---|
-| Falta la rúbrica | Puede pedirse algo que no está | Confirmarla con el docente o un compañero antes de entregar |
+| No hay APK | Puede contar como entregable faltante | Preguntar al docente si es obligatorio |
 | La página publicada se reemplaza por accidente | El enlace entregado deja de mostrar el juego | No subir cambios a `main`; abrir el enlace antes de exponer ([cómo recuperarlo](04-tecnica.md#publicar-en-vercel)) |
 | En el epílogo aparece el texto `<null>` junto a «Ingeniero» | Se ve un error en el momento final | Reportado a Astra; mientras tanto, no detenerse en esa pantalla |
 | Sin partida humana completa | Un problema de dificultad o de manejo puede aparecer en vivo | Jugar una vez entera antes de exponer y anotar el tiempo |

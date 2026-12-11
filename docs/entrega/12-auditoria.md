@@ -11,7 +11,7 @@ Objetivo: comprobar que el paquete dice la verdad sobre el juego `99e52de`.
 | 5 | Autoría por persona | `git log --all --format="%h %an %s"` y los commits enlazados en [06](06-creditos.md) |
 | 6 | Existe el defecto `<null>` | [Captura](evidencias/17-epilogo-grabacion.png) y `escuchar()` en `scripts/flujo.gd` |
 | 7 | La web pública es el paquete probado | Descargar `index.pck` de <https://matnichan.vercel.app/index.pck> y comparar su hash con el del ZIP |
-| 8 | No hay rúbrica | Revisar las fuentes de [03](03-matriz-cumplimiento.md#dónde-se-buscó) y las no revisadas |
+| 8 | La rúbrica está bien cruzada | Revisar estados y pesos en [03](03-matriz-cumplimiento.md#rúbrica-del-docente) |
 
 ## Lo que nadie ha verificado todavía
 

@@ -4,7 +4,7 @@ Entrega académica del **11 de diciembre de 2026**. Describe el juego **v0.2, co
 
 ## Antes de entregar
 
-- [ ] **Cruzar con la rúbrica del docente.** No se encontró ninguna ([dónde se buscó](03-matriz-cumplimiento.md#dónde-se-buscó))
+- [ ] **Preguntar al docente si el APK es obligatorio** ([rúbrica y envío por correo](03-matriz-cumplimiento.md#rúbrica-del-docente)).
 - [ ] Añadir nombres completos y códigos del equipo en el informe y la portada
 - [ ] Confirmar el [público objetivo y los objetivos](02-gdd.md#4-público-objetivo)
 - [ ] Abrir <https://matnichan.vercel.app> poco antes de exponer
