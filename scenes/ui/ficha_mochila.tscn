@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://assets/parejas/tipografia/BarlowCondensed-SemiBold.ttf" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="Casilla"]
+content_margin_left = 7.0
+content_margin_top = 6.0
+content_margin_right = 7.0
+content_margin_bottom = 6.0
+bg_color = Color(0.103, 0.155, 0.131, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.22, 0.33, 0.26, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[node name="FichaMochila" type="PanelContainer"]
+custom_minimum_size = Vector2(118, 94)
+theme_override_styles/panel = SubResource("Casilla")
+
+[node name="Contenido" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Icono" type="TextureRect" parent="Contenido"]
+texture_filter = 1
+custom_minimum_size = Vector2(43, 43)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nombre" type="Label" parent="Contenido"]
+custom_minimum_size = Vector2(0, 33)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.92, 0.93, 0.84, 1)
+theme_override_fonts/font = ExtResource("1")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+max_lines_visible = 2
+text_overrun_behavior = 3
+
+[node name="Usar" type="Button" parent="Contenido"]
+visible = false
+layout_mode = 2
+mouse_default_cursor_shape = 2

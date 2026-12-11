@@ -8,10 +8,31 @@
 [ext_resource type="PackedScene" uid="uid://la5prhr5pq0s" path="res://scenes/core/mapa_completo.tscn" id="6"]
 [ext_resource type="Script" uid="uid://cfb3tgd4lkkxf" path="res://scripts/jugabilidad.gd" id="7"]
 [ext_resource type="PackedScene" path="res://scenes/core/bunquer.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/ui/acceso_bunquer.tscn" id="9"]
+[ext_resource type="Texture2D" uid="uid://cicu24mjl2x26" path="res://assets/parejas/almacen_3_4.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://cj385o5r6dwl0" path="res://assets/fondos/sala_laboratorio.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://qqit7xgocd7d" path="res://assets/fondos/sala_contencion.png" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/ui/mochila_hud.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://scenes/ui/supervivencia_hud.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://scenes/ui/radio_hud.tscn" id="15"]
+[ext_resource type="Texture2D" path="res://assets/mapa_exterior/panoramico/mapa.png" id="16_mapa"]
+
+[sub_resource type="AtlasTexture" id="VistaEstacion"]
+atlas = ExtResource("16_mapa")
+region = Rect2(1306, 196, 350, 240)
+filter_clip = true
 
 [node name="Jugabilidad" unique_id=1022410519 instance=ExtResource("6")]
-position = Vector2(7, -41)
+position = Vector2(12, -223)
 script = ExtResource("7")
+
+[node name="ColisionesEntorno" parent="Terreno" parent_id_path=PackedInt32Array(1784611560) index="1"]
+visible = false
+
+[node name="MochilaHUD" parent="HUD" index="1" unique_id=868066981 node_paths=PackedStringArray("mochila") instance=ExtResource("13")]
+mochila = NodePath("../../Mochila")
+
+[node name="SupervivenciaHUD" parent="HUD" index="2" instance=ExtResource("14")]
 
 [node name="Minijuegos" type="Node2D" parent="." index="3" unique_id=2012648604]
 script = ExtResource("1")
@@ -33,19 +54,49 @@ script = ExtResource("5")
 [node name="Bunqueres" type="Node2D" parent="." index="6" unique_id=1450727429]
 
 [node name="Almacen" parent="Bunqueres" index="0" unique_id=1942936150 instance=ExtResource("8")]
-position = Vector2(-958, 523)
+position = Vector2(-611, 536)
 titulo = "Almacén"
+codigo = "ALM-01"
+objetivo = "Recupera suministros para la expedición."
+vista = ExtResource("10")
 minijuego = ExtResource("2")
+senal_emisor = "Archivo de SIA"
+senal_mensaje = "Su solicitud de alimentos ha sido aprobada. La entrega se realizará cuando se restablezca el servicio de entregas."
+senal_pista = "El registro del Almacén indica que se siguieron enviando provisiones bajo tierra tras la evacuación oficial."
 
 [node name="Laboratorio" parent="Bunqueres" index="1" unique_id=1696054105 instance=ExtResource("8")]
-position = Vector2(930, 160)
+position = Vector2(872, 628)
 titulo = "Laboratorio"
+codigo = "LAB-02"
+objetivo = "Reconstruye la credencial de acceso."
+vista = ExtResource("11")
 minijuego = ExtResource("3")
+senal_emisor = "Frecuencia desconocida"
+senal_mensaje = "¿Estación central? Si alguien sigue ahí… no esperen otra autorización. [Interferencia]."
+senal_pista = "Según el informe del Laboratorio, las estaciones seguían operativas cuando una orden de aislamiento cortó la comunicación."
 
 [node name="Contencion" parent="Bunqueres" index="2" unique_id=1163529301 instance=ExtResource("8")]
-position = Vector2(-772, -352)
+position = Vector2(-723, -226)
 titulo = "Contención"
+codigo = "CON-03"
+objetivo = "Despeja el paso hacia la estación SIA."
+vista = ExtResource("12")
 minijuego = ExtResource("4")
 requiere_tarjeta = true
+senal_emisor = "Módulo local de seguridad"
+senal_mensaje = "La seguridad de los ocupantes constituye nuestra prioridad. Para abandonar la instalación, solicite permiso en la terminal de salida."
+senal_pista = "La señal de SIA está lista. Llévala a la estación del noreste y transmítela desde su terminal."
+
+[node name="EstacionSIA" parent="Bunqueres" index="3" instance=ExtResource("8")]
+position = Vector2(820, -124)
+titulo = "Estación SIA"
+codigo = "SIA-04"
+objetivo = "Transmite la señal recuperada en Contención."
+accion = "Transmitir señal"
+vista = SubResource("VistaEstacion")
+
+[node name="AccesoBunquer" parent="." index="7" unique_id=258045096 instance=ExtResource("9")]
+
+[node name="RadioHUD" parent="." index="8" instance=ExtResource("15")]
 
 [connection signal="suministro_recuperado" from="Minijuegos/Capa Cartas" to="Mochila" method="guardar_objeto"]

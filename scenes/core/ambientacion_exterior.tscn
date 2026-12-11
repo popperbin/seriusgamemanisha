@@ -1,0 +1,170 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/mapa_exterior/panoramico/humo.png" id="1_humo"]
+[ext_resource type="Texture2D" path="res://assets/mapa_exterior/panoramico/vigilante_reposo.png" id="2_vigilante"]
+
+[sub_resource type="Gradient" id="DesvanecerHumo"]
+offsets = PackedFloat32Array(0, 0.15, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.45, 1, 1, 1, 0.22, 1, 1, 1, 0)
+
+[sub_resource type="AtlasTexture" id="Reposo1"]
+atlas = ExtResource("2_vigilante")
+region = Rect2(0, 0, 180, 180)
+
+[sub_resource type="AtlasTexture" id="Reposo2"]
+atlas = ExtResource("2_vigilante")
+region = Rect2(180, 0, 180, 180)
+
+[sub_resource type="AtlasTexture" id="Reposo3"]
+atlas = ExtResource("2_vigilante")
+region = Rect2(360, 0, 180, 180)
+
+[sub_resource type="AtlasTexture" id="Reposo4"]
+atlas = ExtResource("2_vigilante")
+region = Rect2(540, 0, 180, 180)
+
+[sub_resource type="AtlasTexture" id="Reposo5"]
+atlas = ExtResource("2_vigilante")
+region = Rect2(0, 180, 180, 180)
+
+[sub_resource type="AtlasTexture" id="Reposo6"]
+atlas = ExtResource("2_vigilante")
+region = Rect2(180, 180, 180, 180)
+
+[sub_resource type="AtlasTexture" id="Reposo7"]
+atlas = ExtResource("2_vigilante")
+region = Rect2(360, 180, 180, 180)
+
+[sub_resource type="AtlasTexture" id="Reposo8"]
+atlas = ExtResource("2_vigilante")
+region = Rect2(540, 180, 180, 180)
+
+[sub_resource type="AtlasTexture" id="Reposo9"]
+atlas = ExtResource("2_vigilante")
+region = Rect2(0, 360, 180, 180)
+
+[sub_resource type="AtlasTexture" id="Reposo10"]
+atlas = ExtResource("2_vigilante")
+region = Rect2(180, 360, 180, 180)
+
+[sub_resource type="AtlasTexture" id="Reposo11"]
+atlas = ExtResource("2_vigilante")
+region = Rect2(360, 360, 180, 180)
+
+[sub_resource type="AtlasTexture" id="Reposo12"]
+atlas = ExtResource("2_vigilante")
+region = Rect2(540, 360, 180, 180)
+
+[sub_resource type="AtlasTexture" id="Reposo13"]
+atlas = ExtResource("2_vigilante")
+region = Rect2(0, 540, 180, 180)
+
+[sub_resource type="AtlasTexture" id="Reposo14"]
+atlas = ExtResource("2_vigilante")
+region = Rect2(180, 540, 180, 180)
+
+[sub_resource type="AtlasTexture" id="Reposo15"]
+atlas = ExtResource("2_vigilante")
+region = Rect2(360, 540, 180, 180)
+
+[sub_resource type="AtlasTexture" id="Reposo16"]
+atlas = ExtResource("2_vigilante")
+region = Rect2(540, 540, 180, 180)
+
+[sub_resource type="SpriteFrames" id="AnimacionVigilante"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Reposo1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Reposo2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Reposo3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Reposo4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Reposo5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Reposo6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Reposo7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Reposo8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Reposo9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Reposo10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Reposo11")
+}, {
+"duration": 1.0,
+"texture": SubResource("Reposo12")
+}, {
+"duration": 1.0,
+"texture": SubResource("Reposo13")
+}, {
+"duration": 1.0,
+"texture": SubResource("Reposo14")
+}, {
+"duration": 1.0,
+"texture": SubResource("Reposo15")
+}, {
+"duration": 1.0,
+"texture": SubResource("Reposo16")
+}],
+"loop": 1,
+"name": &"reposo",
+"speed": 15.0
+}]
+
+[node name="AmbientacionExterior" type="Node2D"]
+
+[node name="ChimeneaPrincipal" type="CPUParticles2D" parent="."]
+position = Vector2(39, 193)
+amount = 28
+lifetime = 5.0
+preprocess = 5.0
+texture = ExtResource("1_humo")
+direction = Vector2(0.85, -1.0)
+spread = 12.0
+gravity = Vector2(4, -3)
+initial_velocity_min = 22.0
+initial_velocity_max = 31.0
+scale_amount_min = 0.023
+scale_amount_max = 0.065
+color = Color(0.45, 0.39, 0.34, 1)
+color_ramp = SubResource("DesvanecerHumo")
+
+[node name="ChimeneaSecundaria" type="CPUParticles2D" parent="."]
+position = Vector2(137, 231)
+amount = 22
+lifetime = 5.0
+preprocess = 5.0
+texture = ExtResource("1_humo")
+direction = Vector2(0.85, -1.0)
+spread = 12.0
+gravity = Vector2(4, -3)
+initial_velocity_min = 18.0
+initial_velocity_max = 26.0
+scale_amount_min = 0.018
+scale_amount_max = 0.055
+color = Color(0.45, 0.39, 0.34, 1)
+color_ramp = SubResource("DesvanecerHumo")
+
+[node name="MaquinaVigilante" type="AnimatedSprite2D" parent="."]
+position = Vector2(977, 501)
+scale = Vector2(1.25, 1.25)
+offset = Vector2(0, -16)
+sprite_frames = SubResource("AnimacionVigilante")
+animation = &"reposo"
+autoplay = "reposo"

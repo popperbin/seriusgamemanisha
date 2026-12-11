@@ -1,0 +1,142 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/radio_hud.gd" id="1"]
+[ext_resource type="FontFile" path="res://assets/parejas/tipografia/BarlowCondensed-SemiBold.ttf" id="2"]
+[ext_resource type="FontFile" path="res://assets/parejas/tipografia/IBMPlexMono-Medium.ttf" id="3"]
+[ext_resource type="Texture2D" path="res://assets/art_rev_02/equipo/radio.png" id="4"]
+
+[sub_resource type="StyleBoxFlat" id="Boton"]
+content_margin_left = 8.0
+content_margin_right = 28.0
+bg_color = Color(0.095, 0.145, 0.12, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.4, 0.53, 0.37, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="BotonActivo"]
+content_margin_left = 8.0
+content_margin_right = 28.0
+bg_color = Color(0.17, 0.23, 0.17, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.58, 0.72, 0.51, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="Foco"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.79, 0.53, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="Marca"]
+bg_color = Color(0.76, 0.84, 0.56, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="Aviso"]
+content_margin_left = 9.0
+content_margin_right = 9.0
+bg_color = Color(0.095, 0.145, 0.12, 0.96)
+border_width_left = 2
+border_color = Color(0.76, 0.84, 0.56, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[node name="RadioHUD" type="CanvasLayer"]
+layer = 4
+visible = false
+script = ExtResource("1")
+
+[node name="Radio" type="Button" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 195.0
+offset_top = -245.0
+offset_right = 323.0
+offset_bottom = -201.0
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.93, 0.94, 0.86, 1)
+theme_override_colors/font_disabled_color = Color(0.68, 0.73, 0.65, 1)
+theme_override_constants/h_separation = 5
+theme_override_constants/icon_max_width = 32
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("Boton")
+theme_override_styles/hover = SubResource("BotonActivo")
+theme_override_styles/pressed = SubResource("BotonActivo")
+theme_override_styles/disabled = SubResource("Boton")
+theme_override_styles/focus = SubResource("Foco")
+disabled = true
+text = "Radio"
+icon = ExtResource("4")
+alignment = 0
+
+[node name="Marca" type="PanelContainer" parent="Radio"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -27.0
+offset_top = -9.0
+offset_right = -8.0
+offset_bottom = 9.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Marca")
+
+[node name="Contador" type="Label" parent="Radio/Marca"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11, 0.17, 0.10, 1)
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AvisoEmergencia" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 331.0
+offset_top = -237.0
+offset_right = 506.0
+offset_bottom = -209.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Aviso")
+
+[node name="Texto" type="Label" parent="AvisoEmergencia"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.85, 0.89, 0.74, 1)
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 13
+text = "Señal de emergencia"

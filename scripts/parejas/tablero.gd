@@ -100,6 +100,7 @@ func _ready() -> void:
 	_ajustar_interfaz()
 	_crear_cartas()
 	_iniciar_partida()
+	MusicaFondo.reproducir(MusicaFondo.Pista.BUNQUER)
 	_distinguir_prueba_local.call_deferred()
 
 

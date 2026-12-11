@@ -1,24 +1,25 @@
 [gd_scene format=3 uid="uid://la5prhr5pq0s"]
 
-[ext_resource type="Texture2D" uid="uid://d4yo453lbq5b" path="res://assets/mapa_exterior/pieza_1_arriba_izquierda.png" id="1_3c7bk"]
-[ext_resource type="Texture2D" uid="uid://3gwark5k2f82" path="res://assets/mapa_exterior/pieza_2_arriba_derecha.png" id="2_vfhy8"]
-[ext_resource type="Texture2D" uid="uid://45mdn6kqlfnn" path="res://assets/mapa_exterior/pieza_3_abajo_izquierda.png" id="3_ga031"]
-[ext_resource type="Texture2D" uid="uid://bewt6a4opdp44" path="res://assets/mapa_exterior/pieza_4_abajo_derecha.png" id="4_c84dv"]
+[ext_resource type="Texture2D" path="res://assets/mapa_exterior/panoramico/mapa.png" id="1_mapa"]
+[ext_resource type="Shader" path="res://scenes/core/ambiente_exterior.gdshader" id="2_ambiente"]
+[ext_resource type="Texture2D" path="res://assets/mapa_exterior/panoramico/mascara_terreno.png" id="3_terreno"]
+[ext_resource type="Texture2D" path="res://assets/mapa_exterior/panoramico/mascara_luces.png" id="4_luces"]
+[ext_resource type="Texture2D" path="res://assets/mapa_exterior/panoramico/mascara_calor.png" id="5_calor"]
 [ext_resource type="Script" uid="uid://c5p1bnpiq1h7m" path="res://scripts/character_body_2d.gd" id="4_xhisd"]
 [ext_resource type="PackedScene" path="res://assets/art_char_01/cartografo/cartografo.tscn" id="6_cartografo"]
 [ext_resource type="Script" path="res://scripts/minimapa.gd" id="7_minimapa"]
 [ext_resource type="PackedScene" path="res://scenes/core/colisiones_entorno.tscn" id="8_colisiones"]
+[ext_resource type="PackedScene" path="res://scenes/core/ambientacion_exterior.tscn" id="9_ambientacion"]
+[ext_resource type="Script" path="res://scripts/camara_exterior.gd" id="10_camara"]
+[ext_resource type="FontFile" path="res://assets/parejas/tipografia/IBMPlexMono-Medium.ttf" id="11_objetivo"]
+
+[sub_resource type="ShaderMaterial" id="AmbienteExterior"]
+shader = ExtResource("2_ambiente")
+shader_parameter/mascara_terreno = ExtResource("3_terreno")
+shader_parameter/mascara_luces = ExtResource("4_luces")
+shader_parameter/mascara_calor = ExtResource("5_calor")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uj04i"]
-
-[sub_resource type="RectangleShape2D" id="ParedAlmacen"]
-size = Vector2(162.02863, 158.85178)
-
-[sub_resource type="RectangleShape2D" id="ParedLaboratorio"]
-size = Vector2(138.61298, 290.1562)
-
-[sub_resource type="RectangleShape2D" id="ParedContencion"]
-size = Vector2(583.68365, 240.53117)
 
 [sub_resource type="StyleBoxFlat" id="MarcoMinimapa"]
 content_margin_left = 4.0
@@ -54,43 +55,17 @@ metadata/_edit_group_ = true
 [node name="Terreno" type="Node2D" parent="." unique_id=1784611560]
 z_index = -1
 
-[node name="Pieza1ArribaIzquierda" type="Sprite2D" parent="Terreno" unique_id=1918843343]
-position = Vector2(-672, -378)
-texture = ExtResource("1_3c7bk")
-
-[node name="Pieza2ArribaDerecha" type="Sprite2D" parent="Terreno" unique_id=574798859]
-position = Vector2(672, -378)
-texture = ExtResource("2_vfhy8")
-
-[node name="Pieza3AbajoIzquierda" type="Sprite2D" parent="Terreno" unique_id=1440672354]
-position = Vector2(-672, 378)
-texture = ExtResource("3_ga031")
-
-[node name="Pieza4AbajoDerecha" type="Sprite2D" parent="Terreno" unique_id=1751182857]
-position = Vector2(672, 378)
-texture = ExtResource("4_c84dv")
+[node name="Panoramica" type="Sprite2D" parent="Terreno"]
+material = SubResource("AmbienteExterior")
+scale = Vector2(1.6076555, 1.6068013)
+texture = ExtResource("1_mapa")
 
 [node name="ColisionesEntorno" parent="Terreno" instance=ExtResource("8_colisiones")]
 
-[node name="ColisionesBunqueres" type="StaticBody2D" parent="Terreno"]
-
-[node name="Almacen" type="CollisionShape2D" parent="Terreno/ColisionesBunqueres"]
-position = Vector2(-1030.4719, 446.78857)
-rotation = -0.6091199
-shape = SubResource("ParedAlmacen")
-
-[node name="Laboratorio" type="CollisionShape2D" parent="Terreno/ColisionesBunqueres"]
-position = Vector2(1005.3334, 94.66666)
-rotation = -1.1588986
-shape = SubResource("ParedLaboratorio")
-
-[node name="Contencion" type="CollisionShape2D" parent="Terreno/ColisionesBunqueres"]
-position = Vector2(-866.6667, -463.33334)
-rotation = -0.46949357
-shape = SubResource("ParedContencion")
+[node name="AmbientacionExterior" parent="Terreno" instance=ExtResource("9_ambientacion")]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1289495857]
-position = Vector2(-64, 42)
+position = Vector2(-64, 41)
 script = ExtResource("4_xhisd")
 velocidad = 180.0
 
@@ -100,12 +75,10 @@ scale = Vector2(2, 2)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1904440979]
 shape = SubResource("RectangleShape2D_uj04i")
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1684144013]
-limit_left = -1346
-limit_top = -756
-limit_right = 1344
-limit_bottom = 754
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1684144013 node_paths=PackedStringArray("panoramica")]
 position_smoothing_enabled = true
+script = ExtResource("10_camara")
+panoramica = NodePath("../../Terreno/Panoramica")
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
@@ -114,7 +87,7 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 20.0
-offset_top = -166.0
+offset_top = -193.0
 offset_right = 284.0
 offset_bottom = -14.0
 grow_vertical = 0
@@ -135,3 +108,22 @@ offset_right = 10.0
 offset_bottom = 10.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("IndicadorJugador")
+
+[node name="Objetivo" type="Label" parent="HUD/MarcoMinimapa/Minimapa"]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 7.0
+offset_top = -24.0
+offset_right = -7.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.72, 0.92, 0.98, 1)
+theme_override_fonts/font = ExtResource("11_objetivo")
+theme_override_font_sizes/font_size = 14
+text_overrun_behavior = 3
+vertical_alignment = 1

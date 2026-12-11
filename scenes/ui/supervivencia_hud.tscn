@@ -1,0 +1,145 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/supervivencia_hud.gd" id="1"]
+[ext_resource type="FontFile" path="res://assets/parejas/tipografia/IBMPlexMono-Medium.ttf" id="2"]
+
+[sub_resource type="StyleBoxFlat" id="Marco"]
+content_margin_left = 13.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.057, 0.087, 0.076, 0.97)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.3, 0.49, 0.4, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="Boton"]
+content_margin_left = 11.0
+content_margin_top = 5.0
+content_margin_right = 11.0
+content_margin_bottom = 5.0
+bg_color = Color(0.132, 0.2, 0.15, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.47, 0.6, 0.43, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="BotonActivo"]
+content_margin_left = 11.0
+content_margin_top = 5.0
+content_margin_right = 11.0
+content_margin_bottom = 5.0
+bg_color = Color(0.2, 0.29, 0.21, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.62, 0.72, 0.52, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="Theme" id="Supervivencia"]
+default_font = ExtResource("2")
+default_font_size = 13
+Label/colors/font_color = Color(0.93, 0.94, 0.86, 1)
+ProgressBar/colors/font_color = Color(1, 0.98, 0.94, 1)
+ProgressBar/colors/font_outline_color = Color(0.05, 0.08, 0.06, 0.86)
+ProgressBar/constants/outline_size = 3
+Button/colors/font_color = Color(0.93, 0.94, 0.86, 1)
+Button/styles/normal = SubResource("Boton")
+Button/styles/hover = SubResource("BotonActivo")
+Button/styles/pressed = SubResource("BotonActivo")
+
+[node name="SupervivenciaHUD" type="Control"]
+layout_mode = 3
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("Supervivencia")
+script = ExtResource("1")
+
+[node name="Disposicion" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Marco" type="PanelContainer" parent="Disposicion"]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Marco")
+
+[node name="Contenido" type="VBoxContainer" parent="Disposicion/Marco"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Medidores" type="GridContainer" parent="Disposicion/Marco/Contenido"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="Alerta" type="VBoxContainer" parent="Disposicion/Marco/Contenido"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Separador" type="ColorRect" parent="Disposicion/Marco/Contenido/Alerta"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.3, 0.43, 0.35, 1)
+
+[node name="Accion" type="HBoxContainer" parent="Disposicion/Marco/Contenido/Alerta"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Aviso" type="Label" parent="Disposicion/Marco/Contenido/Alerta/Accion"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(206, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.94, 0.77, 0.51, 1)
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="AbrirMochila" type="Button" parent="Disposicion/Marco/Contenido/Alerta/Accion"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+text = "Abrir mochila"

@@ -23,6 +23,8 @@ const COLOR_IMPACTO := Color("#dd563b")
 ## El mapa puede asignar la energía disponible antes de añadir la escena al árbol.
 @export_range(0, 100) var energia_inicial := 60
 
+var salud_inicial := 1.0
+
 @onready var _interfaz: Control = $Interfaz
 @onready var _particulas: CPUParticles2D = %ParticulasContencion
 @onready var _impacto_jugador: ColorRect = %ImpactoJugador
@@ -63,11 +65,16 @@ func _ready() -> void:
 	_ajustar_particulas()
 	_tirada_impulsada.text = "Impulsar (+%d · −%d energía)" % [BONO_IMPULSO, COSTE_IMPULSO]
 	_iniciar_combate()
+	MusicaFondo.reproducir(MusicaFondo.Pista.BUNQUER)
 	_distinguir_prueba_local.call_deferred()
 
 
 func obtener_energia_gastada() -> int:
 	return _energia_gastada
+
+
+func obtener_fraccion_salud() -> float:
+	return float(_pv_jugador) / vida_inicial
 
 
 func configurar_prueba_local(activa: bool) -> void:
@@ -78,10 +85,9 @@ func obtener_boton_salida() -> Button:
 	return _salir
 
 
-func mostrar_consecuencia_derrota(mensaje: String, partida_perdida: bool) -> void:
-	_mensaje.text = mensaje
-	if partida_perdida:
-		_ronda.text = "PARTIDA PERDIDA"
+func mostrar_retirada() -> void:
+	_mensaje.text = "Te retiras de Contención con 1 de salud."
+	_ronda.text = "RETIRADA"
 
 
 func _distinguir_prueba_local() -> void:
@@ -93,7 +99,7 @@ func _iniciar_combate() -> void:
 	_numero_ronda = 0
 	_energia_gastada = 0
 	_resultado = ""
-	_pv_jugador = vida_inicial
+	_pv_jugador = clampi(roundi(salud_inicial * vida_inicial), 1, vida_inicial)
 	_pv_enemigo = vida_inicial
 	_vida_jugador.max_value = vida_inicial
 	_vida_enemigo.max_value = vida_inicial
@@ -101,7 +107,7 @@ func _iniciar_combate() -> void:
 	_dado_enemigo.mostrar_resultado(0)
 	_actor_jugador.reiniciar()
 	_actor_enemigo.reiniciar()
-	_mostrar_estado("La criatura bloquea el paso. Tira para iniciar el combate.", COLOR_NEUTRO)
+	_mostrar_estado("El Confinado bloquea el paso. Tira para iniciar el combate.", COLOR_NEUTRO)
 	_tirada_normal.grab_focus()
 
 
@@ -120,7 +126,7 @@ func _tirar(usar_energia: bool) -> void:
 	_dado_jugador.iniciar_tirada()
 	_dado_enemigo.iniciar_tirada()
 	_actor_jugador.preparar_tirada()
-	_actor_enemigo.preparar_tirada()
+	_actor_enemigo.preparar_tirada(usar_energia)
 	_sonido_tirada.play()
 	_animacion_tirada = create_tween()
 	_animacion_tirada.tween_method(_animar_dados, 0.0, 1.0, DURACION_TIRADA)
@@ -157,20 +163,20 @@ func _resolver_turno(dado_jugador: int, dado_enemigo: int, usar_energia: bool) -
 	var sonido_turno: AudioStream
 	if _pv_jugador == 0:
 		resultado_turno = "derrota"
-		mensaje = "La criatura te golpea. Te quedaste sin vida."
+		mensaje = "El Confinado te golpea. Te quedaste sin vida."
 		color = COLOR_DANO
 		sonido_turno = SONIDO_DERROTA
 	elif _pv_enemigo == 0:
 		resultado_turno = "victoria"
-		mensaje = "Derrotaste a la criatura. Puedes cruzar hacia la estación."
+		mensaje = "Derrotaste al Confinado. Lleva la señal a la Estación SIA."
 		color = COLOR_ACIERTO
 		sonido_turno = SONIDO_VICTORIA
 	elif dano_jugador > 0:
-		mensaje = "La criatura te golpea. Pierdes 1 PV."
+		mensaje = "El Confinado te golpea. Pierdes 1 PV."
 		color = COLOR_DANO
 		sonido_turno = SONIDO_METAL
 	elif dano_enemigo > 0:
-		mensaje = "Tu golpe le quita 1 PV a la criatura."
+		mensaje = "Tu golpe le quita 1 PV al Confinado."
 		color = COLOR_ACIERTO
 		sonido_turno = SONIDO_GOLPE
 
@@ -195,8 +201,12 @@ func _abandonar() -> void:
 	_resultado = "abandono"
 	_detener_efectos()
 	_actor_jugador.reiniciar()
-	_actor_enemigo.reiniciar()
+	_reiniciar.disabled = true
 	_mostrar_estado("Te retiras de Contención.", COLOR_NEUTRO)
+	await _actor_enemigo.observar_retirada()
+	_reiniciar.disabled = false
+	if _reiniciar.visible:
+		_reiniciar.grab_focus()
 	terminado.emit(_resultado)
 
 
@@ -253,5 +263,5 @@ func _mostrar_estado(mensaje: String, color: Color) -> void:
 	_tirada_normal.disabled = finalizado
 	_tirada_impulsada.disabled = finalizado or _energia_disponible() < COSTE_IMPULSO
 	_salir.disabled = finalizado
-	if finalizado and _reiniciar.visible:
+	if finalizado and _reiniciar.visible and not _reiniciar.disabled:
 		_reiniciar.grab_focus()

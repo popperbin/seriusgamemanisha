@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="seriusgamemanisha"
-run/main_scene="res://scenes/core/menu_principal.tscn"
+run/main_scene="res://scenes/core/juego.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+MusicaFondo="*res://scripts/musica_fondo.gd"
 
 [display]
 

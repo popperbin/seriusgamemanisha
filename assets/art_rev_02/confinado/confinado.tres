@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art_rev_02/confinado/confinado_reposo.png" id="1_reposo"]
+[ext_resource type="Texture2D" path="res://assets/art_rev_02/confinado/confinado_ataque.png" id="2_ataque"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_reposo")
+}],
+"loop": true,
+"name": &"reposo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_reposo")
+}, {
+"duration": 3.0,
+"texture": ExtResource("2_ataque")
+}],
+"loop": false,
+"name": &"ataque",
+"speed": 15.384615
+}]

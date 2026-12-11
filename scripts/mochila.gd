@@ -1,6 +1,7 @@
 extends Node
 
 signal objeto_guardado(id: StringName)
+signal contenido_cambiado
 
 var _objetos: Dictionary[StringName, Dictionary] = {}
 var _recogidos: Dictionary[StringName, bool] = {}
@@ -13,6 +14,7 @@ func guardar_objeto(id: StringName, nombre: String, icono: Texture2D) -> void:
 	_recogidos[id] = true
 	_objetos[id] = {"nombre": nombre, "icono": icono}
 	objeto_guardado.emit(id)
+	contenido_cambiado.emit()
 
 
 func tiene_objeto(id: StringName) -> bool:
@@ -20,7 +22,10 @@ func tiene_objeto(id: StringName) -> bool:
 
 
 func consumir_objeto(id: StringName) -> bool:
-	return _objetos.erase(id)
+	var consumido := _objetos.erase(id)
+	if consumido:
+		contenido_cambiado.emit()
+	return consumido
 
 
 func obtener_objetos() -> Dictionary[StringName, Dictionary]:

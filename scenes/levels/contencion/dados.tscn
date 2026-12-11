@@ -1,23 +1,73 @@
 [gd_scene format=3 uid="uid://bh3n1mexn1cn8"]
 
-[ext_resource type="Script" path="res://scripts/dados/capa_dados.gd" id="1"]
-[ext_resource type="FontFile" path="res://assets/parejas/tipografia/BarlowCondensed-SemiBold.ttf" id="2"]
-[ext_resource type="FontFile" path="res://assets/parejas/tipografia/IBMPlexMono-Medium.ttf" id="3"]
-[ext_resource type="Texture2D" path="res://assets/fondos/sala_contencion.png" id="4"]
-[ext_resource type="Shader" path="res://scenes/levels/contencion/ambiente_contencion.gdshader" id="5"]
-[ext_resource type="Shader" path="res://scenes/levels/contencion/impacto_contencion.gdshader" id="6"]
-[ext_resource type="AudioStream" path="res://assets/audio/juego/dado.ogg" id="7"]
+[ext_resource type="Script" uid="uid://8dat443eyuae" path="res://scripts/dados/capa_dados.gd" id="1"]
+[ext_resource type="FontFile" uid="uid://bdlre35mrhsm6" path="res://assets/parejas/tipografia/BarlowCondensed-SemiBold.ttf" id="2"]
+[ext_resource type="FontFile" uid="uid://dh0jm223k7jin" path="res://assets/parejas/tipografia/IBMPlexMono-Medium.ttf" id="3"]
+[ext_resource type="Texture2D" uid="uid://qqit7xgocd7d" path="res://assets/fondos/sala_contencion.png" id="4"]
+[ext_resource type="Shader" uid="uid://6for7aqkti87" path="res://scenes/levels/contencion/ambiente_contencion.gdshader" id="5"]
+[ext_resource type="Shader" uid="uid://6rldbq3q1hw2" path="res://scenes/levels/contencion/impacto_contencion.gdshader" id="6"]
+[ext_resource type="AudioStream" uid="uid://d2x6d85p1nw77" path="res://assets/audio/juego/dado.ogg" id="7"]
 [ext_resource type="PackedScene" path="res://scenes/levels/contencion/dado_visual.tscn" id="8"]
 [ext_resource type="PackedScene" path="res://scenes/levels/contencion/actor_contencion.tscn" id="9"]
-[ext_resource type="Texture2D" path="res://assets/art_char_01/p1/a_24x40.png" id="10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/combate/mutante.png" id="11"]
-[ext_resource type="SpriteFrames" path="res://assets/art_char_01/cartografo/acciones.tres" id="12"]
+[ext_resource type="Texture2D" uid="uid://4mjp0s3qwy2a" path="res://assets/art_char_01/p1/a_24x40.png" id="10"]
+[ext_resource type="SpriteFrames" path="res://assets/art_rev_02/confinado/confinado.tres" id="11"]
+[ext_resource type="SpriteFrames" uid="uid://bulqiya43ic3n" path="res://assets/art_char_01/cartografo/acciones.tres" id="12"]
+
+[sub_resource type="StyleBoxFlat" id="Foco"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.96, 0.84, 0.6, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="BotonActivo"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.32, 0.32, 0.21, 1)
+border_width_bottom = 2
+border_color = Color(0.94, 0.76, 0.48, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="Boton"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.21, 0.23, 0.16, 1)
+border_width_bottom = 2
+border_color = Color(0.53, 0.56, 0.37, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="BarraVacia"]
+bg_color = Color(0.24, 0.22, 0.18, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="Theme" id="Tema"]
+default_font = ExtResource("3")
+default_font_size = 16
+Button/colors/font_color = Color(0.95, 0.93, 0.84, 1)
+Button/styles/focus = SubResource("Foco")
+Button/styles/hover = SubResource("BotonActivo")
+Button/styles/normal = SubResource("Boton")
+Button/styles/pressed = SubResource("BotonActivo")
+Label/colors/font_color = Color(0.93, 0.91, 0.83, 1)
+ProgressBar/styles/background = SubResource("BarraVacia")
 
 [sub_resource type="ShaderMaterial" id="MaterialAlarma"]
 shader = ExtResource("5")
-
-[sub_resource type="ShaderMaterial" id="MaterialImpacto"]
-shader = ExtResource("6")
+shader_parameter/intensidad_alarma = 0.2
 
 [sub_resource type="Gradient" id="HaloBrasas"]
 offsets = PackedFloat32Array(0, 0.32, 0.57, 1)
@@ -31,14 +81,14 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
+[sub_resource type="Gradient" id="VidaBrasas"]
+offsets = PackedFloat32Array(0, 0.18, 0.72, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.88, 1, 1, 1, 0.62, 1, 1, 1, 0)
+
 [sub_resource type="Gradient" id="TonosBrasas"]
 interpolation_mode = 1
 offsets = PackedFloat32Array(0, 0.38, 0.72, 0.88, 1)
 colors = PackedColorArray(0.88, 0.69, 0.51, 0.9, 0.98, 0.46, 0.23, 0.94, 1, 0.64, 0.29, 0.96, 0.49, 1, 0.14, 0.92, 0.49, 1, 0.14, 0.92)
-
-[sub_resource type="Gradient" id="VidaBrasas"]
-offsets = PackedFloat32Array(0, 0.18, 0.72, 1)
-colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.88, 1, 1, 1, 0.62, 1, 1, 1, 0)
 
 [sub_resource type="StyleBoxFlat" id="Panel"]
 content_margin_left = 28.0
@@ -50,83 +100,34 @@ border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.43, 0.30, 0.24, 1)
+border_color = Color(0.43, 0.3, 0.24, 1)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
-corner_radius_bottom_left = 8
 corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxFlat" id="BarraVacia"]
-bg_color = Color(0.24, 0.22, 0.18, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_left = 3
-corner_radius_bottom_right = 3
+[sub_resource type="ShaderMaterial" id="MaterialImpacto"]
+shader = ExtResource("6")
 
 [sub_resource type="StyleBoxFlat" id="BarraJugador"]
 bg_color = Color(0.68, 0.77, 0.52, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
-corner_radius_bottom_left = 3
 corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxFlat" id="BarraEnemigo"]
 bg_color = Color(0.78, 0.39, 0.33, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
-corner_radius_bottom_left = 3
 corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
-[sub_resource type="StyleBoxFlat" id="Boton"]
-content_margin_left = 16.0
-content_margin_right = 16.0
-bg_color = Color(0.21, 0.23, 0.16, 1)
-border_width_bottom = 2
-border_color = Color(0.53, 0.56, 0.37, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_left = 6
-corner_radius_bottom_right = 6
-
-[sub_resource type="StyleBoxFlat" id="BotonActivo"]
-content_margin_left = 16.0
-content_margin_right = 16.0
-bg_color = Color(0.32, 0.32, 0.21, 1)
-border_width_bottom = 2
-border_color = Color(0.94, 0.76, 0.48, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_left = 6
-corner_radius_bottom_right = 6
-
-[sub_resource type="StyleBoxFlat" id="Foco"]
-draw_center = false
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.96, 0.84, 0.6, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_left = 6
-corner_radius_bottom_right = 6
-
-[sub_resource type="Theme" id="Tema"]
-default_font = ExtResource("3")
-default_font_size = 16
-Label/colors/font_color = Color(0.93, 0.91, 0.83, 1)
-Button/colors/font_color = Color(0.95, 0.93, 0.84, 1)
-Button/styles/normal = SubResource("Boton")
-Button/styles/hover = SubResource("BotonActivo")
-Button/styles/pressed = SubResource("BotonActivo")
-Button/styles/focus = SubResource("Foco")
-ProgressBar/styles/background = SubResource("BarraVacia")
-
-[node name="Capa Dados" type="CanvasLayer"]
+[node name="Capa Dados" type="CanvasLayer" unique_id=166442464]
 layer = 3
 script = ExtResource("1")
 
-[node name="Interfaz" type="Control" parent="."]
+[node name="Interfaz" type="Control" parent="." unique_id=125516146]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -135,28 +136,30 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Tema")
 
-[node name="Fondo" type="TextureRect" parent="Interfaz"]
+[node name="Fondo" type="TextureRect" parent="Interfaz" unique_id=1788870635]
 texture_filter = 1
 material = SubResource("MaterialAlarma")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("4")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="ParticulasContencion" type="CPUParticles2D" parent="Interfaz"]
+[node name="ParticulasContencion" type="CPUParticles2D" parent="Interfaz" unique_id=300128078]
 unique_name_in_owner = true
 z_index = 1
 texture_filter = 1
 position = Vector2(640, 360)
 amount = 104
+texture = SubResource("Brasa")
 lifetime = 6.0
 preprocess = 6.0
 lifetime_randomness = 0.32
-texture = SubResource("Brasa")
 emission_shape = 3
 emission_rect_extents = Vector2(720, 405)
 direction = Vector2(0.76, -1)
@@ -169,39 +172,42 @@ scale_amount_max = 0.68
 color_ramp = SubResource("VidaBrasas")
 color_initial_ramp = SubResource("TonosBrasas")
 
-[node name="Alerta" type="ColorRect" parent="Interfaz"]
+[node name="Alerta" type="ColorRect" parent="Interfaz" unique_id=596442]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 4.0
+grow_horizontal = 2
 mouse_filter = 2
-color = Color(0.74, 0.35, 0.30, 1)
+color = Color(0.74, 0.35, 0.3, 1)
 
-[node name="Margen" type="MarginContainer" parent="Interfaz"]
+[node name="Margen" type="MarginContainer" parent="Interfaz" unique_id=1762684808]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/margin_left = 44
 theme_override_constants/margin_right = 44
 
-[node name="Contenido" type="VBoxContainer" parent="Interfaz/Margen"]
+[node name="Contenido" type="VBoxContainer" parent="Interfaz/Margen" unique_id=1623105415]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 10
 
-[node name="Barra" type="HBoxContainer" parent="Interfaz/Margen/Contenido"]
+[node name="Barra" type="HBoxContainer" parent="Interfaz/Margen/Contenido" unique_id=495950406]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Ronda" type="Label" parent="Interfaz/Margen/Contenido/Barra"]
+[node name="Ronda" type="Label" parent="Interfaz/Margen/Contenido/Barra" unique_id=179495159]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.94, 0.65, 0.56, 1)
 text = "ENCUENTRO"
 
-[node name="Reiniciar" type="Button" parent="Interfaz/Margen/Contenido/Barra"]
+[node name="Reiniciar" type="Button" parent="Interfaz/Margen/Contenido/Barra" unique_id=284399291]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(0, 38)
@@ -209,20 +215,20 @@ layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "Reiniciar"
 
-[node name="Salir" type="Button" parent="Interfaz/Margen/Contenido/Barra"]
+[node name="Salir" type="Button" parent="Interfaz/Margen/Contenido/Barra" unique_id=573143598]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 38)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "Retirarse"
 
-[node name="Titulo" type="Label" parent="Interfaz/Margen/Contenido"]
+[node name="Titulo" type="Label" parent="Interfaz/Margen/Contenido" unique_id=1045008059]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2")
 theme_override_font_sizes/font_size = 54
 text = "Contención"
 
-[node name="Reglas" type="Label" parent="Interfaz/Margen/Contenido"]
+[node name="Reglas" type="Label" parent="Interfaz/Margen/Contenido" unique_id=2121257450]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.87, 0.83, 0.76, 1)
 theme_override_colors/font_shadow_color = Color(0.05, 0.035, 0.025, 0.9)
@@ -231,38 +237,39 @@ theme_override_constants/shadow_offset_y = 2
 text = "Ambos tiran un dado. La tirada mayor hace 1 de daño. En empate, ambos conservan su vida."
 autowrap_mode = 3
 
-[node name="Contrincantes" type="HBoxContainer" parent="Interfaz/Margen/Contenido"]
+[node name="Contrincantes" type="HBoxContainer" parent="Interfaz/Margen/Contenido" unique_id=1854771374]
 layout_mode = 2
 theme_override_constants/separation = 22
 
-[node name="Jugador" type="PanelContainer" parent="Interfaz/Margen/Contenido/Contrincantes"]
+[node name="Jugador" type="PanelContainer" parent="Interfaz/Margen/Contenido/Contrincantes" unique_id=2092506661]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("Panel")
 
-[node name="ImpactoJugador" type="ColorRect" parent="Interfaz/Margen/Contenido/Contrincantes/Jugador"]
+[node name="ImpactoJugador" type="ColorRect" parent="Interfaz/Margen/Contenido/Contrincantes/Jugador" unique_id=1640902202]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
 material = SubResource("MaterialImpacto")
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Datos" type="VBoxContainer" parent="Interfaz/Margen/Contenido/Contrincantes/Jugador"]
+[node name="Datos" type="VBoxContainer" parent="Interfaz/Margen/Contenido/Contrincantes/Jugador" unique_id=991144474]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Nombre" type="Label" parent="Interfaz/Margen/Contenido/Contrincantes/Jugador/Datos"]
+[node name="Nombre" type="Label" parent="Interfaz/Margen/Contenido/Contrincantes/Jugador/Datos" unique_id=1237223192]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2")
 theme_override_font_sizes/font_size = 33
 text = "Tú"
 
-[node name="DadoJugador" parent="Interfaz/Margen/Contenido/Contrincantes/Jugador/Datos" instance=ExtResource("8")]
+[node name="DadoJugador" parent="Interfaz/Margen/Contenido/Contrincantes/Jugador/Datos" unique_id=200294052 instance=ExtResource("8")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="ActorJugador" parent="Interfaz/Margen/Contenido/Contrincantes/Jugador/Datos" instance=ExtResource("9")]
+[node name="ActorJugador" parent="Interfaz/Margen/Contenido/Contrincantes/Jugador/Datos" unique_id=1603072865 instance=ExtResource("9")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 162)
 layout_mode = 2
 pose_provisional = ExtResource("10")
 animaciones = ExtResource("12")
@@ -271,90 +278,92 @@ clip_tirada = &"interaccion"
 clip_derrota = &"derrota"
 escala_sprite = 2.65
 
-[node name="PVJugador" type="Label" parent="Interfaz/Margen/Contenido/Contrincantes/Jugador/Datos"]
+[node name="PVJugador" type="Label" parent="Interfaz/Margen/Contenido/Contrincantes/Jugador/Datos" unique_id=2005946219]
 unique_name_in_owner = true
 layout_mode = 2
 text = "3 / 3 PV"
 
-[node name="VidaJugador" type="ProgressBar" parent="Interfaz/Margen/Contenido/Contrincantes/Jugador/Datos"]
+[node name="VidaJugador" type="ProgressBar" parent="Interfaz/Margen/Contenido/Contrincantes/Jugador/Datos" unique_id=865304327]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
 theme_override_styles/fill = SubResource("BarraJugador")
 show_percentage = false
 
-[node name="Enemigo" type="PanelContainer" parent="Interfaz/Margen/Contenido/Contrincantes"]
+[node name="Enemigo" type="PanelContainer" parent="Interfaz/Margen/Contenido/Contrincantes" unique_id=1641106012]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("Panel")
 
-[node name="ImpactoEnemigo" type="ColorRect" parent="Interfaz/Margen/Contenido/Contrincantes/Enemigo"]
+[node name="ImpactoEnemigo" type="ColorRect" parent="Interfaz/Margen/Contenido/Contrincantes/Enemigo" unique_id=2050160837]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
 material = SubResource("MaterialImpacto")
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Datos" type="VBoxContainer" parent="Interfaz/Margen/Contenido/Contrincantes/Enemigo"]
+[node name="Datos" type="VBoxContainer" parent="Interfaz/Margen/Contenido/Contrincantes/Enemigo" unique_id=1958045692]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Nombre" type="Label" parent="Interfaz/Margen/Contenido/Contrincantes/Enemigo/Datos"]
+[node name="Nombre" type="Label" parent="Interfaz/Margen/Contenido/Contrincantes/Enemigo/Datos" unique_id=187639641]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2")
 theme_override_font_sizes/font_size = 33
-text = "Criatura"
+text = "El Confinado"
 
-[node name="DadoEnemigo" parent="Interfaz/Margen/Contenido/Contrincantes/Enemigo/Datos" instance=ExtResource("8")]
+[node name="DadoEnemigo" parent="Interfaz/Margen/Contenido/Contrincantes/Enemigo/Datos" unique_id=1397659189 instance=ExtResource("8")]
 unique_name_in_owner = true
 layout_mode = 2
 luz = Color(0.96, 0.52, 0.39, 1)
 variante = 1
 
-[node name="ActorEnemigo" parent="Interfaz/Margen/Contenido/Contrincantes/Enemigo/Datos" instance=ExtResource("9")]
+[node name="ActorEnemigo" parent="Interfaz/Margen/Contenido/Contrincantes/Enemigo/Datos" unique_id=1656829191 instance=ExtResource("9")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 162)
 layout_mode = 2
-pose_provisional = ExtResource("11")
-escala_sprite = 0.91
+animaciones = ExtResource("11")
+escala_sprite = 2.25
 lado_enemigo = true
+respiracion_en_reposo = true
 
-[node name="PVEnemigo" type="Label" parent="Interfaz/Margen/Contenido/Contrincantes/Enemigo/Datos"]
+[node name="PVEnemigo" type="Label" parent="Interfaz/Margen/Contenido/Contrincantes/Enemigo/Datos" unique_id=1202067424]
 unique_name_in_owner = true
 layout_mode = 2
 text = "3 / 3 PV"
 
-[node name="VidaEnemigo" type="ProgressBar" parent="Interfaz/Margen/Contenido/Contrincantes/Enemigo/Datos"]
+[node name="VidaEnemigo" type="ProgressBar" parent="Interfaz/Margen/Contenido/Contrincantes/Enemigo/Datos" unique_id=478456286]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
 theme_override_styles/fill = SubResource("BarraEnemigo")
 show_percentage = false
 
-[node name="Mensaje" type="Label" parent="Interfaz/Margen/Contenido"]
+[node name="Mensaje" type="Label" parent="Interfaz/Margen/Contenido" unique_id=440401753]
 unique_name_in_owner = true
 layout_mode = 2
-text = "La criatura bloquea el paso. Tira para iniciar el combate."
+text = "El Confinado bloquea el paso. Tira para iniciar el combate."
 autowrap_mode = 3
 
-[node name="Acciones" type="HBoxContainer" parent="Interfaz/Margen/Contenido"]
+[node name="Acciones" type="HBoxContainer" parent="Interfaz/Margen/Contenido" unique_id=644783952]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="TiradaNormal" type="Button" parent="Interfaz/Margen/Contenido/Acciones"]
+[node name="TiradaNormal" type="Button" parent="Interfaz/Margen/Contenido/Acciones" unique_id=1650441686]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(160, 48)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "Tirar dados"
 
-[node name="TiradaImpulsada" type="Button" parent="Interfaz/Margen/Contenido/Acciones"]
+[node name="TiradaImpulsada" type="Button" parent="Interfaz/Margen/Contenido/Acciones" unique_id=828397513]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "Impulsar"
 
-[node name="Energia" type="Label" parent="Interfaz/Margen/Contenido/Acciones"]
+[node name="Energia" type="Label" parent="Interfaz/Margen/Contenido/Acciones" unique_id=1900408786]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -362,16 +371,16 @@ theme_override_colors/font_color = Color(0.94, 0.76, 0.48, 1)
 text = "ENERGÍA  60"
 horizontal_alignment = 2
 
-[node name="SonidoTirada" type="AudioStreamPlayer" parent="."]
+[node name="SonidoTirada" type="AudioStreamPlayer" parent="." unique_id=370861170]
 unique_name_in_owner = true
 stream = ExtResource("7")
 volume_db = -6.0
 
-[node name="SonidoResultado" type="AudioStreamPlayer" parent="."]
+[node name="SonidoResultado" type="AudioStreamPlayer" parent="." unique_id=339272277]
 unique_name_in_owner = true
 volume_db = -5.0
 
 [connection signal="pressed" from="Interfaz/Margen/Contenido/Barra/Reiniciar" to="." method="_iniciar_combate"]
 [connection signal="pressed" from="Interfaz/Margen/Contenido/Barra/Salir" to="." method="_abandonar"]
-[connection signal="pressed" from="Interfaz/Margen/Contenido/Acciones/TiradaNormal" to="." method="_tirar" binds=[false]]
-[connection signal="pressed" from="Interfaz/Margen/Contenido/Acciones/TiradaImpulsada" to="." method="_tirar" binds=[true]]
+[connection signal="pressed" from="Interfaz/Margen/Contenido/Acciones/TiradaNormal" to="." method="_tirar" binds= [false]]
+[connection signal="pressed" from="Interfaz/Margen/Contenido/Acciones/TiradaImpulsada" to="." method="_tirar" binds= [true]]
