@@ -76,6 +76,16 @@ func iniciar() -> void:
 	cuerpo = f.mapa.get_node("CharacterBody2D")
 	var mini = f.mapa.get_node("Minimapa")
 	assert(mini.proyectar(Vector2.ZERO).is_equal_approx(mini.TAMANO/2))
+	Input.action_press("ui_right")
+	Input.action_press("ui_up")
+	for i in 6: await physics_frame
+	assert(f.mapa.cartografo.animation == &"caminar_norte")
+	Input.action_release("ui_up")
+	Input.action_release("ui_right")
+	for i in 4: await physics_frame
+	assert(f.mapa.cartografo.animation == &"reposo_norte")
+	assert(mini.proyectar(cuerpo.position).x > mini.TAMANO.x / 2)
+	assert(mini.proyectar(cuerpo.position).y < mini.TAMANO.y / 2)
 	for id in ["almacen","laboratorio","contencion"]:
 		if not await puerta(id):
 			quit(1)

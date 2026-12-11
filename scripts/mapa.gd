@@ -12,10 +12,11 @@ func _physics_process(_delta: float) -> void:
 	if paso.is_zero_approx():
 		cartografo.play("reposo_" + rumbo)
 		return
-	if absf(paso.x) > absf(paso.y):
-		rumbo = "este" if paso.x > 0 else "oeste"
+	var direccion: Vector2 = $CharacterBody2D.direccion_visual
+	if absf(direccion.x) > absf(direccion.y):
+		rumbo = "este" if direccion.x > 0 else "oeste"
 	else:
-		rumbo = "sur" if paso.y > 0 else "norte"
+		rumbo = "sur" if direccion.y > 0 else "norte"
 	cartografo.play("caminar_" + rumbo)
 
 
