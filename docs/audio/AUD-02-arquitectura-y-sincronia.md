@@ -50,6 +50,12 @@ El recurso [buses_matnichan.tres](../../assets/audio/aud_02/buses_matnichan.tres
 
 El módulo listo para instanciar o copiar en `INT-02` es [orquestador_aud02.gd](../../assets/audio/aud_02/orquestador_aud02.gd).
 
+- **Compatibilidad directa con `scripts/audio_partida.gd` de `INT-02` (PR #35):**
+  - Llamar a `orquestador.conectar_audio_partida(flujo.audio)` suscribe automáticamente `flujo.audio.marca(evento, cuadro)` mediante `al_marca_int02(...)`:
+    - `marca(&"paso", 0|3)` alterna pasos en tierra (`exterior`) u hormigón (`almacen`/`laboratorio`/`contencion`).
+    - `marca(&"contacto", 1)`, `marca(&"aro_suelo", 3)`, `impulso`, `preparacion`, `dano`, `defensa`, `victoria` y `retirada` disparan los SFX sincronizados del Confinado.
+  - **Compatibilidad automática de buses:** si `INT-02` conserva su `default_bus_layout.tres` (`Master`, `Musica`, `Ambiente`, `Radio`, `Efectos`), `OrquestadorAud02` respeta ese layout y enruta `SFX`/`UI` a `Efectos` y `Sintonia` a `Radio` automáticamente (sin pisar los volúmenes calibrados por Astra).
+
 ### A. `ART-ENM-02` — Combate en Contención (`Interfaz/EscenaActores`)
 
 Conectar `actores.marca_audio.connect(orquestador.al_marca_combate)` y `dados.reiniciar` / `abandono` a `orquestador.cancelar_combate()`.

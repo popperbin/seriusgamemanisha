@@ -74,6 +74,8 @@ const RUTAS_SINTONIA := {
 	"refugio_07": "res://assets/audio/aud_02/ogg/aud02_sfx_refugio07_onda.ogg",
 }
 
+@export var sobrescribir_bus_layout := true
+
 var _musica_a: AudioStreamPlayer
 var _musica_b: AudioStreamPlayer
 var _musica_activa := 0
@@ -88,6 +90,7 @@ var _sintonia_player: AudioStreamPlayer
 var _tween_musica: Tween
 var _tween_ambiente: Tween
 var _paso_par := false
+var _superficie_actual := "earth"
 var _musica_actual_id := ""
 var _ambiente_actual_id := ""
 var _variantes_menu := ["menu_p3", "menu_p1", "menu_p2"]
@@ -95,15 +98,16 @@ var _idx_menu := 0
 
 
 func _ready() -> void:
-	aplicar_layout_buses()
-	_musica_a = _crear_player("MusicaA", &"Musica")
-	_musica_b = _crear_player("MusicaB", &"Musica")
-	_ambiente_a = _crear_player("AmbienteA", &"Ambiente")
-	_ambiente_b = _crear_player("AmbienteB", &"Ambiente")
-	_sfx_combate = _crear_player("SfxCombate", &"SFX")
-	_sfx_pasos = _crear_player("SfxPasos", &"SFX")
-	_ui_player = _crear_player("UiPlayer", &"UI")
-	_sintonia_player = _crear_player("SintoniaPlayer", &"Sintonia")
+	if sobrescribir_bus_layout and AudioServer.get_bus_index(&"Efectos") == -1:
+		aplicar_layout_buses()
+	_musica_a = _crear_player("MusicaA", &"Musica", &"Master")
+	_musica_b = _crear_player("MusicaB", &"Musica", &"Master")
+	_ambiente_a = _crear_player("AmbienteA", &"Ambiente", &"Master")
+	_ambiente_b = _crear_player("AmbienteB", &"Ambiente", &"Master")
+	_sfx_combate = _crear_player("SfxCombate", &"SFX", &"Efectos")
+	_sfx_pasos = _crear_player("SfxPasos", &"SFX", &"Efectos")
+	_ui_player = _crear_player("UiPlayer", &"UI", &"Efectos")
+	_sintonia_player = _crear_player("SintoniaPlayer", &"Sintonia", &"Radio")
 
 
 func _exit_tree() -> void:
@@ -124,12 +128,46 @@ func aplicar_layout_buses() -> void:
 		AudioServer.set_bus_layout(BUS_LAYOUT)
 
 
-func _crear_player(nombre: String, bus: StringName) -> AudioStreamPlayer:
+func _crear_player(nombre: String, bus: StringName, respaldo: StringName) -> AudioStreamPlayer:
 	var p := AudioStreamPlayer.new()
 	p.name = nombre
-	p.bus = bus if AudioServer.get_bus_index(bus) != -1 else &"Master"
+	if AudioServer.get_bus_index(bus) != -1:
+		p.bus = bus
+	elif AudioServer.get_bus_index(respaldo) != -1:
+		p.bus = respaldo
+	else:
+		p.bus = &"Master"
 	add_child(p)
 	return p
+
+
+## Conecta directamente con `flujo.audio` (scripts/audio_partida.gd de INT-02).
+func conectar_audio_partida(audio_partida: Node) -> void:
+	if audio_partida != null and audio_partida.has_signal("marca"):
+		if not audio_partida.marca.is_connected(al_marca_int02):
+			audio_partida.marca.connect(al_marca_int02)
+
+
+func al_marca_int02(evento: StringName, cuadro: int) -> void:
+	match evento:
+		&"exterior":
+			_superficie_actual = "earth"
+		&"almacen", &"laboratorio", &"contencion":
+			_superficie_actual = "concrete"
+		&"paso":
+			_paso_par = not _paso_par
+			var clave := ("paso_tierra_a" if _paso_par else "paso_tierra_b") if _superficie_actual == "earth" else ("paso_hormigon_a" if _paso_par else "paso_hormigon_b")
+			reproducir_sfx_en(_sfx_pasos, StringName(clave))
+		&"impulso", &"preparacion", &"contacto", &"dano", &"defensa", &"aro_suelo", &"victoria", &"retirada":
+			al_marca_combate(evento, cuadro)
+		&"radio":
+			if cuadro == 0:
+				reproducir_sfx_en(_sfx_pasos, &"medidor_alzar")
+		&"interaccion":
+			if cuadro == 2:
+				reproducir_sfx_en(_sfx_pasos, &"interaccion")
+		_:
+			pass
 
 
 func cambiar_contexto(escena: String, fundido_s: float = 0.85, reproducir_transicion: bool = false) -> void:
