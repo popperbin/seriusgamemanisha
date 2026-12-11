@@ -1,0 +1,420 @@
+{
+  "capitulo": "El agua primero",
+  "estado": "propuesto",
+  "inicio": "visita",
+  "valores": {"raciones": 2, "energia": 60, "salud": 60, "aislados": 0, "custodios": 0, "recuperadores": 0, "restauradores": 0},
+  "emisores": {"ordenanza": "Ordenanza", "peaje": "El del peaje"},
+  "escenas": {
+    "visita": {
+      "titulo": "1 · La visita", "lugar": "La estación, de mañana",
+      "lineas": [
+        ["", "Alguien golpea la puerta de la estación. Es la primera vez en doce años que golpean."],
+        ["remedios", "No vengo por su máquina. Vengo por el agua."],
+        ["ingeniero", "¿Qué le pasa al agua?"],
+        ["remedios", "Que la hiervo y sigue marrón. Y la niña sigue con fiebre."]
+      ],
+      "opciones": [
+        {"texto": "Preguntar por la niña antes que por el agua", "ir": "nina", "cambia": {"aislados": 1}},
+        {"texto": "Salir hacia la central", "ir": "puerta"}
+      ]
+    },
+    "nina": {
+      "titulo": "1 · La visita", "lugar": "La estación",
+      "lineas": [
+        ["ingeniero", "¿Desde cuándo tiene fiebre?"],
+        ["remedios", "Desde las lluvias. Pregunta usted como la máquina."],
+        ["ingeniero", "La máquina no preguntaba."],
+        ["remedios", "No. Cobraba."],
+        ["", "Remedios deja de mirar la antena y lo mira a él."]
+      ],
+      "opciones": [{"texto": "Salir hacia la central", "ir": "puerta"}]
+    },
+    "puerta": {
+      "titulo": "2 · La puerta", "lugar": "La central, al noreste",
+      "lineas": [
+        ["", "El pasillo de entrada es lo único barrido en toda la ruina. Un mostrador con ruedas choca contra una pared caída, se disculpa y vuelve."],
+        ["@I06"],
+        ["ordenanza", "Bienvenido. ¿Trae comprobante?"]
+      ],
+      "opciones": [
+        {"tipo": "Sin combate", "texto": "Darle su certificado: es el único papel sellado que tiene", "ir": "dentro_certificado", "cambia": {"sin_titulo": 1}},
+        {"tipo": "Sin combate", "texto": "Sentarse en la sala de espera hasta que se descargue (−10 energía)", "ir": "dentro_espera", "cambia": {"energia": -10}},
+        {"tipo": "Sin combate", "texto": "Abrirle el panel y borrar su recorrido", "ir": "dentro_borrado", "cambia": {"borro_ordenanza": 1, "custodios": -1}}
+      ]
+    },
+    "dentro_certificado": {
+      "titulo": "2 · La puerta", "lugar": "La central",
+      "lineas": [
+        ["ordenanza", "Veo que no fue necesario que asistiera. Adelante."],
+        ["", "Lo sella, lo archiva y se aparta. El Ingeniero no lo pide de vuelta."]
+      ],
+      "opciones": [{"texto": "Entrar", "ir": "faltantes"}]
+    },
+    "dentro_espera": {
+      "titulo": "2 · La puerta", "lugar": "La central, sala de espera",
+      "lineas": [
+        ["ordenanza", "Su turno es el 4.113. Estamos atendiendo el 12."],
+        ["", "Seis horas después, el Ordenanza se apaga a media disculpa. El certificado sigue en el bolsillo."]
+      ],
+      "opciones": [{"texto": "Entrar", "ir": "faltantes"}]
+    },
+    "dentro_borrado": {
+      "titulo": "2 · La puerta", "lugar": "La central",
+      "lineas": [
+        ["ordenanza", "Bienvenido. ¿Trae… dónde es aquí?"],
+        ["", "Se queda quieto en medio del pasillo. Desde mañana, nadie lo barre."]
+      ],
+      "opciones": [{"texto": "Entrar", "ir": "faltantes"}]
+    },
+    "faltantes": {
+      "titulo": "2 · La puerta", "lugar": "La sala de turbinas",
+      "lineas": [
+        ["", "La turbina está entera. Faltan tres cosas: el plano, una rueda dentada y los filtros del agua."],
+        ["ingeniero", "El plano primero. Si no, voy a inventar."]
+      ],
+      "opciones": [{"texto": "Ir al Laboratorio: Aurelio guarda allí sus copias", "ir": "polillas"}]
+    },
+    "polillas": {
+      "titulo": "3 · El plano", "lugar": "El Laboratorio",
+      "lineas": [
+        ["", "Huele a papel mojado. Cientos de polillas pequeñas trabajan sobre las pilas."],
+        ["aurelio", "Buenos días. Disculpe el desorden. Me están comiendo del tomo cuatro al nueve."]
+      ],
+      "opciones": [
+        {"tipo": "Sin combate", "texto": "Conectar el secador de la sala: sin humedad se van (−10 energía)", "ir": "plano", "cambia": {"energia": -10, "custodios": 1, "archivo_seco": 1}},
+        {"texto": "Ir al grano: buscar el plano y dejar las polillas", "ir": "plano"}
+      ]
+    },
+    "plano": {
+      "titulo": "3 · El plano", "lugar": "El Laboratorio",
+      "lineas": [
+        ["aurelio", "El plano de la central. Está en nueve pedazos, por seguridad."],
+        ["ingeniero", "¿Seguridad de quién?"],
+        ["aurelio", "Del plano."]
+      ],
+      "opciones": [
+        {"tipo": "Minijuego (simulado)", "texto": "Rompecabezas: lo armo", "ir": "errata", "cambia": {"custodios": 1}},
+        {"tipo": "Minijuego (simulado)", "texto": "Rompecabezas: no me sale; que Aurelio me muestre su copia", "ir": "errata"}
+      ]
+    },
+    "errata": {
+      "titulo": "3 · El plano", "lugar": "El Laboratorio",
+      "lineas": [
+        ["aurelio", "Paso nueve: abrir la válvula de retorno."],
+        ["ingeniero", "Si la abro, se inunda la sala."],
+        ["aurelio", "Sí. Cada primavera."],
+        ["@S08"],
+        ["aurelio", "¿Usted puede autorizar la corrección? ¿Tiene título?"],
+        ["ingeniero", "Lo dejé en la puerta.", {"si": {"sin_titulo": 1}}],
+        ["ingeniero", "Este. Dice que no hizo falta que asistiera.", {"sin": ["sin_titulo"]}],
+        ["aurelio", "Magnífico sello.", {"sin": ["sin_titulo"]}]
+      ],
+      "opciones": [
+        {"texto": "Tachar, corregir y firmar", "ir": "firma", "cambia": {"custodios": 1}},
+        {"texto": "Anotar la corrección al margen y dejar que la copie él", "ir": "margen", "cambia": {"custodios": 2}},
+        {"texto": "No tocar el manual: se hará como está escrito", "ir": "obedece", "cambia": {"inundacion": 1}}
+      ]
+    },
+    "firma": {
+      "titulo": "3 · El plano", "lugar": "El Laboratorio",
+      "lineas": [["", "Firma. No se entiende lo que pone."], ["aurelio", "Ilegible. Perfecto: parece oficial."]],
+      "opciones": [{"texto": "Ir al Almacén a buscar la rueda dentada", "ir": "pieza"}]
+    },
+    "margen": {
+      "titulo": "3 · El plano", "lugar": "El Laboratorio",
+      "lineas": [
+        ["", "Aurelio moja la pluma. Se queda un minuto con ella en el aire y escribe «cerrar»."],
+        ["aurelio", "Es la primera palabra mía que hay en este tomo."]
+      ],
+      "opciones": [{"texto": "Ir al Almacén a buscar la rueda dentada", "ir": "pieza"}]
+    },
+    "obedece": {
+      "titulo": "3 · El plano", "lugar": "El Laboratorio",
+      "lineas": [["aurelio", "Gracias. Temía que quisiera mejorarlo."], ["ingeniero", "Voy a llevar botas."]],
+      "opciones": [{"texto": "Ir al Almacén a buscar la rueda dentada", "ir": "pieza"}]
+    },
+    "pieza": {
+      "titulo": "4 · La pieza", "lugar": "El Almacén",
+      "lineas": [
+        ["tuerca", "No me enseñes el papel."],
+        ["ingeniero", "Ya no lo tengo.", {"si": {"sin_titulo": 1}}],
+        ["tuerca", "Mejor. Las manos. ¿Y esas quemaduras?"],
+        ["ingeniero", "Tres placas."],
+        ["tuerca", "¿Y la cuarta?"],
+        ["ingeniero", "Encendió."],
+        ["tuerca", "La única rueda que te sirve está en la bomba de mi pueblo."]
+      ],
+      "opciones": [
+        {"tipo": "Minijuego (simulado)", "texto": "Parejas: buscar piezas que combinen y fabricar otra entre los dos (−10 energía)", "ir": "fabricada", "cambia": {"energia": -10, "recuperadores": 2, "pieza_nueva": 1}},
+        {"texto": "Pedirle la de su bomba «solo por unas semanas»", "ir": "prestada", "cambia": {"recuperadores": -1, "pieza_prestada": 1}}
+      ]
+    },
+    "fabricada": {
+      "titulo": "4 · La pieza", "lugar": "El Almacén",
+      "lineas": [["@S09"], ["", "La rueda nueva tiene un diente de otro color. Gira."]],
+      "opciones": [{"texto": "Cruzar el puente hacia la planta de agua", "ir": "peaje"}]
+    },
+    "prestada": {
+      "titulo": "4 · La pieza", "lugar": "El Almacén",
+      "lineas": [["tuerca", "Unas semanas. Mi huerta no sabe contar semanas."]],
+      "opciones": [{"texto": "Cruzar el puente hacia la planta de agua", "ir": "peaje"}]
+    },
+    "peaje": {
+      "titulo": "Encuentro · El peaje", "lugar": "El puente norte",
+      "lineas": [
+        ["@I17"],
+        ["", "Una pantalla de SIA, apagada y adornada con flores de plástico. Tres personas con chaleco de asistencia."],
+        ["peaje", "Para cruzar hace falta suscripción. Tenemos Básico, Plus y Familiar."],
+        ["ingeniero", "¿Qué incluye el Básico?"],
+        ["peaje", "Cruzar."]
+      ],
+      "opciones": [
+        {"tipo": "Sin combate", "texto": "Pagar el plan Básico (1 ración)", "ir": "peaje_pagado", "si": {"raciones": 1}, "cambia": {"raciones": -1}},
+        {"tipo": "Sin combate", "texto": "Preguntar por qué cobran, y arreglarles la bomba con lo que enseñó Tuerca (−15 energía)", "ir": "peaje_bomba", "si": {"recuperadores": 1}, "cambia": {"energia": -15, "peaje_amigo": 1, "recuperadores": 1}},
+        {"tipo": "Sin combate", "texto": "Tocar la pantalla delante de todos: no enciende", "ir": "peaje_pantalla", "cambia": {"peaje_roto": 1}},
+        {"tipo": "Combate", "texto": "Pasar a la fuerza", "ir": "peaje_combate"}
+      ]
+    },
+    "peaje_pagado": {
+      "titulo": "Encuentro · El peaje", "lugar": "El puente norte",
+      "lineas": [["peaje", "Gracias por elegirnos. Su suscripción vence al otro lado."]],
+      "opciones": [{"texto": "Seguir a la planta", "ir": "filtro"}]
+    },
+    "peaje_bomba": {
+      "titulo": "Encuentro · El peaje", "lugar": "El puente norte",
+      "lineas": [
+        ["peaje", "Nos quedamos sin bomba hace dos veranos. Esto era lo único que daba de comer."],
+        ["", "La bomba tose y saca agua. Nadie vuelve a mirar la pantalla."]
+      ],
+      "opciones": [{"texto": "Seguir a la planta", "ir": "filtro"}]
+    },
+    "peaje_pantalla": {
+      "titulo": "Encuentro · El peaje", "lugar": "El puente norte",
+      "lineas": [
+        ["", "Aprieta el botón tres veces. Nada."],
+        ["peaje", "Está en mantenimiento."],
+        ["", "La más joven se quita el chaleco. Los otros dos no. Lo dejan pasar sin mirarlo."]
+      ],
+      "opciones": [{"texto": "Seguir a la planta", "ir": "filtro"}]
+    },
+    "peaje_combate": {
+      "titulo": "Encuentro · El peaje", "lugar": "El puente norte",
+      "lineas": [["", "Son tres, con herramientas. Ninguno parece haber peleado nunca."]],
+      "opciones": [
+        {"tipo": "Dados (simulado)", "texto": "Gano la pelea (−10 salud)", "ir": "peaje_ganado", "cambia": {"salud": -10, "peaje_golpeado": 1}},
+        {"tipo": "Dados (simulado)", "texto": "Pierdo la pelea (−20 salud)", "ir": "peaje_perdido", "cambia": {"salud": -20, "peaje_golpeado": 1}}
+      ]
+    },
+    "peaje_ganado": {
+      "titulo": "Encuentro · El peaje", "lugar": "El puente norte",
+      "lineas": [["", "Cruza. Detrás, alguien le grita que su pueblo no tiene agua."]],
+      "opciones": [{"texto": "Seguir a la planta", "ir": "filtro"}]
+    },
+    "peaje_perdido": {
+      "titulo": "Encuentro · El peaje", "lugar": "El puente norte",
+      "lineas": [["", "Despierta al otro lado del puente, con una venda hecha con un chaleco."]],
+      "opciones": [{"texto": "Seguir a la planta", "ir": "filtro"}]
+    },
+    "filtro": {
+      "titulo": "5 · El filtro", "lugar": "La planta AGUA-01",
+      "lineas": [
+        ["@I04"],
+        ["remedios", "¿Eso va a limpiar el agua de la niña?"],
+        ["ingeniero", "Eso ya la limpia. Falta convencerlo de quedarse en el tanque."],
+        ["@I14"]
+      ],
+      "opciones": [
+        {"tipo": "Sin combate", "texto": "Enfriar el frasco con agua de la quebrada y cargarlo despacio (−10 energía)", "ir": "filtro_frio", "cambia": {"energia": -10, "filtro_sano": 1, "aislados": 1}},
+        {"tipo": "Sin combate", "texto": "Poner una lámpara en el tanque y dejar que el musgo camine solo hasta ella (−20 energía)", "ir": "filtro_lampara", "cambia": {"energia": -20, "filtro_sano": 1}},
+        {"tipo": "A la fuerza", "texto": "Quemar lo que estorba y meter el resto a paladas", "ir": "filtro_quemado", "cambia": {"filtro_pobre": 1, "aislados": -1}}
+      ]
+    },
+    "filtro_frio": {
+      "titulo": "5 · El filtro", "lugar": "La planta AGUA-01",
+      "lineas": [["remedios", "Lo carga como a un recién nacido."], ["ingeniero", "Si lo caliento, me abraza."]],
+      "opciones": [{"texto": "Ir a la subestación a reconectar el cable", "ir": "perros"}]
+    },
+    "filtro_lampara": {
+      "titulo": "5 · El filtro", "lugar": "La planta AGUA-01",
+      "lineas": [["", "Tarda toda la tarde. El musgo cruza la sala en lenguas verdes, sin prisa, y se mete al tanque."]],
+      "opciones": [{"texto": "Ir a la subestación a reconectar el cable", "ir": "perros"}]
+    },
+    "filtro_quemado": {
+      "titulo": "5 · El filtro", "lugar": "La planta AGUA-01",
+      "lineas": [["remedios", "Huele a pelo quemado. ¿Y eso va a limpiar?"], ["ingeniero", "Menos."]],
+      "opciones": [{"texto": "Ir a la subestación a reconectar el cable", "ir": "perros"}]
+    },
+    "perros": {
+      "titulo": "6 · Los perros", "lugar": "La subestación, de noche",
+      "lineas": [
+        ["@I12"],
+        ["", "Conecta el cable. La subestación saluda con la melodía de SIA. En la ladera, uno tras otro, se encienden ojos."],
+        ["", "Son perros flacos, con collares viejos. Creen que es la hora de la comida."]
+      ],
+      "opciones": [
+        {"tipo": "Sin combate", "texto": "Tirar una ración junto a otro timbre, lejos (1 ración)", "ir": "perros_timbre", "si": {"raciones": 1}, "cambia": {"raciones": -1}},
+        {"tipo": "Sin combate", "texto": "Arrancar el altavoz y esperar en silencio a que se aburran (−15 energía)", "ir": "perros_silencio", "cambia": {"energia": -15}},
+        {"tipo": "Sin combate", "texto": "Sentarse y darles de comer de la mano (2 raciones)", "ir": "perros_amigo", "si": {"raciones": 2}, "cambia": {"raciones": -2, "perro": 1}},
+        {"tipo": "Combate", "texto": "Enfrentarlos", "ir": "perros_combate"}
+      ]
+    },
+    "perros_timbre": {
+      "titulo": "6 · Los perros", "lugar": "La subestación",
+      "lineas": [["", "El timbre suena abajo, en la quebrada. La jauría entera baja trotando, contenta."]],
+      "opciones": [{"texto": "Volver a la central", "ir": "encendido"}]
+    },
+    "perros_silencio": {
+      "titulo": "6 · Los perros", "lugar": "La subestación",
+      "lineas": [["", "Tres horas sin moverse. El último se va mirando hacia atrás, por si acaso."]],
+      "opciones": [{"texto": "Volver a la central", "ir": "encendido"}]
+    },
+    "perros_amigo": {
+      "titulo": "6 · Los perros", "lugar": "La subestación",
+      "lineas": [["", "Comen y se van. Uno no. En la placa del collar se lee «Cliente preferente»."]],
+      "opciones": [{"texto": "Volver a la central, acompañado", "ir": "encendido"}]
+    },
+    "perros_combate": {
+      "titulo": "6 · Los perros", "lugar": "La subestación",
+      "lineas": [["", "Son muchos y tienen hambre. No odian a nadie."]],
+      "opciones": [
+        {"tipo": "Dados (simulado)", "texto": "Gano (−10 salud)", "ir": "perros_ganado", "cambia": {"salud": -10}},
+        {"tipo": "Dados (simulado)", "texto": "Pierdo (−25 salud)", "ir": "perros_perdido", "cambia": {"salud": -25}}
+      ]
+    },
+    "perros_ganado": {
+      "titulo": "6 · Los perros", "lugar": "La subestación",
+      "lineas": [["", "Huyen. Uno cojea. Queda en el suelo un collar con nombre."]],
+      "opciones": [{"texto": "Volver a la central", "ir": "encendido"}]
+    },
+    "perros_perdido": {
+      "titulo": "6 · Los perros", "lugar": "La subestación",
+      "lineas": [["", "Se lleva dos mordidas y pierde la bolsa. Sube a la torre y espera el amanecer."]],
+      "opciones": [{"texto": "Volver a la central", "ir": "encendido"}]
+    },
+    "encendido": {
+      "titulo": "7 · Encendido", "lugar": "La sala de control",
+      "lineas": [
+        ["", "La rueda nueva encaja. La turbina arranca. Hay luz, y en algún lugar empieza a correr agua."],
+        ["", "El piso se llena de agua hasta los tobillos. Tal como decía el manual.", {"si": {"inundacion": 1}}],
+        ["modulo_local", "Buenas noches. Hay energía disponible para dos usuarios."],
+        ["", "El tablero tiene cinco cables. Cuatro llevan a los asentamientos. El quinto dice «SUBSUELO · Ocupantes: pendiente de validación». Lleva años consumiendo."],
+        ["ingeniero", "¿Qué hay en el quinto?"],
+        ["modulo_local", "Esa línea es prioritaria."],
+        ["ingeniero", "¿Por qué?"],
+        ["modulo_local", "Gracias por su paciencia."]
+      ],
+      "opciones": [
+        {"texto": "Acercar el Medidor de campo al quinto cable", "ir": "escucha", "sin": ["escucho"], "cambia": {"escucho": 1}},
+        {"texto": "Abrir la puerta: ya llegaron", "ir": "reunion"}
+      ]
+    },
+    "escucha": {
+      "titulo": "7 · Encendido", "lugar": "La sala de control",
+      "lineas": [
+        ["", "La aguja sube y baja sola. Más de noche que de día."],
+        ["ingeniero", "Una bomba. Una estufa. Un reloj."],
+        ["", "Se queda un rato más. No agrega nada a la lista."]
+      ],
+      "opciones": [{"texto": "Abrir la puerta: ya llegaron", "ir": "reunion"}]
+    },
+    "reunion": {
+      "titulo": "8 · La reunión", "lugar": "La sala de control, llena",
+      "lineas": [
+        ["remedios", "Agua limpia para La Terraza. Es lo que vine a pedir."],
+        ["@S07"],
+        ["aurelio", "Secar el archivo de medicina. Si se pierde, nadie sabrá qué darle a esa niña."],
+        ["aurelio", "El tomo cuatro sobrevivió. Gracias a usted y al secador.", {"si": {"archivo_seco": 1}}],
+        ["tuerca", "La bomba de mi pueblo. Sin eso, este verano nos vamos."],
+        ["tuerca", "Y la tengo sin rueda. Está ahí, dando vueltas en tu turbina.", {"si": {"pieza_prestada": 1}}],
+        ["ivan", "La antena. Para que alguien de fuera nos oiga."],
+        ["@S10"],
+        ["ivan", "Encienda la antena, le preguntamos a SIA y que reparta ella."],
+        ["modulo_local", "Con mucho gusto."],
+        ["remedios", "Si decide esa cosa, yo me voy."]
+      ],
+      "opciones": [{"texto": "Ponerse delante del tablero", "ir": "decision"}]
+    },
+    "decision": {
+      "titulo": "9 · La decisión", "lugar": "El tablero",
+      "lineas": [
+        ["", "Hay energía para dos. Los cuatro lo miran a él."],
+        ["", "El módulo sigue esperando que alguien apriete el interruptor.", {"si": {"pregunto_sia": 1}}]
+      ],
+      "opciones": [
+        {"texto": "Elegir a dos", "ir": "reparto", "cambia": {"libres": 2}},
+        {"texto": "Proponer turnos: todos, un poco", "ir": "turnos", "cambia": {"turnos": 1}},
+        {"texto": "Cortar el quinto cable: alcanza para tres", "ir": "reparto", "cambia": {"corte": 1, "libres": 3}},
+        {"texto": "Que decida SIA", "ir": "sia", "sin": ["pregunto_sia"], "cambia": {"pregunto_sia": 1, "restauradores": 1}}
+      ]
+    },
+    "sia": {
+      "titulo": "9 · La decisión", "lugar": "El tablero",
+      "lineas": [
+        ["modulo_local", "Analizando necesidades. Analizando prioridades."],
+        ["modulo_local", "Asignación óptima: la totalidad de la energía al módulo local."],
+        ["ivan", "…¿Eso dijo?"],
+        ["modulo_local", "Para confirmar, accione el interruptor."]
+      ],
+      "opciones": [{"texto": "Volver al tablero. Alguien tiene que decidir", "ir": "decision"}]
+    },
+    "reparto": {
+      "titulo": "9 · La decisión", "lugar": "El tablero",
+      "lineas": [
+        ["", "El quinto cable cae al piso, todavía tibio.", {"si": {"corte": 1, "libres": 3}}],
+        ["", "Cada interruptor tiene un nombre escrito con tiza."]
+      ],
+      "opciones": [
+        {"texto": "La Terraza (agua limpia)", "ir": "reparto", "si": {"libres": 1}, "sin": ["luz_aislados"], "cambia": {"luz_aislados": 1, "aislados": 2, "libres": -1}},
+        {"texto": "El Depósito Seco (archivo)", "ir": "reparto", "si": {"libres": 1}, "sin": ["luz_custodios"], "cambia": {"luz_custodios": 1, "custodios": 2, "libres": -1}},
+        {"texto": "El Taller del Puente (bomba)", "ir": "reparto", "si": {"libres": 1}, "sin": ["luz_recuperadores"], "cambia": {"luz_recuperadores": 1, "recuperadores": 2, "libres": -1}},
+        {"texto": "La Antena Madre (radio)", "ir": "reparto", "si": {"libres": 1}, "sin": ["luz_restauradores"], "cambia": {"luz_restauradores": 1, "restauradores": 2, "libres": -1}},
+        {"texto": "Encender", "ir": "mes", "sin": ["libres"]}
+      ]
+    },
+    "turnos": {
+      "titulo": "9 · La decisión", "lugar": "El tablero",
+      "lineas": [
+        ["ingeniero", "Una semana cada uno."],
+        ["tuerca", "Mi bomba no tiene sed una semana al mes."],
+        ["utopia", "Distribución equitativa registrada. Felicitaciones por su decisión."],
+        ["", "Nadie encendió ese altavoz."]
+      ],
+      "opciones": [{"texto": "Escribir los turnos en la pared", "ir": "mes"}]
+    },
+    "mes": {
+      "titulo": "Un mes después", "lugar": "Los cuatro asentamientos",
+      "lineas": [
+        ["", "La Terraza: el agua sale clara. La niña pide el termómetro para jugar.", {"si": {"luz_aislados": 1, "filtro_sano": 1}}],
+        ["", "La Terraza: hay agua, pero sabe a quemado. La fiebre vuelve algunas noches.", {"si": {"luz_aislados": 1, "filtro_pobre": 1}}],
+        ["", "La Terraza: hierven agua marrón. La fiebre volvió.", {"sin": ["luz_aislados", "turnos"]}],
+        ["", "La Terraza: una semana de agua clara, tres de ollas al fuego.", {"si": {"turnos": 1}}],
+        ["", "El Depósito Seco: Aurelio corrige erratas con lámpara. Lleva once.", {"si": {"luz_custodios": 1}}],
+        ["", "El Depósito Seco: las polillas llegaron a Medicina. Aurelio copia de memoria lo que puede.", {"sin": ["luz_custodios", "turnos"]}],
+        ["", "El Depósito Seco: secan un estante por semana y eligen cuál.", {"si": {"turnos": 1}}],
+        ["", "El Taller del Puente: la bomba no para. Hay lechugas.", {"si": {"luz_recuperadores": 1}}],
+        ["", "El Taller del Puente: casas cerradas. En su puerta hay una llave inglesa y una nota: «Vuelvo con la lluvia».", {"sin": ["luz_recuperadores", "turnos", "pieza_prestada"]}],
+        ["", "El Taller del Puente: casas cerradas. Nadie dejó nota.", {"si": {"pieza_prestada": 1}, "sin": ["luz_recuperadores", "turnos"]}],
+        ["", "El Taller del Puente: la mitad se fue. La otra mitad espera su semana.", {"si": {"turnos": 1}}],
+        ["", "La Antena Madre: Iván preguntó por qué se calló. La respuesta: «Su consulta es importante».", {"si": {"luz_restauradores": 1}}],
+        ["", "La Antena Madre: Iván pedalea una bicicleta con dinamo. Alcanza para escuchar, no para hablar.", {"sin": ["luz_restauradores", "turnos"]}],
+        ["", "La Antena Madre: emite los martes de la tercera semana.", {"si": {"turnos": 1}}],
+        ["", "En el puente ya no cobran. Venden agua, y la primera taza es gratis.", {"si": {"peaje_amigo": 1}}],
+        ["", "En el puente quedan dos personas con chaleco. La pantalla sigue apagada.", {"si": {"peaje_roto": 1}}],
+        ["", "En el puente ahora hay una barricada. A usted no le venden nada.", {"si": {"peaje_golpeado": 1}}],
+        ["", "«Cliente preferente» duerme junto a la turbina.", {"si": {"perro": 1}}],
+        ["", "La sala de control se inundó otra vez. Llegó la primavera.", {"si": {"inundacion": 1}}],
+        ["", "En la central, el contador del quinto cable sigue girando.", {"sin": ["corte"]}],
+        ["", "Junto al tablero hay una hoja recién impresa: «Restablecimiento: en espera».", {"si": {"corte": 1}}]
+      ],
+      "opciones": [{"texto": "Esa noche", "ir": "noche"}]
+    },
+    "noche": {
+      "titulo": "Esa noche", "lugar": "La estación",
+      "lineas": [
+        ["", "El Medidor de campo se mueve solo hasta 24.0."],
+        ["utopia", "Hemos calculado que usted habría elegido otra cosa."]
+      ],
+      "opciones": []
+    }
+  }
+}
