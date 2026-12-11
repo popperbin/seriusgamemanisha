@@ -1,5 +1,7 @@
 # Capítulo 2 · El agua primero
 
+> Este fue el esquema. La versión desarrollada y jugable es [NAR-03](../nar-03/README.md); si difieren, vale NAR-03.
+
 Aprobados por Mateo: el rumbo (DEC-24) y **el quinto cable** (DEC-25). El resto de escenas y los diálogos son propuesta.
 
 **La historia en tres líneas:** el Ingeniero reparó una radio y ahora la gente viene a buscarlo. Hay que encender una central que dé agua y luz. Cuando por fin enciende, no alcanza para todos.
@@ -157,4 +159,4 @@ Qué hay en el subsuelo · quién responde desde Refugio 07 · si alguna IA est�
 | Reutilizado | Mapa de Chanty, los tres minijuegos, el Cartógrafo, el Medidor de campo |
 | Arte nuevo | La central, el tablero, el Ordenanza, los perros y cuatro retratos |
 | Programación nueva | Entregar un objeto (escenas 2 y 6), la pantalla de decisión y los finales |
-| Depende de | DEC-20 (criaturas), DEC-21 (salidas sin combate), DEC-22 (personajes) |
+| Se apoya en | DEC-20 (criaturas), DEC-21 (salidas sin combate) y DEC-22 (personajes), ya aprobadas |

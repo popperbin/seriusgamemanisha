@@ -36,4 +36,4 @@ Nada que cambiar ahora. Para cuando haya capítulo nuevo:
 Nada que cambiar ahora. Preguntas para más adelante:
 
 - ¿La pantalla de entrada y la de resultado admiten una pista opcional sin frenar el paso al juego?
-- Si se aprueba DEC-21: ¿qué es lo mínimo para ofrecer una salida sin combate (por ejemplo, entregar un objeto)?
+- Con DEC-21 aprobada: ¿qué es lo mínimo para ofrecer una salida sin combate (por ejemplo, entregar un objeto)?

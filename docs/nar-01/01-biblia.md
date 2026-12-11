@@ -36,10 +36,14 @@ La humanidad construyó una IA para resolver todos sus problemas y olvidó cómo
 | En el capítulo 2 hay un **quinto cable** que lleva energía al subsuelo, con ocupantes «pendientes de validación». El jugador puede cortarlo; no se revela qué hay abajo | Mateo, 10-dic, DEC-25 |
 | Dirección narrativa: el contraste entre SIA y UTOPIA y las contradicciones humanas de las cuatro facciones | Mateo, 10-dic |
 | Última Señal no cuenta toda la historia personal del Ingeniero | Mateo, 10-dic |
+| El sistema de comunicaciones se llama **Sintonía**, con sus frecuencias; Refugio 07 es una voz sin rostro ni nombre | Mateo, 10-dic, DEC-02, 04 y 15 |
+| Emblemas de SIA («Enlace») y UTOPIA («Cuota») y bases visuales de las facciones | Mateo, 10-dic, DEC-07, 08 y 10 |
+| Los supervivientes tienen rostro, uno por facción; los cuatro personajes secundarios y sus nombres | Mateo, 10-dic, DEC-17 y 22 |
+| Las ocho criaturas del bestiario narrativo son canon; desde el capítulo 2 hay encuentros sin combate | Mateo, 10-dic, DEC-20 y 21 |
 
 ### Provisional (usable, esperando visto bueno)
 
-Expansión «Sistema Integral de Asistencia» y lemas · nombres de los bloques (Confederación de la Prosperidad, Unión de la Armonía) · «Guerra de la Cognición» y «Última Negociación» como nombres · cronología de 12 años y región montañosa ficticia · los nombres de los cuatro grupos (Aislados, Custodios, Recuperadores, Restauradores) · todos los textos de radio, documentos y carteles · marcas (Ración 24, AGUA-01, Vitalis) · emblemas · el final con Refugio 07.
+Expansión «Sistema Integral de Asistencia» y lemas · nombres de los bloques (Confederación de la Prosperidad, Unión de la Armonía) · «Guerra de la Cognición» y «Última Negociación» como nombres · cronología de 12 años y región montañosa ficticia · los nombres de los cuatro grupos (Aislados, Custodios, Recuperadores, Restauradores) · todos los textos de radio, documentos y carteles · marcas (Ración 24, AGUA-01, Vitalis) · el final con Refugio 07.
 
 ### Abierto a propósito (no resolver sin Mateo)
 

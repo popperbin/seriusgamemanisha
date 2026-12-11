@@ -1,13 +1,13 @@
 # Instituciones y facciones
 
-**Todo lo visual y las frases nuevas son propuestas para Mateo** (DEC-07 a DEC-10). Ninguna es una facción jugable del MVP. SIA y UTOPIA son instituciones del pasado; las otras cuatro son formas de vivir entre sus restos. Seguir una idea no hace buena ni mala a una persona.
+**Lo visual está aprobado** (DEC-07, 08 y 10). Las frases siguen propuestas y los nombres de los cuatro grupos, provisionales (DEC-09). Ninguna es una facción jugable del MVP. SIA y UTOPIA son instituciones del pasado; las otras cuatro son formas de vivir entre sus restos. Seguir una idea no hace buena ni mala a una persona.
 
 ## De un vistazo
 
 | | Respuesta a «¿qué hacemos sin la máquina?» | Silueta del símbolo | Se reconoce por |
 |---|---|---|---|
 | SIA | (era la máquina) paga y no pienses | tres nodos, centro vacío | pantallas verdes y precios |
-| UTOPIA | (era la máquina) ya lo calculamos por ti | nodos unidos a un centro lleno | cuotas, turnos, simetría |
+| UTOPIA | (era la máquina) ya lo calculamos por ti | nodos unidos a un centro compartido | cuotas, turnos, simetría |
 | Aislados | no volver a depender | círculo con el cable cortado | muros, huertas, nada con antena |
 | Custodios | guardar y cumplir | cuadro sellado con pestaña de archivo | carpetas, llaves, copias |
 | Recuperadores | desarmar y usar | dos mitades distintas unidas por un remache | piezas ajenas ensambladas |

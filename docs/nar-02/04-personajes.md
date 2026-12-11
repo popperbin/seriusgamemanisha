@@ -1,6 +1,6 @@
 # Personajes secundarios
 
-Cuatro propuestas, una por facción (DEC-22). Son las personas detrás de las [voces ya escritas](../nar-01/11-segunda-tanda.md): ninguna ficha cambia esos textos.
+Cuatro personajes, uno por facción, **aprobados** (DEC-22 y DEC-17, 10-dic). Sus arcos se desarrollan en [NAR-03](../nar-03/02-personajes.md). Son las personas detrás de las [voces ya escritas](../nar-01/11-segunda-tanda.md): ninguna ficha cambia esos textos.
 
 Ninguna dice quién habla desde Refugio 07 ni quién enseñó a soldar al Ingeniero.
 
