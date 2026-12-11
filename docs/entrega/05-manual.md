@@ -50,7 +50,7 @@ Desliza las piezas hasta formar la tarjeta de acceso. La tarjeta abre Contenció
 
 Tú y el Confinado tienen 3 puntos de vida. **Tirar dados:** el número mayor quita un punto al otro; en empate nadie pierde. **Impulsar:** gastas 5 de energía y sumas 1 a tu dado. Si ganas, obtienes la **Señal de SIA**.
 
-Si pierdes la primera vez, te retiras con salud 1 y vuelves al mapa: usa el botiquín si lo tienes y vuelve a entrar. **La segunda derrota termina la partida.** (Regla en revisión por dirección.)
+Si pierdes la primera vez, te retiras con salud 1 y vuelves al mapa: usa el botiquín si lo tienes y vuelve a entrar. **La segunda derrota termina la partida.**
 
 ![Contención](../int-04/capturas/contencion.png)
 

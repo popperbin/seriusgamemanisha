@@ -44,7 +44,7 @@ Rama `mateo2/gallant-bardeen-tk6bci`. Base: `main` de Nicolain (`037e0f1`). Se f
 - El registro de la radio indica recibidas y sin leer; `Esc` lo cierra; el foco de teclado va al primer mensaje sin leer.
 - Salida ordenada (`MusicaFondo.salir()`): detiene reproductores antes de cerrar y reduce los avisos de recursos en uso.
 
-### Regla del segundo intento (pendiente de decisión de Mateo)
+### Regla del segundo intento (aprobada por Mateo el 11-dic)
 
 Comportamiento actual, tal como lo programó Nicolain, **sin cambios**:
 
@@ -53,7 +53,7 @@ Comportamiento actual, tal como lo programó Nicolain, **sin cambios**:
 3. El botiquín **no** es obligatorio para volver a entrar.
 4. Segunda derrota: fin de partida («El Confinado te derrotó en el segundo intento»), tenga o no botiquín.
 
-Conflicto de diseño: en v0.2 (`cf9ffb7`) cada derrota restaba salud y se podía reintentar hasta agotarla. INT-04 no adopta ninguna de las dos como definitiva; se conserva la de Nicolain porque es la del juego base, y la decisión queda para Mateo. La prueba INT-04 cubre ambas ramas actuales (con y sin botiquín).
+Conflicto de diseño resuelto: en v0.2 (`cf9ffb7`) cada derrota restaba salud y se podía reintentar hasta agotarla. Mateo aprobó la regla de Nicolain como definitiva ([acta](../matnichan/08-decisiones.md#acta-de-dirección-int-04--11-dic-2026)). La prueba INT-04 cubre ambas ramas actuales (con y sin botiquín).
 
 ## 4. Cambios visuales
 
@@ -73,8 +73,8 @@ Conflicto de diseño: en v0.2 (`cf9ffb7`) cada derrota restaba salud y se podía
 | Ciclos de caminar del Cartógrafo | Provisionales | Pendiente ART-CHAR |
 | Ataque del Confinado | Provisional | Pendiente |
 | Música y efectos AUD-01/02 (51 pistas) | Definitivos | Sin regenerar |
-| Vídeo del menú `post-apocalyptic-town-moewalls-com_1.ogv` | **Excluido de los paquetes** | Sin licencia acreditada (ya señalado en INT-02). Se conserva en el repositorio por si Nicolain la acredita |
-| `assets/menu/fondo_menu.jpg` | **Excluido de los paquetes** | Llegó junto al vídeo en `037e0f1`, sin procedencia documentada |
+| Vídeo del menú `post-apocalyptic-town-moewalls-com_1.ogv` | Fuera de los paquetes (no se usa) | Según Mateo, generado por Chanty con IA. Se prefirió la pieza del mapa como fondo. Pendiente: herramienta usada |
+| `assets/menu/fondo_menu.jpg` | Fuera de los paquetes (no se usa) | Según Mateo, generado por Chanty con IA |
 | Fondo del menú | Pieza 3 del mapa de Chanty, oscurecida | Procedencia propia autorizada |
 
 ## 6. AV-REV-01 y DIR-02
@@ -133,7 +133,7 @@ No se genera. El juego se maneja con teclado; una APK honesta exige controles t�
 
 ## 10. Riesgos y pendientes
 
-1. Decisión de Mateo sobre la regla del segundo intento (§3).
+1. ~~Regla del segundo intento~~: aprobada la de Nicolain.
 2. Animaciones provisionales (caminar del Cartógrafo, ataque del Confinado).
 3. VFX de AV-REV-01 sin hacer (P1 chispas, P2).
 4. Licencia del vídeo del menú: excluido hasta que se acredite.

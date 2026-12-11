@@ -185,3 +185,11 @@ Mateo aprobó en la sesión de Claude, sin observaciones, los cuatro cambios pre
 [entrega]: https://github.com/popperbin/seriusgamemanisha/blob/8522b19/docs/entrega-11dic.md
 [integ]: https://github.com/popperbin/seriusgamemanisha/blob/8522b19/docs/integracion-astra-13.md
 [chanty]: https://github.com/popperbin/seriusgamemanisha/blob/8522b19/docs/mapa-chanty.md
+
+## Acta de dirección INT-04 · 11-dic-2026
+
+| # | Decisión de Mateo | Efecto |
+|---|---|---|
+| 1 | Queda **la regla del segundo intento de Nicolain**: tras la primera derrota en Contención el jugador se retira con salud 1 y el botiquín es opcional; la segunda derrota termina la partida | Regla definitiva. Sustituye a la de v0.2 (cada derrota restaba salud) |
+| 2 | El vídeo del menú y `fondo_menu.jpg` **los generó Chanty con IA**. El fondo del menú será **la pieza del mapa de Chanty**, que prefiere | El menú conserva la pieza 3 del mapa. Vídeo e imagen siguen en el repositorio, fuera de los paquetes porque el juego no los usa. Observación: el nombre del vídeo (`post-apocalyptic-town-moewalls-com_1.ogv`) alude a MoeWalls; se registra la procedencia que indica Mateo y queda pendiente que Chanty indique la herramienta, como con los fondos del exterior |
+| 3 | **Candidata INT-04 aprobada** (`acf81f0`) y publicada en <https://matnichan.vercel.app> para la prueba | Producción construida desde ese SHA; reversión a `dpl_DZhApcCWQgFPoK5RrqXWaqLSfD9J` (v0.2) |

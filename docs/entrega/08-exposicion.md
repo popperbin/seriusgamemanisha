@@ -40,7 +40,7 @@ Las mismas notas están dentro de la [presentación](MATNICHAN-presentacion.pptx
 Atajos si se va el tiempo:
 
 - No terminar el rompecabezas: pasar a las diapositivas y narrar el resto.
-- La primera derrota en Contención no termina la partida; la segunda sí (regla en revisión).
+- La primera derrota en Contención no termina la partida; la segunda sí.
 - Capturas de respaldo: [docs/int-04/capturas](../int-04/capturas).
 
 ## Plan sin Internet

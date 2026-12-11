@@ -12,7 +12,7 @@ Describe la rama de integración INT-04 (SHA en la PR consolidada). La descripci
 | Escena inicial | `res://scenes/core/juego.tscn` (menú → `scenes/jugabilidad.tscn`) |
 | Autoloads | `Expedicion` → `scripts/estado.gd` (progreso, transmisiones, reinicio) · `MusicaFondo` → `scripts/musica_fondo.gd` (orquestador AUD-02) |
 | Audio | 5 buses: Master (limitador −0,5 dB), Música, Ambiente, Radio, Efectos |
-| Exportaciones | `export_presets.cfg`: **Web** (sin hilos) y **Windows** x86_64 con datos incrustados. Excluye docs, pruebas, herramientas y el vídeo MoeWalls |
+| Exportaciones | `export_presets.cfg`: **Web** (sin hilos) y **Windows** x86_64 con datos incrustados. Excluye docs, pruebas, herramientas y el vídeo y la imagen del menú anterior, que ya no se usan |
 | CI | `.github/workflows/cloud-ci.yml` → `tools/cloud/build.sh`, `browser.py`, arranque en Windows |
 | Vercel | `vercel.json` → `bash tools/web/build.sh` (instala Godot con huellas, prueba y exporta a `build/web`) |
 
