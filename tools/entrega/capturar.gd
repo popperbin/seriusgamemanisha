@@ -1,4 +1,6 @@
 extends SceneTree
+# HISTÓRICO (v0.2): usa scenes/core/flujo.tscn, retirado en INT-04. Las capturas actuales se
+# generan con tests/int04_recorrido.tscn y MATNICHAN_CAPTURAS (ver docs/int-04).
 # Recorre la v0.2 (cf9ffb7) y guarda una captura de cada pantalla. Copiar a la raíz de ese commit y ejecutar con ventana:
 # godot --script res://capturar.gd -- <carpeta-de-destino>
 

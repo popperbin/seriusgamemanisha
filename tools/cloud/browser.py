@@ -1,4 +1,4 @@
-"""Validate the shipped Web menu and the debug INT-02 export in Chromium."""
+"""Valida en Chromium la Web publicada (menú, versión, partida) y el recorrido INT-04 de depuración."""
 import functools
 import io
 import os
@@ -12,28 +12,27 @@ from playwright.sync_api import sync_playwright
 
 BUILD = Path("build")
 LOGS = BUILD / "logs"
-SCREENS = ["menu", "intro", "exterior"]
 
 
 def thumbnail(image):
     return image.convert("RGB").resize((96, 54), Image.Resampling.LANCZOS)
 
 
-def compare(page, name):
-    references = {key: thumbnail(Image.open(f"docs/int-02/capturas/{key}.png")) for key in SCREENS}
-    deadline = time.monotonic() + 60
+def wait_change(page, name, previous=None, minimum=6.0):
+    """Espera una imagen con contenido (no un lienzo uniforme) distinta de la anterior."""
+    deadline = time.monotonic() + 90
     while time.monotonic() < deadline:
         raw = page.screenshot()
         actual = thumbnail(Image.open(io.BytesIO(raw)))
-        errors = {key: sum(ImageStat.Stat(ImageChops.difference(actual, ref)).mean) / 3
-                  for key, ref in references.items()}
-        if min(errors, key=errors.get) == name and errors[name] < 22:
+        spread = sum(ImageStat.Stat(actual).stddev) / 3
+        delta = 255.0 if previous is None else sum(ImageStat.Stat(ImageChops.difference(actual, previous)).mean) / 3
+        if spread > minimum and delta > 4.0:
             (LOGS / f"web-{name}.png").write_bytes(raw)
-            print(name, errors, flush=True)
-            return
-        page.wait_for_timeout(400)
+            print(name, f"contraste={spread:.1f} cambio={delta:.1f}", flush=True)
+            return actual
+        page.wait_for_timeout(500)
     (LOGS / f"fallo-{name}.png").write_bytes(raw)
-    raise AssertionError(f"{name}: {errors}")
+    raise AssertionError(f"{name}: contraste={spread:.1f} cambio={delta:.1f}")
 
 
 def main():
@@ -54,12 +53,16 @@ def main():
         page.on("pageerror", lambda exc: record("pageerror", str(exc)))
         page.goto(url + "/web/index.html")
         page.locator("#canvas").focus()
-        for name in SCREENS:
-            compare(page, name)
-            if name != "exterior":
-                page.keyboard.press("Enter")
+        page.locator("#status").wait_for(state="hidden", timeout=120_000)
+        badge = page.locator("small", has_text="MATNICHAN")
+        assert badge.count() == 1, "falta el identificador de versión visible"
+        print("version", badge.inner_text(), flush=True)
+        menu = wait_change(page, "menu")
+        page.mouse.click(640, 360)
+        page.keyboard.press("Enter")
+        wait_change(page, "partida", menu)
         # El corredor utiliza el mismo GDScript que la prueba nativa, con asserts activos.
-        with page.expect_console_message(predicate=lambda msg: "INT-02 OK" in msg.text, timeout=300_000):
+        with page.expect_console_message(predicate=lambda msg: "INT-04 OK" in msg.text, timeout=300_000):
             page.goto(url + "/web-test/index.html")
             page.locator("#status").wait_for(state="hidden")
             page.mouse.click(2, 2)

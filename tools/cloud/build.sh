@@ -18,20 +18,21 @@ run() {
 : > build/logs/results.txt
 godot --version | tee build/logs/version.txt
 grep -q '^4\.7\.2\.stable' build/logs/version.txt
-run import '' godot --headless --import
-check_scripts() {
-  while IFS= read -r -d '' script; do
-    printf '%s\n' "$script"
-    godot --headless --check-only --script "$script" || return 1
-  done < <(git ls-files -z '*.gd')
-}
-export -f check_scripts
-run compile '' bash -c check_scripts
-run p0 'P0 OK' godot --headless --fixed-fps 60 tests/p0_integracion.tscn
-run ui 'ART-UI-01 OK' godot --headless --script tests/art_ui_revision.gd
+# Godot 4.7.2 puede abortar (134) en la primera importación completa; se reintenta una vez
+# y el reintento queda registrado. Cualquier otro fallo detiene la compilación.
+if ! run import '' godot --headless --import; then
+  grep -q 'corrupted\|Aborted' build/logs/import.log || exit 1
+  mv build/logs/import.log build/logs/import-abortado.log
+  printf 'REINTENTO import (aborto de Godot registrado en import-abortado.log)\n' >> build/logs/results.txt
+  run import '' godot --headless --import
+fi
+# --check-only no conoce los autoloads; validar_scripts carga cada .gd con ellos registrados.
+run compile 'SCRIPTS OK' godot --headless --script tools/ci/validar_scripts.gd
+run p0 'P0 OK' godot --headless --fixed-fps 60 res://tests/p0_integracion.tscn
+run ui 'ARTE-UI OK' godot --headless --script tests/art_ui_revision.gd
 run combate 'ART-ENM-02 OK' godot --headless --script tests/arte_confinado.gd
-run recorrido 'INT-02 OK' godot --headless --fixed-fps 60 --script tests/int02_recorrido.gd
-run web '' bash tools/web/build.sh
+run recorrido 'INT-04 OK' godot --headless --fixed-fps 60 res://tests/int04_recorrido.tscn
+run web '' env MATNICHAN_PROBADO=1 bash tools/web/build.sh
 run windows '' godot --headless --export-release Windows build/windows/MATNICHAN.exe
 test -s build/windows/MATNICHAN.exe
 cp build/logs/commit.txt build/windows/commit.txt

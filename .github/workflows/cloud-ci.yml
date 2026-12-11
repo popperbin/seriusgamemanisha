@@ -1,7 +1,7 @@
 name: MATNICHAN · CLOUD-01
 on:
   push:
-    branches: [develop, 'integracion/**', 'arte/**', 'infra/**']
+    branches: [develop, 'integracion/**', 'arte/**', 'infra/**', 'mateo2/**']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -71,7 +71,7 @@ jobs:
           if (!$p.WaitForExit(60000)) { $p.Kill(); throw "Tiempo agotado" }
           if ($p.ExitCode -ne 0) { throw "Falló el ejecutable: $($p.ExitCode)" }
           $log = Get-Content windows.log -Raw
-          if (!$log.Contains('scenes/core/flujo') -or $log -match 'SCRIPT ERROR|Parse Error|Failed loading resource') { throw "No se pudo verificar la escena principal" }
+          if (!$log.Contains('scenes/core/juego') -or $log -match 'SCRIPT ERROR|Parse Error|Failed loading resource') { throw "No se pudo verificar la escena principal" }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
