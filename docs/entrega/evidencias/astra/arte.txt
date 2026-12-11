@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+ART-ENM-02 OK [&"defensa", &"reposo", &"impulso", &"preparacion", &"ataque", &"contacto", &"reposo", &"dano", &"reposo", &"dano", &"derrota", &"aro_suelo", &"reposo", &"preparacion", &"ataque", &"contacto", &"victoria", &"reposo", &"retirada"]
