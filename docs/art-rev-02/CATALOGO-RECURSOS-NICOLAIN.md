@@ -13,16 +13,16 @@
 
 | Recurso | Ruta en repositorio | Dimensiones | Pivote | Colores | Estado |
 |---|---|---:|---|---:|---|
-| Personaje · Cartógrafo A (reposo Sur) | `docs/art-rev-02/muestras/nativo/cartografo_reposo_sur_24x40.png` | `24x40` | `(12, 40)` | 14 | **LISTO PARA PRUEBAS (pendiente aprobación artística de Mateo)** |
-| Personaje · Cartógrafo A (reposo Este) | `docs/art-rev-02/muestras/nativo/cartografo_reposo_este_24x40.png` | `24x40` | `(12, 40)` | 17 | **LISTO PARA PRUEBAS (pendiente aprobación artística de Mateo)** |
-| Jefe · El Confinado (reposo combate) | `docs/art-rev-02/muestras/nativo/confinado_reposo_56x66.png` | `56x66` | `(28, 66)` | 19 | **LISTO PARA PRUEBAS (pendiente aprobación artística de Mateo)** |
+| Personaje · Cartógrafo A (reposo Sur) | `docs/art-rev-02/muestras/nativo/cartografo_reposo_sur_24x40.png` | `24x40` | `(12, 40)` | 14 | **APROBADO POR MATEO (11-dic-2026)** |
+| Personaje · Cartógrafo A (reposo Este) | `docs/art-rev-02/muestras/nativo/cartografo_reposo_este_24x40.png` | `24x40` | `(12, 40)` | 17 | **APROBADO POR MATEO (11-dic-2026)** |
+| Jefe · El Confinado (reposo combate) | `docs/art-rev-02/muestras/nativo/confinado_reposo_56x66.png` | `56x66` | `(28, 66)` | 19 | **APROBADO POR MATEO (11-dic-2026)** |
 | Jefe · El Confinado (pose ataque · prueba Fase 1) | `docs/art-rev-02/pruebas-fase1/test_1b_confinado_ataque_56x66.png` | `56x66` | `(28, 66)` | 19 | **PRUEBA DE CAPACIDAD / PROVISIONAL (Fase 3 pendiente)** |
-| Equipo · Mochila de expedición (nativo) | `docs/art-rev-02/muestras/nativo/mochila_32x32.png` | `32x32` | `(16, 16)` | 13 | **LISTO PARA PRUEBAS (pendiente aprobación artística de Mateo)** |
-| Equipo · Mochila de expedición (UI ×2) | `docs/art-rev-02/muestras/ui64/mochila_64x64.png` | `64x64` | `(32, 32)` | 13 | **LISTO PARA PRUEBAS (pendiente aprobación artística de Mateo)** |
-| Equipo · Radio / Medidor de campo (nativo) | `docs/art-rev-02/muestras/nativo/radio_32x32.png` | `32x32` | `(16, 16)` | 15 | **LISTO PARA PRUEBAS (pendiente aprobación artística de Mateo)** |
-| Equipo · Radio / Medidor de campo (UI ×2) | `docs/art-rev-02/muestras/ui64/radio_64x64.png` | `64x64` | `(32, 32)` | 15 | **LISTO PARA PRUEBAS (pendiente aprobación artística de Mateo)** |
-| Equipo · Botiquín de campo (nativo) | `docs/art-rev-02/muestras/nativo/botiquin_32x32.png` | `32x32` | `(16, 16)` | 10 | **LISTO PARA PRUEBAS (pendiente aprobación artística de Mateo)** |
-| Equipo · Botiquín de campo (UI ×2) | `docs/art-rev-02/muestras/ui64/botiquin_64x64.png` | `64x64` | `(32, 32)` | 10 | **LISTO PARA PRUEBAS (pendiente aprobación artística de Mateo)** |
+| Equipo · Mochila de expedición (nativo) | `docs/art-rev-02/muestras/nativo/mochila_32x32.png` | `32x32` | `(16, 16)` | 13 | **APROBADO POR MATEO (11-dic-2026)** |
+| Equipo · Mochila de expedición (UI ×2) | `docs/art-rev-02/muestras/ui64/mochila_64x64.png` | `64x64` | `(32, 32)` | 13 | **APROBADO POR MATEO (11-dic-2026)** |
+| Equipo · Radio / Medidor de campo (nativo) | `docs/art-rev-02/muestras/nativo/radio_32x32.png` | `32x32` | `(16, 16)` | 15 | **APROBADO POR MATEO (11-dic-2026)** |
+| Equipo · Radio / Medidor de campo (UI ×2) | `docs/art-rev-02/muestras/ui64/radio_64x64.png` | `64x64` | `(32, 32)` | 15 | **APROBADO POR MATEO (11-dic-2026)** |
+| Equipo · Botiquín de campo (nativo) | `docs/art-rev-02/muestras/nativo/botiquin_32x32.png` | `32x32` | `(16, 16)` | 10 | **APROBADO POR MATEO (11-dic-2026)** |
+| Equipo · Botiquín de campo (UI ×2) | `docs/art-rev-02/muestras/ui64/botiquin_64x64.png` | `64x64` | `(32, 32)` | 10 | **APROBADO POR MATEO (11-dic-2026)** |
 
 ---
 
