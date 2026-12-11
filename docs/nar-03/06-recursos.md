@@ -15,7 +15,7 @@ Los ID son los de [`catalogo.json`](../../data/narrativa/catalogo.json). Nada se
 | LUG-01 | La central y sala de control | Cap. 2 | Verde SIA apagado, humedad |
 | LUG-02 | Tablero de cinco cables | Cap. 2 | El quinto, distinto: más viejo y tibio |
 | ENM-01 | El Ordenanza | Cap. 2 | Mostrador con ruedas, sin cara |
-| PER-08 a PER-11 | Retratos de los cuatro | Cap. 2 | 64×64; dos expresiones cada uno |
+| PER-08 a PER-11 | Retratos de los cuatro | **Hechos y aprobados** ([#29](https://github.com/popperbin/seriusgamemanisha/pull/29)) | Coinciden con las fichas. Falta una segunda expresión |
 | LUG-03 | Puente del peaje y pantalla adornada | Cap. 2 | Chalecos de SIA como uniforme |
 | ENM-07 | Los del peaje | Cap. 2 | Gente común, no bandidos |
 | LUG-04 | Planta AGUA-01 con musgo (ENM-05) | Cap. 2 | Agua demasiado clara; lenguas hacia las lámparas |
@@ -29,7 +29,7 @@ No bloquea nada: el capítulo se prueba en silencio.
 
 | ID | Recurso | Etapa |
 |---|---|---|
-| SON-02 | Firma de SIA (es la que atrae a los perros: tiene que reconocerse) | Muestra |
+| SON-02 | Firma de SIA (es la que atrae a los perros: tiene que reconocerse) | **Hecha** ([#27](https://github.com/popperbin/seriusgamemanisha/pull/27)) |
 | SON-04 | Otro timbre, lejano | Muestra |
 | SON-05 | Turbina que arranca, y el silencio antes | Cap. 2 |
 | SON-06 | Zumbido del quinto cable, regular, sin sonar a respiración | Cap. 2 |
