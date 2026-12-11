@@ -1,6 +1,6 @@
 # DIR-01 · Propuesta de especificación artística v1.1
 
-**En revisión por Mateo.** La [v1.0](04-arte.md) documenta la base de INT-02. Se evalúa una densidad doble para los actores manteniendo su tamaño en el escenario y la pantalla de 1280×720.
+**Propuesta histórica descartada por dirección.** El estándar vigente es DIR-01 v1.0. [Muestras de rectificación](../art-rev-01/muestras/README.md). La [v1.0](04-arte.md) documenta la base de INT-02. Se evalúa una densidad doble para los actores manteniendo su tamaño en el escenario y la pantalla de 1280×720.
 
 | Actor | INT-02 | Rejilla propuesta | Pivote de suelo | Comprobación |
 |---|---|---|---|---|

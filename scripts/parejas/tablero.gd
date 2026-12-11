@@ -16,7 +16,7 @@ const SUMINISTROS := [
 	{
 		"id": &"botiquin",
 		"nombre": "Botiquín",
-		"imagen": preload("res://assets/art_rev_01/equipo/botiquin.png"),
+		"imagen": preload("res://assets/art_rev_01/muestras/botiquin.png"),
 		"color": Color("#f0aa91"),
 		"dato": "Guarda un botiquín de primeros auxilios con tus suministros de emergencia.",
 	},
@@ -51,7 +51,7 @@ const SUMINISTROS := [
 	{
 		"id": &"radio",
 		"nombre": "Radio de emergencia",
-		"imagen": preload("res://assets/art_rev_01/equipo/radio.png"),
+		"imagen": preload("res://assets/art_rev_01/muestras/radio.png"),
 		"color": Color("#a1bf82"),
 		"dato": "Una radio de pilas permite seguir los avisos de las autoridades durante una emergencia radiológica.",
 	},

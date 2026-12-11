@@ -1,6 +1,6 @@
 extends Node
 
-const CARTOGRAFO := preload("res://assets/art_rev_01/cartografo/cartografo.tscn")
+const CARTOGRAFO := preload("res://assets/art_char_01/cartografo/cartografo.tscn")
 const CARTAS := preload("res://scenes/levels/almacen/cartas.tscn")
 const PUZZLE := preload("res://scenes/levels/rompecabezas/rompecabezas.tscn")
 const DADOS := preload("res://scenes/arte/contencion/encuentro.tscn")
@@ -101,7 +101,7 @@ func mostrar_gesto(accion: StringName) -> void:
 	caja.add_child(espacio)
 	var actor: AnimatedSprite2D = CARTOGRAFO.instantiate()
 	espacio.add_child(actor)
-	actor.scale = Vector2.ONE
+	actor.scale = Vector2(2, 2)
 	actor.position = Vector2(24, 80)
 	actor.play(accion)
 	if accion == &"radio":
@@ -141,9 +141,20 @@ func menu() -> void:
 	boton("Cómo jugar", ayuda)
 	boton("Archivo de personajes", directorio)
 	boton("Sonido y créditos", sonido)
+	boton("Muestras de Contención", muestras_contencion)
 	boton("Salir", get_tree().quit)
 	caja = exterior_caja
 	ilustracion(preload("res://assets/narrativa/codec/aparato-1.png"), 190, bloque)
+
+func muestras_contencion() -> void:
+	limpiar()
+	pantalla = "muestras"
+	var revision := preload("res://scenes/arte/contencion/muestras.tscn").instantiate()
+	add_child(revision)
+	revision.salir.connect(func():
+		revision.queue_free()
+		menu()
+	, CONNECT_ONE_SHOT)
 
 func ayuda() -> void:
 	abrir("ayuda", "Cómo jugar")
@@ -195,19 +206,19 @@ func exterior() -> void:
 	else:
 		boton("Restablecer estación", epilogo)
 	var aviso := boton("Radio · %d sin leer" % (recibidos - leidos.size()), radio)
-	aviso.icon = preload("res://assets/art_rev_01/equipo/radio.png")
+	aviso.icon = preload("res://assets/art_rev_01/muestras/radio.png")
 	aviso.add_theme_constant_override("icon_max_width", 28)
 	if recibidos > leidos.size():
-		aviso.icon = preload("res://assets/art_rev_01/equipo/radio_pendiente.png")
+		aviso.icon = preload("res://assets/art_rev_01/muestras/radio_pendiente.png")
 		var pulso := aviso.create_tween().set_loops()
 		pulso.tween_property(aviso, "modulate", Color("#efc27a"), 0.9)
 		pulso.tween_property(aviso, "modulate", Color.WHITE, 0.9)
 	var bolsa := boton("Mochila", ver_mochila)
 	bolsa.add_theme_constant_override("icon_max_width", 28)
-	bolsa.icon = preload("res://assets/art_rev_01/equipo/inventario_normal.png")
-	bolsa.focus_entered.connect(func(): bolsa.icon = preload("res://assets/art_rev_01/equipo/inventario_enfocado.png"))
-	bolsa.focus_exited.connect(func(): bolsa.icon = preload("res://assets/art_rev_01/equipo/inventario_normal.png"))
-	bolsa.button_down.connect(func(): bolsa.icon = preload("res://assets/art_rev_01/equipo/inventario_activo.png"))
+	bolsa.icon = preload("res://assets/art_rev_01/muestras/inventario_normal.png")
+	bolsa.focus_entered.connect(func(): bolsa.icon = preload("res://assets/art_rev_01/muestras/inventario_enfocado.png"))
+	bolsa.focus_exited.connect(func(): bolsa.icon = preload("res://assets/art_rev_01/muestras/inventario_normal.png"))
+	bolsa.button_down.connect(func(): bolsa.icon = preload("res://assets/art_rev_01/muestras/inventario_activo.png"))
 	boton("Menú principal", menu)
 
 func ver_mochila() -> void:
@@ -461,5 +472,5 @@ func sonido() -> void:
 	boton("Escuchar SIA · 88.0", audio.muestra_institucion.bind("sia"))
 	boton("Escuchar UTOPIA · 24.0", audio.muestra_institucion.bind("utopia"))
 	etiqueta("Audio original de Antigravity. Los tres arreglos del tema son variantes de producción.")
-	etiqueta("Equipo de campo y Cartógrafo · Astra con ImageGen, ART-REV-01.")
+	etiqueta("Cartógrafo A · ART-CHAR-01. Equipo de campo · Astra.")
 	boton("Volver al menú", menu).grab_focus()

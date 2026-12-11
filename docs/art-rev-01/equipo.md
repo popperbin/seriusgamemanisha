@@ -1,5 +1,7 @@
 # Equipo de campo · entrega para Nicolain
 
+La mochila, la radio y el botiquín se revisan ahora en [muestras nativas de 24×24](muestras/README.md). La siguiente ficha corresponde a la entrega anterior.
+
 Astra dibujó el equipo con ImageGen integrado, tomando como referencia el Cartógrafo A de INT-02. La [lámina original](maestros/equipo.png) y el [exportador](../../tools/art_rev_01/equipo.py) permiten repetir el corte y la composición de estados.
 
 [Atlas transparente de 256×256](equipo.png) · [PNG individuales](../../assets/art_rev_01/equipo). Cada celda mide 64×64, tiene origen en la esquina superior izquierda y se centra en (32,32). Importación sin mipmaps y muestreo por vecino más próximo.

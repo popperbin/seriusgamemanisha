@@ -1,4 +1,11 @@
-# ART-REV-01 · Revisión jugable para Mateo
+# ART-REV-01 · Rectificación de dirección
+
+**Revisión actual.** Abrir **Muestras de Contención** desde el menú. [Tres poses a escala real, Cartógrafo A y equipo de campo](muestras/README.md).
+
+## Archivo de la revisión 69fb30c
+
+Dirección descartó la propuesta de mayor densidad. Las capturas, dimensiones y pruebas siguientes documentan esa entrega histórica.
+
 
 Abrir el proyecto con Godot 4.7.2 Compatibility y pulsar F5. La partida usa el Cartógrafo revisado en el exterior, en Sintonía y frente al nuevo Confinado. El inventario recoge los seis suministros de Almacén. Para probar un gesto por separado, ejecutar con F6 el [reproductor de los 14 clips](../../escaparate/art_rev_01/cartografo.tscn).
 

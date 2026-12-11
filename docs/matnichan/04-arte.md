@@ -58,4 +58,4 @@ Para la trazabilidad de contenido, consultar el [catálogo general](07-catalogo.
 
 **Fuentes de consolidación.** [Manual v0.2](https://github.com/popperbin/seriusgamemanisha/blob/893d1b0/docs/direccion-artistica.md) · [Anexo 3/4](https://github.com/popperbin/seriusgamemanisha/blob/7a702bb/docs/manual-pixel-3-4.md) · [Acta #19](https://github.com/popperbin/seriusgamemanisha/pull/19#issuecomment-7599923678) · [Decisiones DIR-01](https://github.com/popperbin/seriusgamemanisha/pull/23#issuecomment-7600651959)
 
-[Propuesta v1.1 de ART-REV-01](04-arte-v1.1-propuesta.md).
+[Muestras de ART-REV-01 bajo el estándar v1.0](../art-rev-01/muestras/README.md).
