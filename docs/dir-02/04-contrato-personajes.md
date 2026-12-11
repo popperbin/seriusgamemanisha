@@ -1,14 +1,18 @@
 # 04 · Contrato de personajes y sprites
 
 **Destinatario:** Astra · **Consulta:** Antigravity (marcas de sonido) y Nicolain (reglas del combate) · **Aprueba:** Mateo.
-**Regla cero:** los personajes aprobados **no se reinterpretan**. Su concepto y su sprite son la referencia; cualquier cambio exige una pregunta a Mateo, no una propuesta nueva ([ART-REV-01](01-auditoria.md#2-qué-se-rompió-en-art-rev-01-pr-37)).
+**Regla cero:** los conceptos aprobados **no se reinterpretan**. La referencia visual original manda sobre su descripción en texto y sobre el sprite actual; cualquier cambio de diseño exige una pregunta a Mateo ([ART-REV-01](01-auditoria.md#2-qué-se-rompió-en-art-rev-01-pr-37)).
+
+**Estado de homologación (revisión de dirección).** El **Cartógrafo A** y **El Confinado B** tienen concepto (C) y aprobación funcional histórica (F), pero **su aprobación artística definitiva (D) está abierta** ([02 §0.1](02-sistema-visual.md#01-niveles-de-aprobación)). **No se consideran resueltos.** Un sprite que está en el juego no es, por eso, el sprite correcto.
+
+**Método de producción:** permitida la generación directa con ImageGen u otra herramienta adecuada si el sprite supera los criterios de [02 §7](02-sistema-visual.md#7-criterios-de-producción-con-herramientas-generativas). **Prohibida** la reconstrucción procedimental con polígonos.
 
 ## 1. Ficha por personaje
 
 | ID | Personaje | Referencia visual (prevalece sobre el texto) | Rejilla y pivote | Estado |
 |---|---|---|---|---|
-| PER-01 | **Ingeniero** (diseño: Cartógrafo A). Rótulo del jugador «Ingeniero»; el nombre es `RSV` (DEC-03) | `art-char-01/a_cartografo.png` | **24×40**, pivote (12,40) | `APR` |
-| ENM-09 = PER-05 | **El Confinado** (concepto B) | `art-enm-01/confinado.png` | **56×66**, pivote (28,66) | `APR` |
+| PER-01 | **Ingeniero** (diseño: Cartógrafo A). Rótulo del jugador «Ingeniero»; el nombre es `RSV` (DEC-03) | `art-char-01/a_cartografo.png`; figura de 24×40 en la lámina del Confinado (`0d93324`) | **24×40**, pivote (12,40) | C ✔ · F ✔ · **D abierto** |
+| ENM-09 = PER-05 | **El Confinado** (concepto B) | **Obligatoria:** sprite de combate (mitad inferior) de `art-enm-01/confinado.png` en `0d93324`. Apoyo: vistas de frente, perfil y tres cuartos de la misma lámina | **56×66**, pivote (28,66) | C ✔ · F ✔ · **D abierto** (no cumple la referencia) |
 | PER-08 | Remedios Quispe | `retratos-maestro.png` (arriba izq.) | Retrato 64×64 / 96×96 | `APR` retrato; sprite `PRP` |
 | PER-09 | Aurelio Paz | ídem (arriba der.) | ídem | ídem |
 | PER-10 | Nélida «Tuerca» Rojas | ídem (abajo izq.) | ídem | ídem |
@@ -22,6 +26,8 @@
 
 ## 2. Ingeniero (Cartógrafo A) · 24×40
 
+**Homologación abierta.** El sprite funcional se conserva en el juego mientras tanto. Rasgos por validar a ×4 contra la lámina: rostro y expresión, medidor de cadera, guantes, antena. La comparación está en [01 §3.1](01-auditoria.md#31-cartógrafo-a--assetsart_char_01cartografoaccionespng).
+
 Rasgos **no negociables** (los que definen su silueta en ART-CHAR-01 y que ya están en el sprite):
 
 1. Casco amarillo con gafas elevadas.
@@ -32,7 +38,7 @@ Rasgos **no negociables** (los que definen su silueta en ART-CHAR-01 y que ya es
 
 | Requisito | Valor |
 |---|---|
-| Hoja y SpriteFrames | `assets/art_char_01/cartografo/` (existentes; **no se rehacen**) |
+| Hoja y SpriteFrames | `assets/art_char_01/cartografo/` (existentes; se conservan en el juego mientras la homologación esté abierta). Una sustitución se produce **primero como muestra** de un cuadro |
 | Tintas | Las 14 de 02 §2.2; añadir tintas solo con VV |
 | Ciclos existentes | 14 (reposo ×4 rumbos, caminar ×4, radio, interacción, sorpresa, victoria, daño, derrota) |
 | Ciclos que **podrían** hacer falta | Los que pida el capítulo 2 (p. ej. encuentros sin combate, DEC-21). Cualquiera nuevo se pide como **muestra de 1 ciclo** y espera aprobación |
@@ -40,14 +46,26 @@ Rasgos **no negociables** (los que definen su silueta en ART-CHAR-01 y que ya es
 
 ## 3. El Confinado · 56×66
 
+**Homologación abierta.** El sprite de la candidata no sigue la referencia obligatoria. La diferencia está medida en [01 §3.2](01-auditoria.md#32-el-confinado--assetsart_enm_02confinadopng) y se resume aquí como **rasgos no negociables** que un sprite nuevo debe mostrar, tomados del **sprite de combate de la lámina `0d93324`**:
+
+| Rasgo no negociable | Qué debe verse |
+|---|---|
+| Postura | Encorvada y ancha: torso adelantado, cabeza baja, piernas separadas; la caja es casi tan ancha como alta |
+| Cabeza | Cara oscura bajo **mechones claros** de tela; ojo amarillo redondo |
+| Lona | Gran triángulo ocre angular que cruza el pecho |
+| Brazo | Largo y pesado, en diagonal hacia el suelo, con abrazadera y **«C» de cobre** abierta |
+| Manómetro | Esfera grande de marfil con aro de cobre sobre la espalda |
+| Pantalón | Beige con parches y rodillas marcadas (visible en la referencia de combate) |
+| Origen ambiguo | Nada que confirme qué era (DEC-19, RSV-06): ni rostro humano ni voz |
+
 | Requisito | Valor |
 |---|---|
-| Hoja y SpriteFrames | `assets/art_enm_02/` (existentes) |
-| Tintas | Las 14 de 02 §2.2 |
-| Nueve animaciones aprobadas | reposo (4 cuadros), preparación (3), ataque (4), daño (3), defensa (3), impulso (3), derrota (4), victoria (3), retirada (4) |
-| Rasgos no negociables | Manómetro, cabestrillo ocre, abrazadera abierta en «C», cabeza vendada, bípedo encorvado |
-| **Ambigüedad de origen** | No se dibuja nada que confirme qué era (DEC-19, RSV-06): ni rostro humano, ni voz, ni identificación |
-| Diferencia ya aprobada | Pantalón fundido con la piel (02 · auditoría §3.2). **No** reintroducir el pantalón beige |
+| Rejilla y pivote | **56×66**, (28,66): no cambian (ART-D13). Si la caja ancha de la referencia no cabe, es una **pregunta para Mateo**, no un cambio de rejilla |
+| Tintas | Tope de 14 salvo VV; paleta de [02 §2.2](02-sistema-visual.md#22-paleta-por-personaje-observada-en-los-sprites-aprobados) como punto de partida, ajustable a la referencia (piel `#77735B`, lona `#BE8B43`, cobre `#C4844E`, esfera `#DDC79A`) |
+| Animaciones | Las nueve existentes (reposo 4, preparación 3, ataque 4, daño 3, defensa 3, impulso 3, derrota 4, victoria 3, retirada 4). **Los tiempos y marcas se conservan** ([06](06-contrato-animacion-audiovisual.md)) para no romper el audio |
+| Método | Generación directa permitida si pasa [02 §7](02-sistema-visual.md#7-criterios-de-producción-con-herramientas-generativas); **la comprobación 7 (semejanza lado a lado con el sprite de combate de `0d93324`) es bloqueante** |
+| Muestra primero | **Un cuadro de reposo** a 56×66 sobre el fondo de Contención, a ×4, junto al sprite actual y a la referencia. Sin aprobación de Mateo no se anima |
+| Diferencia ya aprobada | **Ninguna.** La v0.1 daba por aprobado el pantalón fundido con la piel; no lo está |
 
 ## 4. Personajes secundarios (DEC-22, DEC-17)
 

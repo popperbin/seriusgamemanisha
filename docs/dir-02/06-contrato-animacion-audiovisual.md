@@ -5,6 +5,8 @@ Fuentes de verdad: `assets/art_char_01/cartografo/acciones.tres`, `assets/art_en
 
 ## 1. Principios
 
+0. **Si se sustituye un sprite** (p. ej. el Confinado, [04 §3](04-contrato-personajes.md#3-el-confinado--5666)), los **cuadros por animación, los FPS y los cuadros de marca se conservan**. Así el audio sigue sincronizado sin cambios; si el arte necesita otros tiempos, se avisa a Antigravity antes.
+
 1. **El sprite aprobado manda sobre el audio.** El audio se sincroniza al cuadro; el cuadro **no** se mueve para encajar un sonido.
 2. Cambiar el número de cuadros, el orden o los FPS de una animación aprobada **rompe las marcas de audio**. Cualquier cambio de animación obliga a avisar a Antigravity por el PR antes de fusionarse.
 3. Nicolain resuelve el resultado (`turno_resuelto`); el arte lo **presenta** y el audio lo **acompaña**. Ninguna de las dos capas decide el resultado.

@@ -1,6 +1,6 @@
 # 07 · Matriz de aprobación y trazabilidad de recursos
 
-Cada fila une **recurso → referencia original → decisión → estado → responsable → evidencia**. Se mide sobre `cf9ffb7`. Códigos: **APR** aprobado · **PRV** provisional · **RCH** rechazado · **PEN** pendiente (ver [auditoría §4](01-auditoria.md#4-clasificación-de-recursos)). Una fila no cambia de estado sin una aprobación de Mateo anotada en [08-decisiones](../matnichan/08-decisiones.md).
+Cada fila une **recurso → referencia original → decisión → estado → responsable → evidencia**. Se mide sobre `cf9ffb7`. **Niveles** ([02 §0.1](02-sistema-visual.md#01-niveles-de-aprobación)): **C** concepto · **F** funcional histórico · **D** artístico definitivo. Códigos: **APR** aprobado · **PRV** provisional · **RCH** rechazado · **PEN** pendiente (ver [auditoría §4](01-auditoria.md#4-clasificación-de-recursos)). Una fila no cambia de estado sin una aprobación de Mateo anotada en [08-decisiones](../matnichan/08-decisiones.md).
 
 **Cómo se actualiza.** Quien entrega un recurso añade o cambia su fila en el mismo PR. Mateo aprueba; Claude registra la evidencia. Un recurso sin fila no entra en una candidata.
 
@@ -9,11 +9,11 @@ Cada fila une **recurso → referencia original → decisión → estado → res
 | Recurso | Ruta en `cf9ffb7` | Referencia original (rama) | Decisión | Estado | Resp. | Evidencia |
 |---|---|---|---|---|---|---|
 | Cartógrafo A · concepto | — | `arte/art-prod-01:docs/referencias-visuales/art-char-01/a_cartografo.png` | ART-D04 | APR | Astra | #13 |
-| Cartógrafo A · sprite 24×40, 14 ciclos | `assets/art_char_01/cartografo/` | ídem | ART-D06 | APR | Astra | #13, #12 `7a702bb` |
+| Cartógrafo A · sprite 24×40, 14 ciclos | `assets/art_char_01/cartografo/` | ídem | ART-D06 | **F** ✔ · **D abierto** (PRV) | Astra | #13, #12 `7a702bb` |
 | Cartógrafo 48×80 (ART-REV-01) | — (solo en #37) | — | — | RCH | Astra | #37 no aprobado |
 | Cartógrafo 24×32 | — | — | ART-D07 | RCH | — | ART-D06 |
-| Confinado B · concepto | — | `arte/art-enm-01:…/confinado.png` | ART-D13 | APR | Astra | acta 10-dic, #22 `0d93324` |
-| Confinado B · sprite 56×66, nueve animaciones | `assets/art_enm_02/` | ídem | ART-D13 | APR | Astra | acta audiovisual, #28 `0ec694d` |
+| Confinado B · concepto | — | `arte/art-enm-01:…/confinado.png`, **sprite de combate inferior en `0d93324`** (referencia obligatoria) | ART-D13 | **C** ✔ (APR) | Astra | acta 10-dic, #22 `0d93324` |
+| Confinado B · sprite 56×66, nueve animaciones | `assets/art_enm_02/` | sprite de combate de `0d93324` | ART-D13 | **F** ✔ · **D abierto**: no cumple la referencia; construido por `tools/arte/confinado.py` (polígonos) | Astra | acta audiovisual, #28 `0ec694d`; [01 §3.2](01-auditoria.md#32-el-confinado--assetsart_enm_02confinadopng) |
 | Confinado en celdas 192×132 (ART-REV-01) | — (solo en #37) | — | — | RCH | Astra | #37 no aprobado |
 | «Espécimen» y «guardián» | — | `art-enm-01/estudio-*.png` | NAR-D12 | RCH | — | DEC-19 |
 | Doce figuras de ART-ENM-01 | `docs/` (ramas) | `art-enm-01/bestiario.png` | ART-D14 | PEN (reserva) | Astra | acta 10-dic |
@@ -40,7 +40,7 @@ Cada fila une **recurso → referencia original → decisión → estado → res
 | Recurso | Ruta | Referencia | Decisión | Estado | Resp. | Evidencia |
 |---|---|---|---|---|---|---|
 | Barlow Condensed SemiBold / IBM Plex Mono Medium | `assets/parejas/tipografia/` | — | Alcance del acta 10-dic | APR | Astra | OFL en el repo |
-| Tema `campo.tres` | `assets/art_ui_01/campo.tres` | #29 | Acta audiovisual | APR | Astra | #29 `da8e2d9` |
+| Tema `campo.tres` y vistas de UI-REV-02 | `assets/art_ui_01/campo.tres`; `revision/ui_rev_02/` (#41) | #29, #41 | Acta audiovisual (tema); UI-REV-02 sin aprobar | tema APR · vistas PEN ([10](10-revision-ui-rev-02.md)) | Astra | #29 `da8e2d9`, #41 `774ba5a` |
 | Paleta base DIR-01 | — | `referencia-v1.png` | DIR-01 v1.0 | APR | Astra | #30 `3b543d5` |
 | Wordmark, paletas ampliadas, tipografías de marca | — | — | ART-D15 | PEN | Astra | `PRP` |
 | Sintonía sin aparato | — | — | ART-D16 | PEN | Astra | `PRP` |
@@ -68,8 +68,8 @@ Cada fila une **recurso → referencia original → decisión → estado → res
 
 | Recurso | Ruta | Referencia | Decisión | Estado | Resp. | Evidencia |
 |---|---|---|---|---|---|---|
-| Clips del Ingeniero (14) | `acciones.tres` | ART-CHAR-01 | ART-D06 | APR | Astra | #12 |
-| Clips del Confinado (9) | `confinado.tres` | `art-enm-02/README` | ART-D13 | APR | Astra | #28 |
+| Clips del Ingeniero (14) | `acciones.tres` | ART-CHAR-01 | ART-D06 | F ✔ · D abierto | Astra | #12 |
+| Clips del Confinado (9) | `confinado.tres` | `art-enm-02/README` | ART-D13 | F ✔ (tiempos y marcas se conservan) · D abierto | Astra | #28 |
 | Marcas `marca_audio` | `scenes/arte/contencion/actores.gd` | AUD-02 §3 | — | PRV | Astra / Antigravity | AUD-02 |
 | 14 WAV + 14 OGG de AUD-01 | `assets/audio/aud_01/` | acta audiovisual | tema principal pendiente | APR (conservados) | Antigravity | #27 |
 | Contraste sonoro SIA / UTOPIA | `assets/audio/aud_01/` | #27 | acta audiovisual | APR | Antigravity | #27 `2b5650c` |
@@ -77,4 +77,4 @@ Cada fila une **recurso → referencia original → decisión → estado → res
 
 ## F. Procedencia y derechos (por recurso)
 
-Toda fila de A–E con origen generativo hereda la regla de [02 §7](02-sistema-visual.md#7-criterios-para-producción-con-herramientas-generativas): herramienta, versión, prompt, referencias, licencia y commit. Las condiciones de la herramienta usada en el mapa de Chanty siguen desconocidas (PRO-05 `VT`).
+Toda fila de A–E con origen generativo hereda la regla de [02 §7](02-sistema-visual.md#7-criterios-de-producción-con-herramientas-generativas): herramienta, versión, prompt, referencias, licencia y commit. Las condiciones de la herramienta usada en el mapa de Chanty siguen desconocidas (PRO-05 `VT`).

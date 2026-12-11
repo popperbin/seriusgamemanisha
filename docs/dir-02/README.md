@@ -1,6 +1,6 @@
 # DIR-02 · Homologación de la identidad artística de MATNICHAN
 
-**Estado: borrador para revisión de Mateo** · Responsable: Claude · Dirección creativa: Mateo
+**Estado: borrador v0.2, tras la revisión de dirección** · complementa a DIR-01 hasta la aprobación visual definitiva · Responsable: Claude · Dirección creativa: Mateo
 Base funcional: `cf9ffb7954b79f7d210706a568ee09da5a3c292a` (candidata académica v0.2) · Rama: `diseno/dir-02-homologacion`
 
 > Este paquete **solo contiene documentación**. No toca código, escenas jugables ni recursos de producción, no reabre el cierre académico y no fusiona ramas. El PR #37 (ART-REV-01) se conserva íntegro como biblioteca de experimentación; nada de lo que contiene se da por aprobado aquí.
@@ -28,15 +28,26 @@ Tres reglas gobiernan todo el paquete:
 | [07 · Matriz de aprobación y trazabilidad](07-matriz-trazabilidad.md) | 3 | Recurso → fuente → estado → responsable → evidencia |
 | [08 · Preguntas para Mateo](08-preguntas-mateo.md) | 1–4 | Lo que requiere decisión o validación visual |
 | [09 · Revisión de muestras](09-revision-muestras.md) | 4 | Lista de comprobación y registro de hallazgos para Astra y Antigravity |
-| [evidencia/concepto-vs-recurso.png](evidencia/concepto-vs-recurso.png) | 1 | Comparación visual concepto aprobado ↔ recurso en la candidata |
+| [10 · Revisión de UI-REV-02](10-revision-ui-rev-02.md) | 4 | 18 hallazgos de coherencia, jerarquía y UX sobre el PR #41 |
+| [11 · Comparativa de retratos, iconos y paletas](11-comparativa-retratos-iconos-paletas.md) | 4 | Material de decisión para P-03, P-05 y P-16 |
+| [evidencia/](evidencia/) | 1, 4 | Comparaciones visuales (concepto ↔ recurso, sprite de combate del Confinado, retratos, iconos, paletas) |
 
-## Hallazgos principales (resumen)
+## Revisión de dirección (v0.2): qué cambió
 
-- **Los dos personajes aprobados sí están bien en la candidata.** El Cartógrafo A (24×40) y el Confinado B (56×66) conservan la silueta, la paleta y los rasgos de sus láminas. El problema de ART-REV-01 no fue que los originales estuvieran mal, sino que se **rehicieron a otra escala** (Cartógrafo 48×80; Confinado en celdas de 192×132) y perdieron la identidad de píxel.
-- **Los retratos de Sintonía no son pixel art nativo.** Son los maestros pintados reducidos a 64×64 (≈2 700 colores, sin paleta fija). Fueron aprobados como entregados, pero son el recurso que más se aleja del lenguaje de los sprites. Se plantea a Mateo, no se corrige ([P-03](08-preguntas-mateo.md)).
-- **Quedan recursos con estilo rechazado en el juego.** Los fondos isométricos `sala_laboratorio.png` y `sala_contencion.png` (ART-D02 `DES`, INC-11) siguen referenciados por escenas. El resto de la mezcla de lenguajes (iconos blancos de game-icons.net, objetos pintados de 160 px, fondo del almacén a 1280×720 con luz) está clasificado como provisional.
-- **No existe paleta por facción.** Las láminas de facciones son dibujos a línea; las marcas son monocromas (#262C29). Las paletas de facción de este paquete son propuestas.
-- **Hay ambigüedad de nombres a confirmar:** «Ingeniero» (PER-01, rótulo del jugador) y «Cartógrafo A» (diseño visual) son el mismo personaje según el catálogo; los documentos nuevos usan «Ingeniero (diseño Cartógrafo A)».
+1. **Tres niveles de aprobación** ([02 §0.1](02-sistema-visual.md#01-niveles-de-aprobación)): concepto (C), funcional histórico (F) y artístico definitivo (D). Ninguna pieza tiene D todavía.
+2. **Cartógrafo y Confinado: homologación no resuelta.** La v0.1 los daba por fieles; esa conclusión se retira.
+3. **Referencia obligatoria del Confinado:** el sprite de combate de la mitad inferior de la lámina `0d93324`. El sprite de la candidata no la cumple (postura, cabeza con mechones, lona, brazo, pantalón) y se construyó con polígonos por script.
+4. **Producción directa con ImageGen u otras herramientas generativas: permitida** si supera los criterios de aceptación. **Reconstrucción procedimental con polígonos: prohibida** ([02 §7](02-sistema-visual.md#7-criterios-de-producción-con-herramientas-generativas)).
+5. **UI-REV-02 (#41) revisado:** 18 hallazgos (9 Mayores, 9 Menores).
+6. **Paletas de facción corregidas:** la propuesta v0.1 fallaba la separación de color (cobre de Restauradores a ΔE 1,1 del Confinado).
+
+## Hallazgos que se mantienen
+
+- ART-REV-01 rehízo los personajes a otra escala (Cartógrafo 48×80; Confinado en celdas de 192×132) y perdió la identidad de píxel.
+- Los retratos de Sintonía son pinturas reducidas a 64×64 (≈2 700 colores), no píxel nativo. Están aprobados como se entregaron; se plantea P-03.
+- Los fondos isométricos descartados (`assets/fondos/sala_*.png`) siguen referenciados por escenas.
+- No existe paleta de facción decidida: las de este paquete son propuestas.
+- «Ingeniero» (PER-01) y «Cartógrafo A» (diseño) son el mismo personaje según el catálogo; se usa «Ingeniero (diseño Cartógrafo A)».
 
 ## Comunicación con Astra y Antigravity
 
@@ -46,5 +57,6 @@ El PR en borrador es el canal de coordinación. Cada contrato (03–06) termina 
 
 | Versión | Estado | Cambio |
 |---|---|---|
-| 0.1 | Borrador | Fases 1–3 completas; Fase 4 con lista de comprobación lista y sin muestras que revisar todavía |
+| 0.1 | Borrador | Fases 1–3 completas; lista de comprobación de la Fase 4 |
+| 0.2 | Borrador | Revisión de dirección: niveles C/F/D, Confinado con referencia obligatoria, política de generación, UI-REV-02 revisado, comparativa de retratos/iconos/paletas, paletas de facción corregidas |
 | 1.0 | — | Se emite **solo** tras la aprobación expresa de Mateo; consolida el manual artístico versionado (Fase 4) |

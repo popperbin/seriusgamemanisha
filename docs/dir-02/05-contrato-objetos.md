@@ -11,6 +11,8 @@ Base: ART-D12 (`APR`, dirección conceptual de envases, credenciales, documentos
 | B · Objetos pintados (~160 px, alfa suave) | `narrativa/objetos/` | Fieles a ART-D12 pero son ilustración, no píxel; **no se cargan** en la candidata |
 | C · Equipo en píxel (64×64, alfa binario) | Solo en ART-REV-01 (#37), `arte/art-rev-01` | **No aprobado**; queda como biblioteca |
 
+La comparativa visual está en [11 §2](11-comparativa-retratos-iconos-paletas.md#2-iconografía). La **referencia obligatoria** de la utilería es la familia B (ART-D12). Producción permitida con herramientas generativas si supera [02 §7](02-sistema-visual.md#7-criterios-de-producción-con-herramientas-generativas).
+
 El contrato fija **una sola familia de destino** y cómo llegar. Cuál sea esa familia es decisión de Mateo (P-05).
 
 ## 2. Familia de destino (propuesta, VV)

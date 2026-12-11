@@ -15,6 +15,18 @@ Especificación operativa para todos los agentes. Convención de estado de cada 
 
 Si un agente detecta que una descripción textual contradice la imagen que describe, **obedece a la imagen** y abre un hallazgo en [09](09-revision-muestras.md).
 
+### 0.1 Niveles de aprobación
+
+Una misma pieza puede estar aprobada en un nivel y abierta en otro. DIR-02 los separa para no dar por resuelto lo que solo funciona:
+
+| Nivel | Significa | Quién lo fija | Qué permite |
+|---|---|---|---|
+| **C · Concepto** | Mateo aprobó el diseño (lámina, maestro, decisión) | Mateo | Es la referencia visual obligatoria |
+| **F · Funcional histórico** | El recurso entró en la candidata `cf9ffb7` y su entrega se aprobó como funcional (acta 10-dic: «La aprobación es creativa, no certifica recursos definitivos ni pruebas técnicas») | Mateo, acta | Mantenerlo en el juego y poder volver a él. **No certifica fidelidad al concepto** |
+| **D · Artístico definitivo** | El recurso supera la comparación lado a lado con su referencia obligatoria, los criterios de aceptación de §7 y la aprobación expresa de Mateo después de DIR-02 | Mateo | Cerrar la homologación del recurso |
+
+Estado vigente: **ninguna pieza tiene nivel D.** El Cartógrafo A y El Confinado B tienen C y F; su D está **abierto**. Los códigos `APR`, `PRV`, `PRP`… de [08-decisiones](../matnichan/08-decisiones.md) no cambian; esta tabla los complementa.
+
 ## 1. Lenguaje visual
 
 **Idea rectora.** Un JRPG clásico de 16 bits dibujado a mano, ambientado en una infraestructura monumental, industrial y envejecida que alguien sigue usando. Referencias aprobadas (ART-D03, `APR`): Toriyama y Chrono Trigger para personajes, Metal Gear para la lectura funcional de la interfaz, Octopath Traveler **solo** para la luz.
@@ -33,7 +45,8 @@ Si un agente detecta que una descripción textual contradice la imagen que descr
 | Rampa de material | Hasta 6 tonos; sombra azul violácea, luz arena | `APR` DIR-01 |
 | Contorno | Selectivo. Oscuro y casi negro (`#251F28` el del Cartógrafo; `#29292D` el del Confinado) en el borde exterior de la silueta | `OBS` |
 | Tramado | Solo en transiciones | `APR` DIR-01 |
-| Remuestreo | Prohibido en el flujo de producción: ninguna imagen se *reduce* a la rejilla final. Se **redibuja o se reconstruye** en la rejilla nativa | `PRP` |
+| Remuestreo | Una imagen no se *reduce* sin más a la rejilla final: el resultado debe pasar las comprobaciones de §7 (paleta fija, sin suavizado, rejilla nativa). El remuestreo por sí solo no basta | `PRP` |
+| Reconstrucción procedimental | **Prohibida** como sustituto de la producción artística: personajes dibujados con polígonos, elipses o primitivas por script (§7) | Directriz de dirección |
 
 ### 1.2 Identidad material
 
@@ -94,10 +107,12 @@ Un personaje nuevo **no puede reutilizar el amarillo del casco ni el ocre-cobre 
 |---|---|---|
 | SIA | Oliva y crema con latón: `#536A49` (emblema), `#D6CBB0` (papel). Luz cálida de ventanilla | `APR` (emblema) · luz `OBS` de la lámina de instituciones |
 | UTOPIA | Terracota y cobre: `#92463E` (emblema), `#B47762`. Luz de pasillo rojizo | `APR` (emblema) · luz `OBS` de la lámina |
-| Aislados | Poncho tejido y hoz: tonos **tierra/lana** (propuesta: `#8A6A4A`, `#B8A484`) | `PRP` · VV |
-| Custodios | Delantal de archivo, llaves, papel: **crema y verde grisáceo** (`#B8B08C`, `#5C6A58`) | `PRP` · VV |
-| Recuperadores | Mono remendado, herramienta, taller: **azul desvaído y óxido** (`#4C5A6A`, `#956449`) | `PRP` · VV |
-| Restauradores | Uniforme, antena de cobre, instrumento: **verde militar y cobre** (`#5A6246`, `#B47C4C`) | `PRP` · VV |
+| Aislados | Poncho tejido y hoz: ciruela `#6B4F73` · `#9C8AA5` | `PRP` · VV (v2) |
+| Custodios | Delantal de archivo, llaves: azul tinta `#3F5F6B` · `#8FB0B5` | `PRP` · VV (v2) |
+| Recuperadores | Mono remendado, taller: azul de mono `#4C6A9A` · `#C9CED6` | `PRP` · VV (v2) |
+| Restauradores | Uniforme y antena: verdín `#3E8079` · `#C7B24A` (ajustar frente al acero base) | `PRP` · VV (v2) |
+
+> **Corrección.** La v0.1 proponía tonos «naturales» de los materiales. **Fallaban la separación de color** (p. ej. el cobre de Restauradores a ΔE 1,1 del cobre del Confinado). Se sustituyen por v2, que separa por tono. Los números y la v1 descartada están en [11 §3](11-comparativa-retratos-iconos-paletas.md#3-paletas-de-facciones).
 
 Las cuatro láminas de facciones (`art-nar-01/originales/facciones.png`) son **dibujos a línea sin color** y las marcas SVG son monocromas `#262C29`. Los hex de facción son, por tanto, **propuesta derivada de los materiales dibujados**, no una decisión. Mantener separados SIA (verde) y UTOPIA (rojo) de las facciones de supervivientes.
 
@@ -194,22 +209,25 @@ Reglas de aplicación:
 4. **Los efectos** (dados, PV, energía, foco) quedan fuera de vibraciones y destellos (DIR-01).
 5. Probar siempre con efectos apagados: la lectura debe sobrevivir.
 
-## 7. Criterios para producción con herramientas generativas
+## 7. Criterios de producción con herramientas generativas
 
-Las herramientas generativas (ImageGen y similares) son **medio de concepto y maestro**, no de producción de sprites finales.
+**Directriz de dirección (vigente).** La producción **directa** de sprites con ImageGen u otras herramientas generativas adecuadas **está permitida**, siempre que el resultado supere los criterios de aceptación de esta sección. La **reconstrucción procedimental de personajes mediante polígonos no está permitida** como sustituto de la producción artística.
 
 | Permitido | Condición |
 |---|---|
-| Láminas conceptuales, maestros de retrato, planchas de referencia | Registrar herramienta, versión, prompt completo y referencias de entrada |
-| Reconstrucción de un recurso de píxel a partir de un maestro | **Redibujado o recuadrado a mano en la rejilla nativa**; el resultado debe pasar las comprobaciones de abajo |
-| Retratos a 64×64 | Solo con aprobación de Mateo sobre el tratamiento (P-03) |
+| Generar directamente un sprite o una hoja de sprites | Cumplir **todas** las comprobaciones de abajo y registrar herramienta, versión, prompt completo y referencias de entrada |
+| Usar una lámina o un maestro como referencia de entrada | La referencia visual obligatoria del recurso manda sobre su descripción (§0) |
+| Limpieza y redibujado a mano sobre el resultado generativo | Se documenta qué se tocó |
+| Reducir un maestro a la rejilla nativa | Solo si el resultado pasa las comprobaciones 2 a 4 (paleta, alfa, sin suavizado). El remuestreo por sí solo no basta |
 
 | Prohibido | Por qué |
 |---|---|
-| Exportar a PNG de juego un resultado generativo reducido con remuestreo | Pierde la identidad de píxel (retratos hoy, ver auditoría §3.3) |
+| **Reconstruir personajes con polígonos, elipses o primitivas por script** y presentarlos como producción artística | Dirección. Es el origen de la divergencia del Confinado (`tools/arte/confinado.py`, ver [01 §3.2](01-auditoria.md#32-el-confinado--assetsart_enm_02confinadopng)) |
 | Pedir a la herramienta que «reinterprete» o «mejore» un personaje aprobado | ART-REV-01 |
-| Entregar hojas con celdas redimensionadas «para mayor detalle» sin VV | ART-REV-01 |
-| Usar la hoja de Lucca, Fallout, Metal Gear u otras IP como entrada de generación | Solo estudio, no entrada (derechos, 11-derechos) |
+| Cambiar la rejilla «para mayor detalle» sin validación visual | ART-REV-01 |
+| Usar la hoja de Lucca, Fallout, Metal Gear u otras IP como entrada | Solo estudio (11-derechos) |
+
+> Las herramientas de script **sí** valen para tareas mecánicas que no dibujan al personaje: recortar, alinear al pivote, empaquetar atlas, generar `SpriteFrames`, medir colores y comprobar criterios.
 
 **Comprobaciones de aceptación de un recurso de píxel (todas obligatorias):**
 
@@ -218,8 +236,9 @@ Las herramientas generativas (ImageGen y similares) son **medio de concepto y ma
 3. Nº de colores ≤ tope del contrato; todos dentro de la paleta del actor.
 4. Sin suavizado: ningún borde con colores intermedios inexistentes en la paleta.
 5. Pivote y celdas constantes entre cuadros.
-6. Legibilidad a ×4 sobre el fondo real, y a escala de grises.
-7. Comparación lado a lado con la referencia original; la silueta se reconoce sin rotular.
-8. Ficha de procedencia (autor/herramienta, referencias, prompt, licencia, commit).
+6. Legibilidad a ×4 sobre el fondo real y en escala de grises.
+7. **Semejanza con la referencia obligatoria, lado a lado**: silueta, proporciones, postura, cabeza, material y color reconocibles sin rótulo. Cada rasgo no negociable del contrato se marca presente o ausente.
+8. Ficha de procedencia: autor/herramienta, referencias, prompt, licencia, commit.
+9. **Origen**: no es resultado de reconstrucción procedimental con polígonos.
 
-El incumplimiento de cualquiera devuelve el recurso a producción; **no** se negocia con «luego se arregla en Godot».
+Superar 1–9 abre el camino a la aprobación; **no la sustituye**. El nivel D de [§0.1](#01-niveles-de-aprobación) lo concede Mateo.

@@ -2,6 +2,8 @@
 
 Alcance: recuperar la dirección aprobada, compararla con lo que hoy usa el juego y clasificar cada recurso. **No se corrige nada**; los hallazgos que chocan con una aprobación van a [08 · Preguntas para Mateo](08-preguntas-mateo.md).
 
+> **Corrección de la v0.2 (revisión de dirección).** La v0.1 de este documento daba al Cartógrafo y al Confinado por «fieles» y los trataba como resueltos. **Era incorrecto.** Dirección pidió compararlos con la referencia visual obligatoria: para el Confinado, el **sprite de combate de la mitad inferior de la lámina `0d93324`**. El resultado está en §3.1 y §3.2. **La homologación de ninguno de los dos está resuelta.** Se distinguen tres niveles de aprobación, definidos en [02 §0.1](02-sistema-visual.md#01-niveles-de-aprobación).
+
 Método: lectura de DIR-01 v1.0 y del [registro de decisiones](../matnichan/08-decisiones.md); recuperación de las láminas originales desde sus ramas (`arte/art-char-01` vía `arte/art-prod-01`, `arte/art-enm-01`, `arte/art-nar-01`, `arte/art-ui-01`); medición de cada PNG de `cf9ffb7` (dimensiones, nº de colores, píxeles semitransparentes); revisión de qué escena carga cada recurso.
 
 ## 1. Fuentes recuperadas
@@ -38,32 +40,53 @@ Su última revisión (`7a778c2`) ya había vuelto a DIR-01 v1.0 y a tres reposos
 
 ### 3.1 Cartógrafo A → `assets/art_char_01/cartografo/acciones.png`
 
-Hoja 144×560, celdas 24×40, 14 colores, sin semitransparencia, pivote (12,40). Es **pixel art nativo**.
+Hoja 144×560, celdas 24×40, 14 tintas, alfa binario, pivote (12,40). Es píxel nativo.
+
+| Nivel | Estado |
+|---|---|
+| Concepto (lámina A, ART-D04) | Aprobado |
+| Funcional histórico (sprite 24×40 y 14 ciclos en la candidata) | Aprobado como entrega (acta 10-dic, ART-D06) |
+| **Artístico definitivo** | **No asignado.** Pendiente de comparación y aprobación de Mateo |
+
+Comparación con la lámina (ver [evidencia](evidencia/concepto-vs-recurso.png)):
 
 | Rasgo del concepto | En el sprite | Juicio |
 |---|---|---|
-| Casco amarillo con gafas elevadas y antena de cobre asimétrica | Presente; la antena es el acento de 2–3 px | Conserva la silueta clave (la que define la lectura según ART-CHAR-01) |
-| Chaqueta oliva con puños ocre arremangados, camisa crema | Presente por masas | Fiel |
-| Pantalón azul marino, botas marrones | Presente | Fiel |
-| Mochila de lona con rollo transversal y cables | Presente en perfil/espalda | Fiel |
-| Medidor de campo en la cadera, guantes sin dedos, arnés | Reducidos a unos píxeles claros / sin guantes legibles | Pérdida **esperable a 24×40**; el medidor (COM-03) es continuidad narrativa con Sintonía. Verificar en muestra a ×4, no redibujar |
-| Anatomía estilizada y alta | Proporción chibi de 24×40 | Aprobada (ART-D06) |
+| Casco amarillo, gafas elevadas, antena de cobre asimétrica | Casco y antena presentes | Silueta reconocible |
+| Chaqueta oliva con puños ocre; pantalón marino; botas | Presentes por masas | Reconocible |
+| Rostro: media sonrisa, mechón, ojos grandes | Rostro mínimo, sin rasgos de expresión | **Por validar** a ×4 |
+| Medidor de campo en la cadera, guantes sin dedos, arnés | Reducidos a unos píxeles claros o ausentes | **Por validar**: el medidor es la continuidad con Sintonía (COM-03) |
+| Mochila de lona con rollo | Presente | Reconocible |
 
-Estado: `APR` (concepto y sprite). Sin diferencias que exijan acción.
+No se afirma fidelidad. La lámina contiene además una figura de 24×40 (en la lámina del Confinado, `0d93324`, fila central) que sirve de segunda referencia a la misma escala. La comparación definitiva la hace Mateo con una captura a ×4 sobre el fondo real.
 
-### 3.2 Confinado B → `assets/art_enm_02/confinado.png`
+### 3.2 El Confinado → `assets/art_enm_02/confinado.png`
 
-Hoja 224×594, celdas 56×66, 14 colores, sin semitransparencia, pivote (28,66), nueve animaciones.
+Hoja 224×594, celdas 56×66, 14 tintas, alfa binario, pivote (28,66), nueve animaciones.
 
-| Rasgo del concepto | En el sprite | Juicio |
+| Nivel | Estado |
+|---|---|
+| Concepto B (DEC-19, ART-D13) | Aprobado |
+| Funcional histórico (sprite y nueve animaciones en la candidata) | Aprobado como entrega (acta audiovisual 10-dic) |
+| **Artístico definitivo** | **No cumple la referencia obligatoria** (ver abajo) |
+
+**Referencia visual obligatoria:** el sprite de combate de la mitad inferior de la lámina `confinado.png` del commit [`0d93324`](https://github.com/popperbin/seriusgamemanisha/blob/0d93324/docs/referencias-visuales/art-enm-01/confinado.png) (en la fila central hay dos sprites de píxel: el menor, de exploración, y el mayor, de combate; la obligatoria es el **mayor**; ver [P-13](08-preguntas-mateo.md)).
+
+![Sprite de combate de la lámina frente al sprite de la candidata](evidencia/confinado-combate-vs-juego.png)
+
+| Rasgo del sprite de combate de la lámina | Sprite de la candidata | Diferencia |
 |---|---|---|
-| Manómetro de cobre sobre la espalda | Presente, con aguja dibujada | Fiel |
-| Cabestrillo/lona ocre | Presente | Fiel |
-| Abrazadera abierta en forma de «C» | Presente | Fiel |
-| Cabeza con tiras de tela, ojo amarillo | Presente (ojo y tela) | Fiel |
-| Pantalón beige con parches y cinturón con bolsas | **Fundido con la piel gris verdosa** | Diferencia **aprobada**: Astra propuso fundir paño y piel para no cerrar su pasado (INC-02, DEC-19, ART-D13 «refinamiento anatómico» aprobado el 10-dic) |
+| **Postura encorvada y ancha**: torso adelantado, cabeza baja, piernas separadas, caja casi tan ancha como alta | Postura erguida y estrecha, caja mucho más alta que ancha | Silueta distinta |
+| **Cabeza**: cara oscura en recuadro, **mechones claros** de tela sobre la frente, ojo amarillo redondo | Cabeza lisa con hocico apuntado hacia delante y ojo en ranura; sin mechones | **Rasgo no negociable ausente** |
+| **Lona**: gran triángulo ocre angular que cruza el pecho | Triángulo ocre alargado y estrecho | Forma y masa distintas |
+| **Brazo**: largo, cayendo en diagonal hasta el suelo, con abrazadera y «C» de cobre al final | Brazo fino colgando recto; «C» pegada al muslo | Peso y gesto distintos |
+| **Pantalón**: beige con parches y rodillas marcadas | Piernas verdes lisas | Perdido (la v0.1 lo daba por «diferencia aprobada»; **el sprite de combate de referencia sí lo conserva**) |
+| **Manómetro**: esfera grande de marfil con aro de cobre | Esfera más pequeña, tono apagado | Menor |
+| Paleta: piel `#77735B`, lona `#BE8B43`, cobre `#C4844E`, esfera `#DDC79A` | Piel `#92937A`/`#676951`, lona `#AB834F`/`#DFB06B`, cobre `#B37A49` | Cercana en ocres; piel más clara y verdosa en el sprite |
 
-Estado: `APR` (concepto B, sprite y nueve animaciones: acta audiovisual 10-dic).
+**Origen técnico de la divergencia.** El sprite de la candidata se construyó con `tools/arte/confinado.py`, un script que **dibuja cada pose con polígonos y elipses** (`ImageDraw.polygon`, `ellipse`), no a partir de arte. Es una reconstrucción procedimental. Dirección la prohíbe como sustituto de la producción artística ([02 §7](02-sistema-visual.md#7-criterios-de-producción-con-herramientas-generativas)). Los clips y los tiempos pueden conservarse; **el dibujo no cumple el nivel artístico definitivo**.
+
+**Corrección de lo que dije antes.** La v0.1 afirmaba que el pantalón fundido con la piel era una «diferencia ya aprobada» por INC-02. Eso era una lectura mía del texto de INC-02 («Astra propone fundir paño y piel»), que es una **propuesta de Astra**, no una aprobación de Mateo sobre el sprite. Queda como pregunta (P-13).
 
 ### 3.3 Retratos de Sintonía → `assets/art_ui_01/{remedios,aurelio,tuerca,ivan}.png`
 
@@ -101,15 +124,16 @@ Criterio: **Aprobado** = hay decisión expresa de Mateo sobre ese recurso. **Pro
 
 | Estado | Recursos |
 |---|---|
-| **Aprobado** | Cartógrafo A (concepto, 24×40, 14 ciclos); Confinado B (concepto, 56×66, nueve animaciones); mapa de Chanty como exterior; emblemas SIA Enlace y UTOPIA Cuota; retratos de Sintonía (concepto y entrega); paleta base DIR-01 v1.0 y fuentes Barlow Condensed / IBM Plex Mono tal como se entregaron; estándar 3/4, 320×180 ×4, mosaico 16 px |
-| **Provisional** | Interiores ART-PROD-01 (320×180); fondo del almacén 1280×720; iconos de parejas; objetos narrativos pintados; aparatos de Sintonía; propaganda y documentos; marcas de facción; tema `campo.tres`; retrato del Ingeniero a 64×64 (cuantizado) |
-| **Rechazado** | Estilo isométrico prerenderizado (#3, #4; `sala_*.png` de `assets/fondos/`); escala 24×32 (ART-D07); Cartógrafo 48×80 y Confinado 192×132 de ART-REV-01 (conservados como biblioteca en #37); lecturas «espécimen» y «guardián» del jefe (NAR-D12) |
+| **Aprobado** (concepto; los sprites de Cartógrafo y Confinado solo en el nivel funcional, ver [02 §0.1](02-sistema-visual.md#01-niveles-de-aprobación)) | Conceptos del Cartógrafo A y del Confinado B; mapa de Chanty como exterior; emblemas SIA Enlace y UTOPIA Cuota; retratos de Sintonía (concepto y entrega); paleta base DIR-01 v1.0 y fuentes Barlow Condensed / IBM Plex Mono tal como se entregaron; estándar 3/4, 320×180 ×4, mosaico 16 px |
+| **Provisional** | Sprite del Cartógrafo 24×40 y sprite del Confinado 56×66 (en uso, **homologación abierta**); interiores ART-PROD-01 (320×180); fondo del almacén 1280×720; iconos de parejas; objetos narrativos pintados; aparatos de Sintonía; propaganda y documentos; marcas de facción; tema `campo.tres`; retrato del Ingeniero a 64×64 (cuantizado) |
+| **Rechazado** | Reconstrucción procedimental con polígonos como método de producción de personajes; estilo isométrico prerenderizado (#3, #4; `sala_*.png` de `assets/fondos/`); escala 24×32 (ART-D07); Cartógrafo 48×80 y Confinado 192×132 de ART-REV-01 (conservados como biblioteca en #37); lecturas «espécimen» y «guardián» del jefe (NAR-D12) |
 | **Pendiente** | Paletas por facción; sello del Instituto SIA de Competencias; rostros de PER-03/04/06/07 y de PER-02 (sin rostro por decisión DEC-04); objetos OBJ-01/05/06 y DOC-04; wordmark y paletas ampliadas (ART-D15); pantalla de Sintonía sin aparato (ART-D16); utilería en píxel nativo; sprites de los cuatro secundarios; doce figuras de ART-ENM-01 (reserva, ART-D14) |
 
 El detalle por recurso está en la [matriz de trazabilidad](07-matriz-trazabilidad.md).
 
 ## 5. Diferencias que necesitan decisión (no se resuelven aquí)
 
+0. **Homologación del Cartógrafo y del Confinado, no resuelta**; referencia obligatoria del jefe → P-13, P-14.
 1. **Retratos vs. lenguaje de píxel** → P-03.
 2. **Fondos isométricos aún referenciados** → P-04.
 3. **Iconos blancos de game-icons.net vs. identidad steampunk y atribución** → P-05.

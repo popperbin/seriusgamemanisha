@@ -3,6 +3,8 @@
 **Destinatario:** Astra (arte e interfaz) · **Consulta:** Nicolain y Chanty (integración) · **Aprueba:** Mateo.
 Base visual: [02 · Sistema visual](02-sistema-visual.md). Todo lo no marcado `APR`/`OBS` es `PRP` y exige VV antes de producir en lote.
 
+> La primera revisión de muestras de este contrato (UI-REV-02, PR #41) está en [10](10-revision-ui-rev-02.md).
+
 ## 1. Principios
 
 1. Lienzo de referencia **1280×720** (= 320×180 ×4). Los elementos de píxel se dibujan en la rejilla de 320×180 y se escalan ×4; el texto se renderiza nativo a 1280×720 con las fuentes aprobadas.
